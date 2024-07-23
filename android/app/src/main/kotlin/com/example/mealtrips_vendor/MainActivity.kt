@@ -1,4 +1,4 @@
-package com.example.mealtrips_v2
+package com.example.mealtrips_vendor
 
 import io.flutter.embedding.android.FlutterActivity
 
