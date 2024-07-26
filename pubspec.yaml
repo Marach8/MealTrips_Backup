@@ -16,6 +16,7 @@ dependencies:
   flutter_svg:
   dio:
   flutter_riverpod:
+  super_network_logger: ^1.0.2
 
   cupertino_icons: ^1.0.6
 
