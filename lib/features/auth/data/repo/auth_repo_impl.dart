@@ -1,48 +1,52 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mealtrips_vendor_v2/core/config/config.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:mealtrips_vendor_v2/core/config/exception/mealtrips_exception.dart';
+import 'package:mealtrips_vendor_v2/core/config/generic_model.dart';
+import 'package:mealtrips_vendor_v2/core/config/services/exports.dart';
+import 'package:mealtrips_vendor_v2/core/config/services/network_service/exports.dart';
 import 'package:mealtrips_vendor_v2/features/auth/data/model/login_model.dart';
 import 'package:mealtrips_vendor_v2/features/auth/data/model/register_model.dart';
 import 'package:mealtrips_vendor_v2/features/auth/data/repo/auth_repo.dart';
-import 'package:mealtrips_vendor_v2/shared/shared.dart';
+import 'package:mealtrips_vendor_v2/shared/constants/app_constants.dart';
 
 final authRepoProvider = Provider<AuthRepo>((ref) {
-  return AuthRepoImpl();
+  final networkService = ref.read(networkServiceProvider);
+  return AuthRepoImpl(networkService);
 });
 
 class AuthRepoImpl implements AuthRepo {
-  final _api = locator<NetworkService>();
+  AuthRepoImpl(this.networkService);
+
+  final NetworkService networkService;
 
   @override
-  Future register({required RegisterModel data}) async {
+  Future<ApiResponse<GenericResponseModel>> register(
+      {required RegisterModel data}) async {
     try {
-      final res =
-          await _api.post(endpoint: AppConstants.REGISTER, body: data.toJson());
-      if (res.statusCode == 200) {
-        // TODO: Registration LOGIC
-      }
+      final response =
+          await networkService.post(AppConstants.REGISTER, data: data.toJson());
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
     } catch (e) {
-      // TODO: Display Error with a snackbar
+      return Error(error: MealTripsException.getException(e));
     }
   }
 
   @override
-  Future<LoginModel> login(
+  Future<ApiResponse<LoginModel>> login(
       {required String email, required String password}) async {
     try {
-      final res = await _api.post(endpoint: AppConstants.LOGIN, body: {
-        'email': email,
-        'password': password,
-      });
-      final data = LoginModel.fromJson(res.data);
+      final response = await networkService.post(
+        AppConstants.LOGIN,
+        data: {},
+      );
 
-      if (res.statusCode == 200) {
-        return data;
-      } else {
-        throw Exception(data.message);
-      }
+      return Successful(data: response.data);
     } catch (e) {
-      // TODO: Display Error with a snackbar
-      throw Exception();
+      return Error(
+        error: MealTripsException.getException(e),
+      );
     }
   }
 }

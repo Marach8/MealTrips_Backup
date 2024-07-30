@@ -1,4 +1,3 @@
 library config;
 
-export 'services/network_service.dart';
-export 'di/locator.dart';
+export 'services/network_service/network_service.dart';
