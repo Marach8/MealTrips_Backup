@@ -1,3 +1,2 @@
-export 'mealtrips_color.dart';
-export 'mealtrips_theme.dart';
+export '../constants/colors.dart';
 export 'mealtrips_typography.dart';

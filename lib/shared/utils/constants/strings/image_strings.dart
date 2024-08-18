@@ -1,0 +1,11 @@
+class MealTripsImageStrings{
+  const MealTripsImageStrings._();
+
+  static const generalSvgImagePath = 'assets/images/svg_images';
+  static const generalJpegImagePath = 'assets/images/jpeg_images';
+  static const generalPngImagePath = 'assets/images/png_images';  
+
+  static const onboardImgB = '$generalPngImagePath/Illustrations (1).png';
+  static const onboardImgC = '$generalPngImagePath/Illustrations (2).png';
+  static const onboardImgA = '$generalPngImagePath/Illustrations.png';
+}

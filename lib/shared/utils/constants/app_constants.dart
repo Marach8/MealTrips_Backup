@@ -10,6 +10,6 @@ class AppConstants {
 
 
   
-  static const String REGISTER = '/register';
-  static const String LOGIN = '/login';
+  static const REGISTER = '/register';
+  static const LOGIN = '/login';
 }

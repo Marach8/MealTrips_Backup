@@ -1,11 +1,10 @@
 import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mealtrips_vendor_v2/core/config/config.dart';
 
-final networkServiceProvider = Provider<NetworkServiceImpl>((ref) {
+final networkServiceProvider = Provider<NetworkServiceImpl>((_) {
   return NetworkServiceImpl();
 });
 

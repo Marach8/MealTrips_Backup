@@ -6,7 +6,7 @@ import 'package:mealtrips_vendor_v2/core/config/services/network_service/exports
 import 'package:mealtrips_vendor_v2/features/auth/data/model/login_model.dart';
 import 'package:mealtrips_vendor_v2/features/auth/data/model/register_model.dart';
 import 'package:mealtrips_vendor_v2/features/auth/data/repo/auth_repo.dart';
-import 'package:mealtrips_vendor_v2/shared/constants/app_constants.dart';
+import 'package:mealtrips_vendor_v2/shared/utils/constants/app_constants.dart';
 
 final authRepoProvider = Provider<AuthRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
