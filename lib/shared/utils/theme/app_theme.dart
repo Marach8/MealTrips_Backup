@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/other_strings.dart';
+import 'package:mealtrips_vendor_v2/shared/utils/theme/widget_themes/icon_theme.dart';
 import '../constants/colors.dart';
+import 'widget_themes/app_bar_theme.dart';
 import 'widget_themes/elevated_button_theme.dart';
+import 'widget_themes/outlined_button_theme.dart';
 import 'widget_themes/text_theme.dart';
 
 
@@ -21,14 +24,15 @@ class MealTripsThemeData{
     // popupMenuTheme: MealTripsPopupMenuTheme.darkPopupMenuTheme,
     // // listTileTheme: MealTripsListTileTheme.darkListTileTheme,
     textTheme: MealTripsTextTheme.lightTextTheme,
+    iconTheme: MealTripsIconTheme.lightIconTheme,
     elevatedButtonTheme: MealTripsElevatedButtonTheme.lightElevatedButtonTheme,
     // // textButtonTheme: MealTripsTextButtonTheme.darkTextButtonTheme,
-    // appBarTheme: MealTripsAppBarTheme.darkAppBarTheme,
+    appBarTheme: MealTripsAppBarTheme.lightAppBarTheme,
     // // iconTheme: MealTripsIconTheme.darkIconTheme,
     // bottomSheetTheme: MealTripsBottomSheetTheme.darkBottomSheetTheme,
     // checkboxTheme: MealTripsCheckBoxTheme.darkCheckBoxTheme,
     // inputDecorationTheme: MealTripsInputDecorationTheme.darkInputDecorationTheme,
-    // outlinedButtonTheme: MealTripsOutlinedButtonTheme.darkOutlinedButtonTheme,
+    outlinedButtonTheme: MealTripsOutlinedButtonTheme.lightOutlinedButtonTheme,
     // // datePickerTheme: MealTripsDatePickerTheme.darkDatePickerTheme
   );
 

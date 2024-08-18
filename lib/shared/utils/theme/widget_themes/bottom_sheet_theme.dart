@@ -1,11 +1,11 @@
 
 
-class NetroBottomSheetTheme{
-  const NetroBottomSheetTheme._();
+class MealTripsBottomSheetTheme{
+  const MealTripsBottomSheetTheme._();
 
   // static BottomSheetThemeData darkBottomSheetTheme = BottomSheetThemeData(
-  //   backgroundColor: NetroColors.bgColor,
-  //   modalBackgroundColor: NetroColors.bgColor,
+  //   backgroundColor: MealTripsColors.bgColor,
+  //   modalBackgroundColor: MealTripsColors.bgColor,
   // );
 
   //lightTheme will be implemented here

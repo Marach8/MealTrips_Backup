@@ -4,7 +4,7 @@ class MealTripsColors{
   const MealTripsColors._();
 
   static Color get white => Colors.white;
-  //static Color get black => Colors.black;
+  static Color get black => Colors.black;
   static Color get brandBlack => const Color.fromRGBO(57, 57, 57, 1);
   static Color get transparent => Colors.transparent;
   static Color get lightBlack => const Color.fromRGBO(142, 152, 168, 1);

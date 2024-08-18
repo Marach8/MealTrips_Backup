@@ -86,9 +86,9 @@ class MealTripsTextTheme{
     ), 
 
     bodySmall : TextStyle(
-      color: MealTripsColors.brandBlack,
+      color: MealTripsColors.lightBlack,
       fontSize: MealTripsFontSizes.size14,
-      fontWeight: MealTripsFontWeights.semiBold,
+      fontWeight: MealTripsFontWeights.regular,
       overflow: TextOverflow.ellipsis,
     ), 
 
@@ -102,7 +102,7 @@ class MealTripsTextTheme{
     labelMedium: TextStyle(
       color: MealTripsColors.brandBlack,
       fontSize: MealTripsFontSizes.size10,
-      fontWeight: MealTripsFontWeights.thin,
+      fontWeight: MealTripsFontWeights.regular,
       overflow: TextOverflow.ellipsis,
     ),
 

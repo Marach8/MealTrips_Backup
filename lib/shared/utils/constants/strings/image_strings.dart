@@ -8,4 +8,6 @@ class MealTripsImageStrings{
   static const onboardImgB = '$generalPngImagePath/Illustrations (1).png';
   static const onboardImgC = '$generalPngImagePath/Illustrations (2).png';
   static const onboardImgA = '$generalPngImagePath/Illustrations.png';
+
+  static const googleIcon = '$generalSvgImagePath/flat-color-icons_google.svg';
 }

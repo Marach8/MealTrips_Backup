@@ -1,13 +1,11 @@
 
 class MealTripsOtherStrings{
-
   const MealTripsOtherStrings._();
 
   static const svg = 'svg';
   static const png = 'png';
   static const jpeg = 'jpeg';
   static const jpg = 'jpg';
-
 
   static const aileron = 'Aileron';
   static const fwSlashString = '/';
@@ -23,4 +21,26 @@ class MealTripsOtherStrings{
   static const freeDeliveryOffers = 'Free Delivery Offers';
   static const enjoyFreeDelivery = 'Enjoy free delivery on your first order as a new user alongside other juicy discounts.';
   static const getStarted = 'Get Started';
+
+  static const createAcct = 'Create an account';
+  static const alreadyhaveAnAcct = 'Already have an account? '; 
+  static const login = 'Login';
+  static const fullName = 'Full name';
+  static const enterYourFullName = 'Enter your full name';
+  static const email = 'Email';
+  static const sampleEmail = 'youremail@example.com';
+  static const phone = 'Phone';
+  static const samplePhoneNo = '08123456789';
+  static const streetAddrs = 'Street address';
+  static const sampleAddrs = 'No.6 Blessed Hostel, Sabba, Makurdi';
+  static const password = 'Password';
+  static const confirmPassword = 'Confirm password';
+  static const atLeast8Char = 'At least 8 characters';
+  static const mustMatchConfirmPassword = 'Must match confirm password';
+  static const continueWithEmail = 'Continue with email';
+  static const continueWithGoogle = 'Continue with Google';
+  static const bySigningUp = 'By signing up, you agree to our ';
+  static const termsAndConditions = 'Terms & Conditions';
+  static const signUp = 'Sign up';
+  static const samplePassword = '**********';
 }

@@ -4,7 +4,7 @@ import '../../constants/colors.dart';
 class MealTripsAppBarTheme{
   const MealTripsAppBarTheme._();
 
-  static AppBarTheme darkAppBarTheme = AppBarTheme(
+  static AppBarTheme lightAppBarTheme = AppBarTheme(
     elevation: 0,
     scrolledUnderElevation: 0,
     backgroundColor: MealTripsColors.white,

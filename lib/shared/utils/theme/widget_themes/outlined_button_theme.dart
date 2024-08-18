@@ -1,23 +1,31 @@
 
-class NetroOutlinedButtonTheme{
-  const NetroOutlinedButtonTheme._();
+import 'package:flutter/material.dart';
+import '../../constants/colors.dart';
+import '../../constants/fontsizes.dart';
+import '../../constants/fontweights.dart';
+import '../../constants/strings/other_strings.dart';
 
-  // static OutlinedButtonThemeData darkOutlinedButtonTheme = OutlinedButtonThemeData(
-  //   style: OutlinedButton.styleFrom(
-  //     elevation: 0,
-  //     foregroundColor: NetroColors.countryPickerBgColorPartA ,
-  //     backgroundColor: NetroColors.transparentColor,
-  //     disabledForegroundColor: NetroColors.darkWhite,
-  //     disabledBackgroundColor: NetroColors.darkWhite,
-  //     side: BorderSide(color: NetroColors.countryPickerBgColorPartA),
-  //     textStyle: TextStyle(
-  //       fontFamily: NetroOtherStrings.barlow,
-  //       fontSize: NetroFontSizes.size18,
-  //       fontWeight: NetroFontWeights.semiBold
-  //     ),
-  //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))
-  //   )
-  // );
+class MealTripsOutlinedButtonTheme{
+  const MealTripsOutlinedButtonTheme._();
 
-  //Implement for light Theme here
+  static OutlinedButtonThemeData lightOutlinedButtonTheme = OutlinedButtonThemeData(
+    style: OutlinedButton.styleFrom(
+      elevation: 0,
+      backgroundColor: MealTripsColors.white,
+      foregroundColor: MealTripsColors.brandBlack,
+      //shadowColor: MealTripsColors.transparent,
+      side:  BorderSide(
+        width: 0.4,
+        color: MealTripsColors.lightBlack
+      ),
+      textStyle: TextStyle(
+        fontFamily: MealTripsOtherStrings.aileron,
+        fontSize: MealTripsFontSizes.size16,
+        fontWeight: MealTripsFontWeights.bold
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6),)
+    )
+  );
+
+  //Implement for dark Theme here
 }
