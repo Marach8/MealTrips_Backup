@@ -22,6 +22,8 @@ class MealTripsOtherStrings{
   static const freeDeliveryOffers = 'Free Delivery Offers';
   static const enjoyFreeDelivery = 'Enjoy free delivery on your first order as a new user alongside other juicy discounts.';
   static const getStarted = 'Get Started';
+  static const zero = '0';
+  static const timerInitial = '00:';
 
   static const createAcct = 'Create an account';
   static const alreadyhaveAnAcct = 'Already have an account? '; 
@@ -35,7 +37,7 @@ class MealTripsOtherStrings{
   static const streetAddrs = 'Street address';
   static const sampleAddrs = 'No.6 Blessed Hostel, Sabba, Makurdi';
   static const password = 'Password';
-  static const confirmPassword = 'Confirm password';
+  static const confirmPswrd = 'Confirm password';
   static const atLeast8Char = 'At least 8 characters';
   static const mustMatchConfirmPassword = 'Must match confirm password';
   static const continueWithEmail = 'Continue with email';
@@ -52,4 +54,13 @@ class MealTripsOtherStrings{
   static const forgotPaswrd = 'Forgot password';
   static const enterEmailForResetInstructions = 'Enter your email address and we will send you reset instructions.';
   static const resetPassword = 'Reset password';
+  static const checkYourMail = 'Check your email';
+  static const weSentYouAMail = 'We have sent a 4 digit code to verify your emal and update your password';
+  static const enterCode = 'Enter code';
+  static const resendCode = 'Resend code';
+  static const checkYourEmailForCode = 'Check your email and enter the 4 digit code';
+  static const verifyEmail = 'Verify email';
+  static const changePswrd = 'Change password';
+  static const pswrdResetSuccess = 'Password reset successful!';
+  static const youHaveResetYourPswrd = 'You have successfully reset your password. You can now go back and login.';
 }

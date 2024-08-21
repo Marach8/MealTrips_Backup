@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mealtrips_vendor_v2/features/auth/presentation/widgets/text_field_header_widget.dart';
 import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/other_strings.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/dialogs/material_banner_dialog.dart';
+import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/route_strings.dart';
 import 'package:mealtrips_vendor_v2/shared/widgets/annotated_region_widget.dart';
 import 'package:mealtrips_vendor_v2/shared/widgets/elevated_button_widget.dart';
 import 'package:mealtrips_vendor_v2/shared/widgets/text_form_field_widget.dart';
@@ -54,11 +55,7 @@ class MealTripsForgotPasswordScreen extends HookWidget {
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.symmetric(horizontal: 15),
           onPressed: (){
-            showMaterialBannerNotification(
-              context: context,
-              isFailure: false,
-              content: 'Invalid email/password combination',
-            );
+            context.pushNamed(MealTripsRouteStrings.checkYourEmail);
           },
           buttonTitle: MealTripsOtherStrings.resetPassword,
         ),

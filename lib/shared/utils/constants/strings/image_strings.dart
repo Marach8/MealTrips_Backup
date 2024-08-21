@@ -10,6 +10,8 @@ class MealTripsImageStrings{
   static const onboardImgA = '$generalPngImagePath/Illustrations.png';
   static const successIcon = '$generalPngImagePath/successful.png';
   static const warningIcon = '$generalPngImagePath/warning-2.png';
+  static const checkEmailIcon = '$generalPngImagePath/No Message illustration.png';
+  static const checkInsideCircleIcon = '$generalPngImagePath/Group 33825.png';
 
   static const googleIcon = '$generalSvgImagePath/flat-color-icons_google.svg';
 }

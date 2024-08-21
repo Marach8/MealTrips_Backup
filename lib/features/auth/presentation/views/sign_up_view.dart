@@ -121,18 +121,18 @@ class MealTripsSignUpScreen extends HookWidget {
                 ),
                 Gap(20.h),
 
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.confirmPassword),
+                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.confirmPswrd),
                 Consumer(
                   builder: (_, ref, __) {
-                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.confirmPassword)) ?? true;
+                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.confirmPswrd)) ?? true;
                     return MealTripsTextFieldWidget(
                       controller: confirmPassController,
                       obscureText: hidePassword,
                       hintText: MealTripsOtherStrings.samplePassword,
                       suffixIcon: GestureDetector(
                         onTap: (){
-                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.confirmPassword)) ?? false;
-                          ref.read(globalBooleanProvider(MealTripsOtherStrings.confirmPassword).notifier).state = !currentState;
+                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.confirmPswrd)) ?? false;
+                          ref.read(globalBooleanProvider(MealTripsOtherStrings.confirmPswrd).notifier).state = !currentState;
                         },
                         child: Padding(
                           padding: const EdgeInsets.only(right: 10),

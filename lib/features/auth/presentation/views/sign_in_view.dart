@@ -125,7 +125,7 @@ class MealTripsSignInScreen extends HookWidget {
                 Gap(30.h),
                 GestureDetector(
                   onTap: (){
-                    context.pushNamed(MealTripsRouteStrings.forgotPassword);
+                    context.pushNamed(MealTripsRouteStrings.forgotPswrd);
                   },
                   child: Align(
                     alignment: Alignment.center,
