@@ -12,4 +12,8 @@ class MealTripsHelperFunctions{
 
   static void hideAnyMountedSnackbar(BuildContext context)
     => ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+
+  
+  static void hideAnyMountedMaterialBanner(BuildContext context)
+    => ScaffoldMessenger.maybeOf(context)?.hideCurrentMaterialBanner();
 }

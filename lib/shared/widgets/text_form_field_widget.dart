@@ -44,7 +44,7 @@ class MealTripsTextFieldWidget extends StatelessWidget {
           suffixIconConstraints: const BoxConstraints(
             maxWidth: 30,
           ),
-          fillColor: fillColor ?? MealTripsColors.dimWhite,
+          fillColor: fillColor ?? MealTripsColors.dimWhite.withOpacity(0.3),
           filled: filled ?? true,
           prefixIconConstraints: BoxConstraints(
             maxWidth: 150.w,

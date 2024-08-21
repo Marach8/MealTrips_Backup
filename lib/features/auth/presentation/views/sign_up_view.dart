@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mealtrips_vendor_v2/features/auth/presentation/widgets/text_field_header_widget.dart';
 import 'package:mealtrips_vendor_v2/shared/global_providers.dart';
 import 'package:mealtrips_vendor_v2/shared/utils/constants/colors.dart';
 import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/image_strings.dart';
 import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/other_strings.dart';
+import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/route_strings.dart';
 import 'package:mealtrips_vendor_v2/shared/utils/theme/exports.dart';
 import 'package:mealtrips_vendor_v2/shared/widgets/animated_crossfade_widget.dart';
 import 'package:mealtrips_vendor_v2/shared/widgets/annotated_region_widget.dart';
@@ -54,12 +56,15 @@ class MealTripsSignUpScreen extends HookWidget {
                 MealTripsTwoTextRichTextWidget(
                   text1: MealTripsOtherStrings.alreadyhaveAnAcct,
                   text2: MealTripsOtherStrings.login,
-                  text2OnTap: (){},
+                  text2OnTap: (){
+                    context.pushNamed(MealTripsRouteStrings.signIn);
+                  },
                   textStyle1: Theme.of(context).textTheme.bodyMedium,
                   textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: MealTripsColors.selectedIndicatorColor
                   ),
                 ),
+
                 Gap(40.h),
                 const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.fullName),
                 MealTripsTextFieldWidget(
@@ -107,10 +112,7 @@ class MealTripsSignUpScreen extends HookWidget {
                               Icons.visibility_off, size: 18,
                               color: MealTripsColors.lightBlack
                             ),
-                            firstChild: Icon(
-                              Icons.visibility, size: 18,
-                              color: MealTripsColors.lightBlack
-                            ),
+                            firstChild: const Icon(Icons.visibility, size: 18,),
                           ),
                         ),
                       ),
@@ -140,10 +142,7 @@ class MealTripsSignUpScreen extends HookWidget {
                               Icons.visibility_off, size: 18,
                               color: MealTripsColors.lightBlack
                             ),
-                            firstChild: Icon(
-                              Icons.visibility, size: 18,
-                              color: MealTripsColors.lightBlack
-                            ),
+                            firstChild: const Icon(Icons.visibility, size: 18,),
                           ),
                         ),
                       ),

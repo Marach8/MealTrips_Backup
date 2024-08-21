@@ -3,6 +3,7 @@ import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/other_strings
 import 'package:mealtrips_vendor_v2/shared/utils/theme/widget_themes/icon_theme.dart';
 import '../constants/colors.dart';
 import 'widget_themes/app_bar_theme.dart';
+import 'widget_themes/bottom_sheet_theme.dart';
 import 'widget_themes/elevated_button_theme.dart';
 import 'widget_themes/outlined_button_theme.dart';
 import 'widget_themes/text_theme.dart';
@@ -29,7 +30,7 @@ class MealTripsThemeData{
     // // textButtonTheme: MealTripsTextButtonTheme.darkTextButtonTheme,
     appBarTheme: MealTripsAppBarTheme.lightAppBarTheme,
     // // iconTheme: MealTripsIconTheme.darkIconTheme,
-    // bottomSheetTheme: MealTripsBottomSheetTheme.darkBottomSheetTheme,
+    bottomSheetTheme: MealTripsBottomSheetTheme.lightBottomSheetTheme,
     // checkboxTheme: MealTripsCheckBoxTheme.darkCheckBoxTheme,
     // inputDecorationTheme: MealTripsInputDecorationTheme.darkInputDecorationTheme,
     outlinedButtonTheme: MealTripsOutlinedButtonTheme.lightOutlinedButtonTheme,

@@ -44,4 +44,12 @@ class MealTripsOtherStrings{
   static const termsAndConditions = 'Terms & Conditions';
   static const signUp = 'Sign up';
   static const samplePassword = '**********';
+
+  static const signIn = 'Sign in';
+  static const welcomeBack = 'Welcome back';
+  static const dontHaveAcct = "Don't have an account? ";
+  static const createANewAcct = 'Create a new account';
+  static const forgotPaswrd = 'Forgot password';
+  static const enterEmailForResetInstructions = 'Enter your email address and we will send you reset instructions.';
+  static const resetPassword = 'Reset password';
 }

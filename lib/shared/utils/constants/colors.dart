@@ -12,4 +12,8 @@ class MealTripsColors{
   static Color get unselectedIndicatorColor => const Color.fromRGBO(244, 210, 184, 1);
   static Color get darkGreenBgColor => const Color.fromRGBO(22, 80, 73, 1);
   static Color get dimWhite => const Color.fromRGBO(233, 235, 248, 1);
+  static Color get materialBannerFailureBgColor => const Color.fromRGBO(254, 216, 216, 0.5);
+  static Color get redColor => const Color.fromRGBO(250, 62, 62, 1);
+  static Color get materialBannerSuccessBgColor => const Color.fromRGBO(239, 247, 243, 1);
+  static Color get greenColor => const Color.fromRGBO(16, 229, 110, 1);
 }

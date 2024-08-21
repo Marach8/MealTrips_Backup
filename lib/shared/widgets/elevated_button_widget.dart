@@ -10,7 +10,7 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
   final VoidCallback onPressed;
   final Color? buttonBgColor,
   buttonFgColor;
-  final EdgeInsetsGeometry? padding;
+  final EdgeInsetsGeometry? padding, margin;
 
   const MealTripsElevatedButtonWidget({
     super.key,
@@ -19,12 +19,14 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
     this.buttonBgColor,
     this.buttonFgColor,
     this.child,
-    this.padding
+    this.padding,
+    this.margin
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: margin,
       padding: padding ?? const EdgeInsets.symmetric(horizontal: 15),
       height: 52.h,
       width: MealTripsHelperFunctions.getScreenWidth(context),
