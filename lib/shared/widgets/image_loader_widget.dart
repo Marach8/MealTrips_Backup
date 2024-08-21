@@ -36,7 +36,7 @@ class MealTripsImageLoaderWidget extends StatelessWidget {
       );
     }
 
-    else if(imageExtension == MealTripsOtherStrings.aileron){
+    else if(imageExtension == MealTripsOtherStrings.svg){
       return SvgPicture.asset(
         imagePath, 
         fit: boxFit,

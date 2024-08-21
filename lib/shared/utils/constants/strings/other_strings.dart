@@ -11,6 +11,7 @@ class MealTripsOtherStrings{
   static const fwSlashString = '/';
   static const emptyString = '';
   static const spaceString = ' ';
+  static const star = '*';
   static const dot = '.';
   static const cContinue = 'Continue';
   static const skip = 'Skip';

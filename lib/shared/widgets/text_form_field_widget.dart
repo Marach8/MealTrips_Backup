@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/other_strings.dart';
 import '../utils/constants/colors.dart';
 
 class MealTripsTextFieldWidget extends StatelessWidget {
@@ -7,7 +8,7 @@ class MealTripsTextFieldWidget extends StatelessWidget {
   final TextEditingController controller;
   final Widget? prefixIcon, suffixIcon;
   final Color? fillColor, hintColor;
-  final bool? filled, hideBorder;
+  final bool? filled, hideBorder, obscureText;
   
   const MealTripsTextFieldWidget({
     super.key,
@@ -18,7 +19,8 @@ class MealTripsTextFieldWidget extends StatelessWidget {
     this.fillColor,
     this.filled,
     this.hideBorder,
-    this.hintColor
+    this.hintColor,
+    this.obscureText
   });
 
   @override
@@ -33,6 +35,8 @@ class MealTripsTextFieldWidget extends StatelessWidget {
       child: TextFormField(        
         cursorColor: hintColor ?? MealTripsColors.brandBlack,
         controller: controller,
+        obscureText: obscureText ?? false,
+        obscuringCharacter: MealTripsOtherStrings.star,
         style: Theme.of(context).textTheme.bodySmall?.copyWith(
           color: MealTripsColors.brandBlack,
         ),

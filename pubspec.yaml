@@ -16,13 +16,14 @@ dependencies:
   dio:
   super_network_logger: ^1.0.2
   # state management
-  hooks_riverpod: ^2.3.7
+  hooks_riverpod: ^2.5.2
 
   # flutter secure storage
   flutter_secure_storage: ^9.0.0
 
   cupertino_icons: ^1.0.6
   smooth_page_indicator: ^1.2.0+3
+  flutter_hooks: ^0.20.5
 
 dev_dependencies:
   flutter_test:
