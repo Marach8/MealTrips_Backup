@@ -8,6 +8,7 @@ import '../../../features/auth/presentation/views/enter_otp_view.dart';
 import '../../../features/auth/presentation/views/forgot_password_view.dart';
 import '../../../features/auth/presentation/views/password_reset_success_view.dart';
 import '../../../features/auth/presentation/views/sign_in_view.dart';
+import '../../../features/auth/presentation/views/verify_location_view.dart';
 import '../../../features/onboarding/presentation/views/onboarding_screen.dart';
 
 final GoRouter goRouter = GoRouter(
@@ -56,6 +57,11 @@ final GoRouter goRouter = GoRouter(
           name: MealTripsRouteStrings.resetPswrdSuccess,
           path: MealTripsRouteStrings.resetPswrdSuccess,
           builder: (_, __) => const PasswordResetSuccessScreen()
+        ),
+        GoRoute(
+          name: MealTripsRouteStrings.verifyLocation,
+          path: MealTripsRouteStrings.verifyLocation,
+          builder: (_, __) => const MealTripsVerifyLocationScreen()
         ),
       ]
     ),

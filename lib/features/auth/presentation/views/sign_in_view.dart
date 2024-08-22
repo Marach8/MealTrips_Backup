@@ -110,7 +110,9 @@ class MealTripsSignInScreen extends HookWidget {
                 const Gap(5),
                 MealTripsOutlinedButtonWidget(
                   padding: EdgeInsets.zero,
-                  onPressed: (){},
+                  onPressed: (){
+                    context.pushNamed(MealTripsRouteStrings.verifyLocation);
+                  },
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [

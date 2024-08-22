@@ -12,6 +12,7 @@ class MealTripsImageStrings{
   static const warningIcon = '$generalPngImagePath/warning-2.png';
   static const checkEmailIcon = '$generalPngImagePath/No Message illustration.png';
   static const checkInsideCircleIcon = '$generalPngImagePath/Group 33825.png';
+  static const locationIcon = '$generalPngImagePath/Group 33825 (1).png';
 
   static const googleIcon = '$generalSvgImagePath/flat-color-icons_google.svg';
 }

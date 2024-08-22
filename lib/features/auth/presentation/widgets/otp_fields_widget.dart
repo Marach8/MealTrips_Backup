@@ -30,31 +30,31 @@ class MealTripsOTPFieldsWidget extends StatelessWidget {
       defaultPinTheme: PinTheme(
         textStyle: Theme.of(context).textTheme.displayMedium,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5).r,
-          color: MealTripsColors.dimWhite.withOpacity(0.3),
+          borderRadius: BorderRadius.circular(4).r,
+          color: MealTripsColors.dimWhite.withOpacity(0.5),
         ),
-        height: 54.h,
-        width: 70.w
+        height: 60,
+        width: 60
       ),
       focusedPinTheme: PinTheme(
         textStyle: Theme.of(context).textTheme.displayMedium,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5).r,
-          color: MealTripsColors.dimWhite.withOpacity(0.3),
-          border: Border.all(color: MealTripsColors.dimWhite)
+          borderRadius: BorderRadius.circular(4).r,
+          color: MealTripsColors.dimWhite.withOpacity(0.5),
+          border: Border.all(color: MealTripsColors.lightBlack)
         ),
-        height: 54.h,
-        width: 70.w
+        height: 60,
+        width: 60
       ),
       errorPinTheme: PinTheme(
         textStyle: Theme.of(context).textTheme.displayMedium,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5).r,
+          borderRadius: BorderRadius.circular(4).r,
           color: MealTripsColors.materialBannerFailureBgColor,
           border: Border.all(color: MealTripsColors.redColor)
         ),
-        height: 54.h,
-        width: 70.w
+        height: 60,
+        width: 60
       ),
     );
   }

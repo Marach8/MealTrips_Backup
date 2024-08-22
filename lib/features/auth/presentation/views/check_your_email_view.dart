@@ -52,7 +52,7 @@ class MealTripsCheckYourEmailScreen extends StatelessWidget {
                   MealTripsElevatedButtonWidget(
                     padding: EdgeInsets.zero,
                     onPressed: (){
-                      context.pushNamed(MealTripsRouteStrings.changePswrd);
+                      context.pushNamed(MealTripsRouteStrings.enterOtp);
                     },
                     buttonTitle: MealTripsOtherStrings.enterCode,
                   ),

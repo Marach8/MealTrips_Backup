@@ -63,4 +63,9 @@ class MealTripsOtherStrings{
   static const changePswrd = 'Change password';
   static const pswrdResetSuccess = 'Password reset successful!';
   static const youHaveResetYourPswrd = 'You have successfully reset your password. You can now go back and login.';
+
+  static const verifyYourLocation = 'Verify your location';
+  static const weOperateInBenue = 'We currently operate in cities within Benue. This migh be a boomer, but we will be close to you in no time';
+  static const yesILiveInBenue = 'Yes! I live in Benue State';
+  static const continueAsGuest = 'Continue as a guest';
 }
