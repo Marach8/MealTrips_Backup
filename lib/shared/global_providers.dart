@@ -1,5 +1,4 @@
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/other_strings.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 final globalIntProvider = StateProvider.family<int, String>(
   (_, __) => 0

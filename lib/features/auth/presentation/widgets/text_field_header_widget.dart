@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import '../../../../shared/utils/constants/colors.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsTextFieldHeaderText extends StatelessWidget {
   final String text;

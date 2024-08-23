@@ -1,13 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mealtrips_vendor_v2/shared/global_providers.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/maps.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/other_strings.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/annotated_region_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/image_loader_widget.dart';
-import '../widgets/indicator_and_buttons_widget.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsOnboardingScreen extends StatefulWidget {
   const MealTripsOnboardingScreen({super.key});

@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsBackArrowWidget extends StatelessWidget {
   final Color? color;

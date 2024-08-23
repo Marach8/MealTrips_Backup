@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/colors.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsOnboardingPageIndicatorWidget extends StatelessWidget {
   final PageController pageController;

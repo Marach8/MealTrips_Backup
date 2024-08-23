@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/theme/exports.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsAnnotatedRegionWidget extends StatelessWidget {
   final Widget child;

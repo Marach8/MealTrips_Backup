@@ -1,14 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/colors.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/image_strings.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/route_strings.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/annotated_region_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/elevated_button_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/image_loader_widget.dart';
-import '../../../../shared/utils/constants/strings/other_strings.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsVerifyLocationScreen extends StatelessWidget {
   const MealTripsVerifyLocationScreen({super.key});

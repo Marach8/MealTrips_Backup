@@ -1,13 +1,4 @@
-import 'package:flutter/widgets.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import '../../../../shared/global_providers.dart';
-import '../../../../shared/utils/constants/colors.dart';
-import '../../../../shared/utils/constants/strings/other_strings.dart';
-import '../../../../shared/widgets/animated_crossfade_widget.dart';
-import '../../../../shared/widgets/elevated_button_widget.dart';
-import 'page_indicator.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsOnboardingIndicatorAndButtonsWidget extends ConsumerWidget {
   const MealTripsOnboardingIndicatorAndButtonsWidget({

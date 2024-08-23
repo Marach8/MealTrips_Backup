@@ -1,21 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/colors.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/fontweights.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/image_strings.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/other_strings.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/route_strings.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/animated_crossfade_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/annotated_region_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/elevated_button_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/image_loader_widget.dart';
-import '../../../../shared/global_providers.dart';
-import '../../../../shared/other_providers.dart/otp_timer_provider.dart';
-import '../widgets/app_bar_with_text_and_back_arrow_widget.dart';
-import 'dart:developer' as marach show log;
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsCheckYourEmailScreen extends StatelessWidget {
   const MealTripsCheckYourEmailScreen({super.key});
@@ -75,7 +58,6 @@ class MealTripsCheckYourEmailScreen extends StatelessWidget {
                   Consumer(
                     builder: (_, ref, __) {
                       final showResendBttn = ref.watch(globalBooleanProvider(MealTripsOtherStrings.resendCode)) ?? false;
-                      marach.log(showResendBttn.toString());
                       return MealTripsAnimatedCrossFadeWidget(
                         condition: showResendBttn,
                         secondChild: const SizedBox.shrink(),

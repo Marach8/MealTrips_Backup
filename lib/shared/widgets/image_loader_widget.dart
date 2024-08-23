@@ -1,7 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/other_strings.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsImageLoaderWidget extends StatelessWidget {
   final String imagePath;

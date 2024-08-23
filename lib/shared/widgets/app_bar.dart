@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/colors.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/back_arrow_widget.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsAppBarWithBackArrow extends StatelessWidget implements PreferredSizeWidget{
   final List<Widget>? actions;

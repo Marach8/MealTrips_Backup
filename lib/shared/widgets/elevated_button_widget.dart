@@ -1,7 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/other_strings.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/helpers/helper_functions/helper_functions.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 
 class MealTripsElevatedButtonWidget extends StatelessWidget {

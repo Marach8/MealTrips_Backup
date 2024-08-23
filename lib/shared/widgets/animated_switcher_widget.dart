@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsAnimatedSwitcherWidget extends StatelessWidget {
   final Widget child;

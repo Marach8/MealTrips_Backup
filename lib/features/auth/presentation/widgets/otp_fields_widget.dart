@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
-import 'package:pinput/pinput.dart';
-import '../../../../shared/utils/constants/colors.dart';
-import '../../../../shared/utils/constants/fontweights.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsOTPFieldsWidget extends StatelessWidget {
   const MealTripsOTPFieldsWidget({

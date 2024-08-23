@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsAnimatedCrossFadeWidget extends StatelessWidget {
   final Widget firstChild, secondChild;

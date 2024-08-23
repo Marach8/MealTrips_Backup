@@ -1,24 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mealtrips_vendor_v2/features/auth/presentation/widgets/text_field_header_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/global_providers.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/colors.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/image_strings.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/other_strings.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/strings/route_strings.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/theme/exports.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/animated_crossfade_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/annotated_region_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/app_bar.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/elevated_button_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/image_loader_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/outlined_button_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/text_form_field_widget.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/two_text_rich_text_widget.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsSignUpScreen extends HookWidget {
   const MealTripsSignUpScreen({super.key});

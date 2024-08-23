@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import '../../widgets/container_for_rendering_other_widgets.dart';
+import '../../widgets/custom_container_widget.dart';
 import '../../widgets/image_loader_widget.dart';
 import '../constants/colors.dart';
 import '../constants/strings/image_strings.dart';

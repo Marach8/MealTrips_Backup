@@ -9,11 +9,7 @@ class MealTripsAppBarTheme{
     scrolledUnderElevation: 0,
     backgroundColor: MealTripsColors.white,
     foregroundColor: MealTripsColors.brandBlack,
-    titleTextStyle: const TextStyle(
-      // fontFamily: MealTripsOtherStrings.inter,
-      // fontSize: MealTripsFontSizes.size20,
-      // fontWeight: MealTripsFontWeights.bold,
-    )
+    titleTextStyle: const TextStyle()
   );
 
 

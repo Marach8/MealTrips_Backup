@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
-import '../../../../shared/utils/constants/colors.dart';
-import '../../../../shared/widgets/app_bar.dart';
+import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsAppBarWithBackArrowAndTextOnly extends StatelessWidget implements PreferredSizeWidget{
   final String text;
