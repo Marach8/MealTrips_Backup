@@ -17,7 +17,8 @@ class MealTripsOnboardingIndicatorAndButtonsWidget extends ConsumerWidget {
       children: [
         MealTripsOnboardingPageIndicatorWidget(pageController: pageController),
         Gap(50.h),
-        MealTripsElevatedButtonWidget(                        
+        MealTripsElevatedButtonWidgetWithAnimation(
+          removeAnimation: page == 0,                
           buttonTitle: isInLastPage ? 
             MealTripsOtherStrings.getStarted :
               MealTripsOtherStrings.cContinue,

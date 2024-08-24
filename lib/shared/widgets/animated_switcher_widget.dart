@@ -2,16 +2,18 @@ import 'package:mealtrips_vendor_v2/main_export.dart';
 
 class MealTripsAnimatedSwitcherWidget extends StatelessWidget {
   final Widget child;
+  final int? duration;
   const MealTripsAnimatedSwitcherWidget({
     super.key,
-    required this.child
+    required this.child,
+    this.duration
   });
 
   @override
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
-      duration: const Duration(seconds: 2),
-      reverseDuration: const Duration(seconds: 2),
+      duration: Duration(seconds: duration ?? 2),
+      reverseDuration: Duration(seconds: duration ?? 2),
       switchInCurve: Curves.easeIn,
       switchOutCurve: Curves.easeIn,
       transitionBuilder: (child, animation) {

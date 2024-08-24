@@ -1,7 +1,7 @@
 import 'package:mealtrips_vendor_v2/main_export.dart';
 
 final GoRouter goRouter = GoRouter(
-  initialLocation: MealTripsRouteStrings.signIn.addStartingSlash,
+  initialLocation: MealTripsRouteStrings.onboarding.addStartingSlash,
   routes: [
 
     //ONBOARDING
