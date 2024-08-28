@@ -1,11 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gap/gap.dart';
-import '../../widgets/custom_container_widget.dart';
-import '../../widgets/image_loader_widget.dart';
-import '../constants/colors.dart';
-import '../constants/strings/image_strings.dart';
-import '../helpers/helper_functions/helper_functions.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 void showMaterialBannerNotification({
   required BuildContext context,
@@ -31,18 +24,20 @@ void showMaterialBannerNotification({
           ),
           const Gap(10),
           MealTripsImageLoaderWidget(
-            imagePath: isFailure ? MealTripsImageStrings.warningIcon
-              : MealTripsImageStrings.successIcon,
+            imagePath: isFailure ? MealTripsImageStrings.WARNING_ICON
+              : MealTripsImageStrings.SUCCESS_ICON,
           ),
           const Gap(10),
-          Text(
-            maxLines: 10,
-            content,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: MealTripsColors.black
+          Expanded(
+            child: Text(
+              maxLines: 10,
+              content,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: MealTripsColors.black
+              ),
             ),
           ),
-          const Spacer(),
+          const Gap(20),
           GestureDetector(
             onTap: () => MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context),
             child: const Icon(Icons.close, size: 20,),

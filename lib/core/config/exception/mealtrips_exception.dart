@@ -1,5 +1,4 @@
-import 'dart:io';
-import 'package:dio/dio.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 
 /// custom exception class for handling exceptions in the api_client
@@ -149,8 +148,7 @@ class CacheException implements Exception {
 
 // exceptions messages
 const kInternetConnectionError = 'No internet connection, try again.';
-const kTimeOutError =
-    'Connection timeout. Please check your internet connection.';
+const kTimeOutError = 'Connection timeout. Please check your internet connection.';
 const kServerError = 'Something went wrong, try again.';
 const kFormatError = 'Unable to process data at this time.';
 const kUnAuthorizedError = 'Session expired, please login to proceed.';

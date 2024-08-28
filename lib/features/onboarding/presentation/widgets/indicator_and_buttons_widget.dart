@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsOnboardingIndicatorAndButtonsWidget extends ConsumerWidget {
   const MealTripsOnboardingIndicatorAndButtonsWidget({
@@ -10,7 +10,7 @@ class MealTripsOnboardingIndicatorAndButtonsWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final page = ref.watch(globalIntProvider(MealTripsOtherStrings.allYourFav));
+    final page = ref.watch(globalIntProvider(MealTripsOtherStrings.ALL_YOUR_FAV));
     final isInLastPage = page == 2;
     
     return Column(
@@ -20,13 +20,18 @@ class MealTripsOnboardingIndicatorAndButtonsWidget extends ConsumerWidget {
         MealTripsElevatedButtonWidgetWithAnimation(
           removeAnimation: page == 0,                
           buttonTitle: isInLastPage ? 
-            MealTripsOtherStrings.getStarted :
-              MealTripsOtherStrings.cContinue,
+            MealTripsOtherStrings.GET_STARTED :
+              MealTripsOtherStrings.CONTINUE,
           onPressed: (){
-            pageController.nextPage(
-              duration: const Duration(milliseconds: 500),
-              curve: Curves.easeIn
-            );
+            if(page == 2){
+              context.goNamed(MealTripsRouteStrings.SIGN_UP);
+            }
+            else {
+              pageController.nextPage(
+                duration: const Duration(milliseconds: 500),
+                curve: Curves.easeIn
+              );
+            }
           }
         ),
         Gap(5.h),
@@ -36,7 +41,7 @@ class MealTripsOnboardingIndicatorAndButtonsWidget extends ConsumerWidget {
           secondChild: MealTripsElevatedButtonWidget(
             buttonFgColor: MealTripsColors.brandBlack,
             buttonBgColor: MealTripsColors.dimWhite,
-            buttonTitle: MealTripsOtherStrings.skip,
+            buttonTitle: MealTripsOtherStrings.SKIP,
             onPressed: () => pageController.animateToPage(
               2,
               duration: const Duration(milliseconds: 800),

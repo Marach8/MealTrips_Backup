@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsImageLoaderWidget extends StatelessWidget {
   final String imagePath;
@@ -17,12 +17,12 @@ class MealTripsImageLoaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final imageExtension = imagePath.split(MealTripsOtherStrings.dot).last;
+    final imageExtension = imagePath.split(MealTripsOtherStrings.DOT).last;
 
     if(
-      imageExtension == MealTripsOtherStrings.jpg || 
-      imageExtension == MealTripsOtherStrings.png ||
-      imageExtension == MealTripsOtherStrings.jpeg
+      imageExtension == MealTripsOtherStrings.JPG || 
+      imageExtension == MealTripsOtherStrings.PNG ||
+      imageExtension == MealTripsOtherStrings.JPEG
     ){
       return Image.asset(
         imagePath,
@@ -33,7 +33,7 @@ class MealTripsImageLoaderWidget extends StatelessWidget {
       );
     }
 
-    else if(imageExtension == MealTripsOtherStrings.svg){
+    else if(imageExtension == MealTripsOtherStrings.SVG){
       return SvgPicture.asset(
         imagePath, 
         fit: boxFit,

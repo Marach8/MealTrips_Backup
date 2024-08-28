@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsChangePasswordScreen extends HookWidget {
   const MealTripsChangePasswordScreen({super.key});
@@ -11,7 +11,7 @@ class MealTripsChangePasswordScreen extends HookWidget {
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
         appBar: const MealTripsAppBarWithBackArrowAndTextOnly(
-          text: MealTripsOtherStrings.changePswrd,
+          text: MealTripsOtherStrings.CHANGE_PSWRD,
         ),
         
         body: Padding(
@@ -20,18 +20,18 @@ class MealTripsChangePasswordScreen extends HookWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.password),
+                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PASSWORD),
                 Consumer(
                   builder: (_, ref, __) {
-                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.password)) ?? true;
+                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.PASSWORD)) ?? true;
                     return MealTripsTextFieldWidget(
                       controller: passwrdController,
                       obscureText: hidePassword,
-                      hintText: MealTripsOtherStrings.samplePassword,
+                      hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
                       suffixIcon: GestureDetector(
                         onTap: (){
-                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.password)) ?? false;
-                          ref.read(globalBooleanProvider(MealTripsOtherStrings.password).notifier).state = !currentState;
+                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.PASSWORD)) ?? false;
+                          ref.read(globalBooleanProvider(MealTripsOtherStrings.PASSWORD).notifier).state = !currentState;
                         },
                         child: Padding(
                           padding: const EdgeInsets.only(right: 10),
@@ -49,18 +49,18 @@ class MealTripsChangePasswordScreen extends HookWidget {
                   }
                 ),
 
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.confirmPswrd),
+                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.CONFIRM_PSWRD),
                 Consumer(
                   builder: (_, ref, __) {
-                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.confirmPswrd)) ?? true;
+                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.CONFIRM_PSWRD)) ?? true;
                     return MealTripsTextFieldWidget(
                       controller: confirmPswrdController ,
                       obscureText: hidePassword,
-                      hintText: MealTripsOtherStrings.samplePassword,
+                      hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
                       suffixIcon: GestureDetector(
                         onTap: (){
-                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.confirmPswrd)) ?? false;
-                          ref.read(globalBooleanProvider(MealTripsOtherStrings.confirmPswrd).notifier).state = !currentState;
+                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.CONFIRM_PSWRD)) ?? false;
+                          ref.read(globalBooleanProvider(MealTripsOtherStrings.CONFIRM_PSWRD).notifier).state = !currentState;
                         },
                         child: Padding(
                           padding: const EdgeInsets.only(right: 10),
@@ -86,9 +86,9 @@ class MealTripsChangePasswordScreen extends HookWidget {
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.symmetric(horizontal: 15),
           onPressed: (){
-            context.pushNamed(MealTripsRouteStrings.resetPswrdSuccess);
+            context.pushNamed(MealTripsRouteStrings.RESET_PSWRD_SUCCESS);
           },
-          buttonTitle: MealTripsOtherStrings.resetPassword,
+          buttonTitle: MealTripsOtherStrings.RESET_PSWRD,
         ),
       ),
     );

@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 
 class MealTripsElevatedButtonWidget extends StatelessWidget {
@@ -11,7 +11,7 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
 
   const MealTripsElevatedButtonWidget({
     super.key,
-    this.buttonTitle = MealTripsOtherStrings.emptyString,
+    this.buttonTitle = MealTripsOtherStrings.EMPTY_STRING,
     required this.onPressed,
     this.buttonBgColor,
     this.buttonFgColor,
@@ -54,7 +54,7 @@ class MealTripsElevatedButtonWidgetWithAnimation extends StatelessWidget {
 
   const MealTripsElevatedButtonWidgetWithAnimation({
     super.key,
-    this.buttonTitle = MealTripsOtherStrings.emptyString,
+    this.buttonTitle = MealTripsOtherStrings.EMPTY_STRING,
     required this.onPressed,
     required this.removeAnimation,
     this.buttonBgColor,

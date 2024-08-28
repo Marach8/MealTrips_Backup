@@ -1,18 +1,20 @@
+// ignore_for_file: constant_identifier_names
+
 class MealTripsImageStrings{
   const MealTripsImageStrings._();
 
-  static const generalSvgImagePath = 'assets/images/svg_images';
-  static const generalJpegImagePath = 'assets/images/jpeg_images';
-  static const generalPngImagePath = 'assets/images/png_images';  
+  static const _generalSvgImagePath = 'assets/images/svg_images';
+  //static const _generalJpegImagePath = 'assets/images/jpeg_images';
+  static const _generalPngImagePath = 'assets/images/png_images';  
 
-  static const onboardImgB = '$generalPngImagePath/Illustrations (1).png';
-  static const onboardImgC = '$generalPngImagePath/Illustrations (2).png';
-  static const onboardImgA = '$generalPngImagePath/Illustrations.png';
-  static const successIcon = '$generalPngImagePath/successful.png';
-  static const warningIcon = '$generalPngImagePath/warning-2.png';
-  static const checkEmailIcon = '$generalPngImagePath/No Message illustration.png';
-  static const checkInsideCircleIcon = '$generalPngImagePath/Group 33825.png';
-  static const locationIcon = '$generalPngImagePath/Group 33825 (1).png';
+  static const ONBOARDING_IMG_B = '$_generalPngImagePath/Illustrations (1).png';
+  static const ONBOARD_IMG_C = '$_generalPngImagePath/Illustrations (2).png';
+  static const ONBOARD_IMG_A = '$_generalPngImagePath/Illustrations.png';
+  static const SUCCESS_ICON = '$_generalPngImagePath/successful.png';
+  static const WARNING_ICON = '$_generalPngImagePath/warning-2.png';
+  static const CHECK_EMAIL_ICON = '$_generalPngImagePath/No Message illustration.png';
+  static const CHECK_INSIDE_CIRCLE_ICON = '$_generalPngImagePath/Group 33825.png';
+  static const LOCATION_ICON = '$_generalPngImagePath/Group 33825 (1).png';
 
-  static const googleIcon = '$generalSvgImagePath/flat-color-icons_google.svg';
+  static const GOOGLE_ICON = '$_generalSvgImagePath/flat-color-icons_google.svg';
 }

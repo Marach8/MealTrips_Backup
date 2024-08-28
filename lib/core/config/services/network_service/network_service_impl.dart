@@ -1,8 +1,5 @@
-import 'dart:io';
-import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mealtrips_vendor_v2/core/config/config.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final networkServiceProvider = Provider<NetworkServiceImpl>((_) {
   return NetworkServiceImpl();
@@ -12,7 +9,7 @@ class NetworkServiceImpl implements NetworkService {
   final Dio _dio;
   NetworkServiceImpl() : _dio = Dio() {
     final baseOptions = BaseOptions(
-      baseUrl: '',
+      baseUrl: MealTripsRequestUrlStrings.BASE_URL,
       connectTimeout: const Duration(seconds: 60),
       receiveTimeout: const Duration(seconds: 60),
       contentType: 'application/json',

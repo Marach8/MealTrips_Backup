@@ -1,55 +1,55 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final GoRouter goRouter = GoRouter(
-  initialLocation: MealTripsRouteStrings.onboarding.addStartingSlash,
+  initialLocation: MealTripsRouteStrings.SIGN_UP.addStartingSlash,
   routes: [
 
     //ONBOARDING
     GoRoute(
-      name: MealTripsRouteStrings.onboarding,
-      path: MealTripsRouteStrings.onboarding.addStartingSlash,
+      name: MealTripsRouteStrings.ONBOARDING,
+      path: MealTripsRouteStrings.ONBOARDING.addStartingSlash,
       builder: (_, __) => const MealTripsOnboardingScreen()
     ),
 
     //AUTHENTICATION
     GoRoute(
-      name: MealTripsRouteStrings.signIn,
-      path: MealTripsRouteStrings.signIn.addStartingSlash,
-      builder: (_, __) => const MealTripsSignInScreen(),
+      name: MealTripsRouteStrings.SIGN_UP,
+      path: MealTripsRouteStrings.SIGN_UP.addStartingSlash,
+      builder: (_, __) => const MealTripsSignUpScreen(),
       routes: [
-        // GoRoute(
-        //   name: MealTripsRouteStrings.signIn,
-        //   path: MealTripsRouteStrings.signIn,
-        //   builder: (_, __) => const MealTripsSignInScreen()
-        // ),
         GoRoute(
-          name: MealTripsRouteStrings.forgotPswrd,
-          path: MealTripsRouteStrings.forgotPswrd,
+          name: MealTripsRouteStrings.SIGN_IN,
+          path: MealTripsRouteStrings.SIGN_IN,
+          builder: (_, __) => const MealTripsSignInScreen()
+        ),
+        GoRoute(
+          name: MealTripsRouteStrings.FORGOT_PSWRD,
+          path: MealTripsRouteStrings.FORGOT_PSWRD,
           builder: (_, __) => const MealTripsForgotPasswordScreen()
         ),
         GoRoute(
-          name: MealTripsRouteStrings.checkYourEmail,
-          path: MealTripsRouteStrings.checkYourEmail,
+          name: MealTripsRouteStrings.CHECK_UR_MAIL,
+          path: MealTripsRouteStrings.CHECK_UR_MAIL,
           builder: (_, __) => const MealTripsCheckYourEmailScreen()
         ),
         GoRoute(
-          name: MealTripsRouteStrings.enterOtp,
-          path: MealTripsRouteStrings.enterOtp,
+          name: MealTripsRouteStrings.ENTER_OTP,
+          path: MealTripsRouteStrings.ENTER_OTP,
           builder: (_, __) => const MealTripsEnterOTPScreen()
         ),
         GoRoute(
-          name: MealTripsRouteStrings.changePswrd,
-          path: MealTripsRouteStrings.changePswrd,
+          name: MealTripsRouteStrings.CHANGE_PSWRD,
+          path: MealTripsRouteStrings.CHANGE_PSWRD,
           builder: (_, __) => const MealTripsChangePasswordScreen()
         ),
         GoRoute(
-          name: MealTripsRouteStrings.resetPswrdSuccess,
-          path: MealTripsRouteStrings.resetPswrdSuccess,
+          name: MealTripsRouteStrings.RESET_PSWRD_SUCCESS,
+          path: MealTripsRouteStrings.RESET_PSWRD_SUCCESS,
           builder: (_, __) => const PasswordResetSuccessScreen()
         ),
         GoRoute(
-          name: MealTripsRouteStrings.verifyLocation,
-          path: MealTripsRouteStrings.verifyLocation,
+          name: MealTripsRouteStrings.VERIFY_LOCATION,
+          path: MealTripsRouteStrings.VERIFY_LOCATION,
           builder: (_, __) => const MealTripsVerifyLocationScreen()
         ),
       ]

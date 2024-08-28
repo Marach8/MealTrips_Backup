@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsCustomContainer extends StatelessWidget {
   final EdgeInsetsGeometry? padding, margin;
@@ -12,6 +12,7 @@ class MealTripsCustomContainer extends StatelessWidget {
   final AlignmentGeometry? alignment;
   final String? decorationImagePath;
   final BoxFit? decorationImageFit;
+  final int? duration;
 
   const MealTripsCustomContainer({
     super.key,
@@ -26,6 +27,7 @@ class MealTripsCustomContainer extends StatelessWidget {
     this.boxShape,
     this.constraints,
     this.alignment,
+    this.duration,
     this.decorationImageFit,
     this.decorationImagePath,
     required this.child
@@ -33,7 +35,8 @@ class MealTripsCustomContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return AnimatedContainer(
+      duration: Duration(milliseconds: duration ?? 500),
       alignment: alignment,
       margin: margin,
       padding: padding,

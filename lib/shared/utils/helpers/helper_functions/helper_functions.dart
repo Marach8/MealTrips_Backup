@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsHelperFunctions{
   const MealTripsHelperFunctions._();
@@ -10,10 +11,55 @@ class MealTripsHelperFunctions{
     => MediaQuery.of(context).size.height;
 
 
+  static ProviderContainer getRef(BuildContext context) 
+    => ProviderScope.containerOf(context, listen: false);
+
+  
+  static setAProvider({
+    required BuildContext context,
+    required StateProvider provider,
+    required dynamic value
+  }){
+    final ref = getRef(context);
+    ref.read(provider.notifier).state = value;
+  }
+
+
+  static resetProviders({
+    required List<ProviderBase> providers,
+    required BuildContext context
+  }){
+    final ref = getRef(context);
+    for(var provider in providers){
+      ref.invalidate(provider);
+    }
+  }
+    
+
+  static bool checkStringsEquality(
+    String string1,
+    String string2
+  ) => string1.isNotEmpty && string2.isNotEmpty && string1 == string2;
+
+
   static void hideAnyMountedSnackbar(BuildContext context)
     => ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
 
-  
+
+  static bool formIsValidated(GlobalKey<FormState> form)
+    => form.currentState?.validate() ?? false;
+
+
+  static void toggleABooleanProvider({
+    required StateProvider<bool?> provider,
+    required BuildContext context
+  }){
+    final ref = getRef(context);
+    final initialValue = ref.read(provider) ?? false;
+    ref.read(provider.notifier).state = !initialValue;
+  }
+
+
   static void hideAnyMountedMaterialBanner(BuildContext context)
     => ScaffoldMessenger.maybeOf(context)?.hideCurrentMaterialBanner();
 }

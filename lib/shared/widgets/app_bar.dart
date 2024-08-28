@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsAppBarWithBackArrow extends StatelessWidget implements PreferredSizeWidget{
   final List<Widget>? actions;
@@ -7,6 +7,8 @@ class MealTripsAppBarWithBackArrow extends StatelessWidget implements PreferredS
   final PreferredSizeWidget? bottom;
   final Color? backgroundColor;
   final double? leadingWidth;
+  final TextStyle? style;
+  final String? titleText;
 
 
   const MealTripsAppBarWithBackArrow({
@@ -18,7 +20,9 @@ class MealTripsAppBarWithBackArrow extends StatelessWidget implements PreferredS
     this.leading,
     this.flexibleSpace,
     this.backgroundColor,
-    this.leadingWidth
+    this.leadingWidth,
+    this.style,
+    this.titleText
   });
 
   @override
@@ -27,14 +31,16 @@ class MealTripsAppBarWithBackArrow extends StatelessWidget implements PreferredS
       padding: const EdgeInsets.symmetric(horizontal: 15),
       child: AppBar(
         elevation: 0,
-        //shadowColor: MealTripsColors.transparent,
         backgroundColor: backgroundColor ?? MealTripsColors.white,
         flexibleSpace: flexibleSpace,
         automaticallyImplyLeading: false,
         centerTitle: centerTitle,
         leading: leading ?? const MealTripsBackArrowWidget(),
         leadingWidth: leadingWidth ?? 40,
-        title: title,
+        title: title ?? Text(titleText ?? MealTripsOtherStrings.EMPTY_STRING),
+        titleTextStyle: style ?? Theme.of(context).textTheme.bodyMedium?.copyWith(
+          color: MealTripsColors.brandBlack
+        ),
         actions: actions,
         bottom: bottom,
       ),
@@ -55,6 +61,8 @@ class MealTripsAppBar extends StatelessWidget implements PreferredSizeWidget{
   final PreferredSizeWidget? bottom;
   final Color? backgroundColor;
   final double? leadingWidth;
+  final TextStyle? style;
+  final String? titleText;
 
 
   const MealTripsAppBar({
@@ -66,7 +74,9 @@ class MealTripsAppBar extends StatelessWidget implements PreferredSizeWidget{
     this.leading,
     this.flexibleSpace,
     this.backgroundColor,
-    this.leadingWidth
+    this.leadingWidth,
+    this.style,
+    this.titleText,
   });
 
   @override
@@ -81,7 +91,10 @@ class MealTripsAppBar extends StatelessWidget implements PreferredSizeWidget{
         centerTitle: centerTitle,
         leading: leading,
         leadingWidth: leadingWidth ?? 40,
-        title: title,
+        title: title ?? Text(titleText ?? MealTripsOtherStrings.EMPTY_STRING),
+        titleTextStyle: style ?? Theme.of(context).textTheme.bodyMedium?.copyWith(
+          color: MealTripsColors.brandBlack
+        ),
         actions: actions,
         bottom: bottom,
       ),

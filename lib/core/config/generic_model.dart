@@ -1,10 +1,10 @@
 class GenericResponseModel {
-  GenericResponseModel({this.success, this.message});
-  bool? success;
-  String? message;
+  GenericResponseModel({this.isSuccessful, this.responseMessage});
+  bool? isSuccessful;
+  String? responseMessage;
 
   GenericResponseModel.fromJson(Map<String, dynamic> json) {
-    success = json['success'];
-    message = json['message'];
+    isSuccessful = json['success'];
+    responseMessage = json['message'];
   }
 }

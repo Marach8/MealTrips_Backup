@@ -5,7 +5,7 @@ class MealTripsThemeData{
 
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
-    fontFamily: MealTripsOtherStrings.aileron,
+    fontFamily: MealTripsOtherStrings.AILERON,
     brightness: Brightness.light,
     scaffoldBackgroundColor: MealTripsColors.white,
     textTheme: MealTripsTextTheme.lightTextTheme,

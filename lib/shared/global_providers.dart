@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final globalIntProvider = StateProvider.family<int, String>(
   (_, __) => 0
@@ -7,7 +7,7 @@ final globalIntProvider = StateProvider.family<int, String>(
 
 
 final globalStringProvider = StateProvider.family<String, String>(
-  (_, __) => MealTripsOtherStrings.emptyString
+  (_, __) => MealTripsOtherStrings.EMPTY_STRING
 );
 
 

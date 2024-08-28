@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsCheckYourEmailScreen extends StatelessWidget {
   const MealTripsCheckYourEmailScreen({super.key});
@@ -8,7 +8,7 @@ class MealTripsCheckYourEmailScreen extends StatelessWidget {
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
         appBar: const MealTripsAppBarWithBackArrowAndTextOnly(
-          text: MealTripsOtherStrings.forgotPaswrd,
+          text: MealTripsOtherStrings.FORGOT_PSWRD,
         ),
         
         body: Center(
@@ -18,15 +18,15 @@ class MealTripsCheckYourEmailScreen extends StatelessWidget {
               child: Column(
                 children: [
                   const MealTripsImageLoaderWidget(
-                    imagePath: MealTripsImageStrings.checkEmailIcon,
+                    imagePath: MealTripsImageStrings.CHECK_EMAIL_ICON,
                   ),
                   Gap(60.h),
                   Text(
-                    MealTripsOtherStrings.checkYourMail,
+                    MealTripsOtherStrings.CHECK_YOUR_MAIL,
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   Text(
-                    MealTripsOtherStrings.enterEmailForResetInstructions,
+                    MealTripsOtherStrings.ENTER_EMAIL_FOR_RESET_INSTRCTN,
                     maxLines: 10,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium,
@@ -35,18 +35,18 @@ class MealTripsCheckYourEmailScreen extends StatelessWidget {
                   MealTripsElevatedButtonWidget(
                     padding: EdgeInsets.zero,
                     onPressed: (){
-                      context.pushNamed(MealTripsRouteStrings.enterOtp);
+                      context.pushNamed(MealTripsRouteStrings.ENTER_OTP);
                     },
-                    buttonTitle: MealTripsOtherStrings.enterCode,
+                    buttonTitle: MealTripsOtherStrings.ENTER_CODE,
                   ),
 
                   Gap(40.h),
                   Consumer(
                     builder: (_, ref, __) {
                       final timeRemaining = ref.watch(otpExpirationTimerProvider);
-                      final timerData = timeRemaining.asData?.value.toString() ?? MealTripsOtherStrings.emptyString;
+                      final timerData = timeRemaining.asData?.value.toString() ?? MealTripsOtherStrings.EMPTY_STRING;
                       return Text(
-                        MealTripsOtherStrings.timerInitial + timerData.padLeft(2, MealTripsOtherStrings.zero),
+                        MealTripsOtherStrings.TIMER_INITIAL + timerData.padLeft(2, MealTripsOtherStrings.ZERO_STRING),
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: MealTripsColors.selectedIndicatorColor
                         ),
@@ -57,13 +57,13 @@ class MealTripsCheckYourEmailScreen extends StatelessWidget {
                   Gap(20.h),
                   Consumer(
                     builder: (_, ref, __) {
-                      final showResendBttn = ref.watch(globalBooleanProvider(MealTripsOtherStrings.resendCode)) ?? false;
+                      final showResendBttn = ref.watch(globalBooleanProvider(MealTripsOtherStrings.RESEND_CODE)) ?? false;
                       return MealTripsAnimatedCrossFadeWidget(
                         condition: showResendBttn,
                         secondChild: const SizedBox.shrink(),
                         firstChild: GestureDetector(
                           child: Text(
-                            MealTripsOtherStrings.resendCode,
+                            MealTripsOtherStrings.RESEND_CODE,
                             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                               color: MealTripsColors.black,
                               fontWeight: MealTripsFontWeights.bold

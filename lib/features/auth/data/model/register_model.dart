@@ -1,19 +1,20 @@
-class RegisterModel {
+class RegistrationModel {
   final String firstname;
   final String lastname;
   final String email;
   final String businessName;
   final String prepTime;
   final String password;
-  const RegisterModel(
-      {required this.firstname,
-      required this.lastname,
-      required this.email,
-      required this.businessName,
-      required this.prepTime,
-      required this.password});
+  const RegistrationModel({
+    required this.firstname,
+    required this.lastname,
+    required this.email,
+    required this.businessName,
+    required this.prepTime,
+    required this.password
+  });
 
-  Map<String, Object?> toJson() {
+  Map<String, String> toJson() {
     return {
       'firstname': firstname,
       'lastname': lastname,

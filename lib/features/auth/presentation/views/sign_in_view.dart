@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsSignInScreen extends HookWidget {
   const MealTripsSignInScreen({super.key});
@@ -11,7 +11,7 @@ class MealTripsSignInScreen extends HookWidget {
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
         appBar: const MealTripsAppBarWithBackArrowAndTextOnly(
-          text: MealTripsOtherStrings.signIn,
+          text: MealTripsOtherStrings.SIGN_IN,
         ),
         
         body: Padding(
@@ -21,14 +21,14 @@ class MealTripsSignInScreen extends HookWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  MealTripsOtherStrings.welcomeBack,
+                  MealTripsOtherStrings.WELCOME_BACK,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 MealTripsTwoTextRichTextWidget(
-                  text1: MealTripsOtherStrings.dontHaveAcct,
-                  text2: MealTripsOtherStrings.createANewAcct,
+                  text1: MealTripsOtherStrings.DONT_HAVE_ACCT,
+                  text2: MealTripsOtherStrings.CREATE_NEW_ACCT,
                   text2OnTap: (){
-                    context.pushNamed(MealTripsRouteStrings.signUp);
+                    context.pushNamed(MealTripsRouteStrings.SIGN_UP);
                   },
                   textStyle1: Theme.of(context).textTheme.bodyMedium,
                   textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -37,25 +37,25 @@ class MealTripsSignInScreen extends HookWidget {
                 ),
 
                 Gap(40.h),
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.email),
+                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EMAIL),
                 MealTripsTextFieldWidget(
                   controller: emailController,
-                  hintText: MealTripsOtherStrings.sampleEmail,
+                  hintText: MealTripsOtherStrings.SAMPLE_EMAIL,
                 ),
                 Gap(20.h),
 
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.password),
+                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PASSWORD),
                 Consumer(
                   builder: (_, ref, __) {
-                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.password)) ?? true;
+                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.PASSWORD)) ?? true;
                     return MealTripsTextFieldWidget(
                       controller: passwrdController,
                       obscureText: hidePassword,
-                      hintText: MealTripsOtherStrings.samplePassword,
+                      hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
                       suffixIcon: GestureDetector(
                         onTap: (){
-                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.password)) ?? false;
-                          ref.read(globalBooleanProvider(MealTripsOtherStrings.password).notifier).state = !currentState;
+                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.PASSWORD)) ?? false;
+                          ref.read(globalBooleanProvider(MealTripsOtherStrings.PASSWORD).notifier).state = !currentState;
                         },
                         child: Padding(
                           padding: const EdgeInsets.only(right: 10),
@@ -83,34 +83,34 @@ class MealTripsSignInScreen extends HookWidget {
                       content: 'Invalid email/password combination',
                     );
                   },
-                  buttonTitle: MealTripsOtherStrings.login,
+                  buttonTitle: MealTripsOtherStrings.LOGIN,
                 ),
                 const Gap(5),
                 MealTripsOutlinedButtonWidget(
                   padding: EdgeInsets.zero,
                   onPressed: (){
-                    context.pushNamed(MealTripsRouteStrings.verifyLocation);
+                    context.pushNamed(MealTripsRouteStrings.VERIFY_LOCATION);
                   },
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       MealTripsImageLoaderWidget(
-                        imagePath: MealTripsImageStrings.googleIcon
+                        imagePath: MealTripsImageStrings.GOOGLE_ICON
                       ),
                       Gap(10),
-                      Text(MealTripsOtherStrings.continueWithGoogle)
+                      Text(MealTripsOtherStrings.CONTINUE_WITH_GOOGLE)
                     ],
                   ),
                 ),
                 Gap(30.h),
                 GestureDetector(
                   onTap: (){
-                    context.pushNamed(MealTripsRouteStrings.forgotPswrd);
+                    context.pushNamed(MealTripsRouteStrings.FORGOT_PSWRD);
                   },
                   child: Align(
                     alignment: Alignment.center,
                     child: Text(
-                      MealTripsOtherStrings.forgotPaswrd,
+                      MealTripsOtherStrings.FORGOT_PSWRD,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: MealTripsColors.selectedIndicatorColor
                       ),

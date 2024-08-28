@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsEnterOTPScreen extends StatelessWidget {
   const MealTripsEnterOTPScreen({super.key});
@@ -9,7 +9,7 @@ class MealTripsEnterOTPScreen extends StatelessWidget {
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
         appBar: const MealTripsAppBarWithBackArrowAndTextOnly(
-          text: MealTripsOtherStrings.forgotPaswrd,
+          text: MealTripsOtherStrings.FORGOT_PSWRD,
         ),
         
         body: Padding(
@@ -18,11 +18,11 @@ class MealTripsEnterOTPScreen extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  MealTripsOtherStrings.enterCode,
+                  MealTripsOtherStrings.ENTER_CODE,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 Text(
-                  MealTripsOtherStrings.checkYourEmailForCode,
+                  MealTripsOtherStrings.CHECK_UR_EMAIL_FOR_CODE,
                   maxLines: 10,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
@@ -33,18 +33,18 @@ class MealTripsEnterOTPScreen extends StatelessWidget {
                 MealTripsElevatedButtonWidget(
                   padding: EdgeInsets.zero,
                   onPressed: (){
-                    context.pushNamed(MealTripsRouteStrings.changePswrd);
+                    context.pushNamed(MealTripsRouteStrings.CHANGE_PSWRD);
                   },
-                  buttonTitle: MealTripsOtherStrings.verifyEmail,
+                  buttonTitle: MealTripsOtherStrings.VERIFY_EMAIL,
                 ),
         
                 Gap(40.h),
                 Consumer(
                   builder: (_, ref, __) {
                     final timeRemaining = ref.watch(otpExpirationTimerProvider);
-                    final timerData = timeRemaining.asData?.value.toString() ?? MealTripsOtherStrings.emptyString;
+                    final timerData = timeRemaining.asData?.value.toString() ?? MealTripsOtherStrings.EMPTY_STRING;
                     return Text(
-                      MealTripsOtherStrings.timerInitial + timerData.padLeft(2, MealTripsOtherStrings.zero),
+                      MealTripsOtherStrings.TIMER_INITIAL + timerData.padLeft(2, MealTripsOtherStrings.ZERO_STRING),
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: MealTripsColors.selectedIndicatorColor
                       ),
@@ -55,13 +55,13 @@ class MealTripsEnterOTPScreen extends StatelessWidget {
                 Gap(20.h),
                 Consumer(
                   builder: (_, ref, __) {
-                    final showResendBttn = ref.watch(globalBooleanProvider(MealTripsOtherStrings.resendCode)) ?? false;
+                    final showResendBttn = ref.watch(globalBooleanProvider(MealTripsOtherStrings.RESEND_CODE)) ?? false;
                     return MealTripsAnimatedCrossFadeWidget(
                       condition: showResendBttn,
                       secondChild: const SizedBox.shrink(),
                       firstChild: GestureDetector(
                         child: Text(
-                          MealTripsOtherStrings.resendCode,
+                          MealTripsOtherStrings.RESEND_CODE,
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: MealTripsColors.black,
                             fontWeight: MealTripsFontWeights.bold

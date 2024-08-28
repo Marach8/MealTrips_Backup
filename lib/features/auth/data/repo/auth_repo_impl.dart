@@ -1,12 +1,4 @@
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mealtrips_vendor_v2/core/config/exception/mealtrips_exception.dart';
-import 'package:mealtrips_vendor_v2/core/config/generic_model.dart';
-import 'package:mealtrips_vendor_v2/core/config/services/exports.dart';
-import 'package:mealtrips_vendor_v2/core/config/services/network_service/exports.dart';
-import 'package:mealtrips_vendor_v2/features/auth/data/model/login_model.dart';
-import 'package:mealtrips_vendor_v2/features/auth/data/model/register_model.dart';
-import 'package:mealtrips_vendor_v2/features/auth/data/repo/auth_repo.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/constants/app_constants.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final authRepoProvider = Provider<AuthRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
@@ -20,10 +12,12 @@ class AuthRepoImpl implements AuthRepo {
 
   @override
   Future<ApiResponse<GenericResponseModel>> register(
-      {required RegisterModel data}) async {
+      {required RegistrationModel data}) async {
     try {
-      final response =
-          await networkService.post(AppConstants.REGISTER, data: data.toJson());
+      final response = await networkService.post(
+        MealTripsRequestUrlStrings.REGISTER,
+        data: data.toJson()
+      );
 
       return Successful(
         data: GenericResponseModel.fromJson(response.data),
@@ -38,7 +32,7 @@ class AuthRepoImpl implements AuthRepo {
       {required String email, required String password}) async {
     try {
       final response = await networkService.post(
-        AppConstants.LOGIN,
+        MealTripsRequestUrlStrings.LOGIN,
         data: {},
       );
 

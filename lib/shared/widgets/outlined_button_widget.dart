@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsOutlinedButtonWidget extends StatelessWidget {
   final String buttonTitle;
@@ -10,7 +10,7 @@ class MealTripsOutlinedButtonWidget extends StatelessWidget {
 
   const MealTripsOutlinedButtonWidget({
     super.key,
-    this.buttonTitle = MealTripsOtherStrings.emptyString,
+    this.buttonTitle = MealTripsOtherStrings.EMPTY_STRING,
     required this.onPressed,
     this.buttonBgColor,
     this.buttonFgColor,

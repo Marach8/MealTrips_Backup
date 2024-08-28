@@ -11,3 +11,6 @@ export 'package:pinput/pinput.dart';
 export 'package:flutter/services.dart';
 export 'package:flutter_svg/flutter_svg.dart';
 export 'package:flutter/gestures.dart';
+export 'core/core_exports.dart';
+export 'dart:io';
+export 'package:dio/dio.dart';

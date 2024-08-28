@@ -18,7 +18,7 @@ class MealTripsOutlinedButtonTheme{
         color: MealTripsColors.lightBlack
       ),
       textStyle: TextStyle(
-        fontFamily: MealTripsOtherStrings.aileron,
+        fontFamily: MealTripsOtherStrings.AILERON,
         fontSize: MealTripsFontSizes.size16,
         fontWeight: MealTripsFontWeights.bold
       ),

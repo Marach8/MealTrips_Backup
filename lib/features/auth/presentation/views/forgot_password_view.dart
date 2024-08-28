@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsForgotPasswordScreen extends HookWidget {
   const MealTripsForgotPasswordScreen({super.key});
@@ -10,7 +10,7 @@ class MealTripsForgotPasswordScreen extends HookWidget {
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
         appBar: const MealTripsAppBarWithBackArrowAndTextOnly(
-          text: MealTripsOtherStrings.forgotPaswrd,
+          text: MealTripsOtherStrings.FORGOT_PSWRD,
         ),
         
         body: Padding(
@@ -20,20 +20,20 @@ class MealTripsForgotPasswordScreen extends HookWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  MealTripsOtherStrings.forgotPaswrd,
+                  MealTripsOtherStrings.FORGOT_PSWRD,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 Text(
-                  MealTripsOtherStrings.enterEmailForResetInstructions,
+                  MealTripsOtherStrings.ENTER_EMAIL_FOR_RESET_INSTRCTN,
                   maxLines: 10,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 Gap(25.h),
 
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.email),
+                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EMAIL),
                 MealTripsTextFieldWidget(
                   controller: emailController,
-                  hintText: MealTripsOtherStrings.sampleEmail,
+                  hintText: MealTripsOtherStrings.SAMPLE_EMAIL,
                 ),
               ],
             ),
@@ -44,9 +44,9 @@ class MealTripsForgotPasswordScreen extends HookWidget {
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.symmetric(horizontal: 15),
           onPressed: (){
-            context.pushNamed(MealTripsRouteStrings.checkYourEmail);
+            context.pushNamed(MealTripsRouteStrings.CHECK_UR_MAIL);
           },
-          buttonTitle: MealTripsOtherStrings.resetPassword,
+          buttonTitle: MealTripsOtherStrings.RESET_PSWRD,
         ),
       ),
     );

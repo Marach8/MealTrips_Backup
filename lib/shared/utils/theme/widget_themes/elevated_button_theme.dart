@@ -14,7 +14,7 @@ class MealTripsElevatedButtonTheme{
       foregroundColor: MealTripsColors.white,
       backgroundColor: MealTripsColors.darkGreenBgColor,
       textStyle: TextStyle(
-        fontFamily: MealTripsOtherStrings.aileron,
+        fontFamily: MealTripsOtherStrings.AILERON,
         fontSize: MealTripsFontSizes.size16,
         fontWeight: MealTripsFontWeights.bold
       ),

@@ -1,7 +1,4 @@
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mealtrips_vendor_v2/features/auth/data/model/login_model.dart';
-import 'package:mealtrips_vendor_v2/features/auth/data/repo/auth_repo.dart';
-import 'package:mealtrips_vendor_v2/features/auth/data/repo/auth_repo_impl.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final loginProvider = StateNotifierProvider<LoginNotifier,
     AsyncValue<LoginModel?>>((ref) {
@@ -10,8 +7,8 @@ final loginProvider = StateNotifierProvider<LoginNotifier,
 
 class LoginNotifier extends StateNotifier<AsyncValue<LoginModel?>> {
   LoginNotifier(this.ref)
-      : authRepository = ref.read(authRepoProvider),
-        super(const AsyncData(null));
+    : authRepository = ref.read(authRepoProvider),
+      super(const AsyncData(null));
 
   final Ref ref;
   final AuthRepo authRepository;
@@ -23,7 +20,9 @@ class LoginNotifier extends StateNotifier<AsyncValue<LoginModel?>> {
       email: email,
       password: password,
     );
-
+    // await Future.delayed(const Duration(seconds: 5)).then(
+    //   (_) => state = AsyncData(LoginModel())
+    // );
     response.when(
       successful: (result) {
         state = AsyncData(result.data);

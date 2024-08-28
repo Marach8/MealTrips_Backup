@@ -1,172 +1,240 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'package:mealtrips_vendor_v2/shared/widgets/select_vendor_type_dropdown_widget.dart';
 
-class MealTripsSignUpScreen extends HookWidget {
+class MealTripsSignUpScreen extends HookConsumerWidget {
   const MealTripsSignUpScreen({super.key});
 
   @override
-  Widget build(BuildContext context,) {
-    final fullNameController = useTextEditingController();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final firstNameController = useTextEditingController();
+    final lastNameController = useTextEditingController();
     final emailController = useTextEditingController();
-    final phoneController = useTextEditingController();
-    final addrsController = useTextEditingController();
     final passwrdController = useTextEditingController();
     final confirmPassController = useTextEditingController();
+    final bizNameController = useTextEditingController();
+    final prepTimeController = useTextEditingController();
+
+    final registrationState = ref.watch(registrationProvider);
+    final isLoading = registrationState is AsyncLoading;
+
+    final formKey = GlobalKey<FormState>();
+    final validator = Validator();
 
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
-        appBar: MealTripsAppBarWithBackArrow(
-          title: Text(
-            MealTripsOtherStrings.signUp,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: MealTripsColors.brandBlack
-            ),
-          ),
-        ),
+        appBar: const MealTripsAppBar(titleText: MealTripsOtherStrings.SIGN_UP,),
         
-        body: Padding(
-          padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  MealTripsOtherStrings.createAcct,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-                MealTripsTwoTextRichTextWidget(
-                  text1: MealTripsOtherStrings.alreadyhaveAnAcct,
-                  text2: MealTripsOtherStrings.login,
-                  text2OnTap: (){
-                    context.pushNamed(MealTripsRouteStrings.signIn);
-                  },
-                  textStyle1: Theme.of(context).textTheme.bodyMedium,
-                  textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: MealTripsColors.selectedIndicatorColor
-                  ),
-                ),
-
-                Gap(40.h),
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.fullName),
-                MealTripsTextFieldWidget(
-                  controller: fullNameController,
-                  hintText: MealTripsOtherStrings.enterYourFullName,
-                ),
-                Gap(20.h),
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.email),
-                MealTripsTextFieldWidget(
-                  controller: emailController,
-                  hintText: MealTripsOtherStrings.sampleEmail,
-                ),
-                Gap(20.h),
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.phone),
-                MealTripsTextFieldWidget(
-                  controller: phoneController,
-                  hintText: MealTripsOtherStrings.samplePhoneNo,
-                ),
-                Gap(20.h),
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.streetAddrs),
-                MealTripsTextFieldWidget(
-                  controller: addrsController,
-                  hintText: MealTripsOtherStrings.sampleAddrs,
-                ),
-                Gap(20.h),
-
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.password),
-                Consumer(
-                  builder: (_, ref, __) {
-                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.password)) ?? true;
-                    return MealTripsTextFieldWidget(
-                      controller: passwrdController,
-                      obscureText: hidePassword,
-                      hintText: MealTripsOtherStrings.samplePassword,
-                      suffixIcon: GestureDetector(
-                        onTap: (){
-                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.password)) ?? false;
-                          ref.read(globalBooleanProvider(MealTripsOtherStrings.password).notifier).state = !currentState;
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 10),
-                          child: MealTripsAnimatedCrossFadeWidget(
-                            condition: hidePassword,
-                            secondChild: Icon(
-                              Icons.visibility_off, size: 18,
-                              color: MealTripsColors.lightBlack
-                            ),
-                            firstChild: const Icon(Icons.visibility, size: 18,),
+        body: MealTripsAbsorbPointerWidget(
+          shouldAbsorb: isLoading,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+            child: Form(
+              key: formKey,
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      MealTripsOtherStrings.CREATE_ACCT,
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                    MealTripsTwoTextRichTextWidget(
+                      text1: MealTripsOtherStrings.ALREADY_HAVE_AN_ACCT,
+                      text2: MealTripsOtherStrings.LOGIN,
+                      text2OnTap: (){
+                        context.pushNamed(MealTripsRouteStrings.SIGN_IN);
+                      },
+                      textStyle1: Theme.of(context).textTheme.bodyMedium,
+                      textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: MealTripsColors.selectedIndicatorColor
+                      ),
+                    ),
+              
+                    Gap(40.h),
+              
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.FIRST_NAME),
+                              MealTripsTextFieldWidget(
+                                validator: (value) => validator.validateField(textString: value),
+                                controller: firstNameController,
+                                hintText: MealTripsOtherStrings.SAMPLE_FIRST_NAME
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    );
-                  }
-                ),
-                Gap(20.h),
-
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.confirmPswrd),
-                Consumer(
-                  builder: (_, ref, __) {
-                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.confirmPswrd)) ?? true;
-                    return MealTripsTextFieldWidget(
-                      controller: confirmPassController,
-                      obscureText: hidePassword,
-                      hintText: MealTripsOtherStrings.samplePassword,
-                      suffixIcon: GestureDetector(
-                        onTap: (){
-                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.confirmPswrd)) ?? false;
-                          ref.read(globalBooleanProvider(MealTripsOtherStrings.confirmPswrd).notifier).state = !currentState;
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 10),
-                          child: MealTripsAnimatedCrossFadeWidget(
-                            condition: hidePassword,
-                            secondChild: Icon(
-                              Icons.visibility_off, size: 18,
-                              color: MealTripsColors.lightBlack
-                            ),
-                            firstChild: const Icon(Icons.visibility, size: 18,),
+                        Gap(20.w),
+                        Expanded(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.LAST_NAME),
+                              MealTripsTextFieldWidget(
+                                controller: lastNameController,
+                                validator: (value) => validator.validateField(textString: value),
+                                hintText: MealTripsOtherStrings.SAMPLE_LAST_NAME
+                              ),
+                            ],
                           ),
-                        ),
+                        )
+                      ],
+                    ),
+                    Gap(20.h),
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EMAIL),
+                    MealTripsTextFieldWidget(
+                      controller: emailController,
+                      validator: (value) => validator.validateField(
+                        textString: value,
+                        specialEmailCheck: true
                       ),
-                    );
-                  }
-                ),
-                
-                Gap(10.h),
-                Text(
-                  MealTripsOtherStrings.atLeast8Char,
-                  style: Theme.of(context).textTheme.labelMedium
-                ),
-                Gap(60.h),
-                MealTripsElevatedButtonWidget(
-                  padding: EdgeInsets.zero,
-                  onPressed: (){},
-                  buttonTitle: MealTripsOtherStrings.continueWithEmail,
-                ),
-                const Gap(5),
-                MealTripsOutlinedButtonWidget(
-                  padding: EdgeInsets.zero,
-                  onPressed: (){},
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      MealTripsImageLoaderWidget(
-                        imagePath: MealTripsImageStrings.googleIcon
+                      hintText: MealTripsOtherStrings.SAMPLE_EMAIL,
+                    ),
+                    
+                    Gap(20.h),
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.BUSINESS_NAME),
+                    MealTripsTextFieldWidget(
+                      validator: (value) => validator.validateField(textString: value),
+                      controller: bizNameController,
+                      hintText: MealTripsOtherStrings.SAMPLE_BIZ_NAME
+                    ),
+
+                    Gap(20.h),
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PREP_TIME),
+                    MealTripsTextFieldWidget(
+                      validator: (value) => validator.validateField(
+                        textString: value,
+                        specialNumberCheck: true
                       ),
-                      Gap(10),
-                      Text(MealTripsOtherStrings.continueWithGoogle)
-                    ],
-                  ),
+                      controller: prepTimeController,
+                      hintText: MealTripsOtherStrings.PREP_DESC
+                    ),
+                    Gap(20.h),
+
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.SELECT_TYPE),
+                    Consumer(
+                      builder: (_, ref, __) {
+                        final selectedType = ref.watch(globalStringProvider(MealTripsOtherStrings.SELECT_TYPE));
+                        return MealTripsCustomContainer(
+                          height: 43,
+                          width: double.infinity,
+                          radius: 6.r,
+                          color: MealTripsColors.dimWhite.withOpacity(0.3),
+                          border: Border.all(
+                            color: MealTripsColors.lightBlack,
+                            width: 0.2
+                          ),
+                          child: Row(
+                            children: [
+                              Text(
+                                selectedType,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                              const Spacer(),
+                              const MealTripsTypeSelectionDropDown()
+                            ],
+                          ),
+                        );
+                      }
+                    ),
+
+                    Gap(20.h),
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PASSWORD),
+                    Consumer(
+                      builder: (_, ref, __) {
+                        final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.PASSWORD)) ?? true;
+                        return MealTripsTextFieldWidget(
+                          controller: passwrdController,
+                          obscureText: hidePassword,
+                          hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
+                          validator: (value) => validator.validateField(
+                            textString: value,
+                            specialPasswordCheck: true
+                          ),
+                          suffixIcon: const MealTripsTextFieldVisibilityWidget(
+                            suffixIdentity: MealTripsOtherStrings.PASSWORD
+                          ),
+                        );
+                      }
+                    ),
+                    Gap(20.h),
+              
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.CONFIRM_PSWRD),
+                    Consumer(
+                      builder: (_, ref, __) {
+                        final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.CONFIRM_PSWRD)) ?? true;
+                        return MealTripsTextFieldWidget(
+                          controller: confirmPassController,
+                          obscureText: hidePassword,
+                          hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
+                          validator: (value) => validator.validateField(textString: value),
+                          suffixIcon: const MealTripsTextFieldVisibilityWidget(
+                            suffixIdentity: MealTripsOtherStrings.CONFIRM_PSWRD
+                          ),
+                        );
+                      }
+                    ),
+                    
+                    Gap(10.h),
+                    Text(
+                      MealTripsOtherStrings.AT_LEAST_8_CHAR,
+                      style: Theme.of(context).textTheme.labelMedium
+                    ),
+                    Gap(60.h),
+                    MealTripsElevatedButtonWidget(
+                      padding: EdgeInsets.zero,
+                      onPressed: () async{
+                        if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                          await ref.read(registrationProvider.notifier).registerUser(
+                            email: emailController.text.trim(),
+                            firstName: firstNameController.text.trim(),
+                            lastName: lastNameController.text.trim(),
+                            businessName: bizNameController.text.trim(),
+                            prepTime: prepTimeController.text.trim(),
+                            password: passwrdController.text.trim(),
+                            confirmPassword: confirmPassController.text.trim(),
+                            context: context
+                          );
+                        }
+                      },
+                      buttonTitle: MealTripsOtherStrings.CONTINUE_WITH_EMAIL,
+                      child: isLoading ? const MealTripsLoadingIndicatorWidget() : null
+                    ),
+                    const Gap(5),
+                    MealTripsOutlinedButtonWidget(
+                      padding: EdgeInsets.zero,
+                      onPressed: (){},
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          MealTripsImageLoaderWidget(
+                            imagePath: MealTripsImageStrings.GOOGLE_ICON
+                          ),
+                          Gap(10),
+                          Text(MealTripsOtherStrings.CONTINUE_WITH_GOOGLE)
+                        ],
+                      ),
+                    ),
+
+                    Gap(20.h),
+                    MealTripsTwoTextRichTextWidget(
+                      text1: MealTripsOtherStrings.BY_SIGNING_UP,
+                      text2: MealTripsOtherStrings.TERMS_AND_CONDITIONS,
+                      text2OnTap: (){},
+                      textStyle1: Theme.of(context).textTheme.bodySmall,
+                      textStyle2: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        decoration: TextDecoration.underline
+                      ),
+                    ),
+                  ],
                 ),
-                Gap(20.h),
-                MealTripsTwoTextRichTextWidget(
-                  text1: MealTripsOtherStrings.bySigningUp,
-                  text2: MealTripsOtherStrings.termsAndConditions,
-                  text2OnTap: (){},
-                  textStyle1: Theme.of(context).textTheme.bodySmall,
-                  textStyle2: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    decoration: TextDecoration.underline
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),

@@ -1,16 +1,18 @@
+// ignore_for_file: constant_identifier_names
+
 class MealTripsRouteStrings{
   const MealTripsRouteStrings._();
 
   //ONBOARDING
-  static const onboarding = 'onboarding_screen';
+  static const ONBOARDING = 'onboarding_screen';
 
   //AUTHENTICATION
-  static const signUp = 'sign_up_screen';
-  static const signIn = 'sign_in_screen';
-  static const forgotPswrd = 'forgot_password';
-  static const checkYourEmail = 'check_your_email';
-  static const enterOtp = 'enter_otp';
-  static const changePswrd = 'change_password';
-  static const resetPswrdSuccess = 'reset_password_success';
-  static const verifyLocation = 'verify_location';
+  static const SIGN_UP = 'sign_up_screen';
+  static const SIGN_IN = 'sign_in_screen';
+  static const FORGOT_PSWRD = 'forgot_password';
+  static const CHECK_UR_MAIL = 'check_your_email';
+  static const ENTER_OTP = 'enter_otp';
+  static const CHANGE_PSWRD = 'change_password';
+  static const RESET_PSWRD_SUCCESS = 'reset_password_success';
+  static const VERIFY_LOCATION = 'verify_location';
 }

@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsVerifyLocationScreen extends StatelessWidget {
   const MealTripsVerifyLocationScreen({super.key});
@@ -17,11 +17,11 @@ class MealTripsVerifyLocationScreen extends StatelessWidget {
               child: Column(
                 children: [
                   const MealTripsImageLoaderWidget(
-                    imagePath: MealTripsImageStrings.locationIcon,
+                    imagePath: MealTripsImageStrings.LOCATION_ICON,
                   ),
                   Gap(40.h),
                   Text(
-                    MealTripsOtherStrings.verifyYourLocation,
+                    MealTripsOtherStrings.VERIFY_UR_LOCATION,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       color: MealTripsColors.white
                     ),
@@ -30,7 +30,7 @@ class MealTripsVerifyLocationScreen extends StatelessWidget {
                   Text(
                     textAlign: TextAlign.center,
                     maxLines: 5,
-                    MealTripsOtherStrings.weOperateInBenue,
+                    MealTripsOtherStrings.WE_OPERATE_IN_BENUE,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: MealTripsColors.white
                     ),
@@ -40,18 +40,18 @@ class MealTripsVerifyLocationScreen extends StatelessWidget {
                   MealTripsElevatedButtonWidget(
                     padding: EdgeInsets.zero,
                     onPressed: (){
-                      context.goNamed(MealTripsRouteStrings.signIn);
+                      context.goNamed(MealTripsRouteStrings.SIGN_IN);
                     },
                     buttonBgColor: MealTripsColors.white,
                     buttonFgColor: MealTripsColors.darkGreenBgColor,
-                    buttonTitle: MealTripsOtherStrings.yesILiveInBenue,
+                    buttonTitle: MealTripsOtherStrings.YES_I_LIVE_IN_BENUE,
                   ),
                   Gap(20.h),
                   GestureDetector(
                     onTap: (){},
                     child: Text(
                       textAlign: TextAlign.center,
-                      MealTripsOtherStrings.continueAsGuest,
+                      MealTripsOtherStrings.CONTINUE_AS_GUEST,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: MealTripsColors.white
                       ),

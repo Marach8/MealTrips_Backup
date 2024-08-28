@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsTextFieldWidget extends StatelessWidget {
   final String? hintText;
@@ -6,6 +6,7 @@ class MealTripsTextFieldWidget extends StatelessWidget {
   final Widget? prefixIcon, suffixIcon;
   final Color? fillColor, hintColor;
   final bool? filled, hideBorder, obscureText;
+  final String? Function(String?)? validator;
   
   const MealTripsTextFieldWidget({
     super.key,
@@ -17,53 +18,69 @@ class MealTripsTextFieldWidget extends StatelessWidget {
     this.filled,
     this.hideBorder,
     this.hintColor,
-    this.obscureText
+    this.obscureText,
+    this.validator
   });
 
   @override
   Widget build(BuildContext context) {
 
-    return Container(
-      padding: const EdgeInsets.all(0.5).r,
-      height: 45,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(6).r,
+    return TextFormField(        
+      cursorColor: hintColor ?? MealTripsColors.brandBlack,
+      controller: controller,
+      obscureText: obscureText ?? false,
+      validator: validator,
+      
+      obscuringCharacter: MealTripsOtherStrings.STAR,
+      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+        color: MealTripsColors.brandBlack,
       ),
-      child: TextFormField(        
-        cursorColor: hintColor ?? MealTripsColors.brandBlack,
-        controller: controller,
-        obscureText: obscureText ?? false,
-        obscuringCharacter: MealTripsOtherStrings.star,
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: MealTripsColors.brandBlack,
+      decoration: InputDecoration(
+        isDense: true,
+        suffixIconConstraints: const BoxConstraints(
+          maxWidth: 30,
         ),
-        decoration: InputDecoration(
-          suffixIconConstraints: const BoxConstraints(
-            maxWidth: 30,
-          ),
-          fillColor: fillColor ?? MealTripsColors.dimWhite.withOpacity(0.3),
-          filled: filled ?? true,
-          prefixIconConstraints: BoxConstraints(
-            maxWidth: 150.w,
-            maxHeight: 50
-          ),
-          hintText: hintText,
-          hintStyle: Theme.of(context).textTheme.bodySmall,
-          suffixIcon: suffixIcon,
-          prefixIcon: prefixIcon,
-          enabledBorder: hideBorder ?? false ? null : const OutlineInputBorder().copyWith(
-            borderRadius: BorderRadius.circular(6).r,
-            borderSide: BorderSide(
-              color: MealTripsColors.lightBlack,
-              width: 0.2
-            )
-          ),
-          focusedBorder: const OutlineInputBorder().copyWith(
-            borderRadius: BorderRadius.circular(6).r,
-            borderSide: BorderSide(
-              color: MealTripsColors.lightBlack,
-              width: 0.2
-            ),
+        contentPadding: const EdgeInsets.fromLTRB(10, 13, 10, 13),
+        fillColor: fillColor ?? MealTripsColors.dimWhite.withOpacity(0.3),
+        filled: filled ?? true,
+        prefixIconConstraints: BoxConstraints(
+          maxWidth: 150.w,
+          maxHeight: 50
+        ),
+        hintText: hintText,
+        hintStyle: Theme.of(context).textTheme.bodySmall,
+        suffixIcon: suffixIcon,
+        prefixIcon: prefixIcon,
+        enabledBorder: hideBorder ?? false ? null : const OutlineInputBorder().copyWith(
+          borderRadius: BorderRadius.circular(6).r,
+          borderSide: BorderSide(
+            color: MealTripsColors.lightBlack,
+            width: 0.2
+          )
+        ),
+        errorMaxLines: 3,
+        errorStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+          color: MealTripsColors.selectedIndicatorColor
+        ),
+        errorBorder: const OutlineInputBorder().copyWith(
+          borderRadius: BorderRadius.circular(6).r,
+          borderSide: BorderSide(
+            color: MealTripsColors.redColor,
+            width: 0.2
+          )
+        ),
+        focusedErrorBorder: const OutlineInputBorder().copyWith(
+          borderRadius: BorderRadius.circular(6).r,
+          borderSide: BorderSide(
+            color: MealTripsColors.redColor,
+            width: 0.2
+          )
+        ),
+        focusedBorder: const OutlineInputBorder().copyWith(
+          borderRadius: BorderRadius.circular(6).r,
+          borderSide: BorderSide(
+            color: MealTripsColors.lightBlack,
+            width: 0.2
           ),
         ),
       ),

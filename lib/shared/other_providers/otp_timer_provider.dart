@@ -10,7 +10,7 @@ final otpExpirationTimerProvider = StreamProvider.autoDispose(
       const Duration(seconds: 1), 
       (value){
         if(value == duration.inSeconds){
-          ref.read(globalBooleanProvider(MealTripsOtherStrings.resendCode).notifier).state = true;
+          ref.read(globalBooleanProvider(MealTripsOtherStrings.RESEND_CODE).notifier).state = true;
         }
         return duration.inSeconds - value;
       }

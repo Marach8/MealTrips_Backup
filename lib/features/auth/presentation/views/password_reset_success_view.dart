@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class PasswordResetSuccessScreen extends StatelessWidget {
   const PasswordResetSuccessScreen({super.key});
@@ -17,11 +17,11 @@ class PasswordResetSuccessScreen extends StatelessWidget {
               child: Column(
                 children: [
                   const MealTripsImageLoaderWidget(
-                    imagePath: MealTripsImageStrings.checkInsideCircleIcon,
+                    imagePath: MealTripsImageStrings.CHECK_INSIDE_CIRCLE_ICON,
                   ),
                   Gap(40.h),
                   Text(
-                    MealTripsOtherStrings.pswrdResetSuccess,
+                    MealTripsOtherStrings.PSWRD_RESET_SUCCESS,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       color: MealTripsColors.white
                     ),
@@ -30,7 +30,7 @@ class PasswordResetSuccessScreen extends StatelessWidget {
                   Text(
                     textAlign: TextAlign.center,
                     maxLines: 5,
-                    MealTripsOtherStrings.youHaveResetYourPswrd,
+                    MealTripsOtherStrings.U_HAVE_RESET_UR_PSWRD,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: MealTripsColors.white
                     ),
@@ -40,11 +40,11 @@ class PasswordResetSuccessScreen extends StatelessWidget {
                   MealTripsElevatedButtonWidget(
                     padding: EdgeInsets.zero,
                     onPressed: (){
-                      context.goNamed(MealTripsRouteStrings.signIn);
+                      context.goNamed(MealTripsRouteStrings.SIGN_IN);
                     },
                     buttonBgColor: MealTripsColors.white,
                     buttonFgColor: MealTripsColors.darkGreenBgColor,
-                    buttonTitle: MealTripsOtherStrings.login,
+                    buttonTitle: MealTripsOtherStrings.LOGIN,
                   )
                 ],
               ),

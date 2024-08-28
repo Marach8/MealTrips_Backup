@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/main_export.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsOnboardingScreen extends StatefulWidget {
   const MealTripsOnboardingScreen({super.key});
@@ -33,7 +33,7 @@ class _MealTripsOnboardingScreenState extends State<MealTripsOnboardingScreen> {
               controller: pageController,
               onPageChanged: (pageIndex){
                 final ref = ProviderScope.containerOf(context, listen: false);
-                ref.read(globalIntProvider(MealTripsOtherStrings.allYourFav).notifier).state = pageIndex;
+                ref.read(globalIntProvider(MealTripsOtherStrings.ALL_YOUR_FAV).notifier).state = pageIndex;
               },
               children: onboardingPageDetails.entries.map(
                 (pageDetail) => Padding(

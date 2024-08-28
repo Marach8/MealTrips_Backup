@@ -10,3 +10,6 @@ export 'outlined_button_widget.dart';
 export 'text_form_field_widget.dart';
 export 'two_text_rich_text_widget.dart';
 export 'annotated_region_widget.dart';
+export 'absorb_pointer_widget.dart';
+export 'loading_indicator_widget.dart';
+export 'text_field_visibility_widget.dart';
