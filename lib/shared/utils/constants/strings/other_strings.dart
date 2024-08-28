@@ -66,7 +66,7 @@ class MealTripsOtherStrings{
   static const WE_SENT_U_A_MAIL = 'We have sent a 4 digit code to verify your emal and update your password';
   static const ENTER_CODE = 'Enter code';
   static const RESEND_CODE = 'Resend code';
-  static const CHECK_UR_EMAIL_FOR_CODE = 'Check your email and enter the 4 digit code';
+  static const CHECK_UR_EMAIL_FOR_CODE = 'Check your email and enter the 4 digit code sent to you.';
   static const VERIFY_EMAIL = 'Verify email';
   static const CHANGE_PSWRD = 'Change password';
   static const PSWRD_RESET_SUCCESS = 'Password reset successful!';
@@ -83,6 +83,7 @@ class MealTripsOtherStrings{
   static const START_LOADING = 'Start loading';
   static const MATCHING_PSWRDS = 'Password must match confirm password!';
   static const REG_SUCCESSFUL = 'Registration Successful!';
+  static const TYPE_CANNOT_BE_EMPTY = "'Select type' field cannot be empty!";
   static const REG_FAILED = 'Registration Failed';
   static const SELECT_TYPE = 'Select Type';
 

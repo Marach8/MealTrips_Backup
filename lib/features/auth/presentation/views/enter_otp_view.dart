@@ -1,77 +1,100 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsEnterOTPScreen extends StatelessWidget {
-  const MealTripsEnterOTPScreen({super.key});
+class MealTripsEnterOTPScreen extends ConsumerWidget {
+  final bool isVerifyingNewUser;
+  final String userEmail;
+  const MealTripsEnterOTPScreen({
+    super.key,
+    required this.isVerifyingNewUser,
+    required this.userEmail
+  });
 
   @override
-  Widget build(BuildContext context,) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final verifyOTPState = ref.watch(otpVerificationProvider);
+    final resendOTPState = ref.watch(resendOTPProvider);
+    final isLoading = verifyOTPState is AsyncLoading || resendOTPState is AsyncLoading;
 
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
-        appBar: const MealTripsAppBarWithBackArrowAndTextOnly(
-          text: MealTripsOtherStrings.FORGOT_PSWRD,
+        appBar: MealTripsAppBarWithBackArrowAndTextOnly(
+          text: isVerifyingNewUser
+            ? MealTripsOtherStrings.VERIFY_EMAIL
+            : MealTripsOtherStrings.FORGOT_PSWRD,
         ),
         
-        body: Padding(
-          padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                Text(
-                  MealTripsOtherStrings.ENTER_CODE,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-                Text(
-                  MealTripsOtherStrings.CHECK_UR_EMAIL_FOR_CODE,
-                  maxLines: 10,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                Gap(40.h),
-                const MealTripsOTPFieldsWidget(),
-                Gap(200.h),
-                MealTripsElevatedButtonWidget(
-                  padding: EdgeInsets.zero,
-                  onPressed: (){
-                    context.pushNamed(MealTripsRouteStrings.CHANGE_PSWRD);
-                  },
-                  buttonTitle: MealTripsOtherStrings.VERIFY_EMAIL,
-                ),
-        
-                Gap(40.h),
-                Consumer(
-                  builder: (_, ref, __) {
-                    final timeRemaining = ref.watch(otpExpirationTimerProvider);
-                    final timerData = timeRemaining.asData?.value.toString() ?? MealTripsOtherStrings.EMPTY_STRING;
-                    return Text(
-                      MealTripsOtherStrings.TIMER_INITIAL + timerData.padLeft(2, MealTripsOtherStrings.ZERO_STRING),
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: MealTripsColors.selectedIndicatorColor
-                      ),
-                    );
-                  }
-                ),
-        
-                Gap(20.h),
-                Consumer(
-                  builder: (_, ref, __) {
-                    final showResendBttn = ref.watch(globalBooleanProvider(MealTripsOtherStrings.RESEND_CODE)) ?? false;
-                    return MealTripsAnimatedCrossFadeWidget(
-                      condition: showResendBttn,
-                      secondChild: const SizedBox.shrink(),
-                      firstChild: GestureDetector(
-                        child: Text(
-                          MealTripsOtherStrings.RESEND_CODE,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: MealTripsColors.black,
-                            fontWeight: MealTripsFontWeights.bold
+        body: AbsorbPointer(
+          absorbing: isLoading,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Text(
+                    MealTripsOtherStrings.ENTER_CODE,
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  Text(
+                    MealTripsOtherStrings.CHECK_UR_EMAIL_FOR_CODE,
+                    maxLines: 10,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  Gap(40.h),
+                  MealTripsOTPFieldsWidget(userEmail: userEmail, ref: ref),
+                  Gap(200.h),
+                  MealTripsElevatedButtonWidget(
+                    padding: EdgeInsets.zero,
+                    showLoading: isLoading,
+                    //This onpressed does not do anything.
+                    //Its duty was moved to the onCompleted of the Otp fields
+                    onPressed: (){},
+                    buttonTitle: MealTripsOtherStrings.VERIFY_EMAIL,
+                  ),
+          
+                  Gap(40.h),
+                  Consumer(
+                    builder: (_, ref, __) {
+                      final timeRemaining = ref.watch(otpExpirationTimerProvider);
+                      final timerData = timeRemaining.asData?.value.toString() ?? MealTripsOtherStrings.EMPTY_STRING;
+                      return Text(
+                        MealTripsOtherStrings.TIMER_INITIAL + timerData.padLeft(2, MealTripsOtherStrings.ZERO_STRING),
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: MealTripsColors.selectedIndicatorColor
+                        ),
+                      );
+                    }
+                  ),
+          
+                  Gap(20.h),
+                  Consumer(
+                    builder: (_, ref, __) {
+                      final showResendBttn = ref.watch(globalBooleanProvider(MealTripsOtherStrings.RESEND_CODE)) ?? false;
+                      return MealTripsAnimatedCrossFadeWidget(
+                        condition: showResendBttn,
+                        secondChild: const SizedBox.shrink(),
+                        firstChild: GestureDetector(
+                          onTap: () async{
+                            ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.RESEND_CODE));
+                            ref.invalidate(otpExpirationTimerProvider);
+                            await ref.read(resendOTPProvider.notifier).resendVerificationCode(
+                              email: userEmail,
+                              context: context
+                            );
+                          },
+                          child: Text(
+                            MealTripsOtherStrings.RESEND_CODE,
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: MealTripsColors.black,
+                              fontWeight: MealTripsFontWeights.bold
+                            ),
                           ),
                         ),
-                      ),
-                    );
-                  }
-                ),
-              ],
+                      );
+                    }
+                  ),
+                ],
+              ),
             ),
           ),
         ),

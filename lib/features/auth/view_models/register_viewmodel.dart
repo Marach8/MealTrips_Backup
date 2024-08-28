@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final registrationProvider = 
   StateNotifierProvider<RegistrationNotifier, AsyncValue<RegistrationModel?>>(
@@ -15,6 +14,7 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
   final AuthRepo authRepository;
 
   Future<void> registerUser({
+    required String type,
     required String email,
     required String password,
     required String confirmPassword,
@@ -27,7 +27,7 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
     final passwordsMatch = MealTripsHelperFunctions.checkStringsEquality(
       password, confirmPassword
     );
-    if(passwordsMatch){
+    if(passwordsMatch && type.isNotEmpty){
       state = const AsyncLoading();
       final registrationModel = RegistrationModel(
         firstname: firstName, 
@@ -35,23 +35,41 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
         email: email,
         businessName: businessName,
         prepTime: prepTime,
-        password: password
+        password: password,
+        type: type.toLowerCase()
       );
 
       final response = await authRepository.register(data: registrationModel);
 
       response.when(
-        successful: (result) {
+        successful: (result) async {
           final responseMessage = result.data?.responseMessage;
           showMaterialBannerNotification(
             context: context,
             isFailure: false,
             content: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
           );
-          state = const AsyncData(null);
+          
+          state = AsyncData(
+            RegistrationModel(
+              firstname: firstName,
+              lastname: lastName,
+              email: email,
+              type: type,
+              businessName: businessName,
+              prepTime: prepTime,
+              password: password
+            )
+          );
+
+          await Future.delayed(const Duration(seconds: 1)).then(
+            (_) => context.pushNamed(
+              MealTripsRouteStrings.ENTER_OTP, 
+              extra: [true, email]
+            )
+          );
         },
         error: (error) {
-          marach.log(error.error.code.toString());
           final responseMessage = error.error.message;
           showMaterialBannerNotification(
             context: context,
@@ -61,17 +79,23 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
           state = AsyncError(error, StackTrace.current);
         },
       );
-      // await Future.delayed(const Duration(seconds: 5)).then(
-      //   (_) => state = const AsyncData(null)
-      // );
     }
 
     else{
-      showMaterialBannerNotification(
-        context: context,
-        isFailure: true,
-        content: MealTripsOtherStrings.MATCHING_PSWRDS
-      );
+      if(type.isEmpty){
+        showMaterialBannerNotification(
+          context: context,
+          isFailure: true,
+          content: MealTripsOtherStrings.TYPE_CANNOT_BE_EMPTY
+        );
+      }
+      else{
+        showMaterialBannerNotification(
+          context: context,
+          isFailure: true,
+          content: MealTripsOtherStrings.MATCHING_PSWRDS
+        );
+      }
     }
   }
 }

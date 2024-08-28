@@ -14,4 +14,6 @@ class MealTripsRequestUrlStrings{
   
   static const REGISTER = '/register';
   static const LOGIN = '/login';
+  static const VERIFY_EMAIL = '/verify-email';
+  static const RESEND_VRFCTN_CODE = '/resend-verify-code';
 }

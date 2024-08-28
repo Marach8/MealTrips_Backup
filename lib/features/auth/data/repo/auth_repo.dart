@@ -1,10 +1,11 @@
-import 'package:mealtrips_vendor_v2/core/config/generic_model.dart';
-import 'package:mealtrips_vendor_v2/core/config/services/api_response.dart';
-import 'package:mealtrips_vendor_v2/features/auth/data/model/login_model.dart';
-import 'package:mealtrips_vendor_v2/features/auth/data/model/register_model.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 abstract class AuthRepo {
   Future<ApiResponse<GenericResponseModel>> register({required RegistrationModel data});
 
   Future<ApiResponse<LoginModel>> login({required String email, required String password});
+
+  Future<ApiResponse<GenericResponseModel>> verifyOTP({required OtpVerificationModel data});
+
+  Future<ApiResponse<GenericResponseModel>> resendVerificationCode({required ResendCodeModel data});
 }

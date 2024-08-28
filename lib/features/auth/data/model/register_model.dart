@@ -1,14 +1,14 @@
 class RegistrationModel {
-  final String firstname;
-  final String lastname;
-  final String email;
-  final String businessName;
-  final String prepTime;
-  final String password;
+  final String firstname,
+  type, lastname,
+  email, businessName,
+  prepTime, password;
+  
   const RegistrationModel({
     required this.firstname,
     required this.lastname,
     required this.email,
+    required this.type,
     required this.businessName,
     required this.prepTime,
     required this.password
@@ -22,7 +22,8 @@ class RegistrationModel {
       'role': "vendor",
       'business_name': businessName,
       'prep_time': prepTime,
-      'password': password
+      'password': password,
+      'type': type
     };
   }
 }

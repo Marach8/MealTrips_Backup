@@ -10,6 +10,7 @@ class MealTripsTypeSelectionDropDown extends ConsumerWidget {
     return PopupMenuButton<String>(
       enabled: true,
       elevation: 0,
+      color: MealTripsColors.darkGreenBgColor,
       onOpened: () => MealTripsHelperFunctions.setAProvider(
         context: context,
         value: false,
@@ -21,11 +22,19 @@ class MealTripsTypeSelectionDropDown extends ConsumerWidget {
         provider: globalBooleanProvider(MealTripsOtherStrings.SELECT_TYPE)
       ),
       offset: const Offset(0, 45),
-      onSelected: (selectedSearchChoice) => MealTripsHelperFunctions.setAProvider(
-        context: context,
-        value: selectedSearchChoice,
-        provider: globalStringProvider(MealTripsOtherStrings.SELECT_TYPE)
-      ),
+      padding: EdgeInsets.zero,
+      onSelected: (selectedSearchChoice){
+        MealTripsHelperFunctions.setAProvider(
+          context: context,
+          value: true,
+          provider: globalBooleanProvider(MealTripsOtherStrings.SELECT_TYPE)
+        );
+        MealTripsHelperFunctions.setAProvider(
+          context: context,
+          value: selectedSearchChoice,
+          provider: globalStringProvider(MealTripsOtherStrings.SELECT_TYPE)
+        );
+      },
       icon: MealTripsAnimatedCrossFadeWidget(
         condition: dropDownOpened,
         firstChild: const Icon(Icons.keyboard_arrow_down_outlined, size: 25),
@@ -34,10 +43,14 @@ class MealTripsTypeSelectionDropDown extends ConsumerWidget {
       itemBuilder: (_) => VendorTypeEnum.values.map(
         (searchChoice) => PopupMenuItem<String>(
           height: 40,
+          padding: const EdgeInsets.only(left: 20),
           value: searchChoice.name.capitalize,
           child: Text(
-            searchChoice.name,
-            style: Theme.of(context).textTheme.bodyMedium,
+            searchChoice.name.capitalize,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: MealTripsColors.white,
+              fontWeight: MealTripsFontWeights.bold
+            ),
           )
         )
       ).toList()

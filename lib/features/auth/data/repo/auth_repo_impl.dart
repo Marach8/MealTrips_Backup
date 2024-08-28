@@ -12,7 +12,7 @@ class AuthRepoImpl implements AuthRepo {
 
   @override
   Future<ApiResponse<GenericResponseModel>> register(
-      {required RegistrationModel data}) async {
+    {required RegistrationModel data}) async {
     try {
       final response = await networkService.post(
         MealTripsRequestUrlStrings.REGISTER,
@@ -41,6 +41,40 @@ class AuthRepoImpl implements AuthRepo {
       return Error(
         error: MealTripsException.getException(e),
       );
+    }
+  }
+  
+  @override
+  Future<ApiResponse<GenericResponseModel>> verifyOTP(
+    {required OtpVerificationModel data}) async{
+    try {
+      final response = await networkService.post(
+        MealTripsRequestUrlStrings.VERIFY_EMAIL,
+        data: data.toJson()
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+  
+  @override
+  Future<ApiResponse<GenericResponseModel>> resendVerificationCode(
+    {required ResendCodeModel data}) async{
+    try {
+      final response = await networkService.post(
+        MealTripsRequestUrlStrings.RESEND_VRFCTN_CODE,
+        data: data.toJson()
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
     }
   }
 }

@@ -2,8 +2,8 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 
 class MealTripsElevatedButtonWidget extends StatelessWidget {
+  final bool? showLoading;
   final String buttonTitle;
-  final Widget? child;
   final VoidCallback onPressed;
   final Color? buttonBgColor,
   buttonFgColor;
@@ -15,7 +15,7 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
     required this.onPressed,
     this.buttonBgColor,
     this.buttonFgColor,
-    this.child,
+    this.showLoading,
     this.padding,
     this.margin
   });
@@ -33,7 +33,9 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
           foregroundColor: buttonFgColor
         ),
         onPressed: onPressed,
-        child: child ?? Text(buttonTitle),
+        child: showLoading ?? false 
+          ? const MealTripsLoadingIndicatorWidget() 
+          : Text(buttonTitle),
       ),
     );
   }

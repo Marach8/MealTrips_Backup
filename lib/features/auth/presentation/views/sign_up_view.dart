@@ -122,6 +122,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                       builder: (_, ref, __) {
                         final selectedType = ref.watch(globalStringProvider(MealTripsOtherStrings.SELECT_TYPE));
                         return MealTripsCustomContainer(
+                          padding: const EdgeInsets.only(left: 10),
                           height: 43,
                           width: double.infinity,
                           radius: 6.r,
@@ -134,7 +135,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                             children: [
                               Text(
                                 selectedType,
-                                style: Theme.of(context).textTheme.bodySmall,
+                                style: Theme.of(context).textTheme.bodyMedium
                               ),
                               const Spacer(),
                               const MealTripsTypeSelectionDropDown()
@@ -192,6 +193,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                       onPressed: () async{
                         if(MealTripsHelperFunctions.formIsValidated(formKey)){
                           await ref.read(registrationProvider.notifier).registerUser(
+                            type: ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_TYPE)),
                             email: emailController.text.trim(),
                             firstName: firstNameController.text.trim(),
                             lastName: lastNameController.text.trim(),
@@ -204,12 +206,17 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                         }
                       },
                       buttonTitle: MealTripsOtherStrings.CONTINUE_WITH_EMAIL,
-                      child: isLoading ? const MealTripsLoadingIndicatorWidget() : null
+                      showLoading: isLoading,
                     ),
                     const Gap(5),
                     MealTripsOutlinedButtonWidget(
                       padding: EdgeInsets.zero,
-                      onPressed: (){},
+                      onPressed: (){
+                        context.pushNamed(
+                          MealTripsRouteStrings.ENTER_OTP, 
+                          extra: [true, 'emmanuel']
+                        );
+                      },
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [

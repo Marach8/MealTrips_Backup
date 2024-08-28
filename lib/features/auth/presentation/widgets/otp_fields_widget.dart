@@ -1,14 +1,13 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsOTPFieldsWidget extends StatelessWidget {
+  final String userEmail;
+  final WidgetRef ref;
   const MealTripsOTPFieldsWidget({
     super.key,
-    this.validator,
-    this.errorText
+    required this.userEmail,
+    required this.ref
   });
-
-  final String? Function(String?)? validator;
-  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
@@ -17,8 +16,15 @@ class MealTripsOTPFieldsWidget extends StatelessWidget {
       onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
       animationDuration: const Duration(milliseconds: 200),
       pinAnimationType: PinAnimationType.slide,
-      validator: validator,
-      errorText: errorText,
+      // validator: (pin){},
+      //errorText: errorText,
+      onCompleted: (inputPin) async{
+        await ref.read(otpVerificationProvider.notifier).verifyOTP(
+          email: userEmail,
+          code: inputPin,
+          context: context
+        );
+      },
       errorTextStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
         fontWeight: MealTripsFontWeights.bold
       ),

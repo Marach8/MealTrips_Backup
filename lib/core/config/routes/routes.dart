@@ -35,7 +35,15 @@ final GoRouter goRouter = GoRouter(
         GoRoute(
           name: MealTripsRouteStrings.ENTER_OTP,
           path: MealTripsRouteStrings.ENTER_OTP,
-          builder: (_, __) => const MealTripsEnterOTPScreen()
+          builder: (_, state) {
+            final params = state.extra as List;
+            final isVerifyingNewUser = params.first as bool;
+            final userEmail = params.last as String;
+            return MealTripsEnterOTPScreen(
+              isVerifyingNewUser: isVerifyingNewUser,
+              userEmail: userEmail
+            );
+          }
         ),
         GoRoute(
           name: MealTripsRouteStrings.CHANGE_PSWRD,
