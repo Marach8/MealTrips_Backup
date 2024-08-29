@@ -29,5 +29,12 @@ abstract class NetworkService {
     Map<String, dynamic>? queryParameters,
   });
 
+  ///For requests in form type (like changing of passwords)
+  Future<Response> formDataRequest(
+    String uri, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+  });
+
   Future<Response> formData(String uri, {required File file});
 }

@@ -83,6 +83,8 @@ class MealTripsOtherStrings{
   static const START_LOADING = 'Start loading';
   static const MATCHING_PSWRDS = 'Password must match confirm password!';
   static const REG_SUCCESSFUL = 'Registration Successful!';
+  static const LOGIN_SUCCESSFUL = 'Login Successful!';
+  static const CODE_SENT = 'Verification code sent!';
   static const TYPE_CANNOT_BE_EMPTY = "'Select type' field cannot be empty!";
   static const REG_FAILED = 'Registration Failed';
   static const SELECT_TYPE = 'Select Type';

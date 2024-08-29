@@ -44,39 +44,42 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
       response.when(
         successful: (result) async {
           final responseMessage = result.data?.responseMessage;
+          
           showMaterialBannerNotification(
             context: context,
             isFailure: false,
             content: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
-          );
-          
-          state = AsyncData(
-            RegistrationModel(
-              firstname: firstName,
-              lastname: lastName,
-              email: email,
-              type: type,
-              businessName: businessName,
-              prepTime: prepTime,
-              password: password
-            )
-          );
+          ).then(
+            (_){
+              state = AsyncData(
+                RegistrationModel(
+                  firstname: firstName,
+                  lastname: lastName,
+                  email: email,
+                  type: type,
+                  businessName: businessName,
+                  prepTime: prepTime,
+                  password: password
+                )
+              );
 
-          await Future.delayed(const Duration(seconds: 1)).then(
-            (_) => context.pushNamed(
-              MealTripsRouteStrings.ENTER_OTP, 
-              extra: [true, email]
-            )
+              context.pushNamed(
+                MealTripsRouteStrings.ENTER_OTP, 
+                extra: [true, email]
+              );
+            }
           );
         },
-        error: (error) {
+
+        error: (error) async{
           final responseMessage = error.error.message;
-          showMaterialBannerNotification(
+          await showMaterialBannerNotification(
             context: context,
             isFailure: true,
             content: responseMessage
+          ).then(
+            (_) => state = AsyncError(error, StackTrace.current)
           );
-          state = AsyncError(error, StackTrace.current);
         },
       );
     }

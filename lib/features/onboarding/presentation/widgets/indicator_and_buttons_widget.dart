@@ -24,7 +24,7 @@ class MealTripsOnboardingIndicatorAndButtonsWidget extends ConsumerWidget {
               MealTripsOtherStrings.CONTINUE,
           onPressed: (){
             if(page == 2){
-              context.goNamed(MealTripsRouteStrings.SIGN_UP);
+              context.goNamed(MealTripsRouteStrings.VERIFY_LOCATION);
             }
             else {
               pageController.nextPage(

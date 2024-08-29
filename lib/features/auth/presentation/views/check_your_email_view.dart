@@ -1,7 +1,11 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsCheckYourEmailScreen extends StatelessWidget {
-  const MealTripsCheckYourEmailScreen({super.key});
+  final String userEmail;
+  const MealTripsCheckYourEmailScreen({
+    super.key,
+    required this.userEmail
+  });
 
   @override
   Widget build(BuildContext context,) {
@@ -35,7 +39,10 @@ class MealTripsCheckYourEmailScreen extends StatelessWidget {
                   MealTripsElevatedButtonWidget(
                     padding: EdgeInsets.zero,
                     onPressed: (){
-                      context.pushNamed(MealTripsRouteStrings.ENTER_OTP);
+                      context.pushNamed(
+                        MealTripsRouteStrings.ENTER_OTP,
+                        extra: [false, userEmail]
+                      );
                     },
                     buttonTitle: MealTripsOtherStrings.ENTER_CODE,
                   ),

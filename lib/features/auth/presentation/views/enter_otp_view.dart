@@ -11,9 +11,13 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final verifyOTPState = ref.watch(otpVerificationProvider);
-    final resendOTPState = ref.watch(resendOTPProvider);
-    final isLoading = verifyOTPState is AsyncLoading || resendOTPState is AsyncLoading;
+    final verifyEmailOTPState = ref.watch(emailVerificationProvider);
+    final resendEmailVrfctnOTPState = ref.watch(resendEmailVrfcnOTPProvider);
+    final verifyResetPasswordOTPState = ref.watch(forgotPasswordProvider);
+
+    final isLoading = verifyEmailOTPState is AsyncLoading ||
+          resendEmailVrfctnOTPState is AsyncLoading ||
+          verifyResetPasswordOTPState is AsyncLoading;
 
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
@@ -41,7 +45,11 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   Gap(40.h),
-                  MealTripsOTPFieldsWidget(userEmail: userEmail, ref: ref),
+                  MealTripsOTPFieldsWidget(
+                    userEmail: userEmail,
+                    isVerifyingNewUser: isVerifyingNewUser, 
+                    ref: ref
+                  ),
                   Gap(200.h),
                   MealTripsElevatedButtonWidget(
                     padding: EdgeInsets.zero,
@@ -77,7 +85,7 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
                           onTap: () async{
                             ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.RESEND_CODE));
                             ref.invalidate(otpExpirationTimerProvider);
-                            await ref.read(resendOTPProvider.notifier).resendVerificationCode(
+                            await ref.read(resendEmailVrfcnOTPProvider.notifier).resendVerificationCode(
                               email: userEmail,
                               context: context
                             );

@@ -12,11 +12,12 @@ class MealTripsException implements Exception {
   static MealTripsException getException(err) {
     if (err is SocketException) {
       return InternetConnectException(kInternetConnectionError, 0);
-    } else if (err is DioException) {
+    } 
+    else if (err is DioException) {
       switch (err.type) {
         case DioExceptionType.cancel:
           return OtherExceptions(
-              kRequestCancelledError, err.response?.statusCode);
+            kRequestCancelledError, err.response?.statusCode);
         case DioExceptionType.connectionTimeout:
         case DioExceptionType.receiveTimeout:
         case DioExceptionType.sendTimeout:
@@ -53,7 +54,8 @@ class MealTripsException implements Exception {
                   err.response?.data['message'], err.response?.statusCode);
           }
       }
-    } else {
+    } 
+    else {
       return OtherExceptions(kDefaultError, 0);
     }
   }
@@ -153,7 +155,7 @@ const kServerError = 'Something went wrong, try again.';
 const kFormatError = 'Unable to process data at this time.';
 const kUnAuthorizedError = 'Session expired, please login to proceed.';
 const kDefaultError = 'Oops something went wrong!';
-const kBadRequestError = 'Bad request, please try again.';
+const kBadRequestError = 'Invalid Authentication Credential(s)!';
 const kFileTooLarge = 'File too large.';
 const kNotFoundError = 'An error occured, please try again.';
 const kRequestCancelledError = 'Request to server was cancelled.';

@@ -42,9 +42,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                     MealTripsTwoTextRichTextWidget(
                       text1: MealTripsOtherStrings.ALREADY_HAVE_AN_ACCT,
                       text2: MealTripsOtherStrings.LOGIN,
-                      text2OnTap: (){
-                        context.pushNamed(MealTripsRouteStrings.SIGN_IN);
-                      },
+                      text2OnTap: () => context.goNamed(MealTripsRouteStrings.SIGN_IN),
                       textStyle1: Theme.of(context).textTheme.bodyMedium,
                       textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: MealTripsColors.selectedIndicatorColor

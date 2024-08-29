@@ -1,7 +1,7 @@
-class OtpVerificationModel {
+class CodeVerificationModel {
   final String email, code;
   
-  const OtpVerificationModel({
+  const CodeVerificationModel({
     required this.email,
     required this.code
   });

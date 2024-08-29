@@ -40,7 +40,7 @@ class MealTripsVerifyLocationScreen extends StatelessWidget {
                   MealTripsElevatedButtonWidget(
                     padding: EdgeInsets.zero,
                     onPressed: (){
-                      context.goNamed(MealTripsRouteStrings.SIGN_IN);
+                      context.goNamed(MealTripsRouteStrings.SIGN_UP);
                     },
                     buttonBgColor: MealTripsColors.white,
                     buttonFgColor: MealTripsColors.darkGreenBgColor,

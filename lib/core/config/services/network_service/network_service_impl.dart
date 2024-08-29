@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final networkServiceProvider = Provider<NetworkServiceImpl>((_) {
@@ -93,6 +92,22 @@ class NetworkServiceImpl implements NetworkService {
       queryParameters: queryParameters,
     );
 
+    return response;
+  }
+
+  @override
+  Future<Response> formDataRequest(
+    String uri, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    FormData formData = FormData.fromMap(data);
+
+    final response = await _dio.post(
+      uri,
+      data: formData,
+      options: Options(contentType: 'multipart/form-data'),
+    );
     return response;
   }
 

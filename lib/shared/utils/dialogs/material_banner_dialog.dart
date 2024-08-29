@@ -1,51 +1,64 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-void showMaterialBannerNotification({
+Future<void> showMaterialBannerNotification({
   required BuildContext context,
   required bool isFailure,
-  required String content
-}) => ScaffoldMessenger.of(context).showMaterialBanner(
-  MaterialBanner(
-    backgroundColor: MealTripsColors.white,
-    elevation: 0,
-    onVisible: () async => await Future.delayed(const Duration(seconds: 5)).then(
-      (_) => MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context)
-    ),
-    dividerColor: MealTripsColors.white,
-    content: MealTripsCustomContainer(
-      color: isFailure ? MealTripsColors.materialBannerFailureBgColor 
-        : MealTripsColors.materialBannerSuccessBgColor,
-      child: Row(
-        children: [
-          MealTripsCustomContainer(
-            height: 72.h, width: 5,
-            color: isFailure ? MealTripsColors.redColor : MealTripsColors.greenColor,
-            child: const SizedBox.shrink(),
-          ),
-          const Gap(10),
-          MealTripsImageLoaderWidget(
-            imagePath: isFailure ? MealTripsImageStrings.WARNING_ICON
-              : MealTripsImageStrings.SUCCESS_ICON,
-          ),
-          const Gap(10),
-          Expanded(
-            child: Text(
-              maxLines: 10,
-              content,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: MealTripsColors.black
+  required String content,
+  int? duration
+}) async{
+  Completer<void> completer = Completer<void>();
+
+  ScaffoldMessenger.of(context).showMaterialBanner(
+    MaterialBanner(
+      backgroundColor: MealTripsColors.white,
+      elevation: 0,
+      onVisible: () async => await Future.delayed(
+        Duration(seconds: duration ?? 3)
+      ).then(
+        (_) {
+          MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
+          if (!completer.isCompleted) {
+            completer.complete();
+          }
+        }
+      ),
+      dividerColor: MealTripsColors.white,
+      content: MealTripsCustomContainer(
+        color: isFailure ? MealTripsColors.materialBannerFailureBgColor 
+          : MealTripsColors.materialBannerSuccessBgColor,
+        child: Row(
+          children: [
+            MealTripsCustomContainer(
+              height: 72.h, width: 5,
+              color: isFailure ? MealTripsColors.redColor : MealTripsColors.greenColor,
+              child: const SizedBox.shrink(),
+            ),
+            const Gap(10),
+            MealTripsImageLoaderWidget(
+              imagePath: isFailure ? MealTripsImageStrings.WARNING_ICON
+                : MealTripsImageStrings.SUCCESS_ICON,
+            ),
+            const Gap(10),
+            Expanded(
+              child: Text(
+                maxLines: 10,
+                content,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: MealTripsColors.black
+                ),
               ),
             ),
-          ),
-          const Gap(20),
-          GestureDetector(
-            onTap: () => MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context),
-            child: const Icon(Icons.close, size: 20,),
-          ),
-          const Gap(10)
-        ],
+            const Gap(20),
+            GestureDetector(
+              onTap: () => MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context),
+              child: const Icon(Icons.close, size: 20,),
+            ),
+            const Gap(10)
+          ],
+        ),
       ),
-    ),
-    actions: const [SizedBox.shrink()]
-  )
-);
+      actions: const [SizedBox.shrink()]
+    )
+  );
+  await completer.future;
+}

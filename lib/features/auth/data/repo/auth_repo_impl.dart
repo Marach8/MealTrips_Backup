@@ -28,13 +28,15 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<ApiResponse<LoginModel>> login(
-      {required String email, required String password}) async {
+  Future<ApiResponse<LoginResponseModel>> login(
+    {required LoginModel data}) async {
     try {
       final response = await networkService.post(
         MealTripsRequestUrlStrings.LOGIN,
-        data: {},
+        data: data.toJson(),
       );
+
+      //marach.log(response.data.toString());
 
       return Successful(data: response.data);
     } catch (e) {
@@ -45,8 +47,8 @@ class AuthRepoImpl implements AuthRepo {
   }
   
   @override
-  Future<ApiResponse<GenericResponseModel>> verifyOTP(
-    {required OtpVerificationModel data}) async{
+  Future<ApiResponse<GenericResponseModel>> verifyUserEmail(
+    {required CodeVerificationModel data}) async{
     try {
       final response = await networkService.post(
         MealTripsRequestUrlStrings.VERIFY_EMAIL,
@@ -61,12 +63,66 @@ class AuthRepoImpl implements AuthRepo {
     }
   }
   
+  
   @override
-  Future<ApiResponse<GenericResponseModel>> resendVerificationCode(
+  Future<ApiResponse<GenericResponseModel>> resendEmailVerificationCode(
     {required ResendCodeModel data}) async{
     try {
       final response = await networkService.post(
-        MealTripsRequestUrlStrings.RESEND_VRFCTN_CODE,
+        MealTripsRequestUrlStrings.RESEND_EMAIL_VRFCTN_CODE,
+        data: data.toJson()
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> sendResetPasswordVerificationCode(
+    {required ResendCodeModel data}) async{
+    try {
+      final response = await networkService.post(
+        MealTripsRequestUrlStrings.REQUEST_RESET_PSWRD,
+        data: data.toJson()
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> verifyResetPasswordEmail(
+    {required CodeVerificationModel data}) async{
+    try {
+      final response = await networkService.post(
+        MealTripsRequestUrlStrings.VERIFY_RESET_PSWRD_CODE,
+        data: data.toJson()
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> resetPassword(
+    {required ResetPasswordModel data}) async{
+    try {
+      final response = await networkService.formDataRequest(
+        MealTripsRequestUrlStrings.RESET_PASSWORD,
         data: data.toJson()
       );
 

@@ -13,4 +13,6 @@ export 'package:flutter_svg/flutter_svg.dart';
 export 'package:flutter/gestures.dart';
 export 'core/core_exports.dart';
 export 'dart:io';
+export 'dart:async' hide AsyncError;
 export 'package:dio/dio.dart';
+export 'package:flutter/foundation.dart' hide shortHash, describeIdentity;

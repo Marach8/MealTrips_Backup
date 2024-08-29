@@ -2,10 +2,12 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsOTPFieldsWidget extends StatelessWidget {
   final String userEmail;
+  final bool isVerifyingNewUser;
   final WidgetRef ref;
   const MealTripsOTPFieldsWidget({
     super.key,
     required this.userEmail,
+    required this.isVerifyingNewUser,
     required this.ref
   });
 
@@ -19,11 +21,20 @@ class MealTripsOTPFieldsWidget extends StatelessWidget {
       // validator: (pin){},
       //errorText: errorText,
       onCompleted: (inputPin) async{
-        await ref.read(otpVerificationProvider.notifier).verifyOTP(
-          email: userEmail,
-          code: inputPin,
-          context: context
-        );
+        if(isVerifyingNewUser){
+          await ref.read(emailVerificationProvider.notifier).verifyUserEmail(
+            email: userEmail,
+            code: inputPin,
+            context: context
+          );
+        }
+        else{
+          await ref.read(forgotPasswordProvider.notifier).verifyResetPasswordEmail(
+            email: userEmail,
+            code: inputPin,
+            context: context
+          );
+        }
       },
       errorTextStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
         fontWeight: MealTripsFontWeights.bold

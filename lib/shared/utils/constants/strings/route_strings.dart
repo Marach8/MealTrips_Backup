@@ -15,4 +15,5 @@ class MealTripsRouteStrings{
   static const CHANGE_PSWRD = 'change_password';
   static const RESET_PSWRD_SUCCESS = 'reset_password_success';
   static const VERIFY_LOCATION = 'verify_location';
+  static const HOME = 'home_screen';
 }

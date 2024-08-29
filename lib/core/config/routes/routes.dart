@@ -30,7 +30,10 @@ final GoRouter goRouter = GoRouter(
         GoRoute(
           name: MealTripsRouteStrings.CHECK_UR_MAIL,
           path: MealTripsRouteStrings.CHECK_UR_MAIL,
-          builder: (_, __) => const MealTripsCheckYourEmailScreen()
+          builder: (_, state){
+            final userEmail = state.extra as String;
+            return MealTripsCheckYourEmailScreen(userEmail: userEmail,);
+          }
         ),
         GoRoute(
           name: MealTripsRouteStrings.ENTER_OTP,
@@ -48,7 +51,15 @@ final GoRouter goRouter = GoRouter(
         GoRoute(
           name: MealTripsRouteStrings.CHANGE_PSWRD,
           path: MealTripsRouteStrings.CHANGE_PSWRD,
-          builder: (_, __) => const MealTripsChangePasswordScreen()
+          builder: (_, state){
+            final params = state.extra as List;
+            final userEmail = params.first as String;
+            final code = params.last as String;
+            return MealTripsChangePasswordScreen(
+              userEmail: userEmail,
+              code: code,
+            );
+          }
         ),
         GoRoute(
           name: MealTripsRouteStrings.RESET_PSWRD_SUCCESS,
@@ -61,6 +72,13 @@ final GoRouter goRouter = GoRouter(
           builder: (_, __) => const MealTripsVerifyLocationScreen()
         ),
       ]
+    ),
+
+    //MAIN APPLICATION
+    GoRoute(
+      name: MealTripsRouteStrings.HOME,
+      path: MealTripsRouteStrings.HOME.addStartingSlash,
+      builder: (_, __) => const MealTripsHomeScreen()
     ),
   ]
 );

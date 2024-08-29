@@ -1,94 +1,93 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsChangePasswordScreen extends HookWidget {
-  const MealTripsChangePasswordScreen({super.key});
+class MealTripsChangePasswordScreen extends HookConsumerWidget {
+  final String userEmail, code;
+  const MealTripsChangePasswordScreen({
+    super.key,
+    required this.userEmail,
+    required this.code
+  });
 
   @override
-  Widget build(BuildContext context,) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final confirmPswrdController = useTextEditingController();
     final passwrdController = useTextEditingController();
 
-    return MealTripsAnnotatedRegionWidget(
-      child: Scaffold(
-        appBar: const MealTripsAppBarWithBackArrowAndTextOnly(
-          text: MealTripsOtherStrings.CHANGE_PSWRD,
-        ),
-        
-        body: Padding(
-          padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PASSWORD),
-                Consumer(
-                  builder: (_, ref, __) {
-                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.PASSWORD)) ?? true;
-                    return MealTripsTextFieldWidget(
-                      controller: passwrdController,
-                      obscureText: hidePassword,
-                      hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
-                      suffixIcon: GestureDetector(
-                        onTap: (){
-                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.PASSWORD)) ?? false;
-                          ref.read(globalBooleanProvider(MealTripsOtherStrings.PASSWORD).notifier).state = !currentState;
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 10),
-                          child: MealTripsAnimatedCrossFadeWidget(
-                            condition: hidePassword,
-                            secondChild: Icon(
-                              Icons.visibility_off, size: 18,
-                              color: MealTripsColors.lightBlack
-                            ),
-                            firstChild: const Icon(Icons.visibility, size: 18,),
-                          ),
-                        ),
-                      ),
-                    );
-                  }
-                ),
+    const newPswrd = MealTripsOtherStrings.PASSWORD + MealTripsOtherStrings.CHANGE_PSWRD;
+    const newConfirmPswrd = MealTripsOtherStrings.CONFIRM_PSWRD + MealTripsOtherStrings.CHANGE_PSWRD;
 
-                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.CONFIRM_PSWRD),
-                Consumer(
-                  builder: (_, ref, __) {
-                    final hidePassword = ref.watch(globalBooleanProvider(MealTripsOtherStrings.CONFIRM_PSWRD)) ?? true;
-                    return MealTripsTextFieldWidget(
-                      controller: confirmPswrdController ,
-                      obscureText: hidePassword,
-                      hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
-                      suffixIcon: GestureDetector(
-                        onTap: (){
-                          final currentState = ref.watch(globalBooleanProvider(MealTripsOtherStrings.CONFIRM_PSWRD)) ?? false;
-                          ref.read(globalBooleanProvider(MealTripsOtherStrings.CONFIRM_PSWRD).notifier).state = !currentState;
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 10),
-                          child: MealTripsAnimatedCrossFadeWidget(
-                            condition: hidePassword,
-                            secondChild: Icon(
-                              Icons.visibility_off, size: 18,
-                              color: MealTripsColors.lightBlack
-                            ),
-                            firstChild: const Icon(Icons.visibility, size: 18,),
-                          ),
-                        ),
-                      ),
-                    );
-                  }
+    final validator = Validator();
+    final formKey = GlobalKey<FormState>();
+
+    final resetPasswordState = ref.watch(resetPasswordProvider);
+    final isLoading = resetPasswordState is AsyncLoading;
+
+    return MealTripsAnnotatedRegionWidget(
+      child: AbsorbPointer(
+        absorbing: isLoading,
+        child: Scaffold(
+          appBar: const MealTripsAppBarWithBackArrowAndTextOnly(
+            text: MealTripsOtherStrings.CHANGE_PSWRD,
+          ),
+          
+          body: Padding(
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
+            child: Form(
+              key: formKey,
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PASSWORD),
+                    Consumer(
+                      builder: (_, ref, __) {
+                        final hidePassword = ref.watch(globalBooleanProvider(newPswrd)) ?? true;
+                        return MealTripsTextFieldWidget(
+                          controller: passwrdController,
+                          obscureText: hidePassword,
+                          validator: (text) => validator.validateField(textString: text),
+                          hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
+                          suffixIcon: const MealTripsTextFieldVisibilityWidget(suffixIdentity: newPswrd,)
+                        );
+                      }
+                    ),
+                      
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.CONFIRM_PSWRD),
+                    Consumer(
+                      builder: (_, ref, __) {
+                        final hidePassword = ref.watch(globalBooleanProvider(newConfirmPswrd)) ?? true;
+                        return MealTripsTextFieldWidget(
+                          controller: confirmPswrdController ,
+                          obscureText: hidePassword,
+                          validator: (text) => validator.validateField(textString: text),
+                          hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
+                          suffixIcon: const MealTripsTextFieldVisibilityWidget(suffixIdentity: newConfirmPswrd)
+                        );
+                      }
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
-        ),
-        
-        bottomSheet: MealTripsElevatedButtonWidget(
-          margin: const EdgeInsets.only(bottom: 10),
-          padding: const EdgeInsets.symmetric(horizontal: 15),
-          onPressed: (){
-            context.pushNamed(MealTripsRouteStrings.RESET_PSWRD_SUCCESS);
-          },
-          buttonTitle: MealTripsOtherStrings.RESET_PSWRD,
+          
+          bottomSheet: MealTripsElevatedButtonWidget(
+            margin: const EdgeInsets.only(bottom: 10),
+            showLoading: isLoading,
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            onPressed: () async{
+              if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                await ref.read(resetPasswordProvider.notifier).resetPassword(
+                  email: userEmail,
+                  code: code,
+                  password: passwrdController.text,
+                  confirmPassword: confirmPswrdController.text,
+                  context: context
+                );
+              }
+            },
+            buttonTitle: MealTripsOtherStrings.RESET_PSWRD,
+          ),
         ),
       ),
     );

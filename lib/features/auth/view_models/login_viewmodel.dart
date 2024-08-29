@@ -1,11 +1,11 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final loginProvider = StateNotifierProvider<LoginNotifier,
-    AsyncValue<LoginModel?>>((ref) {
+    AsyncValue<LoginResponseModel?>>((ref) {
   return LoginNotifier(ref);
 });
 
-class LoginNotifier extends StateNotifier<AsyncValue<LoginModel?>> {
+class LoginNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>> {
   LoginNotifier(this.ref)
     : authRepository = ref.read(authRepoProvider),
       super(const AsyncData(null));
@@ -13,22 +13,41 @@ class LoginNotifier extends StateNotifier<AsyncValue<LoginModel?>> {
   final Ref ref;
   final AuthRepo authRepository;
 
-  Future<void> login(String email, String password) async {
+  Future<void> loginUser({
+    required String email,
+    required String password,
+    required BuildContext context
+  }) async {
     state = const AsyncLoading();
+    final loginModel = LoginModel(email: email, password: password);
 
-    final response = await authRepository.login(
-      email: email,
-      password: password,
-    );
-    // await Future.delayed(const Duration(seconds: 5)).then(
-    //   (_) => state = AsyncData(LoginModel())
-    // );
+    final response = await authRepository.login(data: loginModel);
+
     response.when(
-      successful: (result) {
-        state = AsyncData(result.data);
+      successful: (result) async{
+        final responseMessage = result.data?.message;
+        
+        await showMaterialBannerNotification(
+          context: context,
+          isFailure: false,
+          content: responseMessage ?? MealTripsOtherStrings.LOGIN_SUCCESSFUL
+        ).then(
+          (_) {
+            state = AsyncData(result.data);
+            context.goNamed(MealTripsRouteStrings.HOME);
+          }
+        );
+
       },
-      error: (error) {
-        state = AsyncError(error, StackTrace.current);
+      error: (error) async{
+        final responseMessage = error.error.message;
+        await showMaterialBannerNotification(
+          context: context,
+          isFailure: true,
+          content: responseMessage
+        ).then(
+          (_) => state = AsyncError(error, StackTrace.current)
+        );
       },
     );
   }

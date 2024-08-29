@@ -1,12 +1,12 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-final resendOTPProvider = 
-  StateNotifierProvider<ResendOTPNotifier, AsyncValue<ResendCodeModel?>>(
-    (ref) => ResendOTPNotifier(ref)
+final resendEmailVrfcnOTPProvider = 
+  StateNotifierProvider<ResendEmailVrfcnOTPNotifier, AsyncValue<ResendCodeModel?>>(
+    (ref) => ResendEmailVrfcnOTPNotifier(ref)
 );
 
-class ResendOTPNotifier extends StateNotifier<AsyncValue<ResendCodeModel?>> {
-  ResendOTPNotifier(this.ref)
+class ResendEmailVrfcnOTPNotifier extends StateNotifier<AsyncValue<ResendCodeModel?>> {
+  ResendEmailVrfcnOTPNotifier(this.ref)
     : authRepository = ref.read(authRepoProvider),
       super(const AsyncData(null));
 
@@ -19,26 +19,29 @@ class ResendOTPNotifier extends StateNotifier<AsyncValue<ResendCodeModel?>> {
   }) async {
     final resendCodeModel = ResendCodeModel(email: email);
 
-    final response = await authRepository.resendVerificationCode(data: resendCodeModel);
+    final response = await authRepository.resendEmailVerificationCode(data: resendCodeModel);
 
     response.when(
       successful: (result) async {
         final responseMessage = result.data?.responseMessage;
-        showMaterialBannerNotification(
+        await showMaterialBannerNotification(
           context: context,
           isFailure: false,
           content: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
+        ).then(
+          (_) => state = const AsyncData(null)
         );
-        state = const AsyncData(null);
       },
-      error: (error) {
+      
+      error: (error) async{
         final responseMessage = error.error.message;
-        showMaterialBannerNotification(
+        await showMaterialBannerNotification(
           context: context,
           isFailure: true,
           content: responseMessage
+        ).then(
+          (_) => state = AsyncError(error, StackTrace.current)
         );
-        state = AsyncError(error, StackTrace.current);
       },
     );
   }
