@@ -44,6 +44,7 @@ class Data{
   };
 }
 
+
 class User {
   final int? id;
   final String? email;

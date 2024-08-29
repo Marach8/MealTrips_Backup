@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mealtrips_vendor_v2/shared/utils/theme/app_theme.dart';
-import 'core/config/routes/routes.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  const storage = FlutterSecureStorage();
+  await storage.write(
+    key: MealTripsOtherStrings.SHOULD_REDIRECT,
+    value: MealTripsOtherStrings.TRUE
+  );
   runApp(const ProviderScope(child: MealTripsApp()));
 }
 

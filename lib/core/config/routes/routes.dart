@@ -1,14 +1,54 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final GoRouter goRouter = GoRouter(
-  initialLocation: MealTripsRouteStrings.SIGN_UP.addStartingSlash,
-  routes: [
+  //redirectLimit: 1,
+  redirect: (context, _) async{
+    final ref = MealTripsHelperFunctions.getRef(context);
+    final bool? isLoggedIn = await ref.read(robinStorageProvider)
+      .getObject(MealTripsOtherStrings.USER_AUTH_STATUS);
 
+    final bool? shouldRedirect = await ref.read(robinStorageProvider)
+      .getObject(MealTripsOtherStrings.SHOULD_REDIRECT);
+
+    if(shouldRedirect ?? true){
+      if(isLoggedIn == null){
+        await ref.read(robinStorageProvider).saveObject(
+          MealTripsOtherStrings.SHOULD_REDIRECT, false
+        );
+        return MealTripsRouteStrings.ONBOARDING.addStartingSlash;
+      }
+      else if(isLoggedIn){
+        await ref.read(robinStorageProvider).saveObject(
+          MealTripsOtherStrings.SHOULD_REDIRECT, false
+        );
+        return MealTripsRouteStrings.HOME.addStartingSlash;
+      }
+      else{
+        await ref.read(robinStorageProvider).saveObject(
+          MealTripsOtherStrings.SHOULD_REDIRECT, false
+        );
+        return MealTripsRouteStrings.SIGN_IN.addStartingSlash;
+      }
+    }
+
+    else{
+      return null;
+    }
+  },
+  initialLocation: MealTripsRouteStrings.ONBOARDING.addStartingSlash,
+  routes: [
     //ONBOARDING
     GoRoute(
       name: MealTripsRouteStrings.ONBOARDING,
       path: MealTripsRouteStrings.ONBOARDING.addStartingSlash,
-      builder: (_, __) => const MealTripsOnboardingScreen()
+      builder: (_, __) => const MealTripsOnboardingScreen(),
+      routes: [
+        GoRoute(
+          name: MealTripsRouteStrings.VERIFY_LOCATION,
+          path: MealTripsRouteStrings.VERIFY_LOCATION,
+          builder: (_, __) => const MealTripsVerifyLocationScreen()
+        ),
+      ]
     ),
 
     //AUTHENTICATION
@@ -65,11 +105,6 @@ final GoRouter goRouter = GoRouter(
           name: MealTripsRouteStrings.RESET_PSWRD_SUCCESS,
           path: MealTripsRouteStrings.RESET_PSWRD_SUCCESS,
           builder: (_, __) => const PasswordResetSuccessScreen()
-        ),
-        GoRoute(
-          name: MealTripsRouteStrings.VERIFY_LOCATION,
-          path: MealTripsRouteStrings.VERIFY_LOCATION,
-          builder: (_, __) => const MealTripsVerifyLocationScreen()
         ),
       ]
     ),

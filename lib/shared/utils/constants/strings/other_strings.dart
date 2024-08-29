@@ -8,6 +8,9 @@ class MealTripsOtherStrings{
   static const JPEG = 'jpeg';
   static const JPG = 'jpg';
 
+  static const TRUE = 'true';
+  static const FALSE = 'false';
+
   static const AILERON = 'Aileron';
   static const NUMBER_DIGITS = '0123456789';
   static const FW_SLASH_STRING = '/';
@@ -88,7 +91,8 @@ class MealTripsOtherStrings{
   static const TYPE_CANNOT_BE_EMPTY = "'Select type' field cannot be empty!";
   static const REG_FAILED = 'Registration Failed';
   static const SELECT_TYPE = 'Select Type';
+  static const INCORRECT_CODE = 'Incorrect code';
 
-  //Some provider identities
-  //static const  
+  static const USER_AUTH_STATUS = 'user login-status';
+  static const SHOULD_REDIRECT = 'Should redirect user';
 }

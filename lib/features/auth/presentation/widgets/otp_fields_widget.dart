@@ -37,7 +37,15 @@ class MealTripsOTPFieldsWidget extends StatelessWidget {
         }
       },
       errorTextStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
-        fontWeight: MealTripsFontWeights.bold
+        fontWeight: MealTripsFontWeights.bold,
+        color: MealTripsColors.selectedIndicatorColor
+      ),
+      errorText: MealTripsOtherStrings.INCORRECT_CODE,
+      errorBuilder: (errorText, pin) => Center(
+        child: Padding(
+          padding: const EdgeInsets.only(top: 20),
+          child: Text(errorText ?? MealTripsOtherStrings.EMPTY_STRING),
+        ),
       ),
       defaultPinTheme: PinTheme(
         textStyle: Theme.of(context).textTheme.displayMedium,

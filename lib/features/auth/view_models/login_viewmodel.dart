@@ -32,13 +32,21 @@ class LoginNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>> {
           isFailure: false,
           content: responseMessage ?? MealTripsOtherStrings.LOGIN_SUCCESSFUL
         ).then(
-          (_) {
-            state = AsyncData(result.data);
-            context.goNamed(MealTripsRouteStrings.HOME);
+          (_) async{
+            final ref = MealTripsHelperFunctions.getRef(context);
+            await ref.read(robinStorageProvider).saveObject(
+              MealTripsOtherStrings.USER_AUTH_STATUS,
+              true
+            ).then(
+              (_){
+                state = AsyncData(result.data);
+                context.goNamed(MealTripsRouteStrings.HOME);
+              }
+            );
           }
         );
-
       },
+
       error: (error) async{
         final responseMessage = error.error.message;
         await showMaterialBannerNotification(
