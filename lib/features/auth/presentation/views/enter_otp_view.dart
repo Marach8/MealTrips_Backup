@@ -20,16 +20,16 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
           verifyResetPasswordOTPState is AsyncLoading;
 
     return MealTripsAnnotatedRegionWidget(
-      child: Scaffold(
-        appBar: MealTripsAppBarWithBackArrowAndTextOnly(
-          text: isVerifyingNewUser
-            ? MealTripsOtherStrings.VERIFY_EMAIL
-            : MealTripsOtherStrings.FORGOT_PSWRD,
-        ),
-        
-        body: AbsorbPointer(
-          absorbing: isLoading,
-          child: Padding(
+      child: MealTripsAbsorbPointerWidget(
+        shouldAbsorb: isLoading,
+        child: Scaffold(
+          appBar: MealTripsAppBarWithBackArrowAndTextOnly(
+            text: isVerifyingNewUser
+              ? MealTripsOtherStrings.VERIFY_EMAIL
+              : MealTripsOtherStrings.FORGOT_PSWRD,
+          ),
+          
+          body: Padding(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
             child: SingleChildScrollView(
               child: Column(

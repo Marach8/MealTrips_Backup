@@ -1,7 +1,11 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsLoadingIndicatorWidget extends StatefulWidget {
-  const MealTripsLoadingIndicatorWidget({super.key});
+  final Color? color;
+  const MealTripsLoadingIndicatorWidget({
+    super.key,
+    this.color
+  });
   @override
   MealTripsLoadingIndicatorWidgetState createState() => MealTripsLoadingIndicatorWidgetState();
 }
@@ -32,8 +36,8 @@ with SingleTickerProviderStateMixin {
               backgroundColor: MealTripsColors.transparent,
               valueColor: _controller.drive(
                 ColorTween(
-                  begin: MealTripsColors.white,
-                  end: MealTripsColors.white
+                  begin: widget.color ?? MealTripsColors.white,
+                  end: widget.color ?? MealTripsColors.white
                 )
               ),
             );

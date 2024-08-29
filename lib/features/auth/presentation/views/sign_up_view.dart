@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'package:mealtrips_vendor_v2/shared/shared_export.dart';
 import 'package:mealtrips_vendor_v2/shared/widgets/select_vendor_type_dropdown_widget.dart';
 
 class MealTripsSignUpScreen extends HookConsumerWidget {
@@ -21,12 +22,27 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
     final validator = Validator();
 
     return MealTripsAnnotatedRegionWidget(
-      child: Scaffold(
-        appBar: const MealTripsAppBar(titleText: MealTripsOtherStrings.SIGN_UP,),
-        
-        body: MealTripsAbsorbPointerWidget(
-          shouldAbsorb: isLoading,
-          child: Padding(
+      child: MealTripsAbsorbPointerWidget(
+        shouldAbsorb: isLoading,
+        child: Scaffold(
+          appBar: MealTripsAppBar(
+            leadingWidth: 60,
+            centerTitle: true,
+            title: isLoading ? MealTripsLoadingIndicatorWidget(
+              color: MealTripsColors.brandBlack,
+            ) : null,
+            leading: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                MealTripsOtherStrings.SIGN_UP,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: MealTripsColors.brandBlack
+                ),
+              ),
+            ),
+          ),
+          
+          body: Padding(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
             child: Form(
               key: formKey,
@@ -102,7 +118,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                       controller: bizNameController,
                       hintText: MealTripsOtherStrings.SAMPLE_BIZ_NAME
                     ),
-
+          
                     Gap(20.h),
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PREP_TIME),
                     MealTripsTextFieldWidget(
@@ -114,7 +130,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                       hintText: MealTripsOtherStrings.PREP_DESC
                     ),
                     Gap(20.h),
-
+          
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.SELECT_TYPE),
                     Consumer(
                       builder: (_, ref, __) {
@@ -142,7 +158,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                         );
                       }
                     ),
-
+          
                     Gap(20.h),
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PASSWORD),
                     Consumer(
@@ -226,7 +242,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                         ],
                       ),
                     ),
-
+          
                     Gap(20.h),
                     MealTripsTwoTextRichTextWidget(
                       text1: MealTripsOtherStrings.BY_SIGNING_UP,

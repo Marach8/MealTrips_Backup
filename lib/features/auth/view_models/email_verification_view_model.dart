@@ -18,6 +18,7 @@ class EmailVerificationNotifier extends StateNotifier<AsyncValue<CodeVerificatio
     required String code,
     required BuildContext context
   }) async {
+    state = const AsyncLoading();
     final verifyModel = CodeVerificationModel(email: email, code: code);
 
     final response = await authRepository.verifyUserEmail(data: verifyModel);

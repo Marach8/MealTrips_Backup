@@ -16,10 +16,21 @@ class MealTripsSignInScreen extends HookConsumerWidget {
 
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
-        appBar: const MealTripsAppBar(titleText: MealTripsOtherStrings.SIGN_IN,),
+        appBar: MealTripsAppBar(
+          leadingWidth: 100,
+          leading: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              MealTripsOtherStrings.SIGN_IN,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: MealTripsColors.brandBlack
+              ),
+            ),
+          ),
+        ),
         
-        body: AbsorbPointer(
-          absorbing: isLoading,
+        body: MealTripsAbsorbPointerWidget(
+          shouldAbsorb: isLoading,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
             child: Form(
