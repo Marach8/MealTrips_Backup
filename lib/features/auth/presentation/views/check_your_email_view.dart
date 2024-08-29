@@ -30,7 +30,7 @@ class MealTripsCheckYourEmailScreen extends StatelessWidget {
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   Text(
-                    MealTripsOtherStrings.ENTER_EMAIL_FOR_RESET_INSTRCTN,
+                    MealTripsOtherStrings.ENTER_EMAIL_TO_PROCEED,
                     maxLines: 10,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium,

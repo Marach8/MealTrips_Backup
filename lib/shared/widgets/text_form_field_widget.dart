@@ -59,7 +59,7 @@ class MealTripsTextFieldWidget extends StatelessWidget {
           )
         ),
         errorMaxLines: 3,
-        errorStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+        errorStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
           color: MealTripsColors.selectedIndicatorColor
         ),
         errorBorder: const OutlineInputBorder().copyWith(

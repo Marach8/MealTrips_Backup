@@ -60,7 +60,7 @@ class MealTripsOtherStrings{
   static const DONT_HAVE_ACCT = "Don't have an account? ";
   static const CREATE_NEW_ACCT = 'Create a new account';
   static const FORGOT_PSWRD = 'Forgot password';
-  static const ENTER_EMAIL_FOR_RESET_INSTRCTN = 'Enter your email address and we will send you reset instructions.';
+  static const ENTER_EMAIL_TO_PROCEED = 'Enter the email address linked to your account to proceed...';
   static const RESET_PSWRD = 'Reset password';
   static const CHECK_YOUR_MAIL = 'Check your email';
   static const WE_SENT_U_A_MAIL = 'We have sent a 4 digit code to verify your emal and update your password';

@@ -45,13 +45,17 @@ class MealTripsChangePasswordScreen extends HookConsumerWidget {
                         return MealTripsTextFieldWidget(
                           controller: passwrdController,
                           obscureText: hidePassword,
-                          validator: (text) => validator.validateField(textString: text),
+                          validator: (text) => validator.validateField(
+                            textString: text,
+                            specialPasswordCheck: true
+                          ),
                           hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
                           suffixIcon: const MealTripsTextFieldVisibilityWidget(suffixIdentity: newPswrd,)
                         );
                       }
                     ),
-                      
+                    
+                    Gap(20.h),
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.CONFIRM_PSWRD),
                     Consumer(
                       builder: (_, ref, __) {

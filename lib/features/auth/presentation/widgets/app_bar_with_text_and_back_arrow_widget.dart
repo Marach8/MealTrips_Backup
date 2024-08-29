@@ -10,6 +10,7 @@ class MealTripsAppBarWithBackArrowAndTextOnly extends StatelessWidget implements
   @override
   Widget build(BuildContext context) {
     return MealTripsAppBarWithBackArrow(
+      centerTitle: true,
       title: Text(
         text,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(

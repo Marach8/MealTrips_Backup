@@ -9,37 +9,44 @@ class MealTripsForgotPasswordScreen extends HookConsumerWidget {
     final forgotPasswordState = ref.watch(forgotPasswordProvider);
     final isLoading = forgotPasswordState is AsyncLoading;
 
+    final validator = Validator();
+    final formKey = GlobalKey<FormState>();
+
     return MealTripsAnnotatedRegionWidget(
       child: AbsorbPointer(
         absorbing: isLoading,
         child: Scaffold(
           appBar: const MealTripsAppBarWithBackArrowAndTextOnly(
-            text: MealTripsOtherStrings.FORGOT_PSWRD,
+            text: MealTripsOtherStrings.RESET_PSWRD,            
           ),
           
           body: Padding(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    MealTripsOtherStrings.FORGOT_PSWRD,
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                  Text(
-                    MealTripsOtherStrings.ENTER_EMAIL_FOR_RESET_INSTRCTN,
-                    maxLines: 10,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                  Gap(25.h),
-          
-                  const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EMAIL),
-                  MealTripsTextFieldWidget(
-                    controller: emailController,
-                    hintText: MealTripsOtherStrings.SAMPLE_EMAIL,
-                  ),
-                ],
+            child: Form(
+              key: formKey,
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      MealTripsOtherStrings.FORGOT_PSWRD,
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                    Text(
+                      MealTripsOtherStrings.ENTER_EMAIL_TO_PROCEED,
+                      maxLines: 10,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    Gap(25.h),
+                        
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EMAIL),
+                    MealTripsTextFieldWidget(
+                      controller: emailController,
+                      validator: (text) => validator.validateField(textString: text),
+                      hintText: MealTripsOtherStrings.SAMPLE_EMAIL,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -48,11 +55,15 @@ class MealTripsForgotPasswordScreen extends HookConsumerWidget {
             margin: const EdgeInsets.only(bottom: 10),
             showLoading: isLoading,
             padding: const EdgeInsets.symmetric(horizontal: 15),
-            onPressed: () async => await ref.read(forgotPasswordProvider.notifier).sendForgotPasswordVerificationCode(
-              context: context,
-              email: emailController.text
-            ),
-            buttonTitle: MealTripsOtherStrings.RESET_PSWRD,
+            onPressed: () async{
+              if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                await ref.read(forgotPasswordProvider.notifier).sendForgotPasswordVerificationCode(
+                  context: context,
+                  email: emailController.text
+                );
+              }
+            },
+            buttonTitle: MealTripsOtherStrings.CONTINUE,
           ),
         ),
       ),

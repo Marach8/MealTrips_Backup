@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 final authRepoProvider = Provider<AuthRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
@@ -36,10 +37,11 @@ class AuthRepoImpl implements AuthRepo {
         data: data.toJson(),
       );
 
-      //marach.log(response.data.toString());
+      final loginResponse = LoginResponseModel.fromJson(response.data);
 
-      return Successful(data: response.data);
+      return Successful(data: loginResponse);
     } catch (e) {
+      marach.log(e.toString());
       return Error(
         error: MealTripsException.getException(e),
       );

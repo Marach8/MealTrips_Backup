@@ -1,7 +1,12 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'package:mealtrips_vendor_v2/shared/shared_export.dart';
 
 
 class Validator{
+  Validator._sharedInstance();
+  static final Validator _shared  = Validator._sharedInstance();
+  factory Validator() => _shared;
+
   bool passwordIsStrong(String password){
     RegExp regexExpression = RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#\$%^&*()_+\-=\[\]{};:\'"\\|,.<>/?]).{8,}");
     return password.length > 3 && regexExpression.hasMatch(password);
@@ -23,26 +28,6 @@ class Validator{
     String password,
     String confirmPassword
   ) => password.isNotEmpty && confirmPassword.isNotEmpty && password == confirmPassword;
-
-
-  // String? validateOTP({
-  //   required BuildContext context,
-  //   required String userOTPInput,
-  //   required String correctOTP
-  // }){
-  //   if(userOTPInput != correctOTP){
-  //     return MealTripsOtherStrings.incorrectCode;
-  //   }
-  //   MealTripsHelperFunctions.setTheValueOfAProvider(
-  //     context: context, 
-  //     value: true,
-  //     duration: 0,
-  //     //The naming of this provider is just for identification
-  //     //of the family memeber only.
-  //     provider: globalBooleanProvider(MealTripsOtherStrings.incorrectCode)
-  //   );
-  //   return null;
-  // }
 
 
   String? validateField({
