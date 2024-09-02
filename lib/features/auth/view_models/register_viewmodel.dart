@@ -14,29 +14,23 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
   final AuthRepo authRepository;
 
   Future<void> registerUser({
-    required String type,
     required String email,
     required String password,
     required String confirmPassword,
     required String firstName,
     required String lastName,
-    required String businessName,
-    required String prepTime,
     required BuildContext context
   }) async {
     final passwordsMatch = MealTripsHelperFunctions.checkStringsEquality(
       password, confirmPassword
     );
-    if(passwordsMatch && type.isNotEmpty){
+    if(passwordsMatch){
       state = const AsyncLoading();
       final registrationModel = RegistrationModel(
         firstname: firstName, 
         lastname: lastName,
         email: email,
-        businessName: businessName,
-        prepTime: prepTime,
         password: password,
-        type: type.toLowerCase()
       );
 
       final response = await authRepository.register(data: registrationModel);
@@ -56,17 +50,14 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
                   firstname: firstName,
                   lastname: lastName,
                   email: email,
-                  type: type,
-                  businessName: businessName,
-                  prepTime: prepTime,
                   password: password
                 )
               );
 
-              context.pushNamed(
-                MealTripsRouteStrings.ENTER_OTP, 
-                extra: [true, email]
-              );
+              // context.pushNamed(
+              //   MealTripsRouteStrings.ENTER_OTP, 
+              //   extra: [true, email]
+              // );
             }
           );
         },
@@ -85,20 +76,11 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
     }
 
     else{
-      if(type.isEmpty){
-        showMaterialBannerNotification(
-          context: context,
-          isFailure: true,
-          content: MealTripsOtherStrings.TYPE_CANNOT_BE_EMPTY
-        );
-      }
-      else{
-        showMaterialBannerNotification(
-          context: context,
-          isFailure: true,
-          content: MealTripsOtherStrings.MATCHING_PSWRDS
-        );
-      }
+      showMaterialBannerNotification(
+        context: context,
+        isFailure: true,
+        content: MealTripsOtherStrings.MATCHING_PSWRDS
+      );
     }
   }
 }

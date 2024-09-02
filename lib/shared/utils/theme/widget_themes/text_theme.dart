@@ -39,7 +39,7 @@ class MealTripsTextTheme{
     headlineMedium: TextStyle(
       color: MealTripsColors.brandBlack,
       fontSize: MealTripsFontSizes.size28,
-      fontWeight: MealTripsFontWeights.bold,
+      fontWeight: MealTripsFontWeights.black,
       overflow: TextOverflow.ellipsis,
     ),
 

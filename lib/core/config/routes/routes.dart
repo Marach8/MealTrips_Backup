@@ -15,7 +15,7 @@ final GoRouter goRouter = GoRouter(
         await ref.read(robinStorageProvider).saveObject(
           MealTripsOtherStrings.SHOULD_REDIRECT, false
         );
-        return MealTripsRouteStrings.ONBOARDING.addStartingSlash;
+        return MealTripsRouteStrings.VERIFY_LOCATION.addStartingSlash;
       }
       else if(isLoggedIn){
         await ref.read(robinStorageProvider).saveObject(
@@ -39,14 +39,14 @@ final GoRouter goRouter = GoRouter(
   routes: [
     //ONBOARDING
     GoRoute(
-      name: MealTripsRouteStrings.ONBOARDING,
-      path: MealTripsRouteStrings.ONBOARDING.addStartingSlash,
-      builder: (_, __) => const MealTripsOnboardingScreen(),
+      name: MealTripsRouteStrings.VERIFY_LOCATION,
+      path: MealTripsRouteStrings.VERIFY_LOCATION.addStartingSlash,
+      builder: (_, __) => const MealTripsVerifyLocationScreen(),
       routes: [
         GoRoute(
-          name: MealTripsRouteStrings.VERIFY_LOCATION,
-          path: MealTripsRouteStrings.VERIFY_LOCATION,
-          builder: (_, __) => const MealTripsVerifyLocationScreen()
+          name: MealTripsRouteStrings.ONBOARDING,
+          path: MealTripsRouteStrings.ONBOARDING,
+          builder: (_, __) => const MealTripsOnboardingScreen()
         ),
       ]
     ),

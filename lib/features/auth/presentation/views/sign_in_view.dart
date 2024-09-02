@@ -16,18 +16,15 @@ class MealTripsSignInScreen extends HookConsumerWidget {
 
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
-        appBar: MealTripsAppBar(
-          leadingWidth: 100,
-          leading: Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              MealTripsOtherStrings.SIGN_IN,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: MealTripsColors.brandBlack
-              ),
+        appBar: MealTripsAppBarWithBackArrow(
+          leadingWidth: 20,
+          title: Text(
+            MealTripsOtherStrings.SIGN_IN,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: MealTripsColors.brandBlack
             ),
           ),
-        ),
+          ),
         
         body: MealTripsAbsorbPointerWidget(
           shouldAbsorb: isLoading,
@@ -40,6 +37,12 @@ class MealTripsSignInScreen extends HookConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
+                      MealTripsOtherStrings.MEALTRIPS.toUpperCase(),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: MealTripsColors.brandOrange,
+                      ),
+                    ),
+                    Text(
                       MealTripsOtherStrings.WELCOME_BACK,
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
@@ -49,7 +52,9 @@ class MealTripsSignInScreen extends HookConsumerWidget {
                       text2OnTap: () => context.goNamed(MealTripsRouteStrings.SIGN_UP),
                       textStyle1: Theme.of(context).textTheme.bodyMedium,
                       textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: MealTripsColors.selectedIndicatorColor
+                        color: MealTripsColors.vendorSideBgColor,
+                        decoration: TextDecoration.underline,
+                        fontWeight: MealTripsFontWeights.black
                       ),
                     ),
               
@@ -117,7 +122,7 @@ class MealTripsSignInScreen extends HookConsumerWidget {
                         child: Text(
                           MealTripsOtherStrings.FORGOT_PSWRD,
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: MealTripsColors.selectedIndicatorColor
+                            color: MealTripsColors.brandOrange
                           ),
                         ),
                       ),

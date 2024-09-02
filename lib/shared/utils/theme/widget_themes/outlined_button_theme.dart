@@ -11,7 +11,7 @@ class MealTripsOutlinedButtonTheme{
   static OutlinedButtonThemeData lightOutlinedButtonTheme = OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
       elevation: 0,
-      backgroundColor: MealTripsColors.white,
+      backgroundColor: MealTripsColors.transparent,
       foregroundColor: MealTripsColors.brandBlack,
       side:  BorderSide(
         width: 0.4,
@@ -22,7 +22,10 @@ class MealTripsOutlinedButtonTheme{
         fontSize: MealTripsFontSizes.size16,
         fontWeight: MealTripsFontWeights.bold
       ),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6),)
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(6),
+        side: BorderSide(color: MealTripsColors.white)
+      )
     )
   );
 

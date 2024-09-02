@@ -13,3 +13,4 @@ export 'annotated_region_widget.dart';
 export 'absorb_pointer_widget.dart';
 export 'loading_indicator_widget.dart';
 export 'text_field_visibility_widget.dart';
+export 'select_vendor_type_dropdown_widget.dart';

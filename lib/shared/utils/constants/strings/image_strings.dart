@@ -14,7 +14,9 @@ class MealTripsImageStrings{
   static const WARNING_ICON = '$_generalPngImagePath/warning-2.png';
   static const CHECK_EMAIL_ICON = '$_generalPngImagePath/No Message illustration.png';
   static const CHECK_INSIDE_CIRCLE_ICON = '$_generalPngImagePath/Group 33825.png';
-  static const LOCATION_ICON = '$_generalPngImagePath/Group 33825 (1).png';
+  static const LOCATION_ICON = '$_generalPngImagePath/Group 33825 (2).png';
+  static const ONBOARDING_RECT = '$_generalPngImagePath/Rectangle 3.png';
 
   static const GOOGLE_ICON = '$_generalSvgImagePath/flat-color-icons_google.svg';
+  static const ROUND_CHECK = '$_generalSvgImagePath/Starcheck.svg';
 }

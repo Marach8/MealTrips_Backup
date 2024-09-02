@@ -68,7 +68,7 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
                       return Text(
                         MealTripsOtherStrings.TIMER_INITIAL + timerData.padLeft(2, MealTripsOtherStrings.ZERO_STRING),
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: MealTripsColors.selectedIndicatorColor
+                          color: MealTripsColors.brandOrange
                         ),
                       );
                     }

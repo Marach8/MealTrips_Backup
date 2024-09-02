@@ -1,6 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'package:mealtrips_vendor_v2/shared/shared_export.dart';
-import 'package:mealtrips_vendor_v2/shared/widgets/select_vendor_type_dropdown_widget.dart';
 
 class MealTripsSignUpScreen extends HookConsumerWidget {
   const MealTripsSignUpScreen({super.key});
@@ -12,8 +10,6 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
     final emailController = useTextEditingController();
     final passwrdController = useTextEditingController();
     final confirmPassController = useTextEditingController();
-    final bizNameController = useTextEditingController();
-    final prepTimeController = useTextEditingController();
 
     final registrationState = ref.watch(registrationProvider);
     final isLoading = registrationState is AsyncLoading;
@@ -25,19 +21,12 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
       child: MealTripsAbsorbPointerWidget(
         shouldAbsorb: isLoading,
         child: Scaffold(
-          appBar: MealTripsAppBar(
-            leadingWidth: 60,
-            centerTitle: true,
-            title: isLoading ? MealTripsLoadingIndicatorWidget(
-              color: MealTripsColors.brandBlack,
-            ) : null,
-            leading: Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                MealTripsOtherStrings.SIGN_UP,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: MealTripsColors.brandBlack
-                ),
+          appBar: MealTripsAppBarWithBackArrow(
+            leadingWidth: 20,
+            title: Text(
+              MealTripsOtherStrings.SIGN_UP,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: MealTripsColors.brandBlack
               ),
             ),
           ),
@@ -52,6 +41,12 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
+                      MealTripsOtherStrings.MEALTRIPS.toUpperCase(),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: MealTripsColors.brandOrange,
+                      ),
+                    ),
+                    Text(
                       MealTripsOtherStrings.CREATE_ACCT,
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
@@ -61,7 +56,9 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                       text2OnTap: () => context.goNamed(MealTripsRouteStrings.SIGN_IN),
                       textStyle1: Theme.of(context).textTheme.bodyMedium,
                       textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: MealTripsColors.selectedIndicatorColor
+                        color: MealTripsColors.vendorSideBgColor,
+                        decoration: TextDecoration.underline,
+                        fontWeight: MealTripsFontWeights.black
                       ),
                     ),
               
@@ -110,54 +107,34 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                       ),
                       hintText: MealTripsOtherStrings.SAMPLE_EMAIL,
                     ),
-                    
-                    Gap(20.h),
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.BUSINESS_NAME),
-                    MealTripsTextFieldWidget(
-                      validator: (value) => validator.validateField(textString: value),
-                      controller: bizNameController,
-                      hintText: MealTripsOtherStrings.SAMPLE_BIZ_NAME
-                    ),
           
-                    Gap(20.h),
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PREP_TIME),
-                    MealTripsTextFieldWidget(
-                      validator: (value) => validator.validateField(
-                        textString: value,
-                        specialNumberCheck: true
-                      ),
-                      controller: prepTimeController,
-                      hintText: MealTripsOtherStrings.PREP_DESC
-                    ),
-                    Gap(20.h),
-          
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.SELECT_TYPE),
-                    Consumer(
-                      builder: (_, ref, __) {
-                        final selectedType = ref.watch(globalStringProvider(MealTripsOtherStrings.SELECT_TYPE));
-                        return MealTripsCustomContainer(
-                          padding: const EdgeInsets.only(left: 10),
-                          height: 43,
-                          width: double.infinity,
-                          radius: 6.r,
-                          color: MealTripsColors.dimWhite.withOpacity(0.3),
-                          border: Border.all(
-                            color: MealTripsColors.lightBlack,
-                            width: 0.2
-                          ),
-                          child: Row(
-                            children: [
-                              Text(
-                                selectedType,
-                                style: Theme.of(context).textTheme.bodyMedium
-                              ),
-                              const Spacer(),
-                              const MealTripsTypeSelectionDropDown()
-                            ],
-                          ),
-                        );
-                      }
-                    ),
+                    // const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.SELECT_TYPE),
+                    // Consumer(
+                    //   builder: (_, ref, __) {
+                    //     final selectedType = ref.watch(globalStringProvider(MealTripsOtherStrings.SELECT_TYPE));
+                    //     return MealTripsCustomContainer(
+                    //       padding: const EdgeInsets.only(left: 10),
+                    //       height: 43,
+                    //       width: double.infinity,
+                    //       radius: 6.r,
+                    //       color: MealTripsColors.dimWhite.withOpacity(0.3),
+                    //       border: Border.all(
+                    //         color: MealTripsColors.lightBlack,
+                    //         width: 0.2
+                    //       ),
+                    //       child: Row(
+                    //         children: [
+                    //           Text(
+                    //             selectedType,
+                    //             style: Theme.of(context).textTheme.bodyMedium
+                    //           ),
+                    //           const Spacer(),
+                    //           const MealTripsTypeSelectionDropDown()
+                    //         ],
+                    //       ),
+                    //     );
+                    //   }
+                    // ),
           
                     Gap(20.h),
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PASSWORD),
@@ -207,12 +184,9 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                       onPressed: () async{
                         if(MealTripsHelperFunctions.formIsValidated(formKey)){
                           await ref.read(registrationProvider.notifier).registerUser(
-                            type: ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_TYPE)),
                             email: emailController.text.trim(),
                             firstName: firstNameController.text.trim(),
                             lastName: lastNameController.text.trim(),
-                            businessName: bizNameController.text.trim(),
-                            prepTime: prepTimeController.text.trim(),
                             password: passwrdController.text.trim(),
                             confirmPassword: confirmPassController.text.trim(),
                             context: context
@@ -226,10 +200,10 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                     MealTripsOutlinedButtonWidget(
                       padding: EdgeInsets.zero,
                       onPressed: (){
-                        context.pushNamed(
-                          MealTripsRouteStrings.ENTER_OTP, 
-                          extra: [true, 'emmanuel']
-                        );
+                        // context.pushNamed(
+                        //   MealTripsRouteStrings.ENTER_OTP, 
+                        //   extra: [true, 'emmanuel']
+                        // );
                       },
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
@@ -244,13 +218,16 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                     ),
           
                     Gap(20.h),
-                    MealTripsTwoTextRichTextWidget(
-                      text1: MealTripsOtherStrings.BY_SIGNING_UP,
-                      text2: MealTripsOtherStrings.TERMS_AND_CONDITIONS,
-                      text2OnTap: (){},
-                      textStyle1: Theme.of(context).textTheme.bodySmall,
-                      textStyle2: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        decoration: TextDecoration.underline
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 30),
+                      child: MealTripsTwoTextRichTextWidget(
+                        text1: MealTripsOtherStrings.BY_SIGNING_UP,
+                        text2: MealTripsOtherStrings.TERMS_AND_CONDITIONS,
+                        text2OnTap: (){},
+                        textStyle1: Theme.of(context).textTheme.bodySmall,
+                        textStyle2: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          decoration: TextDecoration.underline
+                        ),
                       ),
                     ),
                   ],

@@ -7,9 +7,9 @@ class MealTripsVerifyLocationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MealTripsAnnotatedRegionWidget(
       brightness: Brightness.light,
-      bgColor: MealTripsColors.darkGreenBgColor,
+      bgColor: MealTripsColors.vendorSideBgColor,
       child: Scaffold(
-        backgroundColor: MealTripsColors.darkGreenBgColor,
+        backgroundColor: MealTripsColors.vendorSideBgColor,
         body: Center(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
@@ -40,23 +40,19 @@ class MealTripsVerifyLocationScreen extends StatelessWidget {
                   MealTripsElevatedButtonWidget(
                     padding: EdgeInsets.zero,
                     onPressed: (){
-                      context.goNamed(MealTripsRouteStrings.SIGN_UP);
+                      context.goNamed(MealTripsRouteStrings.ONBOARDING);
                     },
                     buttonBgColor: MealTripsColors.white,
-                    buttonFgColor: MealTripsColors.darkGreenBgColor,
+                    buttonFgColor: MealTripsColors.vendorSideBgColor,
                     buttonTitle: MealTripsOtherStrings.YES_I_LIVE_IN_BENUE,
                   ),
-                  Gap(20.h),
-                  GestureDetector(
-                    onTap: (){},
-                    child: Text(
-                      textAlign: TextAlign.center,
-                      MealTripsOtherStrings.CONTINUE_AS_GUEST,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: MealTripsColors.white
-                      ),
-                    ),
-                  ),
+                  Gap(10.h),
+                  MealTripsOutlinedButtonWidget(
+                    padding: EdgeInsets.zero,
+                    onPressed: (){},
+                    buttonFgColor: MealTripsColors.white,
+                    buttonTitle: MealTripsOtherStrings.CONTINUE_AS_GUEST,
+                  )
                 ],
               ),
             ),

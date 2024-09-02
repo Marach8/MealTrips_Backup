@@ -20,13 +20,16 @@ class MealTripsOtherStrings{
   static const DOT = '.';
   static const CONTINUE = 'Continue';
   static const SKIP = 'Skip';
-  static const ALL_YOUR_FAV = 'All your favorites';
-  static const ORDER_FROM_THE_BEST_RESTAURANTS = 'Order from the best local restaurants with easy on-demand delivery.';
-  static const ENJOY_BEST_DISHES = 'Enjoy the best dishes';
-  static const FIND_YOUR_TYPE_OF_FOOD = "Easily find your type of food craving and you'll get delivery in wide range.";
-  static const FREE_DELIVERY_OFFERS = 'Free Delivery Offers';
-  static const ENJOY_FREE_DELIVERY = 'Enjoy free delivery on your first order as a new user alongside other juicy discounts.';
-  static const GET_STARTED = 'Get Started';
+  static const BECOME_A_VERIFIED = 'Become a verified ';
+  static const MEALTRIPS = 'Mealtrips ';
+  static const VENDOR = 'Vendor';
+  static const GROW_UR_PROFIT = 'Grow your profit and customer reach';
+  static const FAST_DELIVERY = 'Fast and safe delivery';
+  static const TRACK_SALES = 'Easily and intuitively track sales';
+  static const NO_HIDDEN_CHARGES = '0% commission and no hidden charges';
+  static const BECOME_A_VENDOR = 'Become a Mealtrips vendor';
+  
+
   static const ZERO_STRING = '0';
   static const TIMER_INITIAL = '00:';
 
@@ -76,7 +79,7 @@ class MealTripsOtherStrings{
   static const U_HAVE_RESET_UR_PSWRD = 'You have successfully reset your password. You can now go back and login.';
 
   static const VERIFY_UR_LOCATION = 'Verify your location';
-  static const WE_OPERATE_IN_BENUE = 'We currently operate in cities within Benue. This migh be a boomer, but we will be close to you in no time';
+  static const WE_OPERATE_IN_BENUE = 'We currently operate in cities within Benue. This migh be a boomer, but we will be close to you in no time.';
   static const YES_I_LIVE_IN_BENUE = 'Yes! I live in Benue State';
   static const CONTINUE_AS_GUEST = 'Continue as a guest';
   static const EMPTY_FIELD = 'This field cannot be empty!';

@@ -17,6 +17,8 @@ class MealTripsTwoTextRichTextWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text.rich(
+      maxLines: 3,
+      textAlign: TextAlign.center,
       TextSpan(
         children: [
           TextSpan(

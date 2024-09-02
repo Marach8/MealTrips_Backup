@@ -38,7 +38,7 @@ class MealTripsOTPFieldsWidget extends StatelessWidget {
       },
       errorTextStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
         fontWeight: MealTripsFontWeights.bold,
-        color: MealTripsColors.selectedIndicatorColor
+        color: MealTripsColors.brandOrange
       ),
       errorText: MealTripsOtherStrings.INCORRECT_CODE,
       errorBuilder: (errorText, pin) => Center(
