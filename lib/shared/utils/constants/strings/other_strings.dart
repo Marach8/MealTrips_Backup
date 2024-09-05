@@ -37,8 +37,8 @@ class MealTripsOtherStrings{
   static const ALREADY_HAVE_AN_ACCT = 'Already have an account? '; 
   static const LOGIN = 'Login';
   static const FIRST_NAME = 'First name';
-  static const BUSINESS_NAME = 'Business name';
-  static const SAMPLE_BIZ_NAME = "Joy's Restaurant and Bar";
+  static const BIZ_NAME = 'Business name';
+  static const SAMPLE_BIZ_NAME = "E.g. Joy's Restaurant and Bar";
   static const PREP_DESC = 'Minimum time in minutes to get an order ready...';
   static const PREP_TIME = 'Prep time';
   static const LAST_NAME = 'Last name';
@@ -63,6 +63,7 @@ class MealTripsOtherStrings{
 
   static const SIGN_IN = 'Sign in';
   static const WELCOME_BACK = 'Welcome back';
+  static const WElCOME = 'Welcome,';
   static const DONT_HAVE_ACCT = "Don't have an account? ";
   static const CREATE_NEW_ACCT = 'Create a new account';
   static const FORGOT_PSWRD = 'Forgot password';
@@ -79,6 +80,8 @@ class MealTripsOtherStrings{
   static const U_HAVE_RESET_UR_PSWRD = 'You have successfully reset your password. You can now go back and login.';
 
   static const VERIFY_UR_LOCATION = 'Verify your location';
+  static const ACCT_CREATED = 'Account created!';
+  static const BIZ_ACCT_CREATED = 'Your business account has been created successfully. Go ahead and update your business details.';
   static const WE_OPERATE_IN_BENUE = 'We currently operate in cities within Benue. This migh be a boomer, but we will be close to you in no time.';
   static const YES_I_LIVE_IN_BENUE = 'Yes! I live in Benue State';
   static const CONTINUE_AS_GUEST = 'Continue as a guest';
@@ -98,4 +101,77 @@ class MealTripsOtherStrings{
 
   static const USER_AUTH_STATUS = 'user login-status';
   static const SHOULD_REDIRECT = 'Should redirect user';
+  static const UPDATE_BIZ_DETAILS = 'Update business details';
+  static const BIZ_DETAILS = 'Business details';
+  static const UR_BIZ_NAME = 'What is your business name?';
+  static const WILL_BE_SEEN_BY_CUSTOMERS = 'This will be seen by all your customers';
+  static const MAX_40_CHAR = 'Max 40 characters';
+  static const BIZ_TYPE = 'Business type';
+  static const RESTAURANT = 'Restaurant';
+  static const SUPERMARKET = 'Supermarket';
+  static const PHARMACY = 'Pharmacy';
+
+  static const UR_BIZ_LOCATION  = 'Where is your business located?';
+  static const TELL_CUSTOMERS_UR_LOCATION = 'Tell your customers your location';
+  static const STATE = 'State';
+  static const LGA = 'LGA';
+  static const UR_BIZ_HOURS = 'What are your business hours?';
+  static const OPEN_ND_CLOSE_PERIODS = 'Your opening and closing periods';
+  static const ALL_DAY = 'All day';
+  static const OPENS = 'Opens';
+  static const CLOSES = 'Closes';
+  static const WEEKDAYS = 'Weekdays(MON-FRI)';
+  static const WEEKEND1 = 'Weekends(SAT)';
+  static const WEEKENDS2 = 'Weekends(SUN)';
+
+  static const ACCT_DETAILS = 'Account Details';
+  static const PROVIDE_ACCT_DETAILS = 'Please provide your account information below';
+  static const ACCT_NO = 'Account number';
+  static const BANK_NAME = 'Bank name';
+  static const ACCT_NAME = 'Account name';
+  static const SAVE_DETAILS = 'Save details';
+  static const CONTACT_SUPPORT = 'Contact support';
+  static const BIZ_DETAILS_UPDATED = 'Business details updated!';
+  static const CONGRATS_UPLOAD_FIRST_PRODUCT = 'Congrats! Your business details have been updated. Go ahead and upload your first product';
+  static const UPLOAD_PRODUCT = 'Upload product';
+  static const UPLOAD_UR_1ST_PRODUCT = 'Upload your first product';
+  static const HIT_D_GROUND_RUNNING = 'Hit the ground running and put out your first meal on Mealtrips';
+  static const DO_LATER = "I'll do this later";
+
+  static const UPLOAD_MEAL = 'Upload meal';
+  static const MEAL_CAT = 'Meal category';
+  static const MEAL_NAME = 'Meal name';
+  static const DESCRIPTION = 'Description';
+  static const MAX_500_CHAR = 'Max 500 characters';
+  static const POST_PRODUCT = 'Post product';
+  static const PRICE = 'Price';
+  static const UPLOAD_IMAGE = 'Upload image';
+  static const SAMPLE_MEAL_CAT = 'Main meal';
+  static const SAMPLE_MEAL_NAME = 'E.g. Fried rice';
+  static const SAMPLE_MEAL_DESC = 'Give a little description here';
+  static const SAMPLE_PRICE = '1500';
+  static const PRICE_PER_SERVING = 'Price per serving';
+  static const ADD_TOPPING = 'Add toppings';
+  static const UPLOAD_MEAL_AS_TOPPING = 'Upload meal as a topping?';
+  static const UPLOAD_AS_TOPPING = 'Upload as topping';
+  
+  static const PLS_USE_UR = 'Please, use your ';
+  static const LEGAL_NAME = 'legal name ';
+  static const OR_NAME_ON_BANK = 'or the name onn your bank account';
+
+  static const WALLET_BALANCE = 'Wallet balance';
+  static const WITHDRAW = 'Withdraw';
+  static const PENDING_ORDERS = 'Pending Orders';
+  static const TOP_SALES = 'Top Sales';
+  static const CUSTOMERS_R_WAITING = 'Your customers are waiting';
+  static const FINISH_SETTING_UP = 'Finish setting up your profile!';
+  static const UPDATE_PROFILE = 'Update my profile';
+  static const JUST_PLACED_AN_ORDER = ' just placed an order';
+
+  static const BOTTOM_NAV_BAR = 'Buttom_nav_bar';
+  static const HOME = 'Home';
+  static const ORDERS = 'Orders';
+  static const ACTIONS = 'Actions';
+  static const MENU = 'Menu';
+  static const ACCT = 'Account';
 }

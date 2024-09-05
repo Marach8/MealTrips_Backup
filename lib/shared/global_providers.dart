@@ -15,3 +15,15 @@ final globalStringProvider = StateProvider.family<String, String>(
 final globalBooleanProvider = StateProvider.family<bool?, String>(
   (_, __) => null
 );
+
+
+
+final globalImageFileProvider = StateProvider.family<File?, String>(
+  (_, __) => null
+);
+
+
+
+final globalPageControllerProvider = StateProvider.family.autoDispose<PageController, String>(
+  (_, __) => PageController()
+);

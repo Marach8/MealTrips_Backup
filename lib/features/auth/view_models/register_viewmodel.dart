@@ -39,7 +39,7 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
         successful: (result) async {
           final responseMessage = result.data?.responseMessage;
           
-          showMaterialBannerNotification(
+          showSuccessOrFailureMaterialBannerNotification(
             context: context,
             isFailure: false,
             content: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
@@ -64,7 +64,7 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
 
         error: (error) async{
           final responseMessage = error.error.message;
-          await showMaterialBannerNotification(
+          await showSuccessOrFailureMaterialBannerNotification(
             context: context,
             isFailure: true,
             content: responseMessage
@@ -76,7 +76,7 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
     }
 
     else{
-      showMaterialBannerNotification(
+      showSuccessOrFailureMaterialBannerNotification(
         context: context,
         isFailure: true,
         content: MealTripsOtherStrings.MATCHING_PSWRDS

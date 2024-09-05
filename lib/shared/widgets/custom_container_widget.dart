@@ -13,6 +13,9 @@ class MealTripsCustomContainer extends StatelessWidget {
   final String? decorationImagePath;
   final BoxFit? decorationImageFit;
   final int? duration;
+  final Clip clipBehavior;
+  final List<BoxShadow>? boxShadow;
+  final Curve curve;
 
   const MealTripsCustomContainer({
     super.key,
@@ -30,12 +33,17 @@ class MealTripsCustomContainer extends StatelessWidget {
     this.duration,
     this.decorationImageFit,
     this.decorationImagePath,
-    required this.child
+    required this.child,
+    this.clipBehavior = Clip.none,
+    this.boxShadow,
+    this.curve = Curves.linear
   });
 
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
+      curve: curve,
+      clipBehavior: clipBehavior,
       duration: Duration(milliseconds: duration ?? 500),
       alignment: alignment,
       margin: margin,
@@ -52,6 +60,7 @@ class MealTripsCustomContainer extends StatelessWidget {
         shape: boxShape ?? BoxShape.rectangle,
         color: color,
         border: border,
+        boxShadow: boxShadow,
         borderRadius: boxShape == null ? BorderRadius.circular(radius ?? 0) : null
       ),
       child: child,

@@ -26,7 +26,7 @@ class ForgotPasswordNotifier extends StateNotifier<AsyncValue<GenericResponseMod
       successful: (result) async{
         final responseMessage = result.data?.responseMessage;
         
-        await showMaterialBannerNotification(
+        await showSuccessOrFailureMaterialBannerNotification(
           context: context,
           isFailure: false,
           content: responseMessage ?? MealTripsOtherStrings.CODE_SENT
@@ -42,7 +42,7 @@ class ForgotPasswordNotifier extends StateNotifier<AsyncValue<GenericResponseMod
       },
       error: (error) async{
         final responseMessage = error.error.message;
-        await showMaterialBannerNotification(
+        await showSuccessOrFailureMaterialBannerNotification(
           context: context,
           isFailure: true,
           content: responseMessage
@@ -68,7 +68,7 @@ class ForgotPasswordNotifier extends StateNotifier<AsyncValue<GenericResponseMod
       successful: (result) async{
         final responseMessage = result.data?.responseMessage;
         
-        await showMaterialBannerNotification(
+        await showSuccessOrFailureMaterialBannerNotification(
           context: context,
           isFailure: false,
           content: responseMessage ?? MealTripsOtherStrings.CODE_SENT
@@ -84,7 +84,7 @@ class ForgotPasswordNotifier extends StateNotifier<AsyncValue<GenericResponseMod
       },
       error: (error) async{
         final responseMessage = error.error.message;
-        await showMaterialBannerNotification(
+        await showSuccessOrFailureMaterialBannerNotification(
           context: context,
           isFailure: true,
           content: responseMessage

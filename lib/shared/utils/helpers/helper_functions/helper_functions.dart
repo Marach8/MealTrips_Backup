@@ -62,4 +62,42 @@ class MealTripsHelperFunctions{
 
   static void hideAnyMountedMaterialBanner(BuildContext context)
     => ScaffoldMessenger.maybeOf(context)?.hideCurrentMaterialBanner();
+
+
+  static void watchInputsOnClosingOrOpeningHoursFields({
+    required String controllerText,
+    required String commonIdentityOfFields,
+    required String singleField,
+    required BuildContext context
+  }){
+    final ref = getRef(context);
+    //final validator = Validator();
+
+    //validator.validateTime(opensControllerText.trim().toUpperCase())
+    final providerIdentityToToggle = commonIdentityOfFields + singleField;
+
+    if(controllerText.isNotEmpty){
+      ref.read(globalBooleanProvider(providerIdentityToToggle).notifier).state = true;
+    }
+    else{
+      ref.read(globalBooleanProvider(providerIdentityToToggle).notifier).state = false;
+    }
+  }
+
+
+  static Future<void> pickImage(BuildContext context) async{
+    final imagePicker = ImagePicker();
+    await imagePicker.pickImage(
+      source: ImageSource.gallery
+    ).then(
+      (imageFile){
+        if(context.mounted && imageFile != null){
+          final ref = MealTripsHelperFunctions.getRef(context);
+          ref.read(
+            globalImageFileProvider(MealTripsOtherStrings.CONGRATS_UPLOAD_FIRST_PRODUCT).notifier
+          ).state = File(imageFile.path);
+        }
+      }
+    );
+  }
 }

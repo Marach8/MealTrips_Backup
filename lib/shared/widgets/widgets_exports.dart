@@ -14,3 +14,5 @@ export 'absorb_pointer_widget.dart';
 export 'loading_indicator_widget.dart';
 export 'text_field_visibility_widget.dart';
 export 'select_vendor_type_dropdown_widget.dart';
+export 'circle_avatar.dart';
+export 'multiple_texts_rich_text_widget.dart';

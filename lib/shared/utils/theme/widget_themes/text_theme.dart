@@ -45,8 +45,8 @@ class MealTripsTextTheme{
 
     headlineSmall: TextStyle(
       color: MealTripsColors.brandBlack,
-      fontSize: MealTripsFontSizes.size26,
-      fontWeight: MealTripsFontWeights.regular,
+      fontSize: MealTripsFontSizes.size18,
+      fontWeight: MealTripsFontWeights.black,
       overflow: TextOverflow.ellipsis,
     ),
 

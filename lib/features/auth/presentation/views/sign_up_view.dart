@@ -17,6 +17,30 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
     final formKey = GlobalKey<FormState>();
     final validator = Validator();
 
+    Future.delayed(const Duration(seconds: 2)).then(
+      (_){
+        if(context.mounted){
+          showMaterialBannerNotification(
+            duration: 1000,
+            context: context,
+            child: MealTripsMultipleTextsRichText(
+              items: {
+                MealTripsOtherStrings.PLS_USE_UR: Theme.of(context).textTheme.labelSmall!.copyWith(
+                  fontSize: MealTripsFontSizes.size14,
+                ),
+                MealTripsOtherStrings.LEGAL_NAME: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                  fontSize: MealTripsFontSizes.size14,
+                ),
+                MealTripsOtherStrings.OR_NAME_ON_BANK: Theme.of(context).textTheme.labelSmall!.copyWith(
+                  fontSize: MealTripsFontSizes.size14,
+                ),
+              },
+            )
+          );
+        }
+      }
+    );
+
     return MealTripsAnnotatedRegionWidget(
       child: MealTripsAbsorbPointerWidget(
         shouldAbsorb: isLoading,
@@ -108,34 +132,6 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                       hintText: MealTripsOtherStrings.SAMPLE_EMAIL,
                     ),
           
-                    // const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.SELECT_TYPE),
-                    // Consumer(
-                    //   builder: (_, ref, __) {
-                    //     final selectedType = ref.watch(globalStringProvider(MealTripsOtherStrings.SELECT_TYPE));
-                    //     return MealTripsCustomContainer(
-                    //       padding: const EdgeInsets.only(left: 10),
-                    //       height: 43,
-                    //       width: double.infinity,
-                    //       radius: 6.r,
-                    //       color: MealTripsColors.dimWhite.withOpacity(0.3),
-                    //       border: Border.all(
-                    //         color: MealTripsColors.lightBlack,
-                    //         width: 0.2
-                    //       ),
-                    //       child: Row(
-                    //         children: [
-                    //           Text(
-                    //             selectedType,
-                    //             style: Theme.of(context).textTheme.bodyMedium
-                    //           ),
-                    //           const Spacer(),
-                    //           const MealTripsTypeSelectionDropDown()
-                    //         ],
-                    //       ),
-                    //     );
-                    //   }
-                    // ),
-          
                     Gap(20.h),
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PASSWORD),
                     Consumer(
@@ -182,16 +178,25 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                     MealTripsElevatedButtonWidget(
                       padding: EdgeInsets.zero,
                       onPressed: () async{
-                        if(MealTripsHelperFunctions.formIsValidated(formKey)){
-                          await ref.read(registrationProvider.notifier).registerUser(
-                            email: emailController.text.trim(),
-                            firstName: firstNameController.text.trim(),
-                            lastName: lastNameController.text.trim(),
-                            password: passwrdController.text.trim(),
-                            confirmPassword: confirmPassController.text.trim(),
-                            context: context
-                          );
-                        }
+                        // if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                        //   await ref.read(registrationProvider.notifier).registerUser(
+                        //     email: emailController.text.trim(),
+                        //     firstName: firstNameController.text.trim(),
+                        //     lastName: lastNameController.text.trim(),
+                        //     password: passwrdController.text.trim(),
+                        //     confirmPassword: confirmPassController.text.trim(),
+                        //     context: context
+                        //   );
+                        // }
+                        context.goNamed(
+                          MealTripsRouteStrings.VENDOR_SUCCESS,
+                          extra: [
+                            MealTripsOtherStrings.ACCT_CREATED,
+                            MealTripsOtherStrings.BIZ_ACCT_CREATED,
+                            MealTripsOtherStrings.UPDATE_BIZ_DETAILS,
+                            MealTripsRouteStrings.BIZ_NAME
+                          ]
+                        );
                       },
                       buttonTitle: MealTripsOtherStrings.CONTINUE_WITH_EMAIL,
                       showLoading: isLoading,
@@ -240,3 +245,4 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
     );
   }
 }
+

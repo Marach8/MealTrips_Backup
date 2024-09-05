@@ -5,6 +5,7 @@ class MealTripsImageLoaderWidget extends StatelessWidget {
   final String? package;
   final BoxFit boxFit;
   final double? height, width;
+  final Color? color;
 
   const MealTripsImageLoaderWidget({
     super.key,
@@ -12,7 +13,8 @@ class MealTripsImageLoaderWidget extends StatelessWidget {
     this.height,
     this.width,
     this.package,
-    this.boxFit = BoxFit.contain
+    this.boxFit = BoxFit.contain,
+    this.color
   });
 
   @override
@@ -30,6 +32,7 @@ class MealTripsImageLoaderWidget extends StatelessWidget {
         height: height?.h,
         width: width?.w,
         package: package,
+        color: color,
       );
     }
 

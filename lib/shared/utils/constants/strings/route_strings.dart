@@ -16,4 +16,11 @@ class MealTripsRouteStrings{
   static const RESET_PSWRD_SUCCESS = 'reset_password_success';
   static const VERIFY_LOCATION = 'verify_location';
   static const HOME = 'home_screen';
+  static const VENDOR_SUCCESS = 'sign_up_success';
+  static const BIZ_NAME = 'business_name';
+  static const BIZ_LOCATION = 'business_location';
+  static const BIZ_HOURS = 'business_hours';
+  static const ACCT_DETAILS = 'account_details';
+  static const UPLOAD_1ST_PRODUCT = 'upload_product';
+  static const UPLOAD_MEAL = 'upload_meal';
 }

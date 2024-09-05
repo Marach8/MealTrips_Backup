@@ -1,6 +1,6 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-Future<void> showMaterialBannerNotification({
+Future<void> showSuccessOrFailureMaterialBannerNotification({
   required BuildContext context,
   required bool isFailure,
   required String content,
@@ -16,9 +16,11 @@ Future<void> showMaterialBannerNotification({
         Duration(seconds: duration ?? 3)
       ).then(
         (_) {
-          MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
-          if (!completer.isCompleted) {
-            completer.complete();
+          if(context.mounted){
+            MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
+            if (!completer.isCompleted) {
+              completer.complete();
+            }
           }
         }
       ),
@@ -47,6 +49,71 @@ Future<void> showMaterialBannerNotification({
                   color: MealTripsColors.black
                 ),
               ),
+            ),
+            const Gap(20),
+            GestureDetector(
+              onTap: () => MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context),
+              child: const Icon(Icons.close, size: 20,),
+            ),
+            const Gap(10)
+          ],
+        ),
+      ),
+      actions: const [SizedBox.shrink()]
+    )
+  );
+  await completer.future;
+}
+
+
+
+
+//Ensure to pass either a widget or a child when you call this fctn.
+Future<void> showMaterialBannerNotification({
+  required BuildContext context,
+  String? content,
+  Widget? child,
+  int? duration
+}) async{
+  Completer<void> completer = Completer<void>();
+
+  ScaffoldMessenger.of(context).showMaterialBanner(
+    MaterialBanner(
+      backgroundColor: MealTripsColors.white,
+      elevation: 0,
+      onVisible: () async => await Future.delayed(
+        Duration(seconds: duration ?? 3)
+      ).then(
+        (_) {
+          if(context.mounted){
+            MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
+            if (!completer.isCompleted) {
+              completer.complete();
+            }
+          }
+        }
+      ),
+      dividerColor: MealTripsColors.white,
+      content: MealTripsCustomContainer(
+        color: MealTripsColors.uploadProductBgColor,
+        child: Row(
+          children: [
+            MealTripsCustomContainer(
+              height: 72.h, width: 5,
+              color: MealTripsColors.lightBlack,
+              child: const SizedBox.shrink(),
+            ),
+            const Gap(10),
+            const MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.NOTIF_ICON),
+            const Gap(10),
+            Expanded(
+              child: content != null ? Text(
+                maxLines: 10,
+                content,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: MealTripsColors.black
+                ),
+              ) : child!,
             ),
             const Gap(20),
             GestureDetector(

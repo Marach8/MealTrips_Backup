@@ -24,6 +24,12 @@ class Validator{
   }
 
 
+  bool validateTime(String time){
+    final RegExp regex = RegExp(r'^(0[1-9]|1[0-2]):[0-5][0-9] [AP]M$');
+    return regex.hasMatch(time);
+  }
+
+
   bool passwordEqualsConfirmPassword(
     String password,
     String confirmPassword

@@ -6,3 +6,35 @@ final onboardingMenu = [
   MealTripsOtherStrings.TRACK_SALES,
   MealTripsOtherStrings.NO_HIDDEN_CHARGES
 ];
+
+
+final listOfBizTypes = [
+  MealTripsOtherStrings.RESTAURANT,
+  MealTripsOtherStrings.SUPERMARKET,
+  MealTripsOtherStrings.PHARMACY
+];
+
+
+final listOfIconsAndNames = [
+  [MealTripsOtherStrings.HOME, Iconsax.home],
+  [MealTripsOtherStrings.ORDERS, Icons.menu],
+  [MealTripsOtherStrings.ACTIONS, Iconsax.heart],
+  [MealTripsOtherStrings.MENU, Icons.menu],
+  [MealTripsOtherStrings.ACCT, Iconsax.user]
+];
+
+
+const listOfPendingOrders = [
+  MealTripsPendingOrderModel(
+    customerName: 'Adimchi',
+    timeOfOrder: '12 mins ago'
+  ),
+  MealTripsPendingOrderModel(
+    customerName: 'Emmanuel',
+    timeOfOrder: '17 mins ago'
+  ),
+  MealTripsPendingOrderModel(
+    customerName: 'Sandra',
+    timeOfOrder: '2 mins ago'
+  ),
+];

@@ -16,7 +16,13 @@ class MealTripsImageStrings{
   static const CHECK_INSIDE_CIRCLE_ICON = '$_generalPngImagePath/Group 33825.png';
   static const LOCATION_ICON = '$_generalPngImagePath/Group 33825 (2).png';
   static const ONBOARDING_RECT = '$_generalPngImagePath/Rectangle 3.png';
+  static const CUTLERY_ICON = '$_generalPngImagePath/Group 33839.png';
+  static const FOOD_GRID = '$_generalPngImagePath/Group 33841.png';
 
   static const GOOGLE_ICON = '$_generalSvgImagePath/flat-color-icons_google.svg';
   static const ROUND_CHECK = '$_generalSvgImagePath/Starcheck.svg';
+  static const NAIRA_ICON = '$_generalSvgImagePath/nigeria-naira-currency-symbol-svgrepo-com 1.svg';
+  static const UPLOAD_ICON = '$_generalSvgImagePath/elements.svg';
+  static const NOTIF_ICON = '$_generalSvgImagePath/warning-2.svg';
+  static const RECEIPT_ICON = '$_generalSvgImagePath/Receipt.svg';
 }

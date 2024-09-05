@@ -6,6 +6,8 @@ class MealTripsTextFieldWidget extends StatelessWidget {
   final Widget? prefixIcon, suffixIcon;
   final Color? fillColor, hintColor;
   final bool? filled, hideBorder, obscureText;
+  final int? maxLines, maxLength;
+  final EdgeInsetsGeometry? contentPadding;
   final String? Function(String?)? validator;
   
   const MealTripsTextFieldWidget({
@@ -19,7 +21,10 @@ class MealTripsTextFieldWidget extends StatelessWidget {
     this.hideBorder,
     this.hintColor,
     this.obscureText,
-    this.validator
+    this.validator,
+    this.maxLines,
+    this.maxLength,
+    this.contentPadding
   });
 
   @override
@@ -30,7 +35,8 @@ class MealTripsTextFieldWidget extends StatelessWidget {
       controller: controller,
       obscureText: obscureText ?? false,
       validator: validator,
-      
+      maxLines: maxLines ?? 1,
+      maxLength: maxLength,
       obscuringCharacter: MealTripsOtherStrings.STAR,
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
         color: MealTripsColors.brandBlack,
@@ -40,7 +46,7 @@ class MealTripsTextFieldWidget extends StatelessWidget {
         suffixIconConstraints: const BoxConstraints(
           maxWidth: 30,
         ),
-        contentPadding: const EdgeInsets.fromLTRB(10, 13, 10, 13),
+        contentPadding: contentPadding ?? const EdgeInsets.fromLTRB(10, 13, 10, 13),
         fillColor: fillColor ?? MealTripsColors.dimWhite.withOpacity(0.3),
         filled: filled ?? true,
         prefixIconConstraints: BoxConstraints(
