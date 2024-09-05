@@ -35,7 +35,7 @@ final GoRouter goRouter = GoRouter(
   //     return null;
   //   }
   // },
-  initialLocation: MealTripsRouteStrings.HOME.addStartingSlash,
+  initialLocation: MealTripsRouteStrings.SIGN_UP.addStartingSlash,
   routes: [
     //ONBOARDING
     GoRoute(

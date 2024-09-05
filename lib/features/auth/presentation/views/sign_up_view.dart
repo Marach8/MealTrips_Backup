@@ -17,8 +17,9 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
     final formKey = GlobalKey<FormState>();
     final validator = Validator();
 
+    //Any time you are leaving this screen, ensure you hide this materialbanner
     Future.delayed(const Duration(seconds: 2)).then(
-      (_){
+      (_) {
         if(context.mounted){
           showMaterialBannerNotification(
             duration: 1000,
@@ -77,7 +78,10 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                     MealTripsTwoTextRichTextWidget(
                       text1: MealTripsOtherStrings.ALREADY_HAVE_AN_ACCT,
                       text2: MealTripsOtherStrings.LOGIN,
-                      text2OnTap: () => context.goNamed(MealTripsRouteStrings.SIGN_IN),
+                      text2OnTap: (){
+                        MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
+                        context.goNamed(MealTripsRouteStrings.SIGN_IN);
+                      },
                       textStyle1: Theme.of(context).textTheme.bodyMedium,
                       textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: MealTripsColors.vendorSideBgColor,
@@ -188,6 +192,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                         //     context: context
                         //   );
                         // }
+                        MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
                         context.goNamed(
                           MealTripsRouteStrings.VENDOR_SUCCESS,
                           extra: [

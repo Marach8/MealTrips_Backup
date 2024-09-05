@@ -54,36 +54,67 @@ class MealTripsBusinessHoursScreen extends HookConsumerWidget {
                     //   validator: (text) => validator.validateField(textString: text,),
                     // ),
 
-                    const MealTripsBusinessHoursHeaderCheckBox(headerText: MealTripsOtherStrings.ALL_DAY),
+                    Row(
+                      children: [
+                        const MealTripsBusinessHoursHeaderCheckBox(
+                          headerText: MealTripsOtherStrings.ALL_DAY,
+                          index: 1, mustNotHide: true,
+                        ),
+                        const Spacer(),
+                        Consumer(
+                          builder: (_, ref, __) {
+                            final shouldExpand = ref.watch(globalBooleanProvider(MealTripsOtherStrings.UR_BIZ_HOURS)) ?? false;
+                            return GestureDetector(
+                              onTap: (){
+                                ref.invalidate(globalIntProvider(MealTripsOtherStrings.UR_BIZ_HOURS));
+                                MealTripsHelperFunctions.toggleABooleanProvider(
+                                  provider: globalBooleanProvider(MealTripsOtherStrings.UR_BIZ_HOURS),
+                                  context: context
+                                );
+                              },
+                              child: MealTripsAnimatedCrossFadeWidget(
+                                condition: shouldExpand,
+                                secondChild: const Icon(Icons.keyboard_arrow_down),
+                                firstChild: const Icon(Icons.keyboard_arrow_up),
+                              ),
+                            );
+                          }
+                        )
+                      ],
+                    ),
                     const Gap(8),
                     MealTripsRowOfBusinessHoursModel(
+                      index: 1,
                       opensController: allDayOpensController,
                       closesController: allDayClosesController,
                       headerText: MealTripsOtherStrings.ALL_DAY
                     ),
                     Gap(30.h),
 
-                    const MealTripsBusinessHoursHeaderCheckBox(headerText: MealTripsOtherStrings.WEEKDAYS),
+                    const MealTripsBusinessHoursHeaderCheckBox(headerText: MealTripsOtherStrings.WEEKDAYS, index: 2,),
                     const Gap(8),
                     MealTripsRowOfBusinessHoursModel(
+                      index: 2,
                       opensController: weekdaysOpensController,
                       closesController: weekdaysClosesController,
                       headerText: MealTripsOtherStrings.WEEKDAYS
                     ),
                     Gap(30.h),
 
-                    const MealTripsBusinessHoursHeaderCheckBox(headerText: MealTripsOtherStrings.WEEKEND1),
+                    const MealTripsBusinessHoursHeaderCheckBox(headerText: MealTripsOtherStrings.WEEKEND1, index: 3,),
                     const Gap(8),
                     MealTripsRowOfBusinessHoursModel(
+                      index: 3,
                       opensController: weekends1OpensController,
                       closesController: weekends1ClosesController,
                       headerText: MealTripsOtherStrings.WEEKEND1
                     ),
                     Gap(30.h),
 
-                    const MealTripsBusinessHoursHeaderCheckBox(headerText: MealTripsOtherStrings.WEEKENDS2),
+                    const MealTripsBusinessHoursHeaderCheckBox(headerText: MealTripsOtherStrings.WEEKENDS2, index: 4,),
                     const Gap(8),
                     MealTripsRowOfBusinessHoursModel(
+                      index: 4,
                       opensController: weekends2OpensController,
                       closesController: weekends2ClosesController,
                       headerText: MealTripsOtherStrings.WEEKENDS2

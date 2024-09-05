@@ -12,7 +12,10 @@ class MealTripsBackArrowWidget extends StatelessWidget {
     return Align(
       alignment: Alignment.centerLeft,
       child: GestureDetector(
-        onTap: () => context.pop(),
+        onTap: () {
+          context.pop();
+          MealTripsHelperFunctions.resetProviders(context);
+        },
         child: Icon(Icons.keyboard_backspace_sharp, color: color),
       ),
     );

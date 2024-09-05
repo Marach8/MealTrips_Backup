@@ -1,76 +1,62 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsRowOfBusinessHoursModel extends StatelessWidget {
+class MealTripsRowOfBusinessHoursModel extends ConsumerWidget {
   final TextEditingController opensController,
   closesController;
   final String headerText;
+  final int index;
   const MealTripsRowOfBusinessHoursModel({
     super.key,
     required this.opensController,
     required this.closesController,
-    required this.headerText
+    required this.headerText,
+    required this.index
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedIndex = ref.watch(globalIntProvider(MealTripsOtherStrings.UR_BIZ_HOURS));
+    final shouldExpand = ref.watch(globalBooleanProvider(MealTripsOtherStrings.UR_BIZ_HOURS)) ?? false;
+    final showFields = selectedIndex == index && (shouldExpand || index == 1);
+
     final validator = Validator();
 
-    Future.delayed(const Duration(seconds: 1)).then(
-      (_) {
-        if(context.mounted){
-          opensController.addListener(
-            () => MealTripsHelperFunctions.watchInputsOnClosingOrOpeningHoursFields(
-              controllerText: opensController.text,
-              singleField: MealTripsOtherStrings.OPENS,
-              commonIdentityOfFields: headerText,
-              context: context
-            )
-          );
-
-          closesController.addListener(
-            () => MealTripsHelperFunctions.watchInputsOnClosingOrOpeningHoursFields(
-              controllerText: closesController.text,
-              singleField: MealTripsOtherStrings.CLOSES,
-              commonIdentityOfFields: headerText,
-              context: context
-            )
-          );
-        }
-      }
-    );
-
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.OPENS),
-              MealTripsTextFieldWidget(
-                validator: (value) => validator.validateField(textString: value),
-                controller: opensController,
-                hintText: '09:00 AM'
-              ),
-            ],
+    return MealTripsAnimatedCrossFadeWidget(
+      condition: showFields,
+      secondChild: const SizedBox.shrink(),
+      firstChild: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.OPENS),
+                MealTripsTextFieldWidget(
+                  validator: (value) => validator.validateField(textString: value),
+                  controller: opensController,
+                  hintText: '09:00 AM'
+                ),
+              ],
+            ),
           ),
-        ),
-        Gap(20.w),
-        Expanded(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.CLOSES),
-              MealTripsTextFieldWidget(
-                controller: closesController,
-                validator: (value) => validator.validateField(textString: value),
-                hintText: '10:00 PM'
-              ),
-            ],
-          ),
-        )
-      ],
+          Gap(20.w),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.CLOSES),
+                MealTripsTextFieldWidget(
+                  controller: closesController,
+                  validator: (value) => validator.validateField(textString: value),
+                  hintText: '10:00 PM'
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
     );
   }
 }

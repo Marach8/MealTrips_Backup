@@ -38,3 +38,11 @@ const listOfPendingOrders = [
     timeOfOrder: '2 mins ago'
   ),
 ];
+
+
+//All the providers in this list will be invalidated when ever the
+//back button is pressed
+final listOfProviders = [
+  globalBooleanProvider(MealTripsOtherStrings.UR_BIZ_HOURS),
+  globalIntProvider(MealTripsOtherStrings.UR_BIZ_HOURS)
+];

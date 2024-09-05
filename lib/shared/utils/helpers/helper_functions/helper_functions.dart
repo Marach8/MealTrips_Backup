@@ -25,12 +25,9 @@ class MealTripsHelperFunctions{
   }
 
 
-  static resetProviders({
-    required List<ProviderBase> providers,
-    required BuildContext context
-  }){
+  static resetProviders(BuildContext context){
     final ref = getRef(context);
-    for(var provider in providers){
+    for(var provider in listOfProviders){
       ref.invalidate(provider);
     }
   }
@@ -64,25 +61,25 @@ class MealTripsHelperFunctions{
     => ScaffoldMessenger.maybeOf(context)?.hideCurrentMaterialBanner();
 
 
-  static void watchInputsOnClosingOrOpeningHoursFields({
-    required String controllerText,
-    required String commonIdentityOfFields,
-    required String singleField,
-    required BuildContext context
-  }){
-    final ref = getRef(context);
-    //final validator = Validator();
+  // static void watchInputsOnClosingOrOpeningHoursFields({
+  //   required String controllerText,
+  //   required String commonIdentityOfFields,
+  //   required String singleField,
+  //   required BuildContext context
+  // }){
+  //   final ref = getRef(context);
+  //   //final validator = Validator();
 
-    //validator.validateTime(opensControllerText.trim().toUpperCase())
-    final providerIdentityToToggle = commonIdentityOfFields + singleField;
+  //   //validator.validateTime(opensControllerText.trim().toUpperCase())
+  //   final providerIdentityToToggle = commonIdentityOfFields + singleField;
 
-    if(controllerText.isNotEmpty){
-      ref.read(globalBooleanProvider(providerIdentityToToggle).notifier).state = true;
-    }
-    else{
-      ref.read(globalBooleanProvider(providerIdentityToToggle).notifier).state = false;
-    }
-  }
+  //   if(controllerText.isNotEmpty){
+  //     ref.read(globalBooleanProvider(providerIdentityToToggle).notifier).state = true;
+  //   }
+  //   else{
+  //     ref.read(globalBooleanProvider(providerIdentityToToggle).notifier).state = false;
+  //   }
+  // }
 
 
   static Future<void> pickImage(BuildContext context) async{
