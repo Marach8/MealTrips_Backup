@@ -25,4 +25,5 @@ class MealTripsImageStrings{
   static const UPLOAD_ICON = '$_generalSvgImagePath/elements.svg';
   static const NOTIF_ICON = '$_generalSvgImagePath/warning-2.svg';
   static const RECEIPT_ICON = '$_generalSvgImagePath/Receipt.svg';
+  static const TAG_ICON = '$_generalSvgImagePath/Tag.svg';
 }

@@ -30,6 +30,64 @@ class Validator{
   }
 
 
+  String? validateInteger(String? text){
+    final result = int.tryParse(text ?? MealTripsOtherStrings.EMPTY_STRING);
+    if(text?.isEmpty ?? true){
+      return MealTripsOtherStrings.EMPTY_FIELD;
+    }
+    else if(result == null){
+      return MealTripsOtherStrings.ONLY_NUMBERS;
+    }
+    return null;
+  }
+
+
+
+  String? validateBankAcctNo(String? text){
+    final result = int.tryParse(text ?? MealTripsOtherStrings.EMPTY_STRING);
+    if(text?.isEmpty ?? true){
+      return MealTripsOtherStrings.EMPTY_FIELD;
+    }
+    else if(text != null && text.length != 10){
+      return MealTripsOtherStrings.INPUT_A_VALID_ACCT_NO;
+    }
+    else if(result == null){
+      return MealTripsOtherStrings.ONLY_NUMBERS;
+    }
+    return null;
+  }
+
+
+  String? validatePrice(String? text){
+    final result = int.tryParse(text ?? MealTripsOtherStrings.EMPTY_STRING);
+    if(text?.isEmpty ?? true){
+      return MealTripsOtherStrings.EMPTY_FIELD;
+    }
+    else if(result == 0 || text?.characters.first == MealTripsOtherStrings.ZERO_STRING){
+      return MealTripsOtherStrings.INPUT_A_VALID_PRICE;
+    }
+    else if(result == null){
+      return MealTripsOtherStrings.ONLY_NUMBERS;
+    }
+    return null;
+  }
+
+
+  String? validatePrepTime(String? text){
+    final result = int.tryParse(text ?? MealTripsOtherStrings.EMPTY_STRING);
+    if(text?.isEmpty ?? true){
+      return MealTripsOtherStrings.EMPTY_FIELD;
+    }
+    else if(result == 0 || (result != null && result > 60)){
+      return MealTripsOtherStrings.BETWEEN1TO60;
+    }
+    else if(result == null){
+      return MealTripsOtherStrings.ONLY_NUMBERS;
+    }
+    return null;
+  }
+
+
   bool passwordEqualsConfirmPassword(
     String password,
     String confirmPassword

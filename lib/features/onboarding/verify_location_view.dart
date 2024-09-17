@@ -34,29 +34,21 @@ class MealTripsVerifyLocationScreen extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: MealTripsColors.white
                     ),
-                  ),
-                  
-                  Gap(70.h),
-                  MealTripsElevatedButtonWidget(
-                    padding: EdgeInsets.zero,
-                    onPressed: (){
-                      context.goNamed(MealTripsRouteStrings.ONBOARDING);
-                    },
-                    buttonBgColor: MealTripsColors.white,
-                    buttonFgColor: MealTripsColors.vendorSideBgColor,
-                    buttonTitle: MealTripsOtherStrings.YES_I_LIVE_IN_BENUE,
-                  ),
-                  Gap(10.h),
-                  MealTripsOutlinedButtonWidget(
-                    padding: EdgeInsets.zero,
-                    onPressed: (){},
-                    buttonFgColor: MealTripsColors.white,
-                    buttonTitle: MealTripsOtherStrings.CONTINUE_AS_GUEST,
-                  )
+                  ),                  
                 ],
               ),
             ),
           )
+        ),
+        bottomNavigationBar: MealTripsElevatedButtonWidget(
+          margin: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+          padding: EdgeInsets.zero,
+          onPressed: (){
+            context.goNamed(MealTripsRouteStrings.ONBOARDING);
+          },
+          buttonBgColor: MealTripsColors.white,
+          buttonFgColor: MealTripsColors.vendorSideBgColor,
+          buttonTitle: MealTripsOtherStrings.YES_I_LIVE_IN_BENUE,
         ),
       ),
     );

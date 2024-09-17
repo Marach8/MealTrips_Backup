@@ -16,6 +16,7 @@ class MealTripsCustomContainer extends StatelessWidget {
   final Clip clipBehavior;
   final List<BoxShadow>? boxShadow;
   final Curve curve;
+  final VoidCallback? onTap;
 
   const MealTripsCustomContainer({
     super.key,
@@ -36,34 +37,38 @@ class MealTripsCustomContainer extends StatelessWidget {
     required this.child,
     this.clipBehavior = Clip.none,
     this.boxShadow,
-    this.curve = Curves.linear
+    this.curve = Curves.linear,
+    this.onTap
   });
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedContainer(
-      curve: curve,
-      clipBehavior: clipBehavior,
-      duration: Duration(milliseconds: duration ?? 500),
-      alignment: alignment,
-      margin: margin,
-      padding: padding,
-      height: height,
-      width: width,
-      constraints: constraints,
-      decoration: BoxDecoration(
-        image: decorationImagePath != null ? DecorationImage(
-          fit: decorationImageFit ?? BoxFit.cover,
-          image: AssetImage(decorationImagePath!)
-        ) : null,
-        gradient: gradient,
-        shape: boxShape ?? BoxShape.rectangle,
-        color: color,
-        border: border,
-        boxShadow: boxShadow,
-        borderRadius: boxShape == null ? BorderRadius.circular(radius ?? 0) : null
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        curve: curve,
+        clipBehavior: clipBehavior,
+        duration: Duration(milliseconds: duration ?? 500),
+        alignment: alignment,
+        margin: margin,
+        padding: padding,
+        height: height,
+        width: width,
+        constraints: constraints,
+        decoration: BoxDecoration(
+          image: decorationImagePath != null ? DecorationImage(
+            fit: decorationImageFit ?? BoxFit.cover,
+            image: AssetImage(decorationImagePath!)
+          ) : null,
+          gradient: gradient,
+          shape: boxShape ?? BoxShape.rectangle,
+          color: color,
+          border: border,
+          boxShadow: boxShadow,
+          borderRadius: boxShape == null ? BorderRadius.circular(radius ?? 0) : null
+        ),
+        child: child,
       ),
-      child: child,
     );
   }
 }

@@ -1,9 +1,8 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-Future<void> showSuccessOrFailureMaterialBannerNotification({
+Future<void> showSuccessOrFailureNotification({
   required BuildContext context,
-  required bool isFailure,
-  required String content,
+  required GenericResponseModel response,
   int? duration
 }) async{
   Completer<void> completer = Completer<void>();
@@ -15,9 +14,10 @@ Future<void> showSuccessOrFailureMaterialBannerNotification({
       onVisible: () async => await Future.delayed(
         Duration(seconds: duration ?? 3)
       ).then(
-        (_) {
+        (_) async {
           if(context.mounted){
             MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
+            await Future.delayed(const Duration(milliseconds: 200));
             if (!completer.isCompleted) {
               completer.complete();
             }
@@ -26,25 +26,25 @@ Future<void> showSuccessOrFailureMaterialBannerNotification({
       ),
       dividerColor: MealTripsColors.white,
       content: MealTripsCustomContainer(
-        color: isFailure ? MealTripsColors.materialBannerFailureBgColor 
-          : MealTripsColors.materialBannerSuccessBgColor,
+        color: response.isSuccessful! ? MealTripsColors.materialBannerSuccessBgColor
+          : MealTripsColors.materialBannerFailureBgColor,
         child: Row(
           children: [
             MealTripsCustomContainer(
               height: 72.h, width: 5,
-              color: isFailure ? MealTripsColors.redColor : MealTripsColors.greenColor,
+              color: response.isSuccessful! ? MealTripsColors.greenColor : MealTripsColors.redColor, 
               child: const SizedBox.shrink(),
             ),
             const Gap(10),
             MealTripsImageLoaderWidget(
-              imagePath: isFailure ? MealTripsImageStrings.WARNING_ICON
-                : MealTripsImageStrings.SUCCESS_ICON,
+              imagePath: response.isSuccessful! ? MealTripsImageStrings.SUCCESS_ICON 
+              : MealTripsImageStrings.WARNING_ICON
             ),
             const Gap(10),
             Expanded(
               child: Text(
                 maxLines: 10,
-                content,
+                response.responseMessage!,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: MealTripsColors.black
                 ),

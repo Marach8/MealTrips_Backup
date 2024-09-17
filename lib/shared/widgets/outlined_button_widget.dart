@@ -7,6 +7,7 @@ class MealTripsOutlinedButtonWidget extends StatelessWidget {
   final Color? buttonBgColor,
   buttonFgColor, borderColor;
   final EdgeInsetsGeometry? padding, margin;
+  final bool? showLoading;
 
   const MealTripsOutlinedButtonWidget({
     super.key,
@@ -17,25 +18,21 @@ class MealTripsOutlinedButtonWidget extends StatelessWidget {
     this.child,
     this.padding,
     this.borderColor,
-    this.margin
+    this.margin,
+    this.showLoading
   });
 
   @override
   Widget build(BuildContext context) {
-    return MealTripsCustomContainer(
-      radius: 6,
-      margin: margin,
-      border: Border.all(color: borderColor ?? MealTripsColors.white),
-      height: 52.h,
-      width: MealTripsHelperFunctions.getScreenWidth(context),
-      child: OutlinedButton(
-        style: OutlinedButton.styleFrom(
-          backgroundColor: buttonBgColor,
-          foregroundColor: buttonFgColor
-        ),
-        onPressed: onPressed,
-        child: child ?? Text(buttonTitle),
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        backgroundColor: buttonBgColor,
+        foregroundColor: buttonFgColor
       ),
+      onPressed: onPressed,
+      child: (showLoading ?? false) 
+        ? MealTripsLoadingIndicatorWidget(color: MealTripsColors.darkGreenBgColor) 
+        : child ?? Text(buttonTitle),
     );
   }
 }

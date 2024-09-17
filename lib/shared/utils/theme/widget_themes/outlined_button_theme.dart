@@ -13,6 +13,7 @@ class MealTripsOutlinedButtonTheme{
       elevation: 0,
       backgroundColor: MealTripsColors.transparent,
       foregroundColor: MealTripsColors.brandBlack,
+      padding: const EdgeInsets.symmetric(vertical: 10),
       side:  BorderSide(
         width: 0.4,
         color: MealTripsColors.lightBlack

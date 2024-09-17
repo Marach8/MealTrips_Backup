@@ -10,6 +10,8 @@ class MealTripsOtherStrings{
 
   static const TRUE = 'true';
   static const FALSE = 'false';
+  static const X = 'X';
+  static const N = 'N';
 
   static const AILERON = 'Aileron';
   static const NUMBER_DIGITS = '0123456789';
@@ -27,11 +29,11 @@ class MealTripsOtherStrings{
   static const FAST_DELIVERY = 'Fast and safe delivery';
   static const TRACK_SALES = 'Easily and intuitively track sales';
   static const NO_HIDDEN_CHARGES = '0% commission and no hidden charges';
-  static const BECOME_A_VENDOR = 'Become a Mealtrips vendor';
-  
+  static const BECOME_A_VENDOR = 'Become a Mealtrips vendor';  
 
   static const ZERO_STRING = '0';
-  static const TIMER_INITIAL = '00:';
+  static const TIME_PREFIX = '00:';
+  static const TIME_SUFFIX = ':00';
 
   static const CREATE_ACCT = 'Create an account';
   static const ALREADY_HAVE_AN_ACCT = 'Already have an account? '; 
@@ -86,20 +88,22 @@ class MealTripsOtherStrings{
   static const YES_I_LIVE_IN_BENUE = 'Yes! I live in Benue State';
   static const CONTINUE_AS_GUEST = 'Continue as a guest';
   static const EMPTY_FIELD = 'This field cannot be empty!';
+  static const FILL_REQUIRED_INFO = 'You must fill in all necessay information!';
   static const INVALID_EMAIL = 'Please enter a valid email!';
   static const WEAK_PSWRD = 'Password must contain an upper and lower case letter, a digit and a symbol and must be at least 8 characters!';
   static const INVALID_NUMBER = 'Field must contain digit(s) without leading zero(s)';
   static const START_LOADING = 'Start loading';
-  static const MATCHING_PSWRDS = 'Password must match confirm password!';
+  static const UNMATCHED_PSWRDS = 'Password must match confirm password!';
   static const REG_SUCCESSFUL = 'Registration Successful!';
   static const LOGIN_SUCCESSFUL = 'Login Successful!';
   static const CODE_SENT = 'Verification code sent!';
   static const TYPE_CANNOT_BE_EMPTY = "'Select type' field cannot be empty!";
   static const REG_FAILED = 'Registration Failed';
+  static const FAILED = 'Operation failed!';
   static const SELECT_TYPE = 'Select Type';
   static const INCORRECT_CODE = 'Incorrect code';
 
-  static const USER_AUTH_STATUS = 'user login-status';
+  static const USER_LOGGED_IN_STATUS = 'user login-status';
   static const SHOULD_REDIRECT = 'Should redirect user';
   static const UPDATE_BIZ_DETAILS = 'Update business details';
   static const BIZ_DETAILS = 'Business details';
@@ -115,20 +119,27 @@ class MealTripsOtherStrings{
   static const TELL_CUSTOMERS_UR_LOCATION = 'Tell your customers your location';
   static const STATE = 'State';
   static const LGA = 'LGA';
-  static const UR_BIZ_HOURS = 'What are your business hours?';
-  static const OPEN_ND_CLOSE_PERIODS = 'Your opening and closing periods';
+  static const COUNTRY = 'Country';
+  static const UR_BIZ_DAYS_ND_HOURS = 'What are your business days and hours?';
+  static const OPEN_ND_CLOSE_PERIODS = 'Also, your opening and closing periods';
   static const ALL_DAY = 'All day';
   static const OPENS = 'Opens';
   static const CLOSES = 'Closes';
-  static const WEEKDAYS = 'Weekdays(MON-FRI)';
-  static const WEEKEND1 = 'Weekends(SAT)';
-  static const WEEKENDS2 = 'Weekends(SUN)';
+  static const SUNDAY = 'Sunday';
+  static const MONDAY = 'Monday';
+  static const TUESDAY = 'Tuesday';
+  static const WEDNESSDAY = 'Wednesday';
+  static const THURSDAY = 'Thursday';
+  static const FRIDAY = 'Friday';
+  static const SATURDAY = 'Saturday';
 
   static const ACCT_DETAILS = 'Account Details';
   static const PROVIDE_ACCT_DETAILS = 'Please provide your account information below';
   static const ACCT_NO = 'Account number';
   static const BANK_NAME = 'Bank name';
   static const ACCT_NAME = 'Account name';
+  static const VENDOR_MEALS = 'vendor_meals';
+  static const VENDOR_TOPPINGS = 'vendor_toppings';
   static const SAVE_DETAILS = 'Save details';
   static const CONTACT_SUPPORT = 'Contact support';
   static const BIZ_DETAILS_UPDATED = 'Business details updated!';
@@ -139,15 +150,20 @@ class MealTripsOtherStrings{
   static const DO_LATER = "I'll do this later";
 
   static const UPLOAD_MEAL = 'Upload meal';
-  static const MEAL_CAT = 'Meal category';
-  static const MEAL_NAME = 'Meal name';
+  static const PRODUCT_CATEGORY = 'Product category';
+  static const SELECT_PRODUCT_CAT = 'Select product category';
+  static const PRODUCT_NAME = 'Product name';
+  static const PRODUCT_TYPE = 'Product type';
+  static const FREE_TOPPING = 'Select whether this topping is free';
+  static const IS_TOPPING_FREE = 'Is free?';
+  static const SELECT_PRODUCT_TYPE = 'Select product type';
   static const DESCRIPTION = 'Description';
   static const MAX_500_CHAR = 'Max 500 characters';
   static const POST_PRODUCT = 'Post product';
   static const PRICE = 'Price';
   static const UPLOAD_IMAGE = 'Upload image';
   static const SAMPLE_MEAL_CAT = 'Main meal';
-  static const SAMPLE_MEAL_NAME = 'E.g. Fried rice';
+  static const SAMPLE_PRODUCT_NAME = 'E.g. Fried rice';
   static const SAMPLE_MEAL_DESC = 'Give a little description here';
   static const SAMPLE_PRICE = '1500';
   static const PRICE_PER_SERVING = 'Price per serving';
@@ -174,4 +190,40 @@ class MealTripsOtherStrings{
   static const ACTIONS = 'Actions';
   static const MENU = 'Menu';
   static const ACCT = 'Account';
+  static const PLATE = 'Plate ';
+
+  static const ORDER_REQUEST = 'Order request';
+  static const PURCHASE_COST = 'Purchase cost';
+  static const PAYMENT_CONFIRMED = 'Payment confirmed';
+  static const ORDER_SUMMARY = 'Order summary';
+  static const DELIVERY_ADRS = 'Delivery address';
+  static const REJECT_ORDER = 'Reject order';
+  static const ACCEPT_ORDER = 'Accept order';
+  static const EXECUTE = 'Execute';
+  static const ACCESS_TOKEN = 'access_token';
+  static const SUCCESSFUL = 'Operation Successful!';
+  static const SELECT_STATE = 'Select your state';
+  static const SELECT_BANK = 'Select your bank';
+  static const SELECT_LGA = 'Select your Local Government';
+  static const SELECT_COUNTRY = 'Select your country';
+  static const AVERAGE_TIME_TAKEN = '"Average time" in minutes for preparing an order';
+  static const ONLY_NUMBERS = 'Only numbers are allowed!';
+  static const MAKE_SELECTION_2_PROCEED = 'Please, make at least one selection to proceed!';
+  static const BETWEEN1TO60 = 'Prep time must be between 1 to 60 minutes';
+  static const ENSURE_FIELDS_NOT_EQUAL = 'Opening and closing hours cannot be the same!';
+  static const INPUT_A_VALID_ACCT_NO = 'Please, Input a valid account number!';
+  static const INPUT_A_VALID_PRICE = 'Please, input a valid price!';
+  static const CHOOSE_IF_FREE = 'You must choose if the product is free or not!';
+  static const CHOOSE_TYPE_ND_CATEGORY = 'You must select the type and category of product!';
+  static const CHOOSE_IMAGE_2_UPLOAD = 'Please select the image you want to upload!';
+
+  static const REASON_4_REJECTION = 'Reason for rejection';
+  static const CHOOSE_REASON = 'Choose your reason for rejecting this order below';
+  static const MEAL_UNAVAILABLE = 'Meal unavailable';
+  static const PAYMENT_LOW = 'Payment too low';
+  static const RESTAURANT_CLOSED = 'Restaurant closed';
+  static const CONFIRM_ACCEPT_ORDER = 'Confirm accept order';
+  static const ACCEPT_ORDER_DESC = 'Are you sure you want to accep this order? Do check if you have all requested items in stock before proceeding';
+  static const TAKE_ME_BACK = 'Take me back';
+  static const YES_ACCEPT = 'Yes, accept this order';
 }

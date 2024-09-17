@@ -1,3 +1,4 @@
+import 'package:mealtrips_vendor_v2/features/main_application/home/presentation/views/sub_views/order_request_full_view.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final GoRouter goRouter = GoRouter(
@@ -35,7 +36,7 @@ final GoRouter goRouter = GoRouter(
   //     return null;
   //   }
   // },
-  initialLocation: MealTripsRouteStrings.SIGN_UP.addStartingSlash,
+  initialLocation: MealTripsRouteStrings.HOME.addStartingSlash,
   routes: [
     //ONBOARDING
     GoRoute(
@@ -142,7 +143,7 @@ final GoRouter goRouter = GoRouter(
         GoRoute(
           name: MealTripsRouteStrings.BIZ_HOURS,
           path: MealTripsRouteStrings.BIZ_HOURS,
-          builder: (_, __) => const MealTripsBusinessHoursScreen()
+          builder: (_, __) => const MealTripsBusinessDaysAndHoursScreen()
         ),
         GoRoute(
           name: MealTripsRouteStrings.ACCT_DETAILS,
@@ -167,7 +168,17 @@ final GoRouter goRouter = GoRouter(
     GoRoute(
       name: MealTripsRouteStrings.HOME,
       path: MealTripsRouteStrings.HOME.addStartingSlash,
-      builder: (_, __) => const MealTripsHomeScreen()
+      builder: (_, __) => const MealTripsHomeScreen(),
+      routes: [
+        GoRoute(
+          name: MealTripsRouteStrings.FULL_ORDER_REQUEST,
+          path: MealTripsRouteStrings.FULL_ORDER_REQUEST,
+          builder: (_, state){
+            final pendingOrder = state.extra as MealTripsPendingOrderModel;
+            return MealTripsFullOrderRequestScreen(pendingOrder: pendingOrder);
+          }
+        ),
+      ]
     ),
   ]
 );

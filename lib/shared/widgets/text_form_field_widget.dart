@@ -9,6 +9,7 @@ class MealTripsTextFieldWidget extends StatelessWidget {
   final int? maxLines, maxLength;
   final EdgeInsetsGeometry? contentPadding;
   final String? Function(String?)? validator;
+  final TextInputType? keyBoardType;
   
   const MealTripsTextFieldWidget({
     super.key,
@@ -24,7 +25,8 @@ class MealTripsTextFieldWidget extends StatelessWidget {
     this.validator,
     this.maxLines,
     this.maxLength,
-    this.contentPadding
+    this.contentPadding,
+    this.keyBoardType
   });
 
   @override
@@ -37,6 +39,7 @@ class MealTripsTextFieldWidget extends StatelessWidget {
       validator: validator,
       maxLines: maxLines ?? 1,
       maxLength: maxLength,
+      keyboardType: keyBoardType,
       obscuringCharacter: MealTripsOtherStrings.STAR,
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
         color: MealTripsColors.brandBlack,

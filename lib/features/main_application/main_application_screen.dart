@@ -16,7 +16,7 @@ class MealTripsHomeScreen extends StatelessWidget {
               return IndexedStack(
                 index: index,
                 children: [
-                  const MealTripsHomeSubViewWidget(),
+                  const MealTripsHomeViewWidget(),
                   Container(color: Colors.red,),
                   Container(color: Colors.green,),
                   Container(color: Colors.blue,),

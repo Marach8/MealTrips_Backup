@@ -36,7 +36,7 @@ class MealTripsAppBarWithBackArrow extends StatelessWidget implements PreferredS
         automaticallyImplyLeading: false,
         centerTitle: centerTitle,
         leading: leading ?? const MealTripsBackArrowWidget(),
-        leadingWidth: leadingWidth ?? 40,
+        leadingWidth: leadingWidth ?? 20,
         title: title ?? Text(titleText ?? MealTripsOtherStrings.EMPTY_STRING),
         titleTextStyle: style ?? Theme.of(context).textTheme.bodyMedium?.copyWith(
           color: MealTripsColors.brandBlack

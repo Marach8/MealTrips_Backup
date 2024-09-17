@@ -5,7 +5,7 @@ import '../utils/constants/strings/other_strings.dart';
 
 final otpExpirationTimerProvider = StreamProvider.autoDispose(
   (ref){
-    const duration = Duration(seconds: 30);
+    const duration = Duration(seconds: 3600);
     return Stream.periodic(
       const Duration(seconds: 1), 
       (value){

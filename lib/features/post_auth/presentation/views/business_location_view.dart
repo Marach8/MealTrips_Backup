@@ -6,23 +6,45 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final locationController = useTextEditingController();
-    final stateController = useTextEditingController();
-    final lgaController = useTextEditingController();
 
-    final loginState = ref.watch(loginProvider);
-    final isLoading = loginState is AsyncLoading;
+    //This will be removed when we have more than one country
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_){
+        Future.delayed(const Duration(seconds: 1)).then(
+          (_){
+            if(context.mounted){
+              MealTripsHelperFunctions.executeOnlyOnce(
+                context: context,
+                function: () async{
+                  final response = await ref.read(businesDetailsProvider.notifier).getStates();
+                  if(context.mounted && !response.isSuccessful!){
+                    await showSuccessOrFailureNotification(context: context, response: response);
+                  }
+                }
+              );
+            }
+          }
+        );
+      }
+    );
+
+    final addressController = useTextEditingController();
+
+    final bizDetailsState = ref.watch(businesDetailsProvider);
+    final isLoading = bizDetailsState is AsyncLoading;
+
+    final countryData = ref.read(businesDetailsProvider.notifier).getCountriesData ?? [];
 
     final formKey = GlobalKey<FormState>();
     final validator = Validator();
 
     return MealTripsAnnotatedRegionWidget(
-      child: Scaffold(
-        appBar: const MealTripsBusinessDetailsAppbar(),
-        
-        body: MealTripsAbsorbPointerWidget(
-          shouldAbsorb: isLoading,
-          child: Padding(
+      child: MealTripsAbsorbPointerWidget(
+        shouldAbsorb: isLoading,
+        child: Scaffold(
+          appBar: const MealTripsBusinessDetailsAppbar(),
+          
+          body: Padding(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
             child: Form(
               key: formKey,
@@ -35,53 +57,85 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
                       MealTripsOtherStrings.UR_BIZ_LOCATION,
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
-
+          
                     Gap(10.h),
-
+          
                     Text(
                       MealTripsOtherStrings.TELL_CUSTOMERS_UR_LOCATION,
                       style: Theme.of(context).textTheme.bodyMedium,
-                    ),                    
-              
-                    Gap(40.h),
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.STREET_ADDRESS),
-                    MealTripsTextFieldWidget(
-                      controller: locationController,
-                      hintText: MealTripsOtherStrings.SAMPLE_ADDRESS,
-                      validator: (text) => validator.validateField(textString: text,),
                     ),
 
                     Gap(40.h),
-                    const MealTripsTextFieldHeaderText(text: 'State'),
-                    MealTripsTextFieldWidget(
-                      controller: stateController,
-                      hintText: 'Benue',
-                      validator: (text) => validator.validateField(textString: text,),
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.COUNTRY,),
+                    MealtripsSelectionFieldWidget(
+                      dropDownPopulatingData: countryData,
+                      providerIdentity: MealTripsOtherStrings.SELECT_COUNTRY,
                     ),
-
+                    
                     Gap(40.h),
-                    const MealTripsTextFieldHeaderText(text: 'LGA'),
                     Consumer(
                       builder: (_, ref, __) {
-                        final selectedType = ref.watch(globalStringProvider(MealTripsOtherStrings.SELECT_TYPE));
-                        return MealTripsCustomContainer(
-                          padding: const EdgeInsets.only(left: 10),
-                          height: 43,
-                          width: double.infinity,
-                          radius: 6.r,
-                          color: MealTripsColors.dimWhite.withOpacity(0.3),
-                          border: Border.all(
-                            color: MealTripsColors.lightBlack,
-                            width: 0.2
-                          ),
-                          child: Row(
+                        final showStateField = ref.watch(globalBooleanProvider(MealTripsOtherStrings.STATE)) ?? false;
+                        final statesData = ref.read(businesDetailsProvider.notifier).getStatesData ?? [];
+                        return MealTripsAnimatedCrossFadeWidget(
+                          condition: showStateField,
+                          secondChild: const SizedBox.shrink(),
+                          firstChild: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(
-                                selectedType,
-                                style: Theme.of(context).textTheme.bodyMedium
+                              const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.STATE),
+                              MealtripsSelectionFieldWidget(
+                                dropDownPopulatingData: statesData,
+                                providerIdentity: MealTripsOtherStrings.SELECT_STATE,
                               ),
-                              const Spacer(),
-                              const MealTripsTypeSelectionDropDown()
+                            ],
+                          ),
+                        );
+                      }
+                    ),
+          
+                    Gap(40.h),
+                    Consumer(
+                      builder: (_, ref, __) {
+                        final showLGAField = ref.watch(globalBooleanProvider(MealTripsOtherStrings.LGA));
+                        final lGAsData = ref.read(businesDetailsProvider.notifier).getLocalGovtsData ?? [];
+                        return MealTripsAnimatedCrossFadeWidget(
+                          condition: showLGAField ?? false,
+                          secondChild: const SizedBox.shrink(),
+                          firstChild: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.LGA),
+                              MealtripsSelectionFieldWidget(
+                                dropDownPopulatingData: lGAsData,
+                                providerIdentity: MealTripsOtherStrings.SELECT_LGA,
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                    ),
+
+                    Gap(40.h),
+                    Consumer(
+                      builder: (_, ref, __) {
+                        final selectedLGA = ref.watch(globalObjectProvider(MealTripsOtherStrings.SELECT_LGA));
+                        final showStreetAddress = selectedLGA != null;
+                        return MealTripsAnimatedCrossFadeWidget(
+                          condition: showStreetAddress,
+                          secondChild: const SizedBox.shrink(),
+                          firstChild: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.STREET_ADDRESS),
+                              MealTripsTextFieldWidget(
+                                controller: addressController,
+                                hintText: MealTripsOtherStrings.SAMPLE_ADDRESS,
+                                validator: (text) => validator.validateField(textString: text,),
+                              ),
                             ],
                           ),
                         );
@@ -92,21 +146,36 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
               ),
             ),
           ),
-        ),
+        
+          bottomSheet: MealTripsElevatedButtonWidget(
+            margin: const EdgeInsets.only(bottom: 10),
+            showLoading: isLoading,
+            onPressed: () async{              
+              final selectedCountry = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_COUNTRY));
+              final selectedState = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_STATE));
+              final selectedLGA = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_LGA));
 
-        bottomSheet: MealTripsElevatedButtonWidget(
-          showLoading: isLoading,
-          onPressed: () async{
-            context.pushNamed(MealTripsRouteStrings.BIZ_HOURS);
-            // if(MealTripsHelperFunctions.formIsValidated(formKey)){
-            //   await ref.read(loginProvider.notifier).loginUser(
-            //     email: bizNameController.text.trim(),
-            //     password: passwrdController.text.trim(),
-            //     context: context
-            //   );
-            // }
-          },
-          buttonTitle: MealTripsOtherStrings.CONTINUE,
+              if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                ref.read(businesDetailsProvider.notifier).goToBusinesHoursScreen(
+                  context: context,
+                  selectedCountry: selectedCountry,
+                  selectedState: selectedState,
+                  selectedLGA: selectedLGA,
+                  address: addressController.text.trim()
+                );
+              }
+              else{
+                await showSuccessOrFailureNotification(
+                  context: context,
+                  response: GenericResponseModel(
+                    isSuccessful: false,
+                    responseMessage: MealTripsOtherStrings.FILL_REQUIRED_INFO
+                  )
+                );
+              }
+            },
+            buttonTitle: MealTripsOtherStrings.CONTINUE,
+          ),
         ),
       ),
     );

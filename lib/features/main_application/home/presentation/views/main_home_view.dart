@@ -1,13 +1,16 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsHomeSubViewWidget extends StatelessWidget {
-  const MealTripsHomeSubViewWidget({
+class MealTripsHomeViewWidget extends ConsumerWidget {
+  const MealTripsHomeViewWidget({
     super.key,
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final userData = ref.read(homeDetailsProvider.notifier).getLoggedInUserData;
+
     return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
       child: Column(
         children: [
           Padding(
@@ -15,7 +18,7 @@ class MealTripsHomeSubViewWidget extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  MealTripsOtherStrings.WElCOME,
+                  MealTripsOtherStrings.WElCOME + (userData?.data?.user?.fullname ?? 'new User'),
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const Spacer(),
@@ -93,6 +96,10 @@ class MealTripsHomeSubViewWidget extends StatelessWidget {
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: ListTile(
+                        onTap: () => context.pushNamed(
+                          MealTripsRouteStrings.FULL_ORDER_REQUEST,
+                          extra: pendingOrder
+                        ),
                         tileColor: MealTripsColors.white.withOpacity(0.5),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(6),

@@ -22,18 +22,40 @@ class MealTripsOTPFieldsWidget extends StatelessWidget {
       //errorText: errorText,
       onCompleted: (inputPin) async{
         if(isVerifyingNewUser){
-          await ref.read(emailVerificationProvider.notifier).verifyUserEmail(
+          final response = await ref.read(emailVerificationProvider.notifier).verifyUserEmail(
             email: userEmail,
             code: inputPin,
-            context: context
           );
+          if(context.mounted){
+            await showSuccessOrFailureNotification(context: context, response: response);
+            if(context.mounted && response.isSuccessful!){
+              context.goNamed(
+                MealTripsRouteStrings.VENDOR_SUCCESS,
+                extra: [
+                  MealTripsOtherStrings.ACCT_CREATED,
+                  MealTripsOtherStrings.BIZ_ACCT_CREATED,
+                  MealTripsOtherStrings.UPDATE_BIZ_DETAILS,
+                  MealTripsRouteStrings.BIZ_NAME
+                ]
+              );
+            }
+          }
         }
+
         else{
-          await ref.read(forgotPasswordProvider.notifier).verifyResetPasswordEmail(
+          final response = await ref.read(forgotPasswordProvider.notifier).verifyResetPasswordEmail(
             email: userEmail,
             code: inputPin,
-            context: context
           );
+          if(context.mounted){
+            await showSuccessOrFailureNotification(context: context, response: response);
+            if(context.mounted && response.isSuccessful!){
+              context.pushNamed(
+                MealTripsRouteStrings.CHANGE_PSWRD,
+                extra: [userEmail, inputPin]
+              );
+            }
+          }
         }
       },
       errorTextStyle: Theme.of(context).textTheme.titleMedium?.copyWith(

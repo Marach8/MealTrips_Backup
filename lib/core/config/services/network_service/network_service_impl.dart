@@ -40,10 +40,12 @@ class NetworkServiceImpl implements NetworkService {
   @override
   Future<Response> get(
     String uri, {
+    dynamic data,
     Map<String, dynamic>? queryParameters,
   }) async {
       final response = await _dio.get(
         uri,
+        data: data,
         queryParameters: queryParameters,
       );
 
@@ -132,13 +134,14 @@ class NetworkServiceImpl implements NetworkService {
   }
 
   /// method to add a token or authorization on the created dio object
-
+  @override
   void addAuthorization(String token) {
     _dio.options.headers.addAll({
       HttpHeaders.authorizationHeader: 'Bearer $token',
     });
   }
 
+  @override
   void removeAuthorization() {
     _dio.options.headers.remove(HttpHeaders.authorizationHeader);
   }

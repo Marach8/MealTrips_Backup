@@ -13,36 +13,33 @@ class ResendEmailVrfcnOTPNotifier extends StateNotifier<AsyncValue<ResendCodeMod
   final Ref ref;
   final AuthRepo authRepository;
 
-  Future<void> resendVerificationCode({
-    required String email,
-    required BuildContext context
-  }) async {
+  Future<GenericResponseModel> resendVerificationCode({required String email}) async {
     final resendCodeModel = ResendCodeModel(email: email);
 
     final response = await authRepository.resendEmailVerificationCode(data: resendCodeModel);
 
-    response.when(
+    final result = await response.when(
       successful: (result) async {
         final responseMessage = result.data?.responseMessage;
-        await showSuccessOrFailureMaterialBannerNotification(
-          context: context,
-          isFailure: false,
-          content: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
-        ).then(
-          (_) => state = const AsyncData(null)
+        state = const AsyncData(null);
+        
+        return GenericResponseModel(
+          isSuccessful: true,
+          responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
         );
       },
       
       error: (error) async{
         final responseMessage = error.error.message;
-        await showSuccessOrFailureMaterialBannerNotification(
-          context: context,
-          isFailure: true,
-          content: responseMessage
-        ).then(
-          (_) => state = AsyncError(error, StackTrace.current)
+        state = AsyncError(error, StackTrace.current);
+
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: responseMessage
         );
       },
     );
+
+    return result;
   }
 }

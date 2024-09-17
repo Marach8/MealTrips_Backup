@@ -21,3 +21,4 @@ export 'package:flutter_secure_storage/flutter_secure_storage.dart';
 export 'package:mealtrips_vendor_v2/shared/utils/theme/app_theme.dart';
 export 'package:image_picker/image_picker.dart';
 export 'package:iconsax/iconsax.dart';
+export 'package:google_sign_in/google_sign_in.dart';

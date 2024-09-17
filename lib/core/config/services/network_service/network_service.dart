@@ -5,6 +5,7 @@ abstract class NetworkService {
   /// get
   Future<Response> get(
     String uri, {
+    dynamic data,
     Map<String, dynamic>? queryParameters,
   });
 
@@ -37,4 +38,9 @@ abstract class NetworkService {
   });
 
   Future<Response> formData(String uri, {required File file});
+
+
+  void addAuthorization(String token);
+
+  void removeAuthorization();
 }

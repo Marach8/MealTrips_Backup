@@ -31,14 +31,18 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
     
           const Gap(30),
     
-          MealTripsElevatedButtonWidget(
-            onPressed: (){},
-            height: 40,
-            margin: const EdgeInsets.fromLTRB(30, 0, 30, 25),
-            buttonTitle: MealTripsOtherStrings.WITHDRAW,
-            buttonBgColor: MealTripsColors.white,
-            buttonFgColor: MealTripsColors.brandBlack,
-          )
+          MealTripsCustomContainer(
+            margin: const EdgeInsets.fromLTRB(40, 0, 40, 20),
+            width: double.infinity,
+            child: MealTripsElevatedButtonWidget(
+              onPressed: (){},
+              height: 40,
+              margin: const EdgeInsets.fromLTRB(30, 0, 30, 25),
+              buttonTitle: MealTripsOtherStrings.WITHDRAW,
+              buttonBgColor: MealTripsColors.white,
+              buttonFgColor: MealTripsColors.brandBlack,
+            ),
+          ),
         ],
       ),
     );

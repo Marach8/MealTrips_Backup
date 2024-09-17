@@ -64,9 +64,10 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
                   Consumer(
                     builder: (_, ref, __) {
                       final timeRemaining = ref.watch(otpExpirationTimerProvider);
-                      final timerData = timeRemaining.asData?.value.toString() ?? MealTripsOtherStrings.EMPTY_STRING;
+                      final timerData = timeRemaining.asData?.value;
+                      final formattedTime = MealTripsHelperFunctions.formatTime(timerData);
                       return Text(
-                        MealTripsOtherStrings.TIMER_INITIAL + timerData.padLeft(2, MealTripsOtherStrings.ZERO_STRING),
+                        formattedTime,
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: MealTripsColors.brandOrange
                         ),
@@ -85,10 +86,12 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
                           onTap: () async{
                             ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.RESEND_CODE));
                             ref.invalidate(otpExpirationTimerProvider);
-                            await ref.read(resendEmailVrfcnOTPProvider.notifier).resendVerificationCode(
+                            final response = await ref.read(resendEmailVrfcnOTPProvider.notifier).resendVerificationCode(
                               email: userEmail,
-                              context: context
                             );
+                            if(context.mounted){
+                              await showSuccessOrFailureNotification(context: context, response: response);
+                            }
                           },
                           child: Text(
                             MealTripsOtherStrings.RESEND_CODE,

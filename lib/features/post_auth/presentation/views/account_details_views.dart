@@ -8,10 +8,9 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final acctNoController = useTextEditingController();
     final acctNameController = useTextEditingController();
-    final bankNameController = useTextEditingController();
 
-    final loginState = ref.watch(loginProvider);
-    final isLoading = loginState is AsyncLoading;
+    final bizDetailsState = ref.watch(businesDetailsProvider);
+    final isLoading = bizDetailsState is AsyncLoading;
 
     final formKey = GlobalKey<FormState>();
     final validator = Validator();
@@ -27,6 +26,7 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
             child: Form(
               key: formKey,
               child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -42,30 +42,38 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                       MealTripsOtherStrings.PROVIDE_ACCT_DETAILS,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
+
+                    Gap(40.h),
+                    
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.BANK_NAME),
+                    Consumer(
+                      builder: (_, ref, __) {
+                        final banksData = ref.read(businesDetailsProvider.notifier).getBanksData ?? [];
+                        return MealtripsSelectionFieldWidget(
+                          dropDownPopulatingData: banksData,
+                          providerIdentity: MealTripsOtherStrings.SELECT_BANK,
+                        );
+                      }
+                    ),
+
+                    Gap(40.h),
+                    
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.ACCT_NAME),
+                    MealTripsTextFieldWidget(
+                      controller: acctNameController,
+                      hintText: 'Ajah Emmanuel Nnanna',
+                      validator: (text) => validator.validateField(textString: text,),
+                    ),
               
                     Gap(40.h),
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.ACCT_NO),
                     MealTripsTextFieldWidget(
+                      keyBoardType: TextInputType.number,
                       controller: acctNoController,
                       hintText: '0075911835',
-                      validator: (text) => validator.validateField(textString: text,),
+                      validator: validator.validateBankAcctNo
                     ),
-
-                    Gap(40.h),
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.BANK_NAME),
-                    MealTripsTextFieldWidget(
-                      controller: acctNameController,
-                      hintText: 'First Bank',
-                      validator: (text) => validator.validateField(textString: text,),
-                    ),
-
-                    Gap(40.h),
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.ACCT_NAME),
-                    MealTripsTextFieldWidget(
-                      controller: bankNameController,
-                      hintText: 'First Bank',
-                      validator: (text) => validator.validateField(textString: text,),
-                    ),
+                    const Gap(2*kBottomNavigationBarHeight)
                   ],
                 ),
               ),
@@ -79,22 +87,39 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
             MealTripsElevatedButtonWidget(
               showLoading: isLoading,
               onPressed: () async{
-                context.goNamed(
-                  MealTripsRouteStrings.VENDOR_SUCCESS,
-                  extra: [
-                    MealTripsOtherStrings.BIZ_DETAILS_UPDATED,
-                    MealTripsOtherStrings.CONGRATS_UPLOAD_FIRST_PRODUCT,
-                    MealTripsOtherStrings.UPLOAD_PRODUCT,
-                    MealTripsRouteStrings.UPLOAD_1ST_PRODUCT
-                  ]
-                );
-                // if(MealTripsHelperFunctions.formIsValidated(formKey)){
-                //   await ref.read(loginProvider.notifier).loginUser(
-                //     email: bizNameController.text.trim(),
-                //     password: passwrdController.text.trim(),
-                //     context: context
-                //   );
-                // }
+                final bankData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK));
+                if(MealTripsHelperFunctions.formIsValidated(formKey) && bankData != null){
+                  final response = await ref.read(businesDetailsProvider.notifier).completeVendorProfile(
+                    accountName: acctNameController.text.trim(),
+                    accountNumber: acctNoController.text.trim()
+                  );
+                  if(context.mounted){
+                    await showSuccessOrFailureNotification(context: context, response: response);
+
+                    if(response.isSuccessful! && context.mounted){
+                      context.goNamed(
+                        MealTripsRouteStrings.VENDOR_SUCCESS,
+                        extra: [
+                          MealTripsOtherStrings.BIZ_DETAILS_UPDATED,
+                          MealTripsOtherStrings.CONGRATS_UPLOAD_FIRST_PRODUCT,
+                          MealTripsOtherStrings.UPLOAD_PRODUCT,
+                          MealTripsRouteStrings.UPLOAD_1ST_PRODUCT
+                        ]
+                      );
+                    }
+                  }
+                }
+                else{
+                  if(context.mounted){
+                    await showSuccessOrFailureNotification(
+                      context: context,
+                      response: GenericResponseModel(
+                        isSuccessful: false,
+                        responseMessage: MealTripsOtherStrings.FILL_REQUIRED_INFO
+                      )
+                    );
+                  }
+                }
               },
               buttonTitle: MealTripsOtherStrings.SAVE_DETAILS,
             ),

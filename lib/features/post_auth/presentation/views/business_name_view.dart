@@ -6,20 +6,28 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bizNameController = useTextEditingController();
-
-    final loginState = ref.watch(loginProvider);
-    final isLoading = loginState is AsyncLoading;
+    final prepTimeController = useTextEditingController();
 
     final formKey = GlobalKey<FormState>();
     final validator = Validator();
 
+    final bizDetailsState = ref.watch(businesDetailsProvider);
+    final isLoading = bizDetailsState is AsyncLoading;
+
     return MealTripsAnnotatedRegionWidget(
-      child: Scaffold(
-        appBar: const MealTripsBusinessDetailsAppbar(),
-        
-        body: MealTripsAbsorbPointerWidget(
-          shouldAbsorb: isLoading,
-          child: Padding(
+      child: MealTripsAbsorbPointerWidget(
+        shouldAbsorb: isLoading,
+        child: Scaffold(
+          appBar: MealTripsAppBar(
+            title: Text(
+              MealTripsOtherStrings.BIZ_DETAILS,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: MealTripsColors.brandBlack
+              ),
+            ),
+          ),
+          
+          body: Padding(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
             child: Form(
               key: formKey,
@@ -32,9 +40,9 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
                       MealTripsOtherStrings.UR_BIZ_NAME,
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
-
+          
                     Gap(10.h),
-
+          
                     Text(
                       MealTripsOtherStrings.WILL_BE_SEEN_BY_CUSTOMERS,
                       style: Theme.of(context).textTheme.bodyMedium,
@@ -48,7 +56,7 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
                       validator: (text) => validator.validateField(textString: text,),
                     ),
                     Gap(5.h),
-
+          
                     Align(
                       alignment: Alignment.centerRight,
                       child: Text(
@@ -59,22 +67,38 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
                       ),
                     ), 
 
-                    Gap(40.h),
+                    Gap(20.h),
+                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PREP_TIME),
+                    MealTripsTextFieldWidget(
+                      keyBoardType: TextInputType.number,
+                      controller: prepTimeController,
+                      hintText: MealTripsOtherStrings.AVERAGE_TIME_TAKEN,
+                      validator: validator.validatePrepTime,
+                    ),
+          
+                    Gap(30.h),
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.BIZ_TYPE),
-
+          
                     Gap(15.h),
                     Consumer(
                       builder: (_, ref, __) {
-                        final groupValue = ref.watch(globalIntProvider(MealTripsOtherStrings.BIZ_TYPE));
+                        final groupValue = ref.watch(globalIntProvider(MealTripsOtherStrings.BIZ_TYPE));                        
+                        MealTripsHelperFunctions.setInitialBusinessType(context);
+                        
                         return Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: listOfBizTypes.asMap().entries.map(
                             (bizType){
                               final isSelected = bizType.key == groupValue;
                               return GestureDetector(
-                                onTap: () => ref.read(
-                                  globalIntProvider(MealTripsOtherStrings.BIZ_TYPE).notifier
-                                ).state = bizType.key,
+                                onTap: (){
+                                  ref.read(
+                                    globalIntProvider(MealTripsOtherStrings.BIZ_TYPE).notifier
+                                  ).state = bizType.key;
+          
+                                  ref.read(globalStringProvider(MealTripsOtherStrings.BIZ_TYPE).notifier
+                                  ).state = bizType.value;
+                                },
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -97,28 +121,40 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
                           ).toList()
                         );
                       }
-                    ),
-                    
+                    ),     
                   ],
                 ),
               ),
             ),
           ),
-        ),
+        
+          bottomSheet: MealTripsElevatedButtonWidget(
+            margin: const EdgeInsets.only(bottom: 10),
+            showLoading: isLoading,
+            onPressed: () async{
+              if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                MealTripsHelperFunctions.setAProvider(
+                  widgetRef: ref,
+                  provider: globalStringProvider(MealTripsOtherStrings.BIZ_NAME),
+                  value: bizNameController.text.trim()
+                );
+                MealTripsHelperFunctions.setAProvider(
+                  widgetRef: ref,
+                  provider: globalStringProvider(MealTripsOtherStrings.PREP_TIME),
+                  value: prepTimeController.text.trim()
+                );
 
-        bottomSheet: MealTripsElevatedButtonWidget(
-          showLoading: isLoading,
-          onPressed: () async{
-            context.pushNamed(MealTripsRouteStrings.BIZ_LOCATION);
-            // if(MealTripsHelperFunctions.formIsValidated(formKey)){
-            //   await ref.read(loginProvider.notifier).loginUser(
-            //     email: bizNameController.text.trim(),
-            //     password: passwrdController.text.trim(),
-            //     context: context
-            //   );
-            // }
-          },
-          buttonTitle: MealTripsOtherStrings.CONTINUE,
+                final response = await ref.read(businesDetailsProvider.notifier).getCountries();
+                if(context.mounted && !response.isSuccessful!){
+                  await showSuccessOrFailureNotification(context: context, response: response);
+                }
+                else if(context.mounted && response.isSuccessful!){
+                  context.pushNamed(MealTripsRouteStrings.BIZ_LOCATION);
+                }
+              }
+            },
+            buttonTitle: MealTripsOtherStrings.CONTINUE,
+          ),
         ),
       ),
     );

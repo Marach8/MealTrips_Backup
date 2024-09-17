@@ -13,12 +13,11 @@ class ResetPasswordNotifier extends StateNotifier<AsyncValue<GenericResponseMode
   final Ref ref;
   final AuthRepo authRepository;
 
-  Future<void> resetPassword({
+  Future<GenericResponseModel> resetPassword({
     required String email,
     required String password,
     required String code,
     required String confirmPassword,
-    required BuildContext context
   }) async {
     state = const AsyncLoading();
     final resetPasswordModel =  ResetPasswordModel(
@@ -30,31 +29,28 @@ class ResetPasswordNotifier extends StateNotifier<AsyncValue<GenericResponseMode
 
     final response = await authRepository.resetPassword(data: resetPasswordModel);
 
-    response.when(
+    final result = await response.when(
       successful: (result) async{
         final responseMessage = result.data?.responseMessage;
+        state = AsyncData(result.data);
         
-        await showSuccessOrFailureMaterialBannerNotification(
-          context: context,
-          isFailure: false,
-          content: responseMessage ?? MealTripsOtherStrings.PSWRD_RESET_SUCCESS
-        ).then(
-          (_) {
-            state = AsyncData(result.data);
-            context.pushNamed(MealTripsRouteStrings.RESET_PSWRD_SUCCESS);
-          }
+        return GenericResponseModel(
+          isSuccessful: true,
+          responseMessage: responseMessage ?? MealTripsOtherStrings.PSWRD_RESET_SUCCESS
         );
       },
+
       error: (error) async {
         final responseMessage = error.error.message;
-        await showSuccessOrFailureMaterialBannerNotification(
-          context: context,
-          isFailure: true,
-          content: responseMessage
-        ).then(
-          (_) => state = AsyncError(error, StackTrace.current)
+        state = AsyncError(error, StackTrace.current);
+
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: responseMessage
         );
       },
     );
+
+    return result;
   }
 }

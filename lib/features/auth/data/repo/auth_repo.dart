@@ -5,7 +5,7 @@ abstract class AuthRepo {
 
   Future<ApiResponse<LoginResponseModel>> login({required LoginModel data});
 
-  Future<ApiResponse<GenericResponseModel>> verifyUserEmail({required CodeVerificationModel data});
+  Future<ApiResponse<LoginResponseModel>> verifyUserEmail({required CodeVerificationModel data});
 
   Future<ApiResponse<GenericResponseModel>> resendEmailVerificationCode({required ResendCodeModel data});
 
@@ -14,4 +14,10 @@ abstract class AuthRepo {
   Future<ApiResponse<GenericResponseModel>> verifyResetPasswordEmail({required CodeVerificationModel data});
 
   Future<ApiResponse<GenericResponseModel>> resetPassword({required ResetPasswordModel data});
+
+  Future<ApiResponse<LoginResponseModel>> continueWithGoogle();
+
+  void addAuthorization(String? token);
+
+  void removeAuthorization();
 }

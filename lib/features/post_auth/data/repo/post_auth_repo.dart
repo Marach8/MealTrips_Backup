@@ -1,0 +1,25 @@
+import 'package:mealtrips_vendor_v2/global_export.dart';
+
+abstract class PostAuthRepo {
+  Future<ApiResponse<CountriesModel>> getCountries();
+
+  Future<ApiResponse<StatesModel>> getStates({required int countryId});
+
+  Future<ApiResponse<LGAsModels>> getLGAs({required int stateId});
+
+  Future<ApiResponse<BanksModel>> getAllBanks();
+
+  Future<ApiResponse<CompleteProfileResponseModel>> completeUserProfile({required CompleteProfileRequestModel data});
+
+  Future<ApiResponse<GenericResponseModel>> addAProduct({required AddProductRequestModel data});
+
+  Future<ApiResponse<GenericResponseModel>> addATopping({required AddToppingRequestModel data});
+
+  Future<ApiResponse<ProductCategoriesModel>> getProductCategories();
+
+  Future<ApiResponse<CloudinaryResponseModel>> uploadToCloudinary({required CloudinaryRequestModel data});
+
+  Future<void> addAuthorization();
+
+  void removeAuthorization();
+}

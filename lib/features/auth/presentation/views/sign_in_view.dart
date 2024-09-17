@@ -9,7 +9,9 @@ class MealTripsSignInScreen extends HookConsumerWidget {
     final passwrdController = useTextEditingController();
 
     final loginState = ref.watch(loginProvider);
+    final googleAuth = ref.watch(googleAuthProvider);
     final isLoading = loginState is AsyncLoading;
+    final isLoading2 = googleAuth is AsyncLoading;
 
     final formKey = GlobalKey<FormState>();
     final validator = Validator();
@@ -24,10 +26,10 @@ class MealTripsSignInScreen extends HookConsumerWidget {
               color: MealTripsColors.brandBlack
             ),
           ),
-          ),
+        ),
         
         body: MealTripsAbsorbPointerWidget(
-          shouldAbsorb: isLoading,
+          shouldAbsorb: isLoading || isLoading2,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
             child: Form(
@@ -88,19 +90,35 @@ class MealTripsSignInScreen extends HookConsumerWidget {
                       showLoading: isLoading,
                       onPressed: () async{
                         if(MealTripsHelperFunctions.formIsValidated(formKey)){
-                          await ref.read(loginProvider.notifier).loginUser(
+                          final response = await ref.read(loginProvider.notifier).loginUser(
                             email: emailController.text.trim(),
                             password: passwrdController.text.trim(),
-                            context: context
                           );
+                          if(context.mounted){
+                            await showSuccessOrFailureNotification(context: context, response: response);
+                            if(context.mounted && response.isSuccessful!){
+                              context.goNamed(MealTripsRouteStrings.HOME);
+                            }
+                          }
                         }
                       },
                       buttonTitle: MealTripsOtherStrings.LOGIN,
                     ),
                     const Gap(5),
                     MealTripsOutlinedButtonWidget(
+                      showLoading: isLoading2,
                       padding: EdgeInsets.zero,
-                      onPressed: () async{},
+                      onPressed: () async{
+                        final response = await ref.read(googleAuthProvider.notifier).continueWithGoogle(
+                          signUpModel: false
+                        );
+                        if(context.mounted){
+                          await showSuccessOrFailureNotification(context: context, response: response);
+                          if(context.mounted && response.isSuccessful!){
+                            context.goNamed(MealTripsRouteStrings.HOME);
+                          }
+                        }
+                      },
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [

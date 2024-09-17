@@ -12,6 +12,7 @@ class MealTripsElevatedButtonTheme{
     style: ElevatedButton.styleFrom(
       elevation: 0,
       foregroundColor: MealTripsColors.white,
+      padding: const EdgeInsets.symmetric(vertical: 10),
       backgroundColor: MealTripsColors.darkGreenBgColor,
       textStyle: TextStyle(
         fontFamily: MealTripsOtherStrings.AILERON,

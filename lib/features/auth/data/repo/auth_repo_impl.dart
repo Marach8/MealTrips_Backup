@@ -3,13 +3,14 @@ import 'dart:developer' as marach show log;
 
 final authRepoProvider = Provider<AuthRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
-  return AuthRepoImpl(networkService);
+  return AuthRepoImpl(networkService, ref);
 });
 
 class AuthRepoImpl implements AuthRepo {
-  AuthRepoImpl(this.networkService);
+  AuthRepoImpl(this.networkService, this.ref);
 
   final NetworkService networkService;
+  final Ref ref;
 
   @override
   Future<ApiResponse<GenericResponseModel>> register(
@@ -27,6 +28,7 @@ class AuthRepoImpl implements AuthRepo {
       return Error(error: MealTripsException.getException(e));
     }
   }
+
 
   @override
   Future<ApiResponse<LoginResponseModel>> login(
@@ -48,8 +50,9 @@ class AuthRepoImpl implements AuthRepo {
     }
   }
   
+
   @override
-  Future<ApiResponse<GenericResponseModel>> verifyUserEmail(
+  Future<ApiResponse<LoginResponseModel>> verifyUserEmail(
     {required CodeVerificationModel data}) async{
     try {
       final response = await networkService.post(
@@ -58,7 +61,7 @@ class AuthRepoImpl implements AuthRepo {
       );
 
       return Successful(
-        data: GenericResponseModel.fromJson(response.data),
+        data: LoginResponseModel.fromJson(response.data),
       );
     } catch (e) {
       return Error(error: MealTripsException.getException(e));
@@ -135,4 +138,76 @@ class AuthRepoImpl implements AuthRepo {
       return Error(error: MealTripsException.getException(e));
     }
   }
+  
+  
+  
+  @override
+  Future<ApiResponse<LoginResponseModel>> continueWithGoogle() async{
+    GoogleSignIn googleSignIn = GoogleSignIn();
+
+    try {
+      final googleUser = await googleSignIn.signIn();
+      final googleAuth = await googleUser?.authentication;
+      final accessToken = googleAuth?.accessToken;
+
+      final response = await networkService.post(
+        MealTripsRequestUrlStrings.GOOGLE_AUTH,
+        data: {
+          MealTripsOtherStrings.ACCESS_TOKEN: accessToken,
+          'role': 'vendor'
+        }
+      );
+      
+      return Successful(
+        data: LoginResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+  
+  @override
+  void addAuthorization(String? token) async {
+    final accessToken = await ref.read(robinStorageProvider).get(
+      MealTripsOtherStrings.ACCESS_TOKEN
+    );
+    networkService.addAuthorization(accessToken);
+  }
+  
+  @override
+  void removeAuthorization() {
+    networkService.removeAuthorization();
+  }
 }
+
+
+// void continueWithGoogle() async {
+//     setState(() {
+//       _googleLoading = true;
+//     });
+//     GoogleSignIn googleSignIn = GoogleSignIn();
+//     try {
+//       await googleSignIn.signIn();
+//       final googleUser = await googleSignIn.signIn();
+//       final googleAuth = await googleUser!.authentication;
+//       final accessToken = googleAuth.accessToken;
+//       await ref
+//           .read(loginProvider.notifier)
+//           .continueWithGoogle(accessToken ?? "");
+//       if (ref.read(loginProvider).hasError) {
+//         AppSnackbar.error(context, ref.read(loginProvider).error.toString());
+//       } else {
+//         AppSnackbar.success(context,
+//             ref.read(loginProvider).value?.message ?? "Login Successful!");
+//         context.push(AppRoutes.homeView);
+//       }
+//     } catch (error) {
+//       AppSnackbar.error(
+//         context,
+//         "An error occured",
+//       );
+//     }
+//     setState(() {
+//       _googleLoading = false;
+//     });
+//   }

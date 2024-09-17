@@ -1,0 +1,217 @@
+import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
+
+final postAuthRepoProvider = Provider<PostAuthRepo>((ref) {
+  final networkService = ref.read(networkServiceProvider);
+  return PostAuthRepoImpl(networkService, ref);
+});
+
+class PostAuthRepoImpl implements PostAuthRepo {
+  PostAuthRepoImpl(this.networkService, this.ref);
+
+  final NetworkService networkService;
+  final Ref ref;
+
+  @override
+  Future<ApiResponse<CountriesModel>> getCountries() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.ALL_COUNTRIES,
+      );
+      
+      removeAuthorization();
+      return Successful(
+        data: CountriesModel.fromJson(response.data),
+      );
+    } catch (e) {
+      removeAuthorization();
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+
+  @override
+  Future<ApiResponse<StatesModel>> getStates({required int countryId}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.STATES_IN_NIGERIA + countryId.toString(),
+      );
+
+      removeAuthorization();
+      return Successful(
+        data: StatesModel.fromJson(response.data),
+      );
+    } catch (e) {
+      
+      removeAuthorization();
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+  
+  @override
+  Future<ApiResponse<LGAsModels>> getLGAs({required int stateId}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.LGAS_IN_A_STATE + stateId.toString(),
+      );
+
+      removeAuthorization();
+      
+      return Successful(
+        data: LGAsModels.fromJson(response.data),
+      );
+    } catch (e) {
+      removeAuthorization();
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+
+  @override
+  Future<ApiResponse<BanksModel>> getAllBanks() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.BANKS
+      );
+
+      removeAuthorization();
+      
+      return Successful(
+        data: BanksModel.fromJson(response.data),
+      );
+    } catch (e) {
+      removeAuthorization();
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+
+  @override
+  Future<ApiResponse<CompleteProfileResponseModel>> completeUserProfile(
+    {required CompleteProfileRequestModel data}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.post(
+        MealTripsRequestUrlStrings.COMPLETE_VENDOR_PROFILE,
+        data: data.toJson()
+      );
+
+      removeAuthorization();
+      
+      return Successful(
+        data: CompleteProfileResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      removeAuthorization();
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+  
+    @override
+  Future<ApiResponse<GenericResponseModel>> addAProduct({
+    required AddProductRequestModel data
+  })async{
+    await addAuthorization();
+    try {
+      final response = await networkService.post(
+        MealTripsRequestUrlStrings.ADD_PRODUCT,
+        data: data.toJson()
+      );
+
+      removeAuthorization();
+      
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      removeAuthorization();
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+
+  @override
+  Future<ApiResponse<ProductCategoriesModel>> getProductCategories() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.PRODUCT_CATEGORIES
+      );
+
+      removeAuthorization();
+      
+      return Successful(
+        data: ProductCategoriesModel.fromJson(response.data),
+      );
+    } catch (e) {
+      removeAuthorization();
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> addATopping({
+    required AddToppingRequestModel data
+  }) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.post(
+        MealTripsRequestUrlStrings.TOPPINGS,
+        data: data.toJson()
+      );
+
+      removeAuthorization();
+      
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      removeAuthorization();
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+
+  @override
+  Future<ApiResponse<CloudinaryResponseModel>> uploadToCloudinary({
+    required CloudinaryRequestModel data
+  }) async{
+    try {
+      final response = await Dio().post(  
+        MealTripsRequestUrlStrings.CLOUDINARY_URL, 
+        data: await data.toJson(),
+        options: Options(   
+          headers: {'X-Requested-With': 'XMLHttpRequest'}, 
+        ), 
+      );
+      marach.log(response.data.toString());
+      
+      return Successful(
+        data: CloudinaryResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+  
+  @override
+  Future<void> addAuthorization() async {
+    final accessToken = await ref.read(robinStorageProvider).get(
+      MealTripsOtherStrings.ACCESS_TOKEN
+    );
+    networkService.addAuthorization(accessToken);
+  }
+  
+  @override
+  void removeAuthorization() {
+    networkService.removeAuthorization();
+  }
+}

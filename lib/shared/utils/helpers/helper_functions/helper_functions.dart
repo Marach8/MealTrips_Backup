@@ -16,12 +16,51 @@ class MealTripsHelperFunctions{
 
   
   static setAProvider({
-    required BuildContext context,
+    BuildContext? context,
     required StateProvider provider,
-    required dynamic value
+    required dynamic value,
+    WidgetRef? widgetRef,
+    Ref? ref
+  }){
+    dynamic reference;
+    if(widgetRef != null){
+      reference = widgetRef;
+    }
+    else if(ref != null){
+      reference = ref;
+    }
+    else{
+      reference = getRef(context!);
+    }
+    reference.read(provider.notifier).state = value;
+  }
+
+
+  static Future<void> executeFnctnAccordingly({
+    required BuildContext context,
+    required dynamic locationData
+  }) async{
+    final ref = getRef(context);
+
+    if(locationData is StateData){
+      await ref.read(businesDetailsProvider.notifier).getLGAs();
+    }
+    else if(locationData is LgaData){
+
+    }
+  }
+
+
+  static void executeOnlyOnce({
+    required BuildContext context,
+    required VoidCallback function
   }){
     final ref = getRef(context);
-    ref.read(provider.notifier).state = value;
+    final shouldExecute = ref.read(globalBooleanProvider(MealTripsOtherStrings.EXECUTE));
+    if(shouldExecute ?? true){
+      function();
+      ref.read(globalBooleanProvider(MealTripsOtherStrings.EXECUTE).notifier).state = false;
+    }
   }
 
 
@@ -29,6 +68,35 @@ class MealTripsHelperFunctions{
     final ref = getRef(context);
     for(var provider in listOfProviders){
       ref.invalidate(provider);
+    }
+  }
+
+
+  static bool checkConditionsAndExecute({
+    required List<bool> constraints,
+    required VoidCallback function
+  }){
+    final shouldExecute = constraints.every(
+      (constraint) => constraint == true
+    );
+
+    if(shouldExecute){
+      function();
+      return true;
+    }
+    return false;
+  }
+
+
+  static String formatTime(int? seconds) {
+    if(seconds != null){
+      final int hours = seconds ~/ 3600;
+      final int minutes = (seconds % 3600) ~/ 60;
+      final int secondsRemaining = seconds % 60;
+      return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${secondsRemaining.toString().padLeft(2, '0')}';
+    }
+    else{
+      return MealTripsOtherStrings.EMPTY_STRING;
     }
   }
     
@@ -57,29 +125,73 @@ class MealTripsHelperFunctions{
   }
 
 
+  static void unselectOtherWeekDays(BuildContext context){
+    final ref = getRef(context);
+
+    for(var i in listOfWeekDays){
+      ref.invalidate(globalBooleanProvider(i));
+    }
+  }
+
+
+  static bool userMadeAtLeastASelection(BuildContext context){
+    final ref = getRef(context);
+    listOfWeekDays.add(MealTripsOtherStrings.ALL_DAY);
+    return listOfWeekDays.any(
+      (dayOfWeek){
+        final value = ref.read(globalBooleanProvider(dayOfWeek)) ?? false;
+        
+        final openingHourIdentity = dayOfWeek + MealTripsOtherStrings.OPENS;
+        final closingHourIdentity = dayOfWeek + MealTripsOtherStrings.CLOSES;
+
+        final openingHour = ref.read(globalStringProvider(openingHourIdentity));
+        final closingHour = ref.read(globalStringProvider(closingHourIdentity));
+
+        return value && openingHour.isNotEmpty && closingHour.isNotEmpty;
+      }
+    );
+  }
+
+
+  static bool openingAndClosingFieldAreNotTheSame(BuildContext context){
+    final ref = getRef(context);
+    listOfWeekDays.add(MealTripsOtherStrings.ALL_DAY);
+    return listOfWeekDays.every(
+      (dayOfWeek){
+        final openingHourIdentity = dayOfWeek + MealTripsOtherStrings.OPENS;
+        final closingHourIdentity = dayOfWeek + MealTripsOtherStrings.CLOSES;
+
+        final openingHour = ref.read(globalStringProvider(openingHourIdentity));
+        final closingHour = ref.read(globalStringProvider(closingHourIdentity));
+
+        if(openingHour.isEmpty && closingHour.isEmpty){
+          return true;
+        }
+        return openingHour != closingHour;
+      }
+    );
+  }
+
+
+  static void setInitialBusinessType(BuildContext context) async{
+    final ref = getRef(context);
+    final initialType = ref.read(globalStringProvider(MealTripsOtherStrings.BIZ_TYPE));
+
+    if(initialType.isEmpty){
+      await Future.delayed(const Duration(seconds: 1));
+      if(context.mounted){
+        MealTripsHelperFunctions.setAProvider(
+          context: context,
+          provider: globalStringProvider(MealTripsOtherStrings.BIZ_TYPE),
+          value: MealTripsOtherStrings.RESTAURANT
+        );
+      }
+    }
+  }
+
+
   static void hideAnyMountedMaterialBanner(BuildContext context)
     => ScaffoldMessenger.maybeOf(context)?.hideCurrentMaterialBanner();
-
-
-  // static void watchInputsOnClosingOrOpeningHoursFields({
-  //   required String controllerText,
-  //   required String commonIdentityOfFields,
-  //   required String singleField,
-  //   required BuildContext context
-  // }){
-  //   final ref = getRef(context);
-  //   //final validator = Validator();
-
-  //   //validator.validateTime(opensControllerText.trim().toUpperCase())
-  //   final providerIdentityToToggle = commonIdentityOfFields + singleField;
-
-  //   if(controllerText.isNotEmpty){
-  //     ref.read(globalBooleanProvider(providerIdentityToToggle).notifier).state = true;
-  //   }
-  //   else{
-  //     ref.read(globalBooleanProvider(providerIdentityToToggle).notifier).state = false;
-  //   }
-  // }
 
 
   static Future<void> pickImage(BuildContext context) async{
@@ -91,7 +203,7 @@ class MealTripsHelperFunctions{
         if(context.mounted && imageFile != null){
           final ref = MealTripsHelperFunctions.getRef(context);
           ref.read(
-            globalImageFileProvider(MealTripsOtherStrings.CONGRATS_UPLOAD_FIRST_PRODUCT).notifier
+            globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE).notifier
           ).state = File(imageFile.path);
         }
       }

@@ -25,17 +25,21 @@ class LoginResponseModel {
 
 class Data{
   final User? user;
-  final String? token;
+  final String? token, email, code;
 
   Data({
     this.user,
-    this.token
+    this.token,
+    this.email,
+    this.code
   });
 
   factory Data.fromJson(Map<String, dynamic> json)
     => Data(
       user: json['user'] == null ? null : User.fromJson(json['user']),
-      token: json['token']
+      token: json['token'],
+      code: json['code'],
+      email: json['email']
     );
 
   Map<String, dynamic> toJson() => {
@@ -190,3 +194,155 @@ class Profile {
     'is_approved': isApproved
   };
 }
+
+
+// class LoginResponseModel {
+//   final bool success;
+//   final String message;
+//   final User user;
+//   final String token;
+
+//   LoginResponseModel({
+//     required this.success,
+//     required this.message,
+//     required this.user,
+//     required this.token,
+//   });
+
+//   factory LoginResponseModel.fromJson(Map<String, dynamic> json) {
+//     return LoginResponseModel(
+//       success: json['success'],
+//       message: json['message'],
+//       user: User.fromJson(json['data']['user']),
+//       token: json['data']['token'],
+//     );
+//   }
+
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'success': success,
+//       'message': message,
+//       'user': user.toJson(),
+//       'token': token,
+//     };
+//   }
+// }
+
+
+// class User {
+//   final int id;
+//   final String email;
+//   final String firstname;
+//   final String lastname;
+//   final String fullname;
+//   final bool emailVerificationStatus;
+//   final String role;
+//   final String? dob;
+//   final String? gender;
+//   final String? phone;
+//   final String photo;
+//   final String? longitude;
+//   final String? latitude;
+//   final String? address;
+//   final String isOnline;
+//   final String? state;
+//   final String? lga;
+//   final String? bank;
+//   final int ordersCompleted;
+//   final List<dynamic> deliveryAddress;
+//   final UserProfile profile;
+
+//   User({
+//     required this.id,
+//     required this.email,
+//     required this.firstname,
+//     required this.lastname,
+//     required this.fullname,
+//     required this.emailVerificationStatus,
+//     required this.role,
+//     this.dob,
+//     this.gender,
+//     this.phone,
+//     required this.photo,
+//     this.longitude,
+//     this.latitude,
+//     this.address,
+//     required this.isOnline,
+//     this.state,
+//     this.lga,
+//     this.bank,
+//     required this.ordersCompleted,
+//     required this.deliveryAddress,
+//     required this.profile,
+//   });
+
+//   factory User.fromJson(Map<String, dynamic> json) {
+//     return User(
+//       id: json['id'],
+//       email: json['email'],
+//       firstname: json['firstname'],
+//       lastname: json['lastname'],
+//       fullname: json['fullname'],
+//       emailVerificationStatus: json['email_verification_status'],
+//       role: json['role'],
+//       dob: json['dob'],
+//       gender: json['gender'],
+//       phone: json['phone'],
+//       photo: json['photo'],
+//       longitude: json['longitude'],
+//       latitude: json['latitude'],
+//       address: json['address'],
+//       isOnline: json['is_online'],
+//       state: json['state'],
+//       lga: json['lga'],
+//       bank: json['bank'],
+//       ordersCompleted: json['orders_completed'],
+//       deliveryAddress: List<dynamic>.from(json['delivery_address']),
+//       profile: UserProfile.fromJson(json['profile']),
+//     );
+//   }
+
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'id': id,
+//       'email': email,
+//       'firstname': firstname,
+//       'lastname': lastname,
+//       'fullname': fullname,
+//       'email_verification_status': emailVerificationStatus,
+//       'role': role,
+//       'dob': dob,
+//       'gender': gender,
+//       'phone': phone,
+//       'photo': photo,
+//       'longitude': longitude,
+//       'latitude': latitude,
+//       'address': address,
+//       'is_online': isOnline,
+//       'state': state,
+//       'lga': lga,
+//       'bank': bank,
+//       'orders_completed': ordersCompleted,
+//       'delivery_address': deliveryAddress,
+//       'profile': profile.toJson(),
+//     };
+//   }
+// }
+
+// class UserProfile {
+//   final String userId;
+
+//   UserProfile({required this.userId});
+
+//   factory UserProfile.fromJson(Map<String, dynamic> json) {
+//     return UserProfile(
+//       userId: json['user_id'],
+//     );
+//   }
+
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'user_id': userId,
+//     };
+//   }
+// }

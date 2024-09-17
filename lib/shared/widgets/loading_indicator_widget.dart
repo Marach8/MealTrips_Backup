@@ -25,23 +25,23 @@ with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-      return MealTripsCustomContainer(
-        height: 25, width: 25,
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) {
-            return CircularProgressIndicator(
-              strokeWidth: 3,
-              strokeCap: StrokeCap.round,
-              backgroundColor: MealTripsColors.transparent,
-              valueColor: _controller.drive(
-                ColorTween(
-                  begin: widget.color ?? MealTripsColors.white,
-                  end: widget.color ?? MealTripsColors.white
-                )
-              ),
-            );
-          },
+    return MealTripsCustomContainer(
+      height: 25, width: 25,
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          return CircularProgressIndicator(
+            strokeWidth: 3,
+            strokeCap: StrokeCap.round,
+            backgroundColor: MealTripsColors.transparent,
+            valueColor: _controller.drive(
+              ColorTween(
+                begin: widget.color ?? MealTripsColors.white,
+                end: widget.color ?? MealTripsColors.white
+              )
+            ),
+          );
+        },
       ),
     );
   }

@@ -57,10 +57,18 @@ class MealTripsForgotPasswordScreen extends HookConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 15),
             onPressed: () async{
               if(MealTripsHelperFunctions.formIsValidated(formKey)){
-                await ref.read(forgotPasswordProvider.notifier).sendForgotPasswordVerificationCode(
-                  context: context,
+                final response = await ref.read(forgotPasswordProvider.notifier).sendForgotPasswordVerificationCode(
                   email: emailController.text
                 );
+                if(context.mounted){
+                  await showSuccessOrFailureNotification(context: context, response: response);
+                  if(context.mounted && response.isSuccessful!){
+                    context.pushNamed(
+                      MealTripsRouteStrings.CHECK_UR_MAIL,
+                      extra: emailController.text
+                    );
+                  }
+                }
               }
             },
             buttonTitle: MealTripsOtherStrings.CONTINUE,

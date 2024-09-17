@@ -1,10 +1,10 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsRowOfCheckBoxAndText extends StatelessWidget {
-  final String text;
+  final String identity;
   const MealTripsRowOfCheckBoxAndText({
     super.key,
-    required this.text
+    required this.identity
   });
 
   @override
@@ -14,11 +14,11 @@ class MealTripsRowOfCheckBoxAndText extends StatelessWidget {
       children: [
         Consumer(
           builder: (_, ref, __) {
-            final isTapped = ref.watch(globalBooleanProvider(text)) ?? false;
+            final isTapped = ref.watch(globalBooleanProvider(identity)) ?? false;
             return GestureDetector(
               onTap: () => MealTripsHelperFunctions.toggleABooleanProvider(
                 context: context,
-                provider: globalBooleanProvider(text)
+                provider: globalBooleanProvider(identity)
               ),
               child: MealTripsCustomContainer(
                 width: 18, height: 18,
@@ -35,7 +35,7 @@ class MealTripsRowOfCheckBoxAndText extends StatelessWidget {
         ),
         const Gap(5),
         Text(
-          text,
+          identity,
           style: Theme.of(context).textTheme.bodySmall,
         )
       ],

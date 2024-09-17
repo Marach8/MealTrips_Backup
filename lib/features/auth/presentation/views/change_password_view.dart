@@ -81,13 +81,19 @@ class MealTripsChangePasswordScreen extends HookConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 15),
             onPressed: () async{
               if(MealTripsHelperFunctions.formIsValidated(formKey)){
-                await ref.read(resetPasswordProvider.notifier).resetPassword(
+                final response = await ref.read(resetPasswordProvider.notifier).resetPassword(
                   email: userEmail,
                   code: code,
                   password: passwrdController.text,
                   confirmPassword: confirmPswrdController.text,
-                  context: context
                 );
+
+                if(context.mounted){
+                  await showSuccessOrFailureNotification(context: context, response: response);
+                  if(context.mounted && response.isSuccessful!){
+                    context.pushNamed(MealTripsRouteStrings.RESET_PSWRD_SUCCESS);
+                  }
+                }
               }
             },
             buttonTitle: MealTripsOtherStrings.RESET_PSWRD,

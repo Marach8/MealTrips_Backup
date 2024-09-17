@@ -1,6 +1,7 @@
 class RegistrationModel {
   final String firstname, lastname,
   email, password;
+
   
   const RegistrationModel({
     required this.firstname,
@@ -9,13 +10,14 @@ class RegistrationModel {
     required this.password
   });
 
-  Map<String, String> toJson() {
+  Map<String, dynamic> toJson() {
     return {
       'firstname': firstname,
       'lastname': lastname,
       'email': email,
       'role': "vendor",
       'password': password,
+      "live_in_benue" : 1
     };
   }
 }

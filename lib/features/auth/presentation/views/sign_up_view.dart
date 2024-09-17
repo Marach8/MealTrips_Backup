@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 class MealTripsSignUpScreen extends HookConsumerWidget {
   const MealTripsSignUpScreen({super.key});
@@ -11,52 +12,57 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
     final passwrdController = useTextEditingController();
     final confirmPassController = useTextEditingController();
 
-    final registrationState = ref.watch(registrationProvider);
-    final isLoading = registrationState is AsyncLoading;
-
     final formKey = GlobalKey<FormState>();
     final validator = Validator();
 
     //Any time you are leaving this screen, ensure you hide this materialbanner
-    Future.delayed(const Duration(seconds: 2)).then(
-      (_) {
-        if(context.mounted){
-          showMaterialBannerNotification(
-            duration: 1000,
-            context: context,
-            child: MealTripsMultipleTextsRichText(
-              items: {
-                MealTripsOtherStrings.PLS_USE_UR: Theme.of(context).textTheme.labelSmall!.copyWith(
-                  fontSize: MealTripsFontSizes.size14,
-                ),
-                MealTripsOtherStrings.LEGAL_NAME: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                  fontSize: MealTripsFontSizes.size14,
-                ),
-                MealTripsOtherStrings.OR_NAME_ON_BANK: Theme.of(context).textTheme.labelSmall!.copyWith(
-                  fontSize: MealTripsFontSizes.size14,
-                ),
-              },
-            )
-          );
-        }
-      }
-    );
+    // Future.delayed(const Duration(seconds: 2)).then(
+    //   (_) {
+    //     if(context.mounted){
+    //       MealTripsHelperFunctions.executeOnlyOnce(
+    //         context: context,
+    //         function: () => showMaterialBannerNotification(
+    //           duration: 1000,
+    //           context: context,
+    //           child: MealTripsMultipleTextsRichText(
+    //             items: {
+    //               MealTripsOtherStrings.PLS_USE_UR: Theme.of(context).textTheme.labelSmall!.copyWith(
+    //                 fontSize: MealTripsFontSizes.size14,
+    //               ),
+    //               MealTripsOtherStrings.LEGAL_NAME: Theme.of(context).textTheme.headlineMedium!.copyWith(
+    //                 fontSize: MealTripsFontSizes.size14,
+    //               ),
+    //               MealTripsOtherStrings.OR_NAME_ON_BANK: Theme.of(context).textTheme.labelSmall!.copyWith(
+    //                 fontSize: MealTripsFontSizes.size14,
+    //               ),
+    //             },
+    //           )
+    //         )
+    //       );
+    //     }
+    //   }
+    // );
+
+    final signUpState = ref.watch(registrationProvider);
+    final googleAuth = ref.watch(googleAuthProvider);
+    final isLoading = signUpState is AsyncLoading;
+    final isLoading2 = googleAuth is AsyncLoading;
 
     return MealTripsAnnotatedRegionWidget(
-      child: MealTripsAbsorbPointerWidget(
-        shouldAbsorb: isLoading,
-        child: Scaffold(
-          appBar: MealTripsAppBarWithBackArrow(
-            leadingWidth: 20,
-            title: Text(
-              MealTripsOtherStrings.SIGN_UP,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: MealTripsColors.brandBlack
-              ),
+      child: Scaffold(
+        appBar: MealTripsAppBar(
+          leadingWidth: 0,
+          title: Text(
+            MealTripsOtherStrings.SIGN_UP,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: MealTripsColors.brandBlack
             ),
           ),
-          
-          body: Padding(
+        ),
+
+        body: MealTripsAbsorbPointerWidget(
+          shouldAbsorb: isLoading || isLoading2,
+          child: Padding(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
             child: Form(
               key: formKey,
@@ -181,39 +187,69 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                     Gap(60.h),
                     MealTripsElevatedButtonWidget(
                       padding: EdgeInsets.zero,
+                      showLoading: isLoading,
                       onPressed: () async{
-                        // if(MealTripsHelperFunctions.formIsValidated(formKey)){
-                        //   await ref.read(registrationProvider.notifier).registerUser(
-                        //     email: emailController.text.trim(),
-                        //     firstName: firstNameController.text.trim(),
-                        //     lastName: lastNameController.text.trim(),
-                        //     password: passwrdController.text.trim(),
-                        //     confirmPassword: confirmPassController.text.trim(),
-                        //     context: context
-                        //   );
-                        // }
-                        MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
-                        context.goNamed(
-                          MealTripsRouteStrings.VENDOR_SUCCESS,
-                          extra: [
-                            MealTripsOtherStrings.ACCT_CREATED,
-                            MealTripsOtherStrings.BIZ_ACCT_CREATED,
-                            MealTripsOtherStrings.UPDATE_BIZ_DETAILS,
-                            MealTripsRouteStrings.BIZ_NAME
-                          ]
+                        final passwordsMatch = MealTripsHelperFunctions.checkStringsEquality(
+                          passwrdController.text.trim(),
+                          confirmPassController.text.trim()
                         );
+                        if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                          if(passwordsMatch){
+                            final response = await ref.read(registrationProvider.notifier).registerUser(
+                              email: emailController.text.trim(),
+                              firstName: firstNameController.text.trim(),
+                              lastName: lastNameController.text.trim(),
+                              password: passwrdController.text.trim(),
+                              confirmPassword: confirmPassController.text.trim(),
+                            );
+                            if(context.mounted){
+                              await showSuccessOrFailureNotification(context: context, response: response);
+                              if(context.mounted && response.isSuccessful!){
+                                MealTripsHelperFunctions.resetProviders(context);
+                                context.pushNamed(
+                                  MealTripsRouteStrings.ENTER_OTP, 
+                                  extra: [true, emailController.text.trim()]
+                                );
+                              }
+                            }
+                          }
+                          else{
+                            await showSuccessOrFailureNotification(
+                              context: context,
+                              response: GenericResponseModel(
+                                isSuccessful: false,
+                                responseMessage: MealTripsOtherStrings.UNMATCHED_PSWRDS
+                              )
+                            );
+                          }
+                        }
                       },
                       buttonTitle: MealTripsOtherStrings.CONTINUE_WITH_EMAIL,
-                      showLoading: isLoading,
                     ),
+          
                     const Gap(5),
+                    
                     MealTripsOutlinedButtonWidget(
+                      showLoading: isLoading2,
                       padding: EdgeInsets.zero,
-                      onPressed: (){
-                        // context.pushNamed(
-                        //   MealTripsRouteStrings.ENTER_OTP, 
-                        //   extra: [true, 'emmanuel']
-                        // );
+                      onPressed: () async{
+                        final response = await ref.read(googleAuthProvider.notifier).continueWithGoogle(
+                          signUpModel: true
+                        );
+                        if(context.mounted){
+                          await showSuccessOrFailureNotification(context: context, response: response);
+                          if(context.mounted && response.isSuccessful!){
+                            context.goNamed(
+                              MealTripsRouteStrings.VENDOR_SUCCESS,
+                              extra: [
+                                MealTripsOtherStrings.ACCT_CREATED,
+                                MealTripsOtherStrings.BIZ_ACCT_CREATED,
+                                MealTripsOtherStrings.UPDATE_BIZ_DETAILS,
+                                MealTripsRouteStrings.BIZ_NAME
+                              ]
+                            );
+                          }
+                        }
                       },
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
@@ -250,4 +286,3 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
     );
   }
 }
-

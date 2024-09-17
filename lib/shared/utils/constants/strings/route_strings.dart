@@ -23,4 +23,6 @@ class MealTripsRouteStrings{
   static const ACCT_DETAILS = 'account_details';
   static const UPLOAD_1ST_PRODUCT = 'upload_product';
   static const UPLOAD_MEAL = 'upload_meal';
+
+  static const FULL_ORDER_REQUEST = 'full_order_request';
 }

@@ -1,28 +1,23 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsRowOfBusinessHoursModel extends ConsumerWidget {
-  final TextEditingController opensController,
-  closesController;
-  final String headerText;
-  final int index;
+  final String dayOfWeek;
   const MealTripsRowOfBusinessHoursModel({
     super.key,
-    required this.opensController,
-    required this.closesController,
-    required this.headerText,
-    required this.index
+    required this.dayOfWeek
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedIndex = ref.watch(globalIntProvider(MealTripsOtherStrings.UR_BIZ_HOURS));
-    final shouldExpand = ref.watch(globalBooleanProvider(MealTripsOtherStrings.UR_BIZ_HOURS)) ?? false;
-    final showFields = selectedIndex == index && (shouldExpand || index == 1);
+    final shouldShow = ref.watch(globalBooleanProvider(dayOfWeek)) ?? false;
 
-    final validator = Validator();
+    //With these identities, we could get a pair of opening and closing hours for
+    //each day.
+    final openingHourIdentity = dayOfWeek + MealTripsOtherStrings.OPENS;
+    final closingHourIdentity = dayOfWeek + MealTripsOtherStrings.CLOSES;
 
     return MealTripsAnimatedCrossFadeWidget(
-      condition: showFields,
+      condition: shouldShow,
       secondChild: const SizedBox.shrink(),
       firstChild: Row(
         children: [
@@ -31,12 +26,9 @@ class MealTripsRowOfBusinessHoursModel extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
+                const Gap(5),
                 const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.OPENS),
-                MealTripsTextFieldWidget(
-                  validator: (value) => validator.validateField(textString: value),
-                  controller: opensController,
-                  hintText: '09:00 AM'
-                ),
+                MealtripsBusinessHoursSelectionFieldWidget(providerIdentity: openingHourIdentity)
               ],
             ),
           ),
@@ -46,12 +38,9 @@ class MealTripsRowOfBusinessHoursModel extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const Gap(5),
                 const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.CLOSES),
-                MealTripsTextFieldWidget(
-                  controller: closesController,
-                  validator: (value) => validator.validateField(textString: value),
-                  hintText: '10:00 PM'
-                ),
+                MealtripsBusinessHoursSelectionFieldWidget(providerIdentity: closingHourIdentity)
               ],
             ),
           )

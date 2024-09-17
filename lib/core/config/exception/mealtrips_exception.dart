@@ -40,6 +40,8 @@ class MealTripsException implements Exception {
               return OtherExceptions(
                   kBadRequestError, err.response?.statusCode);
             case 403:
+              return OtherExceptions(
+                  kUnAuthorizedError, err.response?.statusCode);
             case 401:
               return UnAuthorizedException(
                   statusCode: err.response?.statusCode);
@@ -153,7 +155,7 @@ const kInternetConnectionError = 'No internet connection, try again.';
 const kTimeOutError = 'Connection timeout. Please check your internet connection.';
 const kServerError = 'Something went wrong, try again.';
 const kFormatError = 'Unable to process data at this time.';
-const kUnAuthorizedError = 'Session expired, please login to proceed.';
+const kUnAuthorizedError = 'Invalid Credentials or user needs to be verified!';
 const kDefaultError = 'Oops something went wrong!';
 const kBadRequestError = 'Invalid Authentication Credential(s)!';
 const kFileTooLarge = 'File too large.';

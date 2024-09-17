@@ -27,3 +27,15 @@ final globalImageFileProvider = StateProvider.family<File?, String>(
 final globalPageControllerProvider = StateProvider.family.autoDispose<PageController, String>(
   (_, __) => PageController()
 );
+
+
+
+final globalObjectProvider = StateProvider.family<dynamic, String>(
+  (_, __) => null
+);
+
+
+
+final globalTextEditingControllerProvider = StateProvider.family.autoDispose<TextEditingController, String>(
+  (_, __) => TextEditingController()
+);

@@ -1,11 +1,11 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final emailVerificationProvider = 
-  StateNotifierProvider<EmailVerificationNotifier, AsyncValue<CodeVerificationModel?>>(
+  StateNotifierProvider<EmailVerificationNotifier, AsyncValue<LoginResponseModel?>>(
     (ref) => EmailVerificationNotifier(ref)
 );
 
-class EmailVerificationNotifier extends StateNotifier<AsyncValue<CodeVerificationModel?>> {
+class EmailVerificationNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>> {
   EmailVerificationNotifier(this.ref)
     : authRepository = ref.read(authRepoProvider),
       super(const AsyncData(null));
@@ -13,41 +13,47 @@ class EmailVerificationNotifier extends StateNotifier<AsyncValue<CodeVerificatio
   final Ref ref;
   final AuthRepo authRepository;
 
-  Future<void> verifyUserEmail({
+  Future<GenericResponseModel> verifyUserEmail({
     required String email,
     required String code,
-    required BuildContext context
   }) async {
     state = const AsyncLoading();
     final verifyModel = CodeVerificationModel(email: email, code: code);
 
     final response = await authRepository.verifyUserEmail(data: verifyModel);
 
-    response.when(
+    final result = await response.when(
       successful: (result) async {
-        final responseMessage = result.data?.responseMessage;
+        final responseMessage = result.data?.message;
+        final vrfctnSuccessData = result.data;
 
-        await showSuccessOrFailureMaterialBannerNotification(
-          context: context,
-          isFailure: false,
-          content: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
-        ).then(
-          (_) {
-            state = AsyncData(CodeVerificationModel(email: email, code: code));
-            context.goNamed(MealTripsRouteStrings.SIGN_IN);
-          }
+        final accessToken = result.data?.data?.token;
+        await ref.read(robinStorageProvider).set(
+          MealTripsOtherStrings.ACCESS_TOKEN, 
+          accessToken
+        );
+
+        authRepository.addAuthorization(accessToken);
+        //234|faoZkoCxCaF6izaQGDNGWI7uSJElQb1yUQls65hXc69a4e4b
+        state = AsyncData(vrfctnSuccessData);
+
+        return GenericResponseModel(
+          isSuccessful: true,
+          responseMessage: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
         );
       },
+
       error: (error) async{
         final responseMessage = error.error.message;
-        await showSuccessOrFailureMaterialBannerNotification(
-          context: context,
-          isFailure: true,
-          content: responseMessage
-        ).then(
-          (_) => state = AsyncError(error, StackTrace.current)
+        state = AsyncError(error, StackTrace.current);
+
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: responseMessage
         );
       },
     );
+
+    return result;
   }
 }

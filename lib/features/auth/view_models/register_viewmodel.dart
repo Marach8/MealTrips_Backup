@@ -13,74 +13,45 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
   final Ref ref;
   final AuthRepo authRepository;
 
-  Future<void> registerUser({
+  Future<GenericResponseModel> registerUser({
     required String email,
     required String password,
     required String confirmPassword,
     required String firstName,
     required String lastName,
-    required BuildContext context
   }) async {
-    final passwordsMatch = MealTripsHelperFunctions.checkStringsEquality(
-      password, confirmPassword
+    state = const AsyncLoading();
+    final registrationModel = RegistrationModel(
+      firstname: firstName, 
+      lastname: lastName,
+      email: email,
+      password: password,
     );
-    if(passwordsMatch){
-      state = const AsyncLoading();
-      final registrationModel = RegistrationModel(
-        firstname: firstName, 
-        lastname: lastName,
-        email: email,
-        password: password,
-      );
 
-      final response = await authRepository.register(data: registrationModel);
+    final response = await authRepository.register(data: registrationModel);
 
-      response.when(
-        successful: (result) async {
-          final responseMessage = result.data?.responseMessage;
-          
-          showSuccessOrFailureMaterialBannerNotification(
-            context: context,
-            isFailure: false,
-            content: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
-          ).then(
-            (_){
-              state = AsyncData(
-                RegistrationModel(
-                  firstname: firstName,
-                  lastname: lastName,
-                  email: email,
-                  password: password
-                )
-              );
+    final result = await response.when(
+      successful: (result) async {
+        final responseMessage = result.data?.responseMessage;
+        state = const AsyncData(null);
+        
+        return GenericResponseModel(
+          isSuccessful: true,
+          responseMessage: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
+        );
+      },
 
-              // context.pushNamed(
-              //   MealTripsRouteStrings.ENTER_OTP, 
-              //   extra: [true, email]
-              // );
-            }
-          );
-        },
+      error: (error) async{
+        final responseMessage = error.error.message;
+        state = AsyncError(error, StackTrace.current);
 
-        error: (error) async{
-          final responseMessage = error.error.message;
-          await showSuccessOrFailureMaterialBannerNotification(
-            context: context,
-            isFailure: true,
-            content: responseMessage
-          ).then(
-            (_) => state = AsyncError(error, StackTrace.current)
-          );
-        },
-      );
-    }
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: responseMessage
+        );
+      },
+    );
 
-    else{
-      showSuccessOrFailureMaterialBannerNotification(
-        context: context,
-        isFailure: true,
-        content: MealTripsOtherStrings.MATCHING_PSWRDS
-      );
-    }
+    return result;
   }
 }
