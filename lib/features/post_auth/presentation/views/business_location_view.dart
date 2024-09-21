@@ -147,34 +147,36 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
             ),
           ),
         
-          bottomSheet: MealTripsElevatedButtonWidget(
-            margin: const EdgeInsets.only(bottom: 10),
-            showLoading: isLoading,
-            onPressed: () async{              
-              final selectedCountry = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_COUNTRY));
-              final selectedState = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_STATE));
-              final selectedLGA = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_LGA));
-
-              if(MealTripsHelperFunctions.formIsValidated(formKey)){
-                ref.read(businesDetailsProvider.notifier).goToBusinesHoursScreen(
-                  context: context,
-                  selectedCountry: selectedCountry,
-                  selectedState: selectedState,
-                  selectedLGA: selectedLGA,
-                  address: addressController.text.trim()
-                );
-              }
-              else{
-                await showSuccessOrFailureNotification(
-                  context: context,
-                  response: GenericResponseModel(
-                    isSuccessful: false,
-                    responseMessage: MealTripsOtherStrings.FILL_REQUIRED_INFO
-                  )
-                );
-              }
-            },
-            buttonTitle: MealTripsOtherStrings.CONTINUE,
+          bottomSheet: Padding(
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+            child: MealTripsElevatedButtonWidget(
+              showLoading: isLoading,
+              onPressed: () async{              
+                final selectedCountry = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_COUNTRY));
+                final selectedState = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_STATE));
+                final selectedLGA = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_LGA));
+            
+                if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                  ref.read(businesDetailsProvider.notifier).goToBusinesHoursScreen(
+                    context: context,
+                    selectedCountry: selectedCountry,
+                    selectedState: selectedState,
+                    selectedLGA: selectedLGA,
+                    address: addressController.text.trim()
+                  );
+                }
+                else{
+                  await showSuccessOrFailureNotification(
+                    context: context,
+                    response: GenericResponseModel(
+                      isSuccessful: false,
+                      responseMessage: MealTripsOtherStrings.FILL_REQUIRED_INFO
+                    )
+                  );
+                }
+              },
+              buttonTitle: MealTripsOtherStrings.CONTINUE,
+            ),
           ),
         ),
       ),

@@ -46,7 +46,7 @@ class MealTripsCheckYourEmailScreen extends ConsumerWidget {
                       padding: EdgeInsets.zero,
                       onPressed: (){
                         context.pushNamed(
-                          MealTripsRouteStrings.ENTER_OTP,
+                          MealTripsRoutes.ENTER_OTP,
                           extra: [false, userEmail]
                         );
                       },

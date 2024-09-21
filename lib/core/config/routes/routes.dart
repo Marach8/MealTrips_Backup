@@ -1,4 +1,4 @@
-import 'package:mealtrips_vendor_v2/features/main_application/home/presentation/views/sub_views/order_request_full_view.dart';
+
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final GoRouter goRouter = GoRouter(
@@ -36,17 +36,17 @@ final GoRouter goRouter = GoRouter(
   //     return null;
   //   }
   // },
-  initialLocation: MealTripsRouteStrings.HOME.addStartingSlash,
+  initialLocation: MealTripsRoutes.SIGN_UP.addStartingSlash,
   routes: [
     //ONBOARDING
     GoRoute(
-      name: MealTripsRouteStrings.VERIFY_LOCATION,
-      path: MealTripsRouteStrings.VERIFY_LOCATION.addStartingSlash,
+      name: MealTripsRoutes.VERIFY_LOCATION,
+      path: MealTripsRoutes.VERIFY_LOCATION.addStartingSlash,
       builder: (_, __) => const MealTripsVerifyLocationScreen(),
       routes: [
         GoRoute(
-          name: MealTripsRouteStrings.ONBOARDING,
-          path: MealTripsRouteStrings.ONBOARDING,
+          name: MealTripsRoutes.ONBOARDING,
+          path: MealTripsRoutes.ONBOARDING,
           builder: (_, __) => const MealTripsOnboardingScreen()
         ),
       ]
@@ -54,18 +54,18 @@ final GoRouter goRouter = GoRouter(
 
     //AUTHENTICATION
     GoRoute(
-      name: MealTripsRouteStrings.SIGN_UP,
-      path: MealTripsRouteStrings.SIGN_UP.addStartingSlash,
+      name: MealTripsRoutes.SIGN_UP,
+      path: MealTripsRoutes.SIGN_UP.addStartingSlash,
       builder: (_, __) => const MealTripsSignUpScreen(),
       routes: [
         GoRoute(
-          name: MealTripsRouteStrings.SIGN_IN,
-          path: MealTripsRouteStrings.SIGN_IN,
+          name: MealTripsRoutes.SIGN_IN,
+          path: MealTripsRoutes.SIGN_IN,
           builder: (_, __) => const MealTripsSignInScreen()
         ),
         GoRoute(
-          name: MealTripsRouteStrings.VENDOR_SUCCESS,
-          path: MealTripsRouteStrings.VENDOR_SUCCESS,
+          name: MealTripsRoutes.VENDOR_SUCCESS,
+          path: MealTripsRoutes.VENDOR_SUCCESS,
           builder: (_, state) {
             final params = state.extra as List;
             final title = params.first as String;
@@ -82,21 +82,21 @@ final GoRouter goRouter = GoRouter(
           }
         ),
         GoRoute(
-          name: MealTripsRouteStrings.FORGOT_PSWRD,
-          path: MealTripsRouteStrings.FORGOT_PSWRD,
+          name: MealTripsRoutes.FORGOT_PSWRD,
+          path: MealTripsRoutes.FORGOT_PSWRD,
           builder: (_, __) => const MealTripsForgotPasswordScreen()
         ),
         GoRoute(
-          name: MealTripsRouteStrings.CHECK_UR_MAIL,
-          path: MealTripsRouteStrings.CHECK_UR_MAIL,
+          name: MealTripsRoutes.CHECK_UR_MAIL,
+          path: MealTripsRoutes.CHECK_UR_MAIL,
           builder: (_, state){
             final userEmail = state.extra as String;
             return MealTripsCheckYourEmailScreen(userEmail: userEmail,);
           }
         ),
         GoRoute(
-          name: MealTripsRouteStrings.ENTER_OTP,
-          path: MealTripsRouteStrings.ENTER_OTP,
+          name: MealTripsRoutes.ENTER_OTP,
+          path: MealTripsRoutes.ENTER_OTP,
           builder: (_, state) {
             final params = state.extra as List;
             final isVerifyingNewUser = params.first as bool;
@@ -108,8 +108,8 @@ final GoRouter goRouter = GoRouter(
           }
         ),
         GoRoute(
-          name: MealTripsRouteStrings.CHANGE_PSWRD,
-          path: MealTripsRouteStrings.CHANGE_PSWRD,
+          name: MealTripsRoutes.CHANGE_PSWRD,
+          path: MealTripsRoutes.CHANGE_PSWRD,
           builder: (_, state){
             final params = state.extra as List;
             final userEmail = params.first as String;
@@ -121,8 +121,8 @@ final GoRouter goRouter = GoRouter(
           }
         ),
         GoRoute(
-          name: MealTripsRouteStrings.RESET_PSWRD_SUCCESS,
-          path: MealTripsRouteStrings.RESET_PSWRD_SUCCESS,
+          name: MealTripsRoutes.RESET_PSWRD_SUCCESS,
+          path: MealTripsRoutes.RESET_PSWRD_SUCCESS,
           builder: (_, __) => const PasswordResetSuccessScreen()
         ),
       ]
@@ -131,33 +131,33 @@ final GoRouter goRouter = GoRouter(
     //POST AUTHENTICATION
 
     GoRoute(
-      name: MealTripsRouteStrings.BIZ_NAME,
-      path: MealTripsRouteStrings.BIZ_NAME.addStartingSlash,
+      name: MealTripsRoutes.BIZ_NAME,
+      path: MealTripsRoutes.BIZ_NAME.addStartingSlash,
       builder: (_, __) => const MealTripsBusinessNameScreen(),
       routes: [
         GoRoute(
-          name: MealTripsRouteStrings.BIZ_LOCATION,
-          path: MealTripsRouteStrings.BIZ_LOCATION,
+          name: MealTripsRoutes.BIZ_LOCATION,
+          path: MealTripsRoutes.BIZ_LOCATION,
           builder: (_, __) => const MealTripsBusinessLocationScreen()
         ),
         GoRoute(
-          name: MealTripsRouteStrings.BIZ_HOURS,
-          path: MealTripsRouteStrings.BIZ_HOURS,
+          name: MealTripsRoutes.BIZ_HOURS,
+          path: MealTripsRoutes.BIZ_HOURS,
           builder: (_, __) => const MealTripsBusinessDaysAndHoursScreen()
         ),
         GoRoute(
-          name: MealTripsRouteStrings.ACCT_DETAILS,
-          path: MealTripsRouteStrings.ACCT_DETAILS,
+          name: MealTripsRoutes.ACCT_DETAILS,
+          path: MealTripsRoutes.ACCT_DETAILS,
           builder: (_, __) => const MealTripsBusinessAcctDetailsScreen()
         ),
         GoRoute(
-          name: MealTripsRouteStrings.UPLOAD_1ST_PRODUCT,
-          path: MealTripsRouteStrings.UPLOAD_1ST_PRODUCT,
+          name: MealTripsRoutes.UPLOAD_1ST_PRODUCT,
+          path: MealTripsRoutes.UPLOAD_1ST_PRODUCT,
           builder: (_, __) => const MealTripsUploadFirstProductScreen()
         ),
         GoRoute(
-          name: MealTripsRouteStrings.UPLOAD_MEAL,
-          path: MealTripsRouteStrings.UPLOAD_MEAL,
+          name: MealTripsRoutes.UPLOAD_MEAL,
+          path: MealTripsRoutes.UPLOAD_MEAL,
           builder: (_, __) => const MealTripsUploadMealsScreen()
         ),
       ]
@@ -166,17 +166,44 @@ final GoRouter goRouter = GoRouter(
 
     //MAIN APPLICATION
     GoRoute(
-      name: MealTripsRouteStrings.HOME,
-      path: MealTripsRouteStrings.HOME.addStartingSlash,
+      name: MealTripsRoutes.HOME,
+      path: MealTripsRoutes.HOME.addStartingSlash,
       builder: (_, __) => const MealTripsHomeScreen(),
       routes: [
         GoRoute(
-          name: MealTripsRouteStrings.FULL_ORDER_REQUEST,
-          path: MealTripsRouteStrings.FULL_ORDER_REQUEST,
+          name: MealTripsRoutes.FULL_ORDER_REQUEST,
+          path: MealTripsRoutes.FULL_ORDER_REQUEST,
           builder: (_, state){
-            final pendingOrder = state.extra as MealTripsPendingOrderModel;
+            final pendingOrder = state.extra as Order;
             return MealTripsFullOrderRequestScreen(pendingOrder: pendingOrder);
           }
+        ),
+        GoRoute(
+          name: MealTripsRoutes.ORDER_ACCEPTED,
+          path: MealTripsRoutes.ORDER_ACCEPTED,
+          builder: (_, state){
+            final pendingOrder = state.extra as Order;
+            return MealTripsOrderAcceptedScreen(pendingOrder: pendingOrder);
+          } 
+        ),
+        GoRoute(
+          name: MealTripsRoutes.CHOOSE_LOCATION,
+          path: MealTripsRoutes.CHOOSE_LOCATION,
+          builder: (_, __) => const MealTripsChooseLocationScreen()
+        ),
+        GoRoute(
+          name: MealTripsRoutes.ORDER_DELIVERED,
+          path: MealTripsRoutes.ORDER_DELIVERED,
+          builder: (_, state){
+            return const MealTripsOrderDeliveredSuccessScreen(
+              orderAmount: '5000',
+            );
+          }
+        ),
+        GoRoute(
+          name: MealTripsRoutes.ORDER_ENROUTE,
+          path: MealTripsRoutes.ORDER_ENROUTE,
+          builder: (_, __) => const MealTripsOrderEnroute(orderAmount: '',)
         ),
       ]
     ),

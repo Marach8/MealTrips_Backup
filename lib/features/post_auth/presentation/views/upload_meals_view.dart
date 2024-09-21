@@ -100,8 +100,8 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
 
                         return MealTripsAnimatedCrossFadeWidget(
                           condition: hideAddToppings,
-                          firstChild: const SizedBox.shrink(),
-                          secondChild: Column(
+                          secondChild: const SizedBox.shrink(),
+                          firstChild: Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -125,7 +125,7 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
                         final hideAddToppings = hideToppings || (uploadAsTopping ?? false);
 
                         return MealTripsAnimatedCrossFadeWidget(
-                          condition:!hideAddToppings,
+                          condition: hideAddToppings,
                           secondChild: const Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
@@ -189,10 +189,7 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
                       hintText: MealTripsOtherStrings.SAMPLE_PRICE,
                       validator: validator.validatePrice,
                     ),
-                    // const Gap(5),
-                    // const MealTripsRowOfCheckBoxAndText(
-                    //   text: MealTripsOtherStrings.PRICE_PER_SERVING,
-                    // ),
+
                     Gap(25.h),
                       
                     hideToppings ? const SizedBox.shrink() : Text(
@@ -246,7 +243,7 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
           ),
         
           bottomSheet: Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
             child: MealTripsElevatedButtonWidget(
               onPressed: () async{
                 final uploadAsTopping = ref.read(globalBooleanProvider(MealTripsOtherStrings.UPLOAD_AS_TOPPING));
@@ -270,7 +267,11 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
                         if(context.mounted){
                           await showSuccessOrFailureNotification(context: context, response: response);
                           if(response.isSuccessful! && context.mounted){
-                            context.goNamed(MealTripsRouteStrings.HOME);
+                            productDescController.clear();
+                            productNameController.clear();
+                            priceController.clear();
+                            MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
+                            context.goNamed(MealTripsRoutes.HOME);
                           }
                         }
                       }
@@ -298,7 +299,11 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
                         if(context.mounted){
                           await showSuccessOrFailureNotification(context: context, response: response);
                           if(response.isSuccessful! && context.mounted){
-                            context.goNamed(MealTripsRouteStrings.HOME);
+                            productDescController.clear();
+                            productNameController.clear();
+                            priceController.clear();
+                            MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
+                            context.goNamed(MealTripsRoutes.HOME);
                           }
                         }
                       } 

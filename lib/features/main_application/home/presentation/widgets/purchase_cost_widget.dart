@@ -6,7 +6,7 @@ class MealTripsPurchaseCostWidget extends StatelessWidget {
     required this.pendingOrder,
   });
 
-  final MealTripsPendingOrderModel pendingOrder;
+  final Order pendingOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +27,7 @@ class MealTripsPurchaseCostWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'N18,500.00',
+                MealTripsOtherStrings.N + (pendingOrder.total ?? 0.toString()),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontSize: MealTripsFontSizes.size20
                 ),
@@ -47,25 +47,7 @@ class MealTripsPurchaseCostWidget extends StatelessWidget {
             ],
           ),
           Gap(10.h),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const MealTripsCustomContainer(
-                height: 24, width: 24,
-                boxShape: BoxShape.circle,
-                child: MealTripsImageLoaderWidget(
-                  imagePath: MealTripsImageStrings.ONBOARDING_IMG_B,
-                ),
-              ),
-              Gap(5.h),
-              Text(
-                pendingOrder.customerName,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  fontWeight: MealTripsFontWeights.bold
-                ),
-              )
-            ],
-          )
+          MealTripsRowOfNameOfCustomer(customerName: pendingOrder.user?.firstname ?? '')
         ],
       ),
     );

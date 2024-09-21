@@ -17,10 +17,10 @@ class MealTripsHomeScreen extends StatelessWidget {
                 index: index,
                 children: [
                   const MealTripsHomeViewWidget(),
-                  Container(color: Colors.red,),
-                  Container(color: Colors.green,),
+                  const MealTripsAllOrdersViewWidget(),
+                  const MealTripsQuickActionsViewWidget(),
                   Container(color: Colors.blue,),
-                  Container(color: Colors.orange),
+                  const MealTripsMainAccountViewWidget()
                 ],
               );
             }

@@ -29,4 +29,9 @@ class MealTripsRequestUrlStrings{
   static const PRODUCT_CATEGORIES = '/account/categories/my-active-categories';
   static const ADD_PRODUCT = '/account/products';
   static const TOPPINGS = '/account/meal-toppings';
+  static const GET_ALL_ORDERS = '/account/orders/vendor';
+  static const GET_A_SINGLE_ORDER = '/account/orders/vendor/';
+  static const ACCEPT_ORDER = '/account/order/accept/';
+  static const REJECT_ORDER = '/account/order/reject/';
+  static const GET_WALLET_BALANCE = '/account/wallet';
 }

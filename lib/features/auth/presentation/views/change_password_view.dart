@@ -91,7 +91,7 @@ class MealTripsChangePasswordScreen extends HookConsumerWidget {
                 if(context.mounted){
                   await showSuccessOrFailureNotification(context: context, response: response);
                   if(context.mounted && response.isSuccessful!){
-                    context.pushNamed(MealTripsRouteStrings.RESET_PSWRD_SUCCESS);
+                    context.pushNamed(MealTripsRoutes.RESET_PSWRD_SUCCESS);
                   }
                 }
               }

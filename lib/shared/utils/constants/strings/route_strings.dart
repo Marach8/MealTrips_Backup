@@ -1,7 +1,7 @@
 // ignore_for_file: constant_identifier_names
 
-class MealTripsRouteStrings{
-  const MealTripsRouteStrings._();
+class MealTripsRoutes{
+  const MealTripsRoutes._();
 
   //ONBOARDING
   static const ONBOARDING = 'onboarding_screen';
@@ -25,4 +25,8 @@ class MealTripsRouteStrings{
   static const UPLOAD_MEAL = 'upload_meal';
 
   static const FULL_ORDER_REQUEST = 'full_order_request';
+  static const ORDER_ACCEPTED = 'order_accepted';
+  static const CHOOSE_LOCATION = 'choose_location';
+  static const ORDER_DELIVERED = 'order_delivered';
+  static const ORDER_ENROUTE = 'order_enroute';
 }

@@ -64,7 +64,7 @@ class MealTripsForgotPasswordScreen extends HookConsumerWidget {
                   await showSuccessOrFailureNotification(context: context, response: response);
                   if(context.mounted && response.isSuccessful!){
                     context.pushNamed(
-                      MealTripsRouteStrings.CHECK_UR_MAIL,
+                      MealTripsRoutes.CHECK_UR_MAIL,
                       extra: emailController.text
                     );
                   }

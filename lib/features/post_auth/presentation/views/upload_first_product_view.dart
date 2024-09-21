@@ -71,14 +71,14 @@ class MealTripsUploadFirstProductScreen extends ConsumerWidget {
                             await showSuccessOrFailureNotification(context: context, response: response);
                           }
                           if(context.mounted && response.isSuccessful!){
-                            context.pushNamed(MealTripsRouteStrings.UPLOAD_MEAL);
+                            context.pushNamed(MealTripsRoutes.UPLOAD_MEAL);
                           }
                         },
                         buttonTitle: MealTripsOtherStrings.UPLOAD_PRODUCT,
                       ),
                       const Gap(10),
                       MealTripsOutlinedButtonWidget(
-                        onPressed: () => context.goNamed(MealTripsRouteStrings.HOME),
+                        onPressed: () => context.goNamed(MealTripsRoutes.HOME),
                         borderColor: MealTripsColors.darkGreenBgColor,
                         buttonTitle: MealTripsOtherStrings.DO_LATER,
                       ),

@@ -44,7 +44,7 @@ class MealTripsVerifyLocationScreen extends StatelessWidget {
           margin: const EdgeInsets.fromLTRB(15, 0, 15, 10),
           padding: EdgeInsets.zero,
           onPressed: (){
-            context.goNamed(MealTripsRouteStrings.ONBOARDING);
+            context.goNamed(MealTripsRoutes.ONBOARDING);
           },
           buttonBgColor: MealTripsColors.white,
           buttonFgColor: MealTripsColors.vendorSideBgColor,

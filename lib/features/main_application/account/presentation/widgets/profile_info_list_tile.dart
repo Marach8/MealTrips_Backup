@@ -1,0 +1,61 @@
+import 'package:mealtrips_vendor_v2/global_export.dart';
+
+
+class MealTripsProfileInfoListTileWidget extends StatelessWidget {
+  final VoidCallback onTap;
+  final IconData leadingIcon;
+  final String title, subtitle;
+  final bool? addTrailingEdit;
+  const MealTripsProfileInfoListTileWidget({
+    super.key,
+    required this.onTap,
+    required this.leadingIcon,
+    required this.subtitle,
+    required this.title,
+    this.addTrailingEdit
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 5),
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        onTap: onTap,
+        tileColor: MealTripsColors.skyBlue.withOpacity(0.1),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(6),
+          side: BorderSide(color: MealTripsColors.dimWhite)
+        ),
+        title: Text(
+          title,
+          style: Theme.of(context).textTheme.headlineSmall
+        ),
+        subtitle: Text(
+          maxLines: 2,
+          subtitle,
+          style: Theme.of(context).textTheme.bodySmall
+        ),
+        leading: Icon(leadingIcon),
+        trailing: addTrailingEdit ?? false ? MealTripsCustomContainer(
+          radius: 20,
+          padding: const EdgeInsets.fromLTRB(7, 2, 7, 2),
+          border: Border.all(color: MealTripsColors.vendorSideBgColor),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                MealTripsOtherStrings.EDIT,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: MealTripsColors.vendorSideBgColor
+                )
+              ),
+              const Icon(Icons.arrow_forward_ios_outlined, size: 10)
+            ],
+          ),
+        )
+        : Icon(Icons.arrow_forward_ios_outlined, size: 13, color: MealTripsColors.lightBlack,),
+      ),
+    );
+  }
+}

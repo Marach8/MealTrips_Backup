@@ -17,7 +17,7 @@ Future<void> showSuccessOrFailureNotification({
         (_) async {
           if(context.mounted){
             MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
-            await Future.delayed(const Duration(milliseconds: 200));
+            await Future.delayed(const Duration(milliseconds: 400));
             if (!completer.isCompleted) {
               completer.complete();
             }

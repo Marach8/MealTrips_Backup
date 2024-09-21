@@ -173,6 +173,27 @@ class MealTripsHelperFunctions{
   }
 
 
+  static bool orderIsStillValid(String isoDateTimeString) {
+    DateTime parsedDateTime = DateTime.parse(isoDateTimeString);
+    DateTime now = DateTime.now();
+
+    Duration difference = now.difference(parsedDateTime);
+    return difference.inHours < 1;
+  }
+
+
+  static String formatSendingTime(String? time){
+    if(time != null){
+      DateTime dateTime = DateTime.parse(time);
+    
+      return DateFormat('hh:mm a').format(dateTime.toLocal());
+    }
+    else{
+      return MealTripsOtherStrings.EMPTY_STRING;
+    }
+  }
+
+
   static void setInitialBusinessType(BuildContext context) async{
     final ref = getRef(context);
     final initialType = ref.read(globalStringProvider(MealTripsOtherStrings.BIZ_TYPE));
@@ -208,5 +229,22 @@ class MealTripsHelperFunctions{
         }
       }
     );
+  }
+
+
+
+  static void resetProvidersInTheUploadProductView(WidgetRef ref){
+    final list = [
+      globalBooleanProvider(MealTripsOtherStrings.UPLOAD_AS_TOPPING),
+      globalObjectProvider(MealTripsOtherStrings.SELECT_PRODUCT_CAT),
+      globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_TYPE),
+      globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE),
+      globalStringProvider(MealTripsOtherStrings.FREE_TOPPING),
+      globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_CAT)
+    ];
+
+    for(var i in list){
+      ref.invalidate(i);
+    }
   }
 }

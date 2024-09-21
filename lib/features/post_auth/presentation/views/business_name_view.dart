@@ -128,32 +128,35 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
             ),
           ),
         
-          bottomSheet: MealTripsElevatedButtonWidget(
-            margin: const EdgeInsets.only(bottom: 10),
-            showLoading: isLoading,
-            onPressed: () async{
-              if(MealTripsHelperFunctions.formIsValidated(formKey)){
-                MealTripsHelperFunctions.setAProvider(
-                  widgetRef: ref,
-                  provider: globalStringProvider(MealTripsOtherStrings.BIZ_NAME),
-                  value: bizNameController.text.trim()
-                );
-                MealTripsHelperFunctions.setAProvider(
-                  widgetRef: ref,
-                  provider: globalStringProvider(MealTripsOtherStrings.PREP_TIME),
-                  value: prepTimeController.text.trim()
-                );
-
-                final response = await ref.read(businesDetailsProvider.notifier).getCountries();
-                if(context.mounted && !response.isSuccessful!){
-                  await showSuccessOrFailureNotification(context: context, response: response);
+          bottomSheet: Padding(
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+            child: MealTripsElevatedButtonWidget(
+              margin: const EdgeInsets.only(bottom: 10),
+              showLoading: isLoading,
+              onPressed: () async{
+                if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                  MealTripsHelperFunctions.setAProvider(
+                    widgetRef: ref,
+                    provider: globalStringProvider(MealTripsOtherStrings.BIZ_NAME),
+                    value: bizNameController.text.trim()
+                  );
+                  MealTripsHelperFunctions.setAProvider(
+                    widgetRef: ref,
+                    provider: globalStringProvider(MealTripsOtherStrings.PREP_TIME),
+                    value: prepTimeController.text.trim()
+                  );
+            
+                  final response = await ref.read(businesDetailsProvider.notifier).getCountries();
+                  if(context.mounted && !response.isSuccessful!){
+                    await showSuccessOrFailureNotification(context: context, response: response);
+                  }
+                  else if(context.mounted && response.isSuccessful!){
+                    context.pushNamed(MealTripsRoutes.BIZ_LOCATION);
+                  }
                 }
-                else if(context.mounted && response.isSuccessful!){
-                  context.pushNamed(MealTripsRouteStrings.BIZ_LOCATION);
-                }
-              }
-            },
-            buttonTitle: MealTripsOtherStrings.CONTINUE,
+              },
+              buttonTitle: MealTripsOtherStrings.CONTINUE,
+            ),
           ),
         ),
       ),

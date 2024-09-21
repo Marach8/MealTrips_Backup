@@ -1,8 +1,14 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
+  final Order pendingOrder;
+  final bool rejectBtnLoading, acceptBtnLoading;
   const MealTripsRowOfRejectOrAcceptOrderButtons({
     super.key,
+    required this.pendingOrder,
+    required this.rejectBtnLoading,
+    required this.acceptBtnLoading
   });
 
   @override
@@ -12,8 +18,39 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
         Expanded(
           child: MealTripsOutlinedButtonWidget(
             padding: EdgeInsets.zero,
+            showLoading: rejectBtnLoading,
             onPressed: ()async{
-              final rejectionReason = await showReasonForRejection(context);
+              final ref = MealTripsHelperFunctions.getRef(context);
+              final orderIsValid = MealTripsHelperFunctions.orderIsStillValid(pendingOrder.orderDate!);
+              
+              if(orderIsValid){
+                final rejectionReason = await showReasonForRejection(context);
+                if(rejectionReason != null){
+                  final response = await ref.read(homeDetailsProvider.notifier).rejectAnOrder(
+                    orderUid: pendingOrder.id!,
+                    reason: rejectionReason
+                  );
+                  if(context.mounted){
+                    await showSuccessOrFailureNotification(context: context, response: response);
+                    if(context.mounted && response.isSuccessful!){
+                      final orders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
+                      orders!.removeWhere(
+                        (order) => order.id == pendingOrder.id
+                      );
+                      ref.read(homeDetailsProvider.notifier).setOrders = orders;
+                    }
+                  }
+                }
+              }
+              else{
+                await showSuccessOrFailureNotification(
+                  context: context,
+                  response: GenericResponseModel(
+                    isSuccessful: false,
+                    responseMessage: MealTripsOtherStrings.ORDER_EXPIRED
+                  )
+                );
+              }
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -35,9 +72,41 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
           child: MealTripsElevatedButtonWidget(
             margin: EdgeInsets.zero,
             padding: EdgeInsets.zero,
+            showLoading: acceptBtnLoading,
             onPressed: () async{
-              final vendorChoice = await showConfirmOrderAcceptanceDialog(context);
-              print(vendorChoice);
+              final ref = MealTripsHelperFunctions.getRef(context);
+              final orderIsValid = MealTripsHelperFunctions.orderIsStillValid(pendingOrder.orderDate!);
+
+              context.pushNamed(
+                MealTripsRoutes.ORDER_ACCEPTED,
+                extra: pendingOrder
+              );
+
+              // if(orderIsValid){
+              //   final vendorChoice = await showConfirmOrderAcceptanceDialog(context);
+              //   if(vendorChoice == MealTripsOtherStrings.ACCEPT_ORDER && context.mounted){
+              //     final response = await ref.read(homeDetailsProvider.notifier).acceptAnOrder(pendingOrder.id!);
+
+              //     if(context.mounted){
+              //       await showSuccessOrFailureNotification(context: context, response: response);
+              //       if(context.mounted && response.isSuccessful!){
+              //         context.pushNamed(
+              //           MealTripsRoutes.ORDER_ACCEPTED,
+              //           extra: pendingOrder
+              //         );
+              //       }
+              //     }
+              //   }
+              // }
+              // else{
+              //   await showSuccessOrFailureNotification(
+              //     context: context,
+              //     response: GenericResponseModel(
+              //       isSuccessful: false,
+              //       responseMessage: MealTripsOtherStrings.ORDER_EXPIRED
+              //     )
+              //   );
+              // }
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,

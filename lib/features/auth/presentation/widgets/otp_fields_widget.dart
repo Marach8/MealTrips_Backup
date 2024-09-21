@@ -30,12 +30,12 @@ class MealTripsOTPFieldsWidget extends StatelessWidget {
             await showSuccessOrFailureNotification(context: context, response: response);
             if(context.mounted && response.isSuccessful!){
               context.goNamed(
-                MealTripsRouteStrings.VENDOR_SUCCESS,
+                MealTripsRoutes.VENDOR_SUCCESS,
                 extra: [
                   MealTripsOtherStrings.ACCT_CREATED,
                   MealTripsOtherStrings.BIZ_ACCT_CREATED,
                   MealTripsOtherStrings.UPDATE_BIZ_DETAILS,
-                  MealTripsRouteStrings.BIZ_NAME
+                  MealTripsRoutes.BIZ_NAME
                 ]
               );
             }
@@ -51,7 +51,7 @@ class MealTripsOTPFieldsWidget extends StatelessWidget {
             await showSuccessOrFailureNotification(context: context, response: response);
             if(context.mounted && response.isSuccessful!){
               context.pushNamed(
-                MealTripsRouteStrings.CHANGE_PSWRD,
+                MealTripsRoutes.CHANGE_PSWRD,
                 extra: [userEmail, inputPin]
               );
             }

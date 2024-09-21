@@ -2,9 +2,12 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsLoadingIndicatorWidget extends StatefulWidget {
   final Color? color;
+  final double? strokeWidth, size;
   const MealTripsLoadingIndicatorWidget({
     super.key,
-    this.color
+    this.color,
+    this.size,
+    this.strokeWidth
   });
   @override
   MealTripsLoadingIndicatorWidgetState createState() => MealTripsLoadingIndicatorWidgetState();
@@ -26,12 +29,12 @@ with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return MealTripsCustomContainer(
-      height: 25, width: 25,
+      height: widget.size ?? 25, width: widget.size ?? 25,
       child: AnimatedBuilder(
         animation: _controller,
         builder: (context, child) {
           return CircularProgressIndicator(
-            strokeWidth: 3,
+            strokeWidth: widget.strokeWidth ?? 3,
             strokeCap: StrokeCap.round,
             backgroundColor: MealTripsColors.transparent,
             valueColor: _controller.drive(

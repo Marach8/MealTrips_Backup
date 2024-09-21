@@ -47,6 +47,7 @@ Future<String?> showConfirmOrderAcceptanceDialog(BuildContext context) async {
                 buttonTitle: MealTripsOtherStrings.TAKE_ME_BACK
               ),
             ),
+            Gap(10.h),
             MealTripsCustomContainer(
               width: double.infinity,
               child: MealTripsElevatedButtonWidget(

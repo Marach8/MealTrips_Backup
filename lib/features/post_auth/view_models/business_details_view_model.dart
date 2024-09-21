@@ -167,7 +167,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
           provider: globalStringProvider(MealTripsOtherStrings.STREET_ADDRESS),
           value: address
         );
-        context.pushNamed(MealTripsRouteStrings.BIZ_HOURS);
+        context.pushNamed(MealTripsRoutes.BIZ_HOURS);
       }
     );
     

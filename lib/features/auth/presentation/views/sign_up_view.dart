@@ -86,7 +86,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                       text2: MealTripsOtherStrings.LOGIN,
                       text2OnTap: (){
                         MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
-                        context.goNamed(MealTripsRouteStrings.SIGN_IN);
+                        context.goNamed(MealTripsRoutes.SIGN_IN);
                       },
                       textStyle1: Theme.of(context).textTheme.bodyMedium,
                       textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
@@ -207,7 +207,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                               if(context.mounted && response.isSuccessful!){
                                 MealTripsHelperFunctions.resetProviders(context);
                                 context.pushNamed(
-                                  MealTripsRouteStrings.ENTER_OTP, 
+                                  MealTripsRoutes.ENTER_OTP, 
                                   extra: [true, emailController.text.trim()]
                                 );
                               }
@@ -240,12 +240,12 @@ class MealTripsSignUpScreen extends HookConsumerWidget {
                           await showSuccessOrFailureNotification(context: context, response: response);
                           if(context.mounted && response.isSuccessful!){
                             context.goNamed(
-                              MealTripsRouteStrings.VENDOR_SUCCESS,
+                              MealTripsRoutes.VENDOR_SUCCESS,
                               extra: [
                                 MealTripsOtherStrings.ACCT_CREATED,
                                 MealTripsOtherStrings.BIZ_ACCT_CREATED,
                                 MealTripsOtherStrings.UPDATE_BIZ_DETAILS,
-                                MealTripsRouteStrings.BIZ_NAME
+                                MealTripsRoutes.BIZ_NAME
                               ]
                             );
                           }

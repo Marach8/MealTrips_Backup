@@ -112,50 +112,53 @@ class MealTripsBusinessDaysAndHoursScreen extends ConsumerWidget {
           ),
         ),
 
-        bottomSheet: MealTripsElevatedButtonWidget(
-          showLoading: isLoading,
-          onPressed: () async{
-            if(MealTripsHelperFunctions.userMadeAtLeastASelection(context)){
-              if(MealTripsHelperFunctions.openingAndClosingFieldAreNotTheSame(context)){
-                final response = await ref.read(businesDetailsProvider.notifier).getBanks();
-
-                if(context.mounted && !response.isSuccessful!){
-                  await showSuccessOrFailureNotification(context: context, response: response);
+        bottomSheet: Padding(
+          padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+          child: MealTripsElevatedButtonWidget(
+            showLoading: isLoading,
+            onPressed: () async{
+              if(MealTripsHelperFunctions.userMadeAtLeastASelection(context)){
+                if(MealTripsHelperFunctions.openingAndClosingFieldAreNotTheSame(context)){
+                  final response = await ref.read(businesDetailsProvider.notifier).getBanks();
+          
+                  if(context.mounted && !response.isSuccessful!){
+                    await showSuccessOrFailureNotification(context: context, response: response);
+                  }
+                  else if(context.mounted && response.isSuccessful!){
+                    context.pushNamed(MealTripsRoutes.ACCT_DETAILS);
+                  }
                 }
-                else if(context.mounted && response.isSuccessful!){
-                  context.pushNamed(MealTripsRouteStrings.ACCT_DETAILS);
+          
+                else{
+                  await showSuccessOrFailureNotification(
+                    context: context,
+                    response: GenericResponseModel(
+                      isSuccessful: false,
+                      responseMessage: MealTripsOtherStrings.ENSURE_FIELDS_NOT_EQUAL
+                    ) 
+                  );
                 }
               }
-
               else{
                 await showSuccessOrFailureNotification(
                   context: context,
                   response: GenericResponseModel(
                     isSuccessful: false,
-                    responseMessage: MealTripsOtherStrings.ENSURE_FIELDS_NOT_EQUAL
+                    responseMessage: MealTripsOtherStrings.MAKE_SELECTION_2_PROCEED
                   ) 
                 );
               }
-            }
-            else{
-              await showSuccessOrFailureNotification(
-                context: context,
-                response: GenericResponseModel(
-                  isSuccessful: false,
-                  responseMessage: MealTripsOtherStrings.MAKE_SELECTION_2_PROCEED
-                ) 
-              );
-            }
-            //context.pushNamed(MealTripsRouteStrings.ACCT_DETAILS);
-            // if(MealTripsHelperFunctions.formIsValidated(formKey)){
-            //   await ref.read(loginProvider.notifier).loginUser(
-            //     email: bizNameController.text.trim(),
-            //     password: passwrdController.text.trim(),
-            //     context: context
-            //   );
-            // }
-          },
-          buttonTitle: MealTripsOtherStrings.CONTINUE,
+              //context.pushNamed(MealTripsRouteStrings.ACCT_DETAILS);
+              // if(MealTripsHelperFunctions.formIsValidated(formKey)){
+              //   await ref.read(loginProvider.notifier).loginUser(
+              //     email: bizNameController.text.trim(),
+              //     password: passwrdController.text.trim(),
+              //     context: context
+              //   );
+              // }
+            },
+            buttonTitle: MealTripsOtherStrings.CONTINUE,
+          ),
         ),
       ),
     );

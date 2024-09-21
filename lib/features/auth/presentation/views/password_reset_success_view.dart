@@ -40,7 +40,7 @@ class PasswordResetSuccessScreen extends StatelessWidget {
                   MealTripsElevatedButtonWidget(
                     padding: EdgeInsets.zero,
                     onPressed: (){
-                      context.goNamed(MealTripsRouteStrings.SIGN_IN);
+                      context.goNamed(MealTripsRoutes.SIGN_IN);
                     },
                     buttonBgColor: MealTripsColors.white,
                     buttonFgColor: MealTripsColors.darkGreenBgColor,

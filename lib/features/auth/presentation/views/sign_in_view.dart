@@ -51,7 +51,7 @@ class MealTripsSignInScreen extends HookConsumerWidget {
                     MealTripsTwoTextRichTextWidget(
                       text1: MealTripsOtherStrings.DONT_HAVE_ACCT,
                       text2: MealTripsOtherStrings.CREATE_NEW_ACCT,
-                      text2OnTap: () => context.goNamed(MealTripsRouteStrings.SIGN_UP),
+                      text2OnTap: () => context.goNamed(MealTripsRoutes.SIGN_UP),
                       textStyle1: Theme.of(context).textTheme.bodyMedium,
                       textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: MealTripsColors.vendorSideBgColor,
@@ -97,7 +97,7 @@ class MealTripsSignInScreen extends HookConsumerWidget {
                           if(context.mounted){
                             await showSuccessOrFailureNotification(context: context, response: response);
                             if(context.mounted && response.isSuccessful!){
-                              context.goNamed(MealTripsRouteStrings.HOME);
+                              context.goNamed(MealTripsRoutes.HOME);
                             }
                           }
                         }
@@ -115,7 +115,7 @@ class MealTripsSignInScreen extends HookConsumerWidget {
                         if(context.mounted){
                           await showSuccessOrFailureNotification(context: context, response: response);
                           if(context.mounted && response.isSuccessful!){
-                            context.goNamed(MealTripsRouteStrings.HOME);
+                            context.goNamed(MealTripsRoutes.HOME);
                           }
                         }
                       },
@@ -133,7 +133,7 @@ class MealTripsSignInScreen extends HookConsumerWidget {
                     Gap(30.h),
                     GestureDetector(
                       onTap: (){
-                        context.pushNamed(MealTripsRouteStrings.FORGOT_PSWRD);
+                        context.pushNamed(MealTripsRoutes.FORGOT_PSWRD);
                       },
                       child: Align(
                         alignment: Alignment.center,

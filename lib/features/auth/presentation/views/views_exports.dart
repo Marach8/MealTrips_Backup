@@ -5,5 +5,5 @@ export 'forgot_password_view.dart';
 export 'password_reset_success_view.dart';
 export 'sign_in_view.dart';
 export 'sign_up_view.dart';
-export 'onboarding_screen.dart';
+export 'onboarding_view.dart';
 export 'vendor_success_view.dart';

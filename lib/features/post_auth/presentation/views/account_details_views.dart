@@ -84,51 +84,57 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
         bottomSheet: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            MealTripsElevatedButtonWidget(
-              showLoading: isLoading,
-              onPressed: () async{
-                final bankData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK));
-                if(MealTripsHelperFunctions.formIsValidated(formKey) && bankData != null){
-                  final response = await ref.read(businesDetailsProvider.notifier).completeVendorProfile(
-                    accountName: acctNameController.text.trim(),
-                    accountNumber: acctNoController.text.trim()
-                  );
-                  if(context.mounted){
-                    await showSuccessOrFailureNotification(context: context, response: response);
-
-                    if(response.isSuccessful! && context.mounted){
-                      context.goNamed(
-                        MealTripsRouteStrings.VENDOR_SUCCESS,
-                        extra: [
-                          MealTripsOtherStrings.BIZ_DETAILS_UPDATED,
-                          MealTripsOtherStrings.CONGRATS_UPLOAD_FIRST_PRODUCT,
-                          MealTripsOtherStrings.UPLOAD_PRODUCT,
-                          MealTripsRouteStrings.UPLOAD_1ST_PRODUCT
-                        ]
+            Padding(
+              padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
+              child: MealTripsElevatedButtonWidget(
+                showLoading: isLoading,
+                onPressed: () async{
+                  final bankData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK));
+                  if(MealTripsHelperFunctions.formIsValidated(formKey) && bankData != null){
+                    final response = await ref.read(businesDetailsProvider.notifier).completeVendorProfile(
+                      accountName: acctNameController.text.trim(),
+                      accountNumber: acctNoController.text.trim()
+                    );
+                    if(context.mounted){
+                      await showSuccessOrFailureNotification(context: context, response: response);
+              
+                      if(response.isSuccessful! && context.mounted){
+                        context.goNamed(
+                          MealTripsRoutes.VENDOR_SUCCESS,
+                          extra: [
+                            MealTripsOtherStrings.BIZ_DETAILS_UPDATED,
+                            MealTripsOtherStrings.CONGRATS_UPLOAD_FIRST_PRODUCT,
+                            MealTripsOtherStrings.UPLOAD_PRODUCT,
+                            MealTripsRoutes.UPLOAD_1ST_PRODUCT
+                          ]
+                        );
+                      }
+                    }
+                  }
+                  else{
+                    if(context.mounted){
+                      await showSuccessOrFailureNotification(
+                        context: context,
+                        response: GenericResponseModel(
+                          isSuccessful: false,
+                          responseMessage: MealTripsOtherStrings.FILL_REQUIRED_INFO
+                        )
                       );
                     }
                   }
-                }
-                else{
-                  if(context.mounted){
-                    await showSuccessOrFailureNotification(
-                      context: context,
-                      response: GenericResponseModel(
-                        isSuccessful: false,
-                        responseMessage: MealTripsOtherStrings.FILL_REQUIRED_INFO
-                      )
-                    );
-                  }
-                }
-              },
-              buttonTitle: MealTripsOtherStrings.SAVE_DETAILS,
+                },
+                buttonTitle: MealTripsOtherStrings.SAVE_DETAILS,
+              ),
             ),
             const Gap(10),
-            MealTripsOutlinedButtonWidget(
-              margin: const EdgeInsets.symmetric(horizontal: 15),
-              onPressed: () async{},
-              borderColor: MealTripsColors.darkGreenBgColor,
-              buttonTitle: MealTripsOtherStrings.CONTACT_SUPPORT,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+              child: MealTripsOutlinedButtonWidget(
+                margin: const EdgeInsets.symmetric(horizontal: 15),
+                onPressed: () async{},
+                borderColor: MealTripsColors.darkGreenBgColor,
+                buttonTitle: MealTripsOtherStrings.CONTACT_SUPPORT,
+              ),
             ),
           ],
         ),

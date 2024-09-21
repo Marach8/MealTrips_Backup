@@ -22,3 +22,4 @@ export 'package:mealtrips_vendor_v2/shared/utils/theme/app_theme.dart';
 export 'package:image_picker/image_picker.dart';
 export 'package:iconsax/iconsax.dart';
 export 'package:google_sign_in/google_sign_in.dart';
+export 'package:intl/intl.dart' hide TextDirection;

@@ -3,11 +3,13 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 class MealTripsCircleAvatar extends StatelessWidget {
   final double diameter;
   final Color? color;
+  final Widget? child;
 
   const MealTripsCircleAvatar({
     super.key,
     required this.diameter,
-    this.color
+    this.color,
+    this.child
   });
 
   @override
@@ -17,7 +19,7 @@ class MealTripsCircleAvatar extends StatelessWidget {
       width: diameter,
       color: color,
       boxShape: BoxShape.circle,
-      child: const SizedBox.shrink(),
+      child: child ?? const SizedBox.shrink(),
     );
   }
 }

@@ -75,7 +75,7 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
                           Row(
                             children: [
                               const MealTripsImageLoaderWidget(
-                                imagePath: MealTripsImageStrings.RECEIPT_ICON,
+                                imagePath: MealTripsImageStrings.BLACK_RECEIPT_ICON,
                               ),
                               Text(
                                 '12 ORDERS',

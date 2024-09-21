@@ -24,6 +24,12 @@ class MealTripsImageStrings{
   static const NAIRA_ICON = '$_generalSvgImagePath/nigeria-naira-currency-symbol-svgrepo-com 1.svg';
   static const UPLOAD_ICON = '$_generalSvgImagePath/elements.svg';
   static const NOTIF_ICON = '$_generalSvgImagePath/warning-2.svg';
-  static const RECEIPT_ICON = '$_generalSvgImagePath/Receipt.svg';
+  static const BLACK_RECEIPT_ICON = '$_generalSvgImagePath/Receipt.svg';
   static const TAG_ICON = '$_generalSvgImagePath/Tag.svg';
+  static const DELIVERY_ENROUTE_ICON = '$_generalSvgImagePath/Frame 34622.svg';
+  static const EMPTY_STATE_ICON = '$_generalSvgImagePath/Mask Group 2.svg';
+  static const BICYCLE = '$_generalSvgImagePath/Bicycle.svg';
+  static const FORK_ICON = '$_generalSvgImagePath/ForkKnife.svg';
+  static const EYE_IN_BOX_ICON = '$_generalSvgImagePath/Money.svg';
+  static const BLUE_RECEIPT = '$_generalSvgImagePath/Receipt (1).svg';
 }
