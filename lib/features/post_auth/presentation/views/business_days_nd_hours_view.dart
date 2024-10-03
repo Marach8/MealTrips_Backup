@@ -148,14 +148,6 @@ class MealTripsBusinessDaysAndHoursScreen extends ConsumerWidget {
                   ) 
                 );
               }
-              //context.pushNamed(MealTripsRouteStrings.ACCT_DETAILS);
-              // if(MealTripsHelperFunctions.formIsValidated(formKey)){
-              //   await ref.read(loginProvider.notifier).loginUser(
-              //     email: bizNameController.text.trim(),
-              //     password: passwrdController.text.trim(),
-              //     context: context
-              //   );
-              // }
             },
             buttonTitle: MealTripsOtherStrings.CONTINUE,
           ),

@@ -43,7 +43,6 @@ class MealTripsCheckYourEmailScreen extends ConsumerWidget {
                     Gap(40.h),
                     MealTripsElevatedButtonWidget(
                       showLoading: isLoading,
-                      padding: EdgeInsets.zero,
                       onPressed: (){
                         context.pushNamed(
                           MealTripsRoutes.ENTER_OTP,

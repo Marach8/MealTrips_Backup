@@ -86,7 +86,6 @@ class MealTripsSignInScreen extends HookConsumerWidget {
                     
                     Gap(250.h),
                     MealTripsElevatedButtonWidget(
-                      padding: EdgeInsets.zero,
                       showLoading: isLoading,
                       onPressed: () async{
                         if(MealTripsHelperFunctions.formIsValidated(formKey)){
@@ -105,12 +104,13 @@ class MealTripsSignInScreen extends HookConsumerWidget {
                       buttonTitle: MealTripsOtherStrings.LOGIN,
                     ),
                     const Gap(5),
+                    
                     MealTripsOutlinedButtonWidget(
                       showLoading: isLoading2,
                       padding: EdgeInsets.zero,
                       onPressed: () async{
                         final response = await ref.read(googleAuthProvider.notifier).continueWithGoogle(
-                          signUpModel: false
+                          isSigningUp: false
                         );
                         if(context.mounted){
                           await showSuccessOrFailureNotification(context: context, response: response);

@@ -17,3 +17,4 @@ export '../../features/post_auth/presentation/widgets/location_drop_down_widget.
 export 'circle_avatar.dart';
 export 'multiple_texts_rich_text_widget.dart';
 export 'animated_align_widget.dart';
+export 'switch_widget.dart';

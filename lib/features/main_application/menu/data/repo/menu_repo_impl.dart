@@ -1,0 +1,178 @@
+import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
+
+final menuRepoProvider = Provider<MenuRepo>((ref) {
+  final networkService = ref.read(networkServiceProvider);
+  return MenuRepoImpl(networkService, ref);
+});
+
+class MenuRepoImpl implements MenuRepo {
+  MenuRepoImpl(this.networkService, this.ref);
+
+  final NetworkService networkService;
+  final Ref ref;
+
+
+  @override
+  Future<void> addAuthorization() async {
+    final accessToken = await ref.read(robinStorageProvider).get(
+      MealTripsOtherStrings.ACCESS_TOKEN
+    );
+    networkService.addAuthorization(accessToken);
+  }
+  
+  @override
+  void removeAuthorization() {
+    networkService.removeAuthorization();
+  }
+
+
+
+  @override
+  Future<ApiResponse<WorkingPeriodsResponseModel>> getOpeningHours() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_OPENING_HOURS
+      );
+
+      return Successful(
+        data: WorkingPeriodsResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
+    }
+  }
+
+
+
+  @override
+  Future<ApiResponse<ToppingsResponseModel>> getToppings() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.TOPPINGS,
+      );
+      
+      return Successful(
+        data: ToppingsResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }finally{
+      removeAuthorization();
+    }
+  }
+
+
+
+  @override
+  Future<ApiResponse<ProductsResponseModel>> getProducts() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_ALL_PRODUCTS,
+      );
+      
+      return Successful(
+        data: ProductsResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> activateAProduct(
+    {required String uid}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.put(
+        MealTripsRequestUrlStrings.ACTIVATE_PRODUCT + uid,
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> deActivateAProduct(
+    {required String uid}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.put(
+        MealTripsRequestUrlStrings.DEACTIVATE_PRODUCT + uid,
+      );
+      
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }finally{
+      removeAuthorization();
+    }
+  }
+
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> activateOrDeactivateTopping(
+    {required String uid}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        '${MealTripsRequestUrlStrings.TOPPINGS}/$uid/activation'
+      );
+
+      marach.log(response.data.toString());
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      //marach.log(e.toString());
+      return Error(error: MealTripsException.getException(e));
+    }finally{
+      removeAuthorization();
+    }
+  }
+
+
+
+  @override
+  Future<ApiResponse<OpenOrClosedResponseModel>> openOrCloseVendorShop() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.CLOSE_OR_OPEN_SHOP
+      );
+
+      marach.log(response.data.toString());
+
+      return Successful(
+        data: OpenOrClosedResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      marach.log(e.toString());
+      return Error(error: MealTripsException.getException(e));
+    }finally{
+      removeAuthorization();
+    }
+  }
+}

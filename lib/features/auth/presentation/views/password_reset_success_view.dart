@@ -38,7 +38,6 @@ class PasswordResetSuccessScreen extends StatelessWidget {
                   
                   Gap(70.h),
                   MealTripsElevatedButtonWidget(
-                    padding: EdgeInsets.zero,
                     onPressed: (){
                       context.goNamed(MealTripsRoutes.SIGN_IN);
                     },

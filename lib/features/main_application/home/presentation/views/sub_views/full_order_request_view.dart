@@ -1,18 +1,24 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 class MealTripsFullOrderRequestScreen extends ConsumerWidget {
-  final Order pendingOrder;
+  final Order order;
 
   const MealTripsFullOrderRequestScreen({
     super.key,
-    required this.pendingOrder
+    required this.order
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final acceptBtnLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.ACCEPT_ORDER)) ?? false;
     final rejectBtnLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.REJECT_ORDER)) ?? false;
-    final isLoading = acceptBtnLoading || rejectBtnLoading;
+    final isLoading = acceptBtnLoading || rejectBtnLoading;  
+
+    final isValidPendingOrder = order.status == MealTripsOtherStrings.PENDING.toLowerCase()
+      && order.items?.first.product?.isActive == 1.toString();
+
+    //marach.log(order.items?.first.product?.isActive ?? '');
 
     return MealTripsAnnotatedRegionWidget(
       child: MealTripsAbsorbPointerWidget(
@@ -27,13 +33,17 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MealTripsPurchaseCostWidget(pendingOrder: pendingOrder),
+                MealTripsPurchaseCostWidget(order: order),
                 Gap(20.h),
-                const MealTripsRowOfOrderSummaryWidget(), 
+                const Padding(
+                  padding: EdgeInsets.only(left: 15),
+                  child: MealTripsRowOfOrderSummaryWidget(),
+                ),
         
-                ...pendingOrder.items!.map(
+                ...(order.items ?? []).map(
                   (item){
-                    
+                    final plateNumber = (order.items?.indexOf(item) ?? 0) + 1;
+
                     return Padding(
                       padding: EdgeInsets.fromLTRB(15, 20.h, 15, 0),
                       child: Column(
@@ -42,7 +52,7 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
                           Row(
                             children: [
                               Text(
-                                MealTripsOtherStrings.PLATE + (pendingOrder.total).toString(),
+                                MealTripsOtherStrings.PLATE + plateNumber.toString(),
                                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                                   fontSize: MealTripsFontSizes.size16
                                 ),
@@ -67,7 +77,7 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
                                 ),
                                 Gap(5.h),
                                 Text(
-                                  item.meal?.name ?? 'New meal',
+                                  item.product?.name ?? MealTripsOtherStrings.NEW_MEAL,
                                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                                     fontSize: MealTripsFontSizes.size14,
                                   ),
@@ -78,7 +88,7 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
                                   radius: 25,
                                   color: MealTripsColors.brandOrange.withOpacity(0.1),
                                   child: Text(
-                                    MealTripsOtherStrings.N + item.total!,
+                                    MealTripsOtherStrings.N + (item.total ?? 0.toString()) ,
                                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                                       color: MealTripsColors.brandOrange,
                                       fontSize: MealTripsFontSizes.size14
@@ -117,7 +127,7 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 15),
                   child: Text(
                     maxLines: 10,
-                    pendingOrder.deliveryInfo!.address!,
+                    order.deliveryInfo?.name ?? '',
                     style: Theme.of(context).textTheme.bodySmall
                   ),
                 ),
@@ -126,14 +136,14 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
               ],
             ),
           ),
-          bottomNavigationBar: Padding(
+          bottomNavigationBar: isValidPendingOrder ? Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: MealTripsRowOfRejectOrAcceptOrderButtons(
-              pendingOrder: pendingOrder,
+              pendingOrder: order,
               acceptBtnLoading: acceptBtnLoading,
               rejectBtnLoading: rejectBtnLoading,
             ),
-          ),
+          ) : const SizedBox.shrink(),
         ),
       )
     );

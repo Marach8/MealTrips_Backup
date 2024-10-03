@@ -13,26 +13,24 @@ class OrderRepoImpl implements OrderRepo {
   final NetworkService networkService;
   final Ref ref;
   
-  // @override
-  // Future<ApiResponse<AllOrdersResponseModel>> rejectOrder(
-  //   {required String uid})async{
+  @override
+  Future<ApiResponse> requestDispatcher() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.REQUEST_DISPATCHER
+      );
+      marach.log(response.data.toString());
       
-  //   await addAuthorization();
-  //   try {
-  //     final response = await networkService.get(
-  //       MealTripsRequestUrlStrings.REJECT_ORDER + uid,
-  //     );
-
-  //     removeAuthorization();
-      
-  //     return Successful(
-  //       data: AllOrdersResponseModel.fromJson(response.data),
-  //     );
-  //   } catch (e) {
-  //     removeAuthorization();
-  //     return Error(error: MealTripsException.getException(e));
-  //   }
-  // }
+      return Successful(
+        data: WalletBalanceModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
+    }
+  }
 
   
   @override

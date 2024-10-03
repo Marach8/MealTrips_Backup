@@ -10,7 +10,7 @@ class MealTripsBusinessDayHeader extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(context, ref) {
     final isChecked = ref.watch(globalBooleanProvider(dayOfWeek)) ?? false;
 
     return Row(

@@ -35,6 +35,7 @@ class MealTripsChangePasswordScreen extends HookConsumerWidget {
             child: Form(
               key: formKey,
               child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -75,28 +76,29 @@ class MealTripsChangePasswordScreen extends HookConsumerWidget {
             ),
           ),
           
-          bottomSheet: MealTripsElevatedButtonWidget(
-            margin: const EdgeInsets.only(bottom: 10),
-            showLoading: isLoading,
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            onPressed: () async{
-              if(MealTripsHelperFunctions.formIsValidated(formKey)){
-                final response = await ref.read(resetPasswordProvider.notifier).resetPassword(
-                  email: userEmail,
-                  code: code,
-                  password: passwrdController.text,
-                  confirmPassword: confirmPswrdController.text,
-                );
-
-                if(context.mounted){
-                  await showSuccessOrFailureNotification(context: context, response: response);
-                  if(context.mounted && response.isSuccessful!){
-                    context.pushNamed(MealTripsRoutes.RESET_PSWRD_SUCCESS);
+          bottomSheet: Padding(
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+            child: MealTripsElevatedButtonWidget(
+              showLoading: isLoading,
+              onPressed: () async{
+                if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                  final response = await ref.read(resetPasswordProvider.notifier).resetPassword(
+                    email: userEmail,
+                    code: code,
+                    password: passwrdController.text,
+                    confirmPassword: confirmPswrdController.text,
+                  );
+            
+                  if(context.mounted){
+                    await showSuccessOrFailureNotification(context: context, response: response);
+                    if(context.mounted && response.isSuccessful!){
+                      context.pushNamed(MealTripsRoutes.RESET_PSWRD_SUCCESS);
+                    }
                   }
                 }
-              }
-            },
-            buttonTitle: MealTripsOtherStrings.RESET_PSWRD,
+              },
+              buttonTitle: MealTripsOtherStrings.RESET_PSWRD,
+            ),
           ),
         ),
       ),

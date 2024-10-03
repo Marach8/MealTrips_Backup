@@ -7,7 +7,6 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
   final VoidCallback onPressed;
   final Color? buttonBgColor,
   buttonFgColor;
-  final EdgeInsetsGeometry? padding, margin;
   final double? height;
   final Widget? child;
 
@@ -18,8 +17,6 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
     this.buttonBgColor,
     this.buttonFgColor,
     this.showLoading,
-    this.padding,
-    this.margin,
     this.height,
     this.child
   });
@@ -30,12 +27,14 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: buttonBgColor,
         foregroundColor: buttonFgColor,
-        fixedSize: Size(MealTripsHelperFunctions.getScreenWidth(context), 50)
+        fixedSize: Size(MealTripsHelperFunctions.getScreenWidth(context), 45)
       ),
       onPressed: onPressed,
-      child: showLoading ?? false 
-        ? const MealTripsLoadingIndicatorWidget() 
-        : child ?? Text(buttonTitle),
+      child: MealTripsTwoWidgetsScalingAnimatedSwitcher(
+        condition: (showLoading ?? false),
+        secondChild: MealTripsLoadingIndicatorWidget(color: MealTripsColors.white),
+        firstChild: child ?? Text(buttonTitle),
+      )
     );
   }
 }

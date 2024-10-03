@@ -14,24 +14,38 @@ class MealTripsRequestUrlStrings{
   
   static const REGISTER = '/register';
   static const LOGIN = '/login';
+  static const LOGOUT = '/account/logout';
   static const VERIFY_EMAIL = '/verify-email';
   static const RESEND_EMAIL_VRFCTN_CODE = '/resend-verify-code';
   static const REQUEST_RESET_PSWRD = '/request-reset-password';
   static const VERIFY_RESET_PSWRD_CODE = '/verify-password-code';
   static const RESET_PASSWORD = '/reset-password-mobile';
   static const GOOGLE_AUTH = '/login/mobile';
+  static const GET_USER_PROFILE = '/account/profile';
+
   static const ALL_COUNTRIES = '/countries/all';
   static const STATES_IN_NIGERIA = '/states/';
   static const LGAS_IN_A_STATE = '/lgas/';
   static const BANKS = '/banks';
   static const COMPLETE_VENDOR_PROFILE = '/account/profile/vendor/complete';
+
   static const CREATE_MEAL = '/account/meal';
   static const PRODUCT_CATEGORIES = '/account/categories/my-active-categories';
   static const ADD_PRODUCT = '/account/products';
+  static const GET_ALL_PRODUCTS = '/account/products/my-products';
   static const TOPPINGS = '/account/meal-toppings';
   static const GET_ALL_ORDERS = '/account/orders/vendor';
   static const GET_A_SINGLE_ORDER = '/account/orders/vendor/';
   static const ACCEPT_ORDER = '/account/order/accept/';
   static const REJECT_ORDER = '/account/order/reject/';
   static const GET_WALLET_BALANCE = '/account/wallet';
+  static const GET_VENDOR_TXNS = '/account/transactions';
+  static const GET_OPENING_HOURS = '/account/opening-hours';
+  static const GET_TOP_SALES = '/account/vendors/top-sale';
+  static const REQUEST_DISPATCHER = '/account/company/deliveries';
+  static const ACTIVATE_PRODUCT = '/account/products/activate/';
+  static const DEACTIVATE_PRODUCT = '/account/products/deactivate/';
+  static const CLOSE_OR_OPEN_SHOP = '/account/vendors/open-close';
+  static const UPDATE_PRSNL_DETAILS = '/account/profile/vendor';
+  static const UPDATE_BIZ_DETAILS = '/account/vendors/update-business';
 }

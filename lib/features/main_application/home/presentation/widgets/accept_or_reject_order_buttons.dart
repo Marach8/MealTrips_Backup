@@ -21,7 +21,8 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
             showLoading: rejectBtnLoading,
             onPressed: ()async{
               final ref = MealTripsHelperFunctions.getRef(context);
-              final orderIsValid = MealTripsHelperFunctions.orderIsStillValid(pendingOrder.orderDate!);
+              final createdAt = pendingOrder.items?.first.product?.createdAt;
+              final orderIsValid = MealTripsHelperFunctions.orderIsStillValid(createdAt);
               
               if(orderIsValid){
                 final rejectionReason = await showReasonForRejection(context);
@@ -70,12 +71,11 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
         Gap(15.w),
         Expanded(
           child: MealTripsElevatedButtonWidget(
-            margin: EdgeInsets.zero,
-            padding: EdgeInsets.zero,
             showLoading: acceptBtnLoading,
             onPressed: () async{
               final ref = MealTripsHelperFunctions.getRef(context);
-              final orderIsValid = MealTripsHelperFunctions.orderIsStillValid(pendingOrder.orderDate!);
+              final createdAt = pendingOrder.items?.first.product?.createdAt;
+              final orderIsValid = MealTripsHelperFunctions.orderIsStillValid(createdAt);
 
               context.pushNamed(
                 MealTripsRoutes.ORDER_ACCEPTED,
@@ -108,6 +108,7 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
               //   );
               // }
             },
+            
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

@@ -43,20 +43,20 @@ class MealTripVendorSuccessScreen extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: MealTripsColors.white
                     ),
-                  ),
-                  
-                  Gap(120.h),
-                  MealTripsElevatedButtonWidget(
-                    padding: EdgeInsets.zero,
-                    onPressed: () => context.pushNamed(nextRoute),
-                    buttonBgColor: MealTripsColors.white,
-                    buttonFgColor: MealTripsColors.vendorSideBgColor,
-                    buttonTitle: buttonTitle,
-                  ),
+                  ),                  
                 ],
               ),
             ),
           )
+        ),
+        bottomNavigationBar: Padding(
+          padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+          child: MealTripsElevatedButtonWidget(
+            onPressed: () => context.pushNamed(nextRoute),
+            buttonBgColor: MealTripsColors.white,
+            buttonFgColor: MealTripsColors.vendorSideBgColor,
+            buttonTitle: buttonTitle,
+          ),
         ),
       ),
     );

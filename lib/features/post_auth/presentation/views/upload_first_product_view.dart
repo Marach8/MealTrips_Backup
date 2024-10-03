@@ -20,26 +20,12 @@ class MealTripsUploadFirstProductScreen extends ConsumerWidget {
             child: MealTripsAbsorbPointerWidget(
               shouldAbsorb: isLoading,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
+                padding: const EdgeInsets.fromLTRB(15, kToolbarHeight, 15, 40),
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Gap(10.h),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: MealTripsCustomContainer(
-                          width: 40,
-                          height: 40,
-                          color: MealTripsColors.white,
-                          border: Border.all(width: 0.61, color: MealTripsColors.black),
-                          boxShape: BoxShape.circle,
-                          child: Icon(Icons.close, color: MealTripsColors.black),
-                        ),
-                      ),
-        
-                      Gap(40.h),
+                    children: [                             
                       Text(
                         maxLines: 3,
                         MealTripsOtherStrings.UPLOAD_UR_1ST_PRODUCT,
@@ -62,21 +48,25 @@ class MealTripsUploadFirstProductScreen extends ConsumerWidget {
                       ),
                       Gap(150.h),
                       MealTripsElevatedButtonWidget(
-                        padding: EdgeInsets.zero,
                         showLoading: isLoading,
                         onPressed: () async{
-                          // context.pushNamed(MealTripsRouteStrings.UPLOAD_MEAL);
+
                           final response = await ref.read(businesDetailsProvider.notifier).getProductCategories();
                           if(context.mounted && !response.isSuccessful!){
                             await showSuccessOrFailureNotification(context: context, response: response);
                           }
-                          if(context.mounted && response.isSuccessful!){
-                            context.pushNamed(MealTripsRoutes.UPLOAD_MEAL);
+                          if(response.isSuccessful!){
+                            final businessType = await ref.read(robinStorageProvider).get(
+                              MealTripsOtherStrings.BIZ_TYPE,
+                            ) as String;
+                            if(context.mounted){
+                              context.pushNamed(MealTripsRoutes.UPLOAD_PRODUCT, extra: businessType);
+                            }
                           }
                         },
                         buttonTitle: MealTripsOtherStrings.UPLOAD_PRODUCT,
                       ),
-                      const Gap(10),
+
                       MealTripsOutlinedButtonWidget(
                         onPressed: () => context.goNamed(MealTripsRoutes.HOME),
                         borderColor: MealTripsColors.darkGreenBgColor,

@@ -1,9 +1,9 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsMultipleWidgetsAnimatedSwitcherWidget extends StatelessWidget {
+class MealTripsMultipleWidgetsAnimatedSwitcher extends StatelessWidget {
   final Widget child;
   final int? duration;
-  const MealTripsMultipleWidgetsAnimatedSwitcherWidget({
+  const MealTripsMultipleWidgetsAnimatedSwitcher({
     super.key,
     required this.child,
     this.duration
@@ -30,11 +30,44 @@ class MealTripsMultipleWidgetsAnimatedSwitcherWidget extends StatelessWidget {
 
 
 
-class MealTripsAnimatedSwitcherWidget extends StatelessWidget {
+class MealTripsTwoWidgetsScalingAnimatedSwitcher extends StatelessWidget {
   final Widget firstChild, secondChild;
   final bool condition;
   final int? duration;
-  const MealTripsAnimatedSwitcherWidget({
+  const MealTripsTwoWidgetsScalingAnimatedSwitcher({
+    super.key,
+    required this.firstChild,
+    required this.secondChild,
+    required this.condition,
+    this.duration
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSwitcher(
+      duration: Duration(milliseconds: duration ?? 1000),
+      reverseDuration: Duration(milliseconds: duration ?? 1000),
+      switchInCurve: Curves.easeIn,
+      switchOutCurve: Curves.easeIn,
+      transitionBuilder: (child, animation) {
+        return ScaleTransition(
+          scale: animation,
+          child: child
+        );
+      },
+      child: condition ? secondChild : firstChild
+    );
+  }
+}
+
+
+
+
+class MealTripsFadingAnimatedSwitcherWidget extends StatelessWidget {
+  final Widget firstChild, secondChild;
+  final bool condition;
+  final int? duration;
+  const MealTripsFadingAnimatedSwitcherWidget({
     super.key,
     required this.firstChild,
     required this.secondChild,
@@ -50,8 +83,8 @@ class MealTripsAnimatedSwitcherWidget extends StatelessWidget {
       switchInCurve: Curves.easeIn,
       switchOutCurve: Curves.easeIn,
       transitionBuilder: (child, animation) {
-        return ScaleTransition(
-          scale: animation,
+        return FadeTransition(
+          opacity: animation,
           child: child
         );
       },

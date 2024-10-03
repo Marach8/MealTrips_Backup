@@ -3,13 +3,15 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 class MealTripsPurchaseCostWidget extends StatelessWidget {
   const MealTripsPurchaseCostWidget({
     super.key,
-    required this.pendingOrder,
+    required this.order,
   });
 
-  final Order pendingOrder;
+  final Order order;
 
   @override
   Widget build(BuildContext context) {
+    final paymentMade = order.paymentMethod == null;
+
     return MealTripsCustomContainer(
       padding: const EdgeInsets.fromLTRB(15, 20, 15, 20),
       width: MealTripsHelperFunctions.getScreenWidth(context),
@@ -27,7 +29,7 @@ class MealTripsPurchaseCostWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                MealTripsOtherStrings.N + (pendingOrder.total ?? 0.toString()),
+                MealTripsOtherStrings.N + (order.total ?? 0.toString()),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontSize: MealTripsFontSizes.size20
                 ),
@@ -35,19 +37,20 @@ class MealTripsPurchaseCostWidget extends StatelessWidget {
               Gap(10.h),
               MealTripsCustomContainer(
                 radius: 20,
-                color: MealTripsColors.greenColor.withOpacity(0.1),
+                color: paymentMade ? MealTripsColors.greenColor.withOpacity(0.1) 
+                  : MealTripsColors.vendorSideBgColor.withOpacity(0.1),
                 padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
                 child: Text(
-                  MealTripsOtherStrings.PAYMENT_CONFIRMED,
+                  paymentMade ? MealTripsOtherStrings.PAYMENT_CONFIRMED : MealTripsOtherStrings.NO_PAYMENT,
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: MealTripsColors.greenColor
+                    color: paymentMade ?  MealTripsColors.greenColor : MealTripsColors.brandOrange
                   ),
                 ),
               )
             ],
           ),
           Gap(10.h),
-          MealTripsRowOfNameOfCustomer(customerName: pendingOrder.user?.firstname ?? '')
+          MealTripsRowOfNameOfCustomer(customerName: order.user?.firstname ?? '')
         ],
       ),
     );

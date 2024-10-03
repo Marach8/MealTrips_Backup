@@ -5,11 +5,13 @@ class MealTripsTextFieldWidget extends StatelessWidget {
   final TextEditingController controller;
   final Widget? prefixIcon, suffixIcon;
   final Color? fillColor, hintColor;
-  final bool? filled, hideBorder, obscureText;
+  final bool? filled, hideBorder, obscureText, isDense;
   final int? maxLines, maxLength;
   final EdgeInsetsGeometry? contentPadding;
   final String? Function(String?)? validator;
   final TextInputType? keyBoardType;
+  final void Function(String?)? onSaved, onChanged;
+
   
   const MealTripsTextFieldWidget({
     super.key,
@@ -21,10 +23,13 @@ class MealTripsTextFieldWidget extends StatelessWidget {
     this.filled,
     this.hideBorder,
     this.hintColor,
+    this.isDense,
     this.obscureText,
     this.validator,
     this.maxLines,
     this.maxLength,
+    this.onChanged,
+    this.onSaved,
     this.contentPadding,
     this.keyBoardType
   });
@@ -40,12 +45,14 @@ class MealTripsTextFieldWidget extends StatelessWidget {
       maxLines: maxLines ?? 1,
       maxLength: maxLength,
       keyboardType: keyBoardType,
+      onSaved: onSaved,
+      onChanged: onChanged,
       obscuringCharacter: MealTripsOtherStrings.STAR,
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
         color: MealTripsColors.brandBlack,
       ),
       decoration: InputDecoration(
-        isDense: true,
+        isDense: isDense ?? true,
         suffixIconConstraints: const BoxConstraints(
           maxWidth: 30,
         ),

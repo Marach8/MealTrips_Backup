@@ -18,111 +18,124 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
       child: MealTripsAbsorbPointerWidget(
         shouldAbsorb: isLoading,
         child: Scaffold(
-          appBar: MealTripsAppBar(
-            title: Text(
-              MealTripsOtherStrings.BIZ_DETAILS,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: MealTripsColors.brandBlack
-              ),
-            ),
-          ),
-          
-          body: Padding(
-            padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
-            child: Form(
-              key: formKey,
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      maxLines: 3,
-                      MealTripsOtherStrings.UR_BIZ_NAME,
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
-          
-                    Gap(10.h),
-          
-                    Text(
-                      MealTripsOtherStrings.WILL_BE_SEEN_BY_CUSTOMERS,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),                    
-              
-                    Gap(40.h),
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.BIZ_NAME),
-                    MealTripsTextFieldWidget(
-                      controller: bizNameController,
-                      hintText: MealTripsOtherStrings.SAMPLE_BIZ_NAME,
-                      validator: (text) => validator.validateField(textString: text,),
-                    ),
-                    Gap(5.h),
-          
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        MealTripsOtherStrings.MAX_40_CHAR,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                          fontWeight: MealTripsFontWeights.regular
+          body: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(15, kToolbarHeight*0.3, 15, 40),
+              child: Form(
+                key: formKey,
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        MealTripsOtherStrings.BIZ_DETAILS,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: MealTripsColors.brandBlack
                         ),
                       ),
-                    ), 
-
-                    Gap(20.h),
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PREP_TIME),
-                    MealTripsTextFieldWidget(
-                      keyBoardType: TextInputType.number,
-                      controller: prepTimeController,
-                      hintText: MealTripsOtherStrings.AVERAGE_TIME_TAKEN,
-                      validator: validator.validatePrepTime,
-                    ),
-          
-                    Gap(30.h),
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.BIZ_TYPE),
-          
-                    Gap(15.h),
-                    Consumer(
-                      builder: (_, ref, __) {
-                        final groupValue = ref.watch(globalIntProvider(MealTripsOtherStrings.BIZ_TYPE));                        
-                        MealTripsHelperFunctions.setInitialBusinessType(context);
-                        
-                        return Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: listOfBizTypes.asMap().entries.map(
-                            (bizType){
-                              final isSelected = bizType.key == groupValue;
-                              return GestureDetector(
-                                onTap: (){
-                                  ref.read(
-                                    globalIntProvider(MealTripsOtherStrings.BIZ_TYPE).notifier
-                                  ).state = bizType.key;
-          
-                                  ref.read(globalStringProvider(MealTripsOtherStrings.BIZ_TYPE).notifier
-                                  ).state = bizType.value;
-                                },
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    MealTripsCircleAvatar(
-                                      diameter: 16,
-                                      color: isSelected ? MealTripsColors.vendorSideBgColor
-                                        : MealTripsColors.radioBttnColor
-                                    ),
-                                    const Gap(5),
-                                    Text(
-                                      bizType.value,
-                                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                        color: MealTripsColors.brandBlack,
+                      Gap(10.h),
+                      Text(
+                        maxLines: 3,
+                        MealTripsOtherStrings.UR_BIZ_NAME,
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
+            
+                      Gap(10.h),
+            
+                      Text(
+                        MealTripsOtherStrings.WILL_BE_SEEN_BY_CUSTOMERS,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),                    
+                
+                      Gap(40.h),
+                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.BIZ_NAME),
+                      MealTripsTextFieldWidget(
+                        controller: bizNameController,
+                        hintText: MealTripsOtherStrings.SAMPLE_BIZ_NAME,
+                        validator: (text) => validator.validateField(textString: text,),
+                      ),
+                      Gap(5.h),
+            
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          MealTripsOtherStrings.MAX_40_CHAR,
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontWeight: MealTripsFontWeights.regular
+                          ),
+                        ),
+                      ), 
+            
+                      Gap(20.h),
+                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PREP_TIME),
+                      MealTripsTextFieldWidget(
+                        keyBoardType: TextInputType.number,
+                        controller: prepTimeController,
+                        hintText: MealTripsOtherStrings.AVERAGE_TIME_TAKEN,
+                        validator: validator.validatePrepTime,
+                      ),
+            
+                      Gap(30.h),
+                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.BIZ_TYPE),
+            
+                      Gap(15.h),
+                      Consumer(
+                        builder: (_, ref, __) {
+                          final groupValue = ref.watch(globalIntProvider(MealTripsOtherStrings.BIZ_TYPE));                     
+                          MealTripsHelperFunctions.setBusinessType(
+                            context: context,
+                            businessType: MealTripsOtherStrings.RESTAURANT
+                          );
+                          
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: listOfBizTypes.asMap().entries.map(
+                              (bizType){
+                                final isSelected = bizType.key == groupValue;
+                                return GestureDetector(
+                                  onTap: (){
+                                    ref.read(
+                                      globalIntProvider(MealTripsOtherStrings.BIZ_TYPE).notifier
+                                    ).state = bizType.key;
+            
+                                    MealTripsHelperFunctions.setBusinessType(
+                                      context: context,
+                                      businessType: bizType.value
+                                    );
+                                  },
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      MealTripsCustomContainer(
+                                        boxShape: BoxShape.circle,
+                                        height: 15, width: 15,
+                                        padding: const EdgeInsets.all(3),
+                                        border: Border.all(
+                                          color: isSelected ? MealTripsColors.vendorSideBgColor
+                                            : MealTripsColors.radioBttnColor,
+                                          strokeAlign: 3
+                                        ),
+                                        color: isSelected ? MealTripsColors.vendorSideBgColor
+                                          : MealTripsColors.radioBttnColor,
+                                        child: const SizedBox.shrink(),
                                       ),
-                                    )
-                                  ],
-                                ),
-                              );
-                            }
-                          ).toList()
-                        );
-                      }
-                    ),     
-                  ],
+                                      const Gap(5),
+                                      Text(
+                                        bizType.value,
+                                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                          color: MealTripsColors.brandBlack,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                );
+                              }
+                            ).toList()
+                          );
+                        }
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -131,7 +144,6 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
           bottomSheet: Padding(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
             child: MealTripsElevatedButtonWidget(
-              margin: const EdgeInsets.only(bottom: 10),
               showLoading: isLoading,
               onPressed: () async{
                 if(MealTripsHelperFunctions.formIsValidated(formKey)){

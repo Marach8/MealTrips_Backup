@@ -18,8 +18,10 @@ class MealTripsPendingOrdersTabView extends ConsumerWidget{
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.all(15),
       child: Column(
-        children: pendingOrders!.map(
+        children: (pendingOrders ?? []).map(
           (pendingOrder){
+            final orderTime = pendingOrder.items?.first.product?.createdAt;
+
             return ListTile(
               onTap: () => context.pushNamed(
                 MealTripsRoutes.FULL_ORDER_REQUEST,
@@ -36,7 +38,7 @@ class MealTripsPendingOrdersTabView extends ConsumerWidget{
                 ),
               ),
               subtitle: Text(
-                MealTripsHelperFunctions.formatSendingTime(pendingOrder.orderDate),
+                MealTripsHelperFunctions.formatSendingTime(orderTime),
                 style: Theme.of(context).textTheme.bodySmall
               ),
               trailing: MealTripsCircleAvatar(

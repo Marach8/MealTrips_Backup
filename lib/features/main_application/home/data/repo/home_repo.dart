@@ -4,6 +4,8 @@ abstract class HomeRepo {
   
   Future<ApiResponse<AllOrdersResponseModel>> getAllOrders();
 
+  Future<ApiResponse<TopMealsResponseModel>> getTopSales();
+
   Future<ApiResponse<dynamic>> getAParticularOrder({required String uid});
 
   Future<ApiResponse<AllOrdersResponseModel>> acceptOrder({required String uid});
@@ -13,6 +15,8 @@ abstract class HomeRepo {
   });
 
   Future<ApiResponse<WalletBalanceModel>> getVendorBalance();
+
+  Future<ApiResponse<VendorProfileResponseModel>> getLoggedInUserProfile();
 
   Future<void> addAuthorization();
 

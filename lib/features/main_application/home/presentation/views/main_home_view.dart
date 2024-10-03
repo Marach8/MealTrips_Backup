@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 class MealTripsHomeViewWidget extends ConsumerWidget {
   const MealTripsHomeViewWidget({
@@ -8,13 +9,7 @@ class MealTripsHomeViewWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final userData = ref.read(homeDetailsProvider.notifier).getLoggedInUserData;
-    Future.delayed(const Duration(seconds: 2)).then(
-      (_){
-        ref.read(homeDetailsProvider.notifier).getVendorBalance();
-        ref.read(homeDetailsProvider.notifier).getAllOrders();
-      }
-    );
-
+    
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       child: Column(
@@ -24,27 +19,12 @@ class MealTripsHomeViewWidget extends ConsumerWidget {
             child: Row(
               children: [
                 Text(
-                  MealTripsOtherStrings.WElCOME + (userData?.data?.user?.fullname ?? 'new User'),
+                  '${MealTripsOtherStrings.WElCOME} ${(userData?.data?.user?.fullname ?? 'New User')}',
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const Spacer(),
                 GestureDetector(
-                  onTap: (){
-                    context.pushNamed(MealTripsRoutes.UPLOAD_1ST_PRODUCT);
-                  },
-                  child: const Icon(Iconsax.search_normal_14),
-                ),
-                MealTripsCustomContainer(
-                  margin: const EdgeInsets.symmetric(horizontal: 10),
-                  height: 25,
-                  width: 1,
-                  color: MealTripsColors.lightBlack,
-                  child: const SizedBox.shrink(),
-                ),
-                GestureDetector(
-                  onTap: (){
-                    ref.read(homeDetailsProvider.notifier).getAllOrders();
-                  },
+                  onTap: (){},
                   child: const MealTripsNotificationIcon()
                 ),
               ],
@@ -76,8 +56,9 @@ class MealTripsHomeViewWidget extends ConsumerWidget {
               builder: (_, ref, __){
                 final isLoading = ref.watch(homeDetailsProvider) is AsyncLoading;
                 final listOfOrders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
+
                 final pendingOrders = listOfOrders?.where(
-                  (order) => order.acceptedAt == null
+                  (order) => order.status == MealTripsOtherStrings.PENDING.toLowerCase()
                 ).toList();
             
                 if(isLoading){
@@ -86,10 +67,6 @@ class MealTripsHomeViewWidget extends ConsumerWidget {
                     child: MealTripsLoadingIndicatorWidget(color: MealTripsColors.vendorSideBgColor),
                   );
                 }
-            
-                // else if(listOfOrders == null){
-                //   return const Text(MealTripsOtherStrings.NO_ORDERS);
-                // }
             
                 return Column(
                   children: [
@@ -121,7 +98,8 @@ class MealTripsHomeViewWidget extends ConsumerWidget {
                     Gap(20.h),
                     ...(pendingOrders ?? []).take(3).map(
                       (pendingOrder){
-                        final formattedTime = MealTripsHelperFunctions.formatSendingTime(pendingOrder.orderDate);
+                        final orderTime = pendingOrder.items?.first.date;
+                        final formattedTime = MealTripsHelperFunctions.formatSendingTime(orderTime);
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: ListTile(
@@ -153,10 +131,10 @@ class MealTripsHomeViewWidget extends ConsumerWidget {
 
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 15),
-                      child: pendingOrders == null ? GestureDetector(
+                      child: (pendingOrders == null || pendingOrders.isEmpty) ? GestureDetector(
                         onTap: () => ref.read(homeDetailsProvider.notifier).getAllOrders(),
                         child: Text(
-                          'refresh',
+                          MealTripsOtherStrings.REFRESH,
                           style: Theme.of(context).textTheme.displaySmall?.copyWith(
                             fontSize: MealTripsFontSizes.size16,
                             color: MealTripsColors.darkGreenBgColor
@@ -194,6 +172,16 @@ class MealTripsHomeViewWidget extends ConsumerWidget {
             ),
           ),
           Gap(20.h),
+
+          MealTripsCustomContainer(
+            padding: const EdgeInsets.only(left: 15),
+            alignment: Alignment.centerLeft,
+            child: Text(
+              MealTripsOtherStrings.TOP_SALES,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+          ),
+          const Gap(10),
     
           const MealTripsTopSalesPageViewWidget(),
     

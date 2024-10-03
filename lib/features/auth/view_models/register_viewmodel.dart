@@ -33,6 +33,10 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
     final result = await response.when(
       successful: (result) async {
         final responseMessage = result.data?.responseMessage;
+        await ref.read(robinStorageProvider).saveObject(
+          MealTripsOtherStrings.SIGNED_IN_WITH_GOOGLE,
+          false
+        );
         state = const AsyncData(null);
         
         return GenericResponseModel(

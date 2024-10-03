@@ -21,15 +21,14 @@ class HomeRepoImpl implements HomeRepo {
       final response = await networkService.get(
         MealTripsRequestUrlStrings.GET_A_SINGLE_ORDER + uid
       );
-
-      removeAuthorization();
       
       return Successful(
         data: AllOrdersResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
 
@@ -41,15 +40,14 @@ class HomeRepoImpl implements HomeRepo {
       final response = await networkService.get(
         MealTripsRequestUrlStrings.GET_ALL_ORDERS,
       );
-
-      removeAuthorization();
       
       return Successful(
         data: AllOrdersResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
 
@@ -63,15 +61,14 @@ class HomeRepoImpl implements HomeRepo {
       final response = await networkService.post(
         MealTripsRequestUrlStrings.ACCEPT_ORDER + uid,
       );
-
-      removeAuthorization();
       
       return Successful(
         data: AllOrdersResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
   
@@ -87,15 +84,34 @@ class HomeRepoImpl implements HomeRepo {
         MealTripsRequestUrlStrings.REJECT_ORDER + uid,
         data: {"reason_for_cancellation": reason}
       );
-
-      removeAuthorization();
       
       return Successful(
         data: AllOrdersResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
+    }
+  }
+
+
+  @override
+  Future<ApiResponse<TopMealsResponseModel>> getTopSales() async{
+    await addAuthorization();
+
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_TOP_SALES
+      );
+      
+      return Successful(
+        data: TopMealsResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
 
@@ -107,18 +123,38 @@ class HomeRepoImpl implements HomeRepo {
       final response = await networkService.get(
         MealTripsRequestUrlStrings.GET_WALLET_BALANCE
       );
-
-      removeAuthorization();
       
       return Successful(
         data: WalletBalanceModel.fromJson(response.data),
       );
     } catch (e) {
-      marach.log(e.toString());
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
+
+
+
+  @override
+  Future<ApiResponse<VendorProfileResponseModel>> getLoggedInUserProfile() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_USER_PROFILE
+      );
+      marach.log(response.data.toString());
+      
+      return Successful(
+        data: VendorProfileResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
+    }
+  }
+
 
   
   @override

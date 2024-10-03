@@ -1,5 +1,6 @@
 
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 class MealTripsAllOrdersViewWidget extends ConsumerWidget {
   const MealTripsAllOrdersViewWidget({super.key});
@@ -11,15 +12,15 @@ class MealTripsAllOrdersViewWidget extends ConsumerWidget {
     final isLoading = homeDetailsState is AsyncLoading;
 
     final pendingOrders = allOrders?.where(
-      (order) => order.acceptedAt == null
+      (order) => order.status == OrderStatus.pending.name
     ).toList();
 
     final processingOrders = allOrders?.where(
-      (order) => order.acceptedAt != null
+      (order) => order.status == MealTripsOtherStrings.PENDING_PAYMENT
     ).toList();
 
     final deliveredOrders = allOrders?.where(
-      (order) => order.completedAt != null
+      (order) => order.status == OrderStatus.completed.name
     ).toList();
 
     return MealTripsAnnotatedRegionWidget(

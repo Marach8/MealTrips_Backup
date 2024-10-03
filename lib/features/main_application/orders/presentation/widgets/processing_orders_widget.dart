@@ -19,21 +19,22 @@ class MealTripsProcessingOrdersTabView extends ConsumerWidget{
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.all(15),
       child: Column(
-        children: processingOrders!.map(
-          (pendingOrder){
+        children: (processingOrders ?? []).map(
+          (processingOrder){
+            final orderTime = processingOrder.items?.first.product?.createdAt;
             return ListTile(
               dense: true,
               horizontalTitleGap: 10,
               contentPadding: EdgeInsets.zero,
               leading: MealTripsCircleAvatar(diameter: 40, color: MealTripsColors.darkGreenBgColor),
               title: Text(
-                pendingOrder.user!.firstname! + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
+                processingOrder.user!.firstname! + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   fontSize: MealTripsFontSizes.size14
                 ),
               ),
               subtitle: Text(
-                MealTripsHelperFunctions.formatSendingTime(pendingOrder.orderDate),
+                MealTripsHelperFunctions.formatSendingTime(orderTime),
                 style: Theme.of(context).textTheme.bodySmall
               ),
               trailing: MealTripsCircleAvatar(

@@ -23,4 +23,5 @@ class MealTripsColors{
   static Color get uploadProductBgColor => const Color.fromRGBO(232, 238, 237, 1);
   static Color get shadowColor => const Color.fromRGBO(0, 0, 0, 0.04);
   static Color get skyBlue => const Color.fromRGBO(228, 255, 252, 1);
+  static Color get lightVendorColor => const Color(0xFF7B61FF);
 }

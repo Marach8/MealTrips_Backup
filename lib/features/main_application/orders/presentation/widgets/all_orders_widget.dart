@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 class MealTripsAllOrdersTabView extends ConsumerWidget{
   final List<Order>? orders;
@@ -15,26 +16,57 @@ class MealTripsAllOrdersTabView extends ConsumerWidget{
         subtitle: 'You currently have no orders',
       );
     }
+
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.all(15),
       child: Column(
-        children: orders!.map(
-          (pendingOrder){
+        children: (orders ?? []).map(
+          (order){
+            final orderTime = order.items?.first.product?.createdAt;
+            final orderStatusResult = MealTripsHelperFunctions.checkOrderStatus(order.status);
+            final status = orderStatusResult.first as String;
+            final statusColor = orderStatusResult.last as Color;
+
+            //final isActive = order.status != OrderStatus.cancelled.name;
+
             return ListTile(
               dense: true,
+              onTap: () => context.pushNamed(
+                MealTripsRoutes.FULL_ORDER_REQUEST,
+                extra: order
+              ),
               horizontalTitleGap: 10,
               contentPadding: EdgeInsets.zero,
               leading: MealTripsCircleAvatar(diameter: 40, color: MealTripsColors.darkGreenBgColor),
               title: Text(
-                pendingOrder.user!.firstname! + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
+                (order.user?.firstname ?? MealTripsOtherStrings.NEW_USER) + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   fontSize: MealTripsFontSizes.size14
                 ),
               ),
-              subtitle: Text(
-                MealTripsHelperFunctions.formatSendingTime(pendingOrder.orderDate),
-                style: Theme.of(context).textTheme.bodySmall
+              subtitle: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    MealTripsHelperFunctions.formatSendingTime(orderTime),
+                    style: Theme.of(context).textTheme.bodySmall
+                  ),
+                  Gap(20.w),
+                  MealTripsCustomContainer(
+                    padding: const EdgeInsets.fromLTRB(5, 2, 5, 2),
+                    radius: 5,
+                    color: statusColor.withOpacity(0.1),
+                    child: Text(
+                      status,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: MealTripsColors.brandOrange,
+                        fontSize: MealTripsFontSizes.size10,
+                        fontWeight: MealTripsFontWeights.black
+                      )
+                    ),
+                  ),
+                ],
               ),
               trailing: MealTripsCircleAvatar(
                 diameter: 40, 

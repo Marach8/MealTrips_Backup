@@ -29,10 +29,42 @@ class MealTripsFinishSettingUpProfileWidget extends StatelessWidget {
               fontWeight: MealTripsFontWeights.bold
             )
           ),
-          MealTripsElevatedButtonWidget(
-            margin: const EdgeInsets.fromLTRB(40, 35, 40, 0),
-            onPressed: (){},
-            buttonTitle: MealTripsOtherStrings.UPDATE_PROFILE,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(30, 20, 30, 0),
+            child: Consumer(
+              builder: (_, ref, __) {
+                final isLoading = ref.watch(businesDetailsProvider) is AsyncLoading;
+                return MealTripsElevatedButtonWidget(
+                  showLoading: isLoading,
+                  onPressed: ()async{
+                    ref.read(businesDetailsProvider.notifier).getStates().then(
+                      (response1) async{
+                        if(response1.isSuccessful!){
+                          ref.read(businesDetailsProvider.notifier).getBanks().then(
+                            (response2) async{
+                              if(context.mounted && response2.isSuccessful!){
+                                context.pushNamed(MealTripsRoutes.EDIT_PROFILE);
+                              }
+                              else{
+                                if(context.mounted){
+                                  await showSuccessOrFailureNotification(context: context, response: response2);
+                                }
+                              }
+                            }
+                          );
+                        }
+                        else{
+                          if(context.mounted){
+                            await showSuccessOrFailureNotification(context: context, response: response1);
+                          }
+                        }
+                      }
+                    );
+                  },
+                  buttonTitle: MealTripsOtherStrings.UPDATE_PROFILE,
+                );
+              }
+            ),
           )
         ],
       ),

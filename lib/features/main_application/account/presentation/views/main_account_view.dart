@@ -1,130 +1,210 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsMainAccountViewWidget extends StatelessWidget {
+class MealTripsMainAccountViewWidget extends ConsumerWidget {
   const MealTripsMainAccountViewWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final ref = MealTripsHelperFunctions.getRef(context);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final acctDetailsLoading = ref.watch(accountProvider) is AsyncLoading;
+    final bizDetailsLoading = ref.watch(businesDetailsProvider) is AsyncLoading;
+    final logoutLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.LOGOUT)) ?? false;
+    final isLoading = acctDetailsLoading || bizDetailsLoading || logoutLoading;
+
     final vendorData = ref.read(homeDetailsProvider.notifier).getLoggedInUserData;
 
     return MealTripsAnnotatedRegionWidget(
-      child: Scaffold(
-        backgroundColor: MealTripsColors.uploadProductBgColor,
-        body: Padding(
-          padding: const EdgeInsets.fromLTRB(15, kToolbarHeight, 15, 20),
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            child: Column(
-              children: [
-                Align(
-                  alignment: Alignment.center,
-                  child: MealTripsCustomContainer(
-                    height: 80.h, width: 80.h,
-                    child: const FittedBox(
-                      fit: BoxFit.fill,
-                      child: MealTripsImageLoaderWidget(
-                        imagePath: MealTripsImageStrings.ONBOARDING_RECT
-                      )
-                    ),
-                  ),
-                ),
-                Gap(10.h),
-                Text(
-                  vendorData?.data?.user?.profile?.businessName ?? '',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontSize: MealTripsFontSizes.size16
-                  ),
-                ),
-                Gap(5.h),
-                Text(
-                  vendorData?.data?.user?.email ?? '',
-                  style: Theme.of(context).textTheme.bodySmall
-                ),
-                Gap(5.h),
-                MealTripsCustomContainer(
-                  radius: 50,
-                  padding: const EdgeInsets.fromLTRB(7, 2, 7, 2),
-                  color: MealTripsColors.vendorSideBgColor,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        MealTripsOtherStrings.WALLET_BALANCE,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: MealTripsColors.white
+      child: MealTripsAbsorbPointerWidget(
+        shouldAbsorb: isLoading,
+        child: Scaffold(
+          backgroundColor: MealTripsColors.uploadProductBgColor,
+          body: Padding(
+            padding: const EdgeInsets.fromLTRB(15, kToolbarHeight, 15, 20),
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              child: Column(
+                children: [
+                  Align(
+                    alignment: Alignment.center,
+                    child: MealTripsCustomContainer(
+                      height: 80.h, width: 80.h,
+                      child: const FittedBox(
+                        fit: BoxFit.fill,
+                        child: MealTripsImageLoaderWidget(
+                          imagePath: MealTripsImageStrings.ONBOARDING_RECT
                         )
                       ),
-                      Consumer(
-                        builder: (_, ref, __) {
-                          final walletBalance = ref.watch(
-                            globalObjectProvider(MealTripsOtherStrings.WALLET_BALANCE)
-                          ) as WalletBalanceModel?;
-                          return Text(
-                            MealTripsOtherStrings.COLON + MealTripsOtherStrings.N + (walletBalance?.data.toString() ?? ''),
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: MealTripsColors.white,
-                              fontWeight: MealTripsFontWeights.black
-                            )
-                          );
+                    ),
+                  ),
+                  Gap(10.h),
+                  Text(
+                    vendorData?.data?.user?.profile?.businessName ?? '',
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontSize: MealTripsFontSizes.size16
+                    ),
+                  ),
+                  Gap(5.h),
+                  Text(
+                    vendorData?.data?.user?.email ?? '',
+                    style: Theme.of(context).textTheme.bodySmall
+                  ),
+                  Gap(5.h),
+                  MealTripsCustomContainer(
+                    radius: 50,
+                    padding: const EdgeInsets.fromLTRB(7, 2, 7, 2),
+                    color: MealTripsColors.vendorSideBgColor,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          MealTripsOtherStrings.WALLET_BALANCE,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: MealTripsColors.white
+                          )
+                        ),
+                        Consumer(
+                          builder: (_, ref, __) {
+                            final walletBalance = ref.read(homeDetailsProvider.notifier).getWalletBalance;
+                            return Text(
+                              MealTripsOtherStrings.COLON + MealTripsOtherStrings.N + (walletBalance?.data.toString() ?? ''),
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: MealTripsColors.white,
+                                fontWeight: MealTripsFontWeights.black
+                              )
+                            );
+                          }
+                        ),
+                        Gap(5.w),
+                        Icon(Icons.arrow_forward_ios_outlined, color: MealTripsColors.white, size: 10,)
+                      ],
+                    ),
+                  ),
+        
+                  Gap(30.h),
+                  MealTripsProfileInfoListTileWidget(
+                    leadingIcon: Icons.person,
+                    title: MealTripsOtherStrings.BIZ_INFO,
+                    subtitle: MealTripsOtherStrings.BIZ_INFO_DESC,
+                    addTrailingEdit: true,
+                    showLoading: bizDetailsLoading,
+                    onTap: ()async{
+                      ref.read(businesDetailsProvider.notifier).getStates().then(
+                        (response1) async{
+                          if(response1.isSuccessful!){
+                            ref.read(businesDetailsProvider.notifier).getBanks().then(
+                              (response2) async{
+                                if(context.mounted && response2.isSuccessful!){
+                                  context.pushNamed(MealTripsRoutes.EDIT_PROFILE);
+                                }
+                                else{
+                                  if(context.mounted){
+                                    await showSuccessOrFailureNotification(context: context, response: response2);
+                                  }
+                                }
+                              }
+                            );
+                          }
+                          else{
+                            if(context.mounted){
+                              await showSuccessOrFailureNotification(context: context, response: response1);
+                            }
+                          }
                         }
-                      ),
-                      Gap(5.w),
-                      Icon(Icons.arrow_forward_ios_outlined, color: MealTripsColors.white, size: 10,)
-                    ],
+                      );
+                    }
                   ),
-                ),
-
-                Gap(30.h),
-                MealTripsProfileInfoListTileWidget(
-                  leadingIcon: Icons.person,
-                  title: MealTripsOtherStrings.BIZ_INFO,
-                  subtitle: MealTripsOtherStrings.BIZ_INFO_DESC,
-                  addTrailingEdit: true,
-                  onTap: (){},
-                ),
-                MealTripsProfileInfoListTileWidget(
-                  leadingIcon: Icons.security,
-                  title: MealTripsOtherStrings.CHANGE_PSWRD,
-                  subtitle: MealTripsOtherStrings.CHANGE_PSWRD_DESC,
-                  onTap: (){},
-                ),
-                MealTripsProfileInfoListTileWidget(
-                  leadingIcon: Iconsax.wallet_25,
-                  title: MealTripsOtherStrings.WALLET,
-                  subtitle: MealTripsOtherStrings.WALLET_DESC,
-                  onTap: (){},
-                ),
-                MealTripsProfileInfoListTileWidget(
-                  leadingIcon: Iconsax.wallet_25,
-                  title: MealTripsOtherStrings.VOUCHER,
-                  subtitle: MealTripsOtherStrings.MANAGE_VOUCHER,
-                  onTap: (){},
-                ),
-                MealTripsProfileInfoListTileWidget(
-                  leadingIcon: Icons.headphones,
-                  title: MealTripsOtherStrings.HELP_SUPPORT,
-                  subtitle: MealTripsOtherStrings.HELP_ND_SUPPORT,
-                  onTap: (){},
-                ),
-
-                Gap(30.h),
-                GestureDetector(
-                  onTap: (){},
-                  child: Row(
-                    children: [
-                      const Icon(Iconsax.logout),
-                      Gap(10.h),
-                      Text(
-                        MealTripsOtherStrings.LOGOUT,
-                        style: Theme.of(context).textTheme.headlineSmall
-                      ),
-                      const Spacer(),
-                      Icon(Icons.arrow_forward_ios_outlined, size: 13, color: MealTripsColors.lightBlack)
-                    ],
+                  MealTripsProfileInfoListTileWidget(
+                    leadingIcon: Icons.security,
+                    title: MealTripsOtherStrings.CHANGE_PSWRD,
+                    subtitle: MealTripsOtherStrings.CHANGE_PSWRD_DESC,
+                    onTap: ()async{
+                      final didSignInWithGoogle = await ref.read(robinStorageProvider).getObject(
+                        MealTripsOtherStrings.SIGNED_IN_WITH_GOOGLE,
+                      ) as bool?;
+                      
+                      if(context.mounted && (didSignInWithGoogle ?? false)){
+                        await showSuccessOrFailureNotification(
+                          context: context,
+                          response: GenericResponseModel(
+                            isSuccessful: false,
+                            responseMessage: MealTripsOtherStrings.SIGNED_IN_WITH_GOOGLE
+                          )
+                        );
+                      }
+                      else if(context.mounted){
+                        context.pushNamed(MealTripsRoutes.FORGOT_PSWRD);
+                      }
+                    }
                   ),
-                )
-              ],
+                  MealTripsProfileInfoListTileWidget(
+                    leadingIcon: Iconsax.wallet_25,
+                    title: MealTripsOtherStrings.WALLET,
+                    subtitle: MealTripsOtherStrings.WALLET_DESC,
+                    showLoading: acctDetailsLoading,
+                    onTap: ()async{
+                      final response = await ref.read(accountProvider.notifier).getVendorTxns();
+                      if(context.mounted && !response.isSuccessful!){
+                        await showSuccessOrFailureNotification(context: context, response: response);
+                      }
+                      else if(context.mounted){
+                        context.pushNamed(MealTripsRoutes.WALLET);
+                      }
+                    }
+                  ),
+                  MealTripsProfileInfoListTileWidget(
+                    leadingIcon: Iconsax.wallet_25,
+                    title: MealTripsOtherStrings.VOUCHER,
+                    subtitle: MealTripsOtherStrings.MANAGE_VOUCHER,
+                    onTap: () => context.pushNamed(MealTripsRoutes.MANAGE_VOUCHER),
+                  ),
+                  MealTripsProfileInfoListTileWidget(
+                    leadingIcon: Icons.headphones,
+                    title: MealTripsOtherStrings.HELP_SUPPORT,
+                    subtitle: MealTripsOtherStrings.HELP_ND_SUPPORT,
+                    onTap: (){},
+                  ),
+        
+                  Gap(20.h),
+                  GestureDetector(
+                    onTap: () async {
+                      final response = await ref.read(accountProvider.notifier).logout();
+                      if(context.mounted){
+                        await showSuccessOrFailureNotification(context: context, response: response);
+                        if(response.isSuccessful! && context.mounted){
+                          //Incase the vendor wants to logout and use another new account
+                          ref.read(robinStorageProvider).saveObject(
+                            MealTripsRoutes.UPLOAD_PRODUCT,
+                            false
+                          );
+                          context.goNamed(MealTripsRoutes.SIGN_IN);
+                        }
+                      }
+                    },
+                    
+                    child: Row(
+                      children: [
+                        const Icon(Iconsax.logout),
+                        Gap(20.h),
+                        Text(
+                          MealTripsOtherStrings.LOGOUT,
+                          style: Theme.of(context).textTheme.headlineSmall
+                        ),
+                        const Spacer(),
+                        MealTripsTwoWidgetsScalingAnimatedSwitcher(
+                          condition: logoutLoading,
+                          secondChild: MealTripsLoadingIndicatorWidget(
+                            size: 15, color: MealTripsColors.vendorSideBgColor
+                          ),
+                          firstChild: Icon(
+                            Icons.arrow_forward_ios_outlined,
+                            size: 13, color: MealTripsColors.lightBlack
+                          )
+                        ),
+                        const Gap(3)
+                      ],
+                    ),
+                  )
+                ],
+              ),
             ),
           ),
         ),

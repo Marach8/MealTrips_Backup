@@ -18,6 +18,9 @@ class MealTripsImageStrings{
   static const ONBOARDING_RECT = '$_generalPngImagePath/Rectangle 3.png';
   static const CUTLERY_ICON = '$_generalPngImagePath/Group 33839.png';
   static const FOOD_GRID = '$_generalPngImagePath/Group 33841.png';
+  static const VENDOR_ELIPSE = '$_generalPngImagePath/Ellipse 1601.png';
+  static const COUPON_ICON = '$_generalPngImagePath/coupon-illustration-256x206-96jgo15r 1.png';
+  static const VOUCHER_SUCCESS = '$_generalPngImagePath/Group 33825 (3).png';
 
   static const GOOGLE_ICON = '$_generalSvgImagePath/flat-color-icons_google.svg';
   static const ROUND_CHECK = '$_generalSvgImagePath/Starcheck.svg';
@@ -32,4 +35,5 @@ class MealTripsImageStrings{
   static const FORK_ICON = '$_generalSvgImagePath/ForkKnife.svg';
   static const EYE_IN_BOX_ICON = '$_generalSvgImagePath/Money.svg';
   static const BLUE_RECEIPT = '$_generalSvgImagePath/Receipt (1).svg';
+
 }

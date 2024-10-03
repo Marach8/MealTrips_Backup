@@ -26,10 +26,16 @@ class LoginNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>> {
       successful: (result) async{
         final responseMessage = result.data?.message;
         ref.read(homeDetailsProvider.notifier).setLoggedInUserData = result.data;
+        
         await ref.read(robinStorageProvider).saveObject(
           MealTripsOtherStrings.USER_LOGGED_IN_STATUS,
           true
         );
+        await ref.read(robinStorageProvider).saveObject(
+          MealTripsOtherStrings.SIGNED_IN_WITH_GOOGLE,
+          false
+        );
+        ref.invalidate(globalIntProvider(MealTripsOtherStrings.BOTTOM_NAV_BAR));
         state = AsyncData(result.data);
         
         return GenericResponseModel(

@@ -35,90 +35,18 @@ final listOfWeekDays = [
 ];
 
 
-final listOfPendingOrders = [
-  MealTripsPendingOrderModel(
-    customerName: 'Adimchi',
-    timeOfOrder: '12 mins ago',
-    mapOfOrders: {
-      0: List.generate(
-        3,
-        (_) => const MealTripsEachProductOrderDetails(
-          nameOfProduct: 'Garri',
-          numberOfNeeded: '4',
-          price: '2000'
-        )
-      ),
-      1: List.generate(
-        1,
-        (_) => const MealTripsEachProductOrderDetails(
-          nameOfProduct: 'Garri',
-          numberOfNeeded: '4',
-          price: '452000'
-        )
-      )
-    }
-  ),
-
-  MealTripsPendingOrderModel(
-    customerName: 'Emmanuel',
-    timeOfOrder: '17 mins ago',
-    mapOfOrders: {
-      0: List.generate(
-        5,
-        (_) => const MealTripsEachProductOrderDetails(
-          nameOfProduct: 'Garri',
-          numberOfNeeded: '4',
-          price: '2000'
-        )
-      ),
-    }
-  ),
-
-  MealTripsPendingOrderModel(
-    customerName: 'Sandra',
-    timeOfOrder: '2 mins ago',
-    mapOfOrders: {
-      0: List.generate(
-        3,
-        (_) => const MealTripsEachProductOrderDetails(
-          nameOfProduct: 'Garri',
-          numberOfNeeded: '4',
-          price: '2000'
-        )
-      ),
-      1: List.generate(
-        1,
-        (_) => const MealTripsEachProductOrderDetails(
-          nameOfProduct: 'Garri',
-          numberOfNeeded: '4',
-          price: '2000'
-        )
-      ),
-      2: List.generate(
-        4,
-        (_) => const MealTripsEachProductOrderDetails(
-          nameOfProduct: 'Garri',
-          numberOfNeeded: '4',
-          price: '2000'
-        )
-      )
-    }
-  ),
-];
-
-
 //All the providers in this list will be invalidated when ever the
 //back button is pressed
 final listOfProviders = [
-  globalBooleanProvider(MealTripsOtherStrings.UR_BIZ_DAYS_ND_HOURS),
-  globalIntProvider(MealTripsOtherStrings.UR_BIZ_DAYS_ND_HOURS),
-  globalBooleanProvider(MealTripsOtherStrings.EXECUTE),
-  globalBooleanProvider(MealTripsOtherStrings.STATE),
-  globalBooleanProvider(MealTripsOtherStrings.LGA),
-  globalObjectProvider(MealTripsOtherStrings.SELECT_LGA),
-  globalObjectProvider(MealTripsOtherStrings.SELECT_COUNTRY),
-  globalObjectProvider(MealTripsOtherStrings.SELECT_STATE),
-  globalStringProvider(MealTripsOtherStrings.SELECT_LGA),
-  globalStringProvider(MealTripsOtherStrings.SELECT_STATE),
-  globalStringProvider(MealTripsOtherStrings.SELECT_COUNTRY),
+  // globalBooleanProvider(MealTripsOtherStrings.UR_BIZ_DAYS_ND_HOURS),
+  // globalIntProvider(MealTripsOtherStrings.UR_BIZ_DAYS_ND_HOURS),
+  // globalBooleanProvider(MealTripsOtherStrings.EXECUTE),
+  // globalBooleanProvider(MealTripsOtherStrings.STATE),
+  // globalBooleanProvider(MealTripsOtherStrings.LGA),
+  // globalObjectProvider(MealTripsOtherStrings.SELECT_LGA),
+  // globalObjectProvider(MealTripsOtherStrings.SELECT_COUNTRY),
+  // globalObjectProvider(MealTripsOtherStrings.SELECT_STATE),
+  // globalStringProvider(MealTripsOtherStrings.SELECT_LGA),
+  // globalStringProvider(MealTripsOtherStrings.SELECT_STATE),
+  // globalStringProvider(MealTripsOtherStrings.SELECT_COUNTRY),
 ];

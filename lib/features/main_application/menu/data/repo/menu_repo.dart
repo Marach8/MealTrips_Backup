@@ -1,0 +1,21 @@
+import 'package:mealtrips_vendor_v2/global_export.dart';
+
+abstract class MenuRepo {
+  Future<ApiResponse<WorkingPeriodsResponseModel>> getOpeningHours();
+
+  Future<ApiResponse<ToppingsResponseModel>> getToppings();
+
+  Future<ApiResponse<ProductsResponseModel>> getProducts();
+
+  Future<ApiResponse<GenericResponseModel>> activateAProduct({required String uid});
+
+  Future<ApiResponse<GenericResponseModel>> deActivateAProduct({required String uid});
+
+  Future<ApiResponse<GenericResponseModel>> activateOrDeactivateTopping({required String uid});
+
+  Future<ApiResponse<OpenOrClosedResponseModel>> openOrCloseVendorShop();
+
+  Future<void> addAuthorization();
+
+  void removeAuthorization();
+}

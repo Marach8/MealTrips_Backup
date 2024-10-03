@@ -29,7 +29,7 @@ Future<String?> showDispatcherComingDialog({
                 child: const SizedBox.shrink(),
               ),
               Gap(40.h),
-              MealTripsAnimatedSwitcherWidget(
+              MealTripsTwoWidgetsScalingAnimatedSwitcher(
                 condition: dispatcherHasArrived,
                 firstChild: Text(
                   key: UniqueKey(),
@@ -48,7 +48,7 @@ Future<String?> showDispatcherComingDialog({
 
               ),
               Gap(10.h),
-              MealTripsAnimatedSwitcherWidget(
+              MealTripsTwoWidgetsScalingAnimatedSwitcher(
                 condition: dispatcherHasArrived,
                 firstChild: Text(
                   '5min 3km',
@@ -105,7 +105,7 @@ Future<String?> showDispatcherComingDialog({
                 ),
               ),
               Gap(40.h),
-              MealTripsAnimatedSwitcherWidget(
+              MealTripsTwoWidgetsScalingAnimatedSwitcher(
                 condition: dispatcherHasArrived,
                 secondChild: SizedBox.shrink(key: UniqueKey()),
                 firstChild: GestureDetector(

@@ -43,7 +43,6 @@ class AuthRepoImpl implements AuthRepo {
 
       return Successful(data: loginResponse);
     } catch (e) {
-      marach.log(e.toString());
       return Error(
         error: MealTripsException.getException(e),
       );
@@ -179,35 +178,3 @@ class AuthRepoImpl implements AuthRepo {
     networkService.removeAuthorization();
   }
 }
-
-
-// void continueWithGoogle() async {
-//     setState(() {
-//       _googleLoading = true;
-//     });
-//     GoogleSignIn googleSignIn = GoogleSignIn();
-//     try {
-//       await googleSignIn.signIn();
-//       final googleUser = await googleSignIn.signIn();
-//       final googleAuth = await googleUser!.authentication;
-//       final accessToken = googleAuth.accessToken;
-//       await ref
-//           .read(loginProvider.notifier)
-//           .continueWithGoogle(accessToken ?? "");
-//       if (ref.read(loginProvider).hasError) {
-//         AppSnackbar.error(context, ref.read(loginProvider).error.toString());
-//       } else {
-//         AppSnackbar.success(context,
-//             ref.read(loginProvider).value?.message ?? "Login Successful!");
-//         context.push(AppRoutes.homeView);
-//       }
-//     } catch (error) {
-//       AppSnackbar.error(
-//         context,
-//         "An error occured",
-//       );
-//     }
-//     setState(() {
-//       _googleLoading = false;
-//     });
-//   }

@@ -13,7 +13,7 @@ class GoogleAuthNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>
   final Ref ref;
   final AuthRepo authRepository;
 
-  Future<GenericResponseModel> continueWithGoogle({required bool signUpModel}) async {
+  Future<GenericResponseModel> continueWithGoogle({required bool isSigningUp}) async {
     state = const AsyncLoading();
 
     final response = await authRepository.continueWithGoogle();
@@ -27,8 +27,15 @@ class GoogleAuthNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>
           MealTripsOtherStrings.ACCESS_TOKEN,
           accessToken
         );
+
+        await ref.read(robinStorageProvider).saveObject(
+          MealTripsOtherStrings.SIGNED_IN_WITH_GOOGLE,
+          true
+        );
+
         ref.read(homeDetailsProvider.notifier).setLoggedInUserData = result.data;
-        if(!signUpModel){
+        if(!isSigningUp){
+          ref.invalidate(globalIntProvider(MealTripsOtherStrings.BOTTOM_NAV_BAR));
           await ref.read(robinStorageProvider).saveObject(
             MealTripsOtherStrings.USER_LOGGED_IN_STATUS,
             true
@@ -38,26 +45,9 @@ class GoogleAuthNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>
 
         return GenericResponseModel(
           isSuccessful: true,
-          responseMessage: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
+          responseMessage: isSigningUp ? MealTripsOtherStrings.REG_SUCCESSFUL 
+            : responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
         );
-        
-        // await showSuccessOrFailureMaterialBannerNotification(
-        //   context: context,
-        //   isFailure: false,
-        //   content: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
-        // ).then(
-        //   (_) async{
-        //     await ref.read(robinStorageProvider).saveObject(
-        //       MealTripsOtherStrings.USER_LOGGED_IN_STATUS,
-        //       true
-        //     ).then(
-        //       (_){
-        //         state = AsyncData(result.data);
-        //         //
-        //       }
-        //     );
-        //   }
-        // );
       },
 
       error: (error) async{
@@ -74,34 +64,3 @@ class GoogleAuthNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>
     return result;
   }
 }
-
-// void continueWithGoogle() async {
-//     setState(() {
-//       _googleLoading = true;
-//     });
-//     GoogleSignIn googleSignIn = GoogleSignIn();
-//     try {
-//       await googleSignIn.signIn();
-//       final googleUser = await googleSignIn.signIn();
-//       final googleAuth = await googleUser!.authentication;
-//       final accessToken = googleAuth.accessToken;
-//       await ref
-//           .read(loginProvider.notifier)
-//           .continueWithGoogle(accessToken ?? "");
-//       if (ref.read(loginProvider).hasError) {
-//         AppSnackbar.error(context, ref.read(loginProvider).error.toString());
-//       } else {
-//         AppSnackbar.success(context,
-//             ref.read(loginProvider).value?.message ?? "Login Successful!");
-//         context.push(AppRoutes.homeView);
-//       }
-//     } catch (error) {
-//       AppSnackbar.error(
-//         context,
-//         "An error occured",
-//       );
-//     }
-//     setState(() {
-//       _googleLoading = false;
-//     });
-//   }

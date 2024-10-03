@@ -1,6 +1,6 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsAbsorbPointerWidget extends ConsumerWidget {
+class MealTripsAbsorbPointerWidget extends StatelessWidget {
   final Widget child;
   final bool shouldAbsorb;
   const MealTripsAbsorbPointerWidget({
@@ -10,7 +10,7 @@ class MealTripsAbsorbPointerWidget extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return AbsorbPointer(
       absorbing: shouldAbsorb,
       child: child,

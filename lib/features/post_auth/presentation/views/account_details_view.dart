@@ -81,12 +81,12 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
           ),
         ),
 
-        bottomSheet: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
-              child: MealTripsElevatedButtonWidget(
+        bottomSheet: Padding(
+          padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MealTripsElevatedButtonWidget(
                 showLoading: isLoading,
                 onPressed: () async{
                   final bankData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK));
@@ -99,15 +99,16 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                       await showSuccessOrFailureNotification(context: context, response: response);
               
                       if(response.isSuccessful! && context.mounted){
-                        context.goNamed(
-                          MealTripsRoutes.VENDOR_SUCCESS,
-                          extra: [
-                            MealTripsOtherStrings.BIZ_DETAILS_UPDATED,
-                            MealTripsOtherStrings.CONGRATS_UPLOAD_FIRST_PRODUCT,
-                            MealTripsOtherStrings.UPLOAD_PRODUCT,
-                            MealTripsRoutes.UPLOAD_1ST_PRODUCT
-                          ]
-                        );
+                        context.goNamed(MealTripsRoutes.HOME);
+                        // context.goNamed(
+                        //   MealTripsRoutes.VENDOR_SUCCESS,
+                        //   extra: [
+                        //     MealTripsOtherStrings.BIZ_DETAILS_UPDATED,
+                        //     MealTripsOtherStrings.CONGRATS_UPLOAD_FIRST_PRODUCT,
+                        //     MealTripsOtherStrings.UPLOAD_PRODUCT,
+                        //     MealTripsRoutes.UPLOAD_1ST_PRODUCT
+                        //   ]
+                        // );
                       }
                     }
                   }
@@ -125,18 +126,14 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                 },
                 buttonTitle: MealTripsOtherStrings.SAVE_DETAILS,
               ),
-            ),
-            const Gap(10),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
-              child: MealTripsOutlinedButtonWidget(
-                margin: const EdgeInsets.symmetric(horizontal: 15),
+              const Gap(5),
+              MealTripsOutlinedButtonWidget(
                 onPressed: () async{},
                 borderColor: MealTripsColors.darkGreenBgColor,
                 buttonTitle: MealTripsOtherStrings.CONTACT_SUPPORT,
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

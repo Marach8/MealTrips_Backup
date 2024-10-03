@@ -1,7 +1,12 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 class MealTripsUploadMealsScreen extends HookConsumerWidget {
-  const MealTripsUploadMealsScreen({super.key});
+  final String businessType;
+  const MealTripsUploadMealsScreen({
+    super.key,
+    required this.businessType
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -9,8 +14,7 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
     final productDescController = useTextEditingController();
     final priceController = useTextEditingController();
 
-    final businessType = ref.read(globalStringProvider(MealTripsOtherStrings.BIZ_TYPE));
-    final hideToppings = businessType != MealTripsOtherStrings.RESTAURANT;
+    final includeToppings = businessType == MealTripsOtherStrings.RESTAURANT;
 
     final categoriesData = ref.read(businesDetailsProvider.notifier).getProductsData ?? [];
 
@@ -96,7 +100,7 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
                     Consumer(
                       builder: (_, ref, __) {
                         final uploadAsTopping = ref.watch(globalBooleanProvider(MealTripsOtherStrings.UPLOAD_AS_TOPPING));
-                        final hideAddToppings = hideToppings || (uploadAsTopping ?? false);
+                        final hideAddToppings = includeToppings && !(uploadAsTopping ?? false);
 
                         return MealTripsAnimatedCrossFadeWidget(
                           condition: hideAddToppings,
@@ -122,7 +126,7 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
                     Consumer(
                       builder: (_, ref, __) {
                         final uploadAsTopping = ref.watch(globalBooleanProvider(MealTripsOtherStrings.UPLOAD_AS_TOPPING));
-                        final hideAddToppings = hideToppings || (uploadAsTopping ?? false);
+                        final hideAddToppings = includeToppings && !(uploadAsTopping ?? false);
 
                         return MealTripsAnimatedCrossFadeWidget(
                           condition: hideAddToppings,
@@ -192,29 +196,48 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
 
                     Gap(25.h),
                       
-                    hideToppings ? const SizedBox.shrink() : Text(
+                    includeToppings ? Text(
                       MealTripsOtherStrings.UPLOAD_MEAL_AS_TOPPING,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: MealTripsColors.black
                       ),
-                    ),
+                    ) : const SizedBox.shrink(),
                     Gap(10.h),
-                    hideToppings ? const SizedBox.shrink() : const MealTripsRowOfCheckBoxAndText(
+                    includeToppings ? const MealTripsRowOfCheckBoxAndText(
                       identity: MealTripsOtherStrings.UPLOAD_AS_TOPPING,
-                    ),
+                    ) : const SizedBox.shrink(),
                     
                       
                     Consumer(
                       builder: (_, ref, __) {
                         final uploadAsTopping = ref.watch(globalBooleanProvider(MealTripsOtherStrings.UPLOAD_AS_TOPPING));
-                        final hideAddToppings = hideToppings || (uploadAsTopping ?? false);
+                        final showAddToppings = includeToppings && !(uploadAsTopping ?? false);
 
                         return MealTripsAnimatedAlignWidget(
-                          condition: hideAddToppings,
-                          endAlignment: Alignment.centerRight,
-                          startAlignment: const Alignment(4, 0),
+                          condition: showAddToppings,
+                          startAlignment: Alignment.centerRight,
+                          endAlignment: const Alignment(4, 0),
                           child:GestureDetector(
-                            onTap: (){},
+                            onTap: ()async{
+                              final toppings = ref.read(menuProvider.notifier).getVendorToppings;
+                              if(toppings == null){
+                                await showSuccessOrFailureNotification(
+                                  context: context,
+                                  response: GenericResponseModel(
+                                    isSuccessful: false,
+                                    responseMessage: MealTripsOtherStrings.NO_AVAILABLE_TOPPINGS
+                                  )
+                                );
+                              }
+                              else{
+                                if(context.mounted){
+                                  context.pushNamed(
+                                    MealTripsRoutes.VENDOR_TOPPINGS, 
+                                    extra: toppings
+                                  );
+                                }
+                              }
+                            },
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.end,
                               mainAxisSize: MainAxisSize.min,
@@ -224,7 +247,7 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
                                   color: MealTripsColors.darkGreenBgColor,
                                 ),
                                 Text(
-                                  MealTripsOtherStrings.ADD_TOPPING,
+                                  MealTripsOtherStrings.ADD_TOPPINGS,
                                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                                     color: MealTripsColors.darkGreenBgColor
                                   ),
@@ -251,6 +274,10 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
                 final productType = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_TYPE));
                 final pickedImage = ref.read(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
                 final isFree = ref.read(globalStringProvider(MealTripsOtherStrings.FREE_TOPPING));
+
+                final isComingFromMainApp = await ref.read(robinStorageProvider).getObject(
+                  MealTripsRoutes.UPLOAD_PRODUCT,
+                ) as bool?;
                 
                 if(MealTripsHelperFunctions.formIsValidated(formKey)){
                   if(pickedImage != null){
@@ -270,19 +297,23 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
                             productDescController.clear();
                             productNameController.clear();
                             priceController.clear();
-                            MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
-                            context.goNamed(MealTripsRoutes.HOME);
+
+                            if(!(isComingFromMainApp ?? false)){
+                              context.goNamed(MealTripsRoutes.HOME);
+                            }
                           }
                         }
                       }
                       else{
-                        await showSuccessOrFailureNotification(
-                          context: context,
-                          response: GenericResponseModel(
-                            isSuccessful: false,
-                            responseMessage: MealTripsOtherStrings.CHOOSE_IF_FREE
-                          )
-                        );
+                        if(context.mounted){
+                          await showSuccessOrFailureNotification(
+                            context: context,
+                            response: GenericResponseModel(
+                              isSuccessful: false,
+                              responseMessage: MealTripsOtherStrings.CHOOSE_IF_FREE
+                            )
+                          );
+                        }
                       }
                     }
                     
@@ -302,31 +333,37 @@ class MealTripsUploadMealsScreen extends HookConsumerWidget {
                             productDescController.clear();
                             productNameController.clear();
                             priceController.clear();
-                            MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
-                            context.goNamed(MealTripsRoutes.HOME);
+
+                            if(!(isComingFromMainApp ?? false)){
+                              context.goNamed(MealTripsRoutes.HOME);
+                            }
                           }
                         }
                       } 
                       else{
-                        await showSuccessOrFailureNotification(
-                          context: context,
-                          response: GenericResponseModel(
-                            isSuccessful: false,
-                            responseMessage: MealTripsOtherStrings.CHOOSE_TYPE_ND_CATEGORY
-                          )
-                        );
+                        if(context.mounted){
+                          await showSuccessOrFailureNotification(
+                            context: context,
+                            response: GenericResponseModel(
+                              isSuccessful: false,
+                              responseMessage: MealTripsOtherStrings.CHOOSE_TYPE_ND_CATEGORY
+                            )
+                          );
+                        }
                       }                       
                     }                    
                   }
                   
                   else{
-                    await showSuccessOrFailureNotification(
-                      context: context,
-                      response: GenericResponseModel(
-                        isSuccessful: false,
-                        responseMessage: MealTripsOtherStrings.CHOOSE_IMAGE_2_UPLOAD
-                      )
-                    );
+                    if(context.mounted){
+                      await showSuccessOrFailureNotification(
+                        context: context,
+                        response: GenericResponseModel(
+                          isSuccessful: false,
+                          responseMessage: MealTripsOtherStrings.CHOOSE_IMAGE_2_UPLOAD
+                        )
+                      );
+                    }
                   }
                 }
               },

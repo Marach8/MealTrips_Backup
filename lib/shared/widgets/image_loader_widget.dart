@@ -21,7 +21,21 @@ class MealTripsImageLoaderWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final imageExtension = imagePath.split(MealTripsOtherStrings.DOT).last;
 
-    if(
+    if (imagePath.startsWith('https://') || imagePath.startsWith('http://')){
+      return Image.network(
+        imagePath,
+        fit: boxFit,
+        errorBuilder: (_, __, ___) => Text(
+          MealTripsOtherStrings.COULD_NT_LOAD_IMAGE,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+        height: height?.h,
+        width: width?.w,
+        color: color,
+      );
+    }
+
+    else if(
       imageExtension == MealTripsOtherStrings.JPG || 
       imageExtension == MealTripsOtherStrings.PNG ||
       imageExtension == MealTripsOtherStrings.JPEG

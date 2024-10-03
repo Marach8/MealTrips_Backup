@@ -1,5 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
+
 
 final homeDetailsProvider = StateNotifierProvider<HomeDetailsNotifier,
     AsyncValue<LoginResponseModel?>>((ref) {
@@ -17,10 +17,14 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
   LoginResponseModel? _loggedInUserData;
   List<Order>? _listOfOrders;
   WalletBalanceModel? _walletBalance;
+  TopMealsResponseModel? _topMeals;
+  VendorProfileResponseModel? _vendorProfile;
 
   List<Order>? get getListOfOrders => _listOfOrders;
   LoginResponseModel? get getLoggedInUserData => _loggedInUserData;
   WalletBalanceModel? get getWalletBalance => _walletBalance;
+  TopMealsResponseModel? get getTopMeals => _topMeals;
+  VendorProfileResponseModel? get getVendorProfile => _vendorProfile;
 
 
   set setWalletBalance(WalletBalanceModel? value) {
@@ -35,6 +39,10 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
     _loggedInUserData = value;
   }
 
+  set setVendorProfile(VendorProfileResponseModel? value) {
+    _vendorProfile = value;
+  }
+
 
 
   Future<GenericResponseModel> getAllOrders() async {
@@ -43,7 +51,7 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
     final result = await response.when(
       successful: (result) async{
-        _listOfOrders = result.data?.data;
+        _listOfOrders = result.data?.data;        
         state = const AsyncData(null);
 
         return GenericResponseModel(
@@ -66,13 +74,55 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
   }
 
 
+
+  Future<GenericResponseModel> getAllTopSales() async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.TOP_SALES),
+      value: true, ref: ref
+    );
+    final response = await homeRepo.getTopSales();
+
+    final result = await response.when(
+      successful: (result) async{
+        _topMeals = result.data;
+        
+        MealTripsHelperFunctions.setAProvider(
+          provider: globalBooleanProvider(MealTripsOtherStrings.TOP_SALES),
+          value: false, ref: ref
+        );
+
+        return GenericResponseModel(
+          isSuccessful: true,
+          responseMessage: MealTripsOtherStrings.SUCCESSFUL
+        );
+      },
+
+      error: (error) async {
+        final responseMessage = error.error.message;
+        MealTripsHelperFunctions.setAProvider(
+          provider: globalBooleanProvider(MealTripsOtherStrings.TOP_SALES),
+          value: false, ref: ref
+        );
+
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: responseMessage
+        );
+      },
+    );
+
+    return result;
+  }
+
+
+
   Future<GenericResponseModel> getAParticularOrder(String uid) async {
     state = const AsyncLoading();
     final response = await homeRepo.getAParticularOrder(uid: uid);
 
     final result = await response.when(
       successful: (result) async{
-        marach.log(result.data?.data.toString()?? '');
+        
         return GenericResponseModel(
           isSuccessful: true,
           responseMessage: MealTripsOtherStrings.SUCCESSFUL
@@ -91,6 +141,7 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
     return result;
   }
+
 
 
   Future<GenericResponseModel> rejectAnOrder({
@@ -109,7 +160,6 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
     final result = await response.when(
       successful: (result) async{
-        marach.log(result.data?.data.toString()?? '');
         state = const AsyncData(null);
         ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.REJECT_ORDER));
 
@@ -135,6 +185,7 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
   }
 
 
+
   Future<GenericResponseModel> acceptAnOrder(String uid) async {
     state = const AsyncLoading();
     //This controls the loading indicator of the accept order button
@@ -146,7 +197,6 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
     final result = await response.when(
       successful: (result) async{
-        marach.log(result.data?.data.toString()?? '');
         state = const AsyncData(null);
         ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.ACCEPT_ORDER));
 
@@ -183,18 +233,11 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
     await response.when(
       successful: (result) async{
-        state = const AsyncData(null);
         MealTripsHelperFunctions.setAProvider(
           provider: globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE),
           value: false, ref: ref
-        );
-        
+        );        
         setWalletBalance = result.data;
-
-        MealTripsHelperFunctions.setAProvider(
-          provider: globalObjectProvider(MealTripsOtherStrings.WALLET_BALANCE),
-          value: result.data, ref: ref
-        );
       },
 
       error: (error) async {
@@ -202,8 +245,70 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
           provider: globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE),
           value: false, ref: ref
         );
-        ref.invalidate(globalObjectProvider(MealTripsOtherStrings.WALLET_BALANCE));
       },
     );
+  }
+
+
+
+  Future<void> requestDispatcher() async {
+    //This controls the loading indicator
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE),
+      value: true, ref: ref
+    );
+    final response = await homeRepo.getVendorBalance();
+
+    await response.when(
+      successful: (result) async{
+        MealTripsHelperFunctions.setAProvider(
+          provider: globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE),
+          value: false, ref: ref
+        );
+        
+        setWalletBalance = result.data;
+      },
+
+      error: (error) async {
+        MealTripsHelperFunctions.setAProvider(
+          provider: globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE),
+          value: false, ref: ref
+        );
+      },
+    );
+  }
+
+
+
+  Future<GenericResponseModel> getLoggedInUserProfile() async {
+    //This controls the loading indicator
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER),
+      value: true, ref: ref
+    );
+    final response = await homeRepo.getLoggedInUserProfile();
+
+    final result = await response.when(
+      successful: (result) async{
+        _vendorProfile = result.data;
+        ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER));
+
+        return GenericResponseModel(
+          isSuccessful: true,
+          responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
+        );
+      },
+
+      error: (error) async {
+        ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER));
+
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        );
+      },
+    );
+
+    return result;
   }
 }

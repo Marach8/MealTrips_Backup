@@ -14,37 +14,32 @@ class OrderDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>
   final Ref ref;
   final OrderRepo orderRepo;
 
-  // LoginResponseModel? _loggedInUserData;
 
-  // LoginResponseModel? get  getLoggedInUserData => _loggedInUserData;
+  Future<GenericResponseModel> requestDispatcher() async {
+    state = const AsyncLoading();
+    final response = await orderRepo.requestDispatcher();
 
-  // set setLoggedInUserData(LoginResponseModel? value) {
-  //   _loggedInUserData = value;
-  // }
+    final result = await response.when(
+      successful: (result) async{
+        state = const AsyncData(null);
+        
+        return GenericResponseModel(
+          isSuccessful: true,
+          responseMessage: MealTripsOtherStrings.SUCCESSFUL
+        );
+      },
 
-  // Future<GenericResponseModel> getAllOrders() async {
-  //   state = const AsyncLoading();
-  //   final response = await orderRepo.getAllOrders();
+      error: (error) async {
+        final responseMessage = error.error.message;
+        state = AsyncError(error, StackTrace.current);
 
-  //   final result = await response.when(
-  //     successful: (result) async{
-  //       marach.log(result.data?.data.toString()?? '');
-  //       return GenericResponseModel(
-  //         isSuccessful: true,
-  //         responseMessage: MealTripsOtherStrings.SUCCESSFUL
-  //       );
-  //     },
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: responseMessage
+        );
+      },
+    );
 
-  //     error: (error) async {
-  //       final responseMessage = error.error.message;
-  //       state = AsyncError(error, StackTrace.current);
-  //       return GenericResponseModel(
-  //         isSuccessful: false,
-  //         responseMessage: responseMessage
-  //       );
-  //     },
-  //   );
-
-  //   return result;
-  // }
+    return result;
+  }
 }

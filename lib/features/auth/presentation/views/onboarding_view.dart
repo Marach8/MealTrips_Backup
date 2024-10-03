@@ -65,7 +65,6 @@ class MealTripsOnboardingScreen extends StatelessWidget {
                     ),
                     Gap(70.h),
                     MealTripsElevatedButtonWidget(
-                      padding: EdgeInsets.zero,
                       onPressed: () => context.pushNamed(MealTripsRoutes.SIGN_UP),
                       buttonBgColor: MealTripsColors.darkGreenBgColor,
                       buttonFgColor: MealTripsColors.white,

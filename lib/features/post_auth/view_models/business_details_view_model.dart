@@ -54,8 +54,9 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       },
 
       error: (error) async {
-        final responseMessage = error.error.message;
         state = AsyncError(error, StackTrace.current);
+        final responseMessage = error.error.message;
+      
         return GenericResponseModel(
           isSuccessful: false,
           responseMessage: responseMessage
@@ -94,8 +95,9 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       },
 
       error: (error) async {
-        final responseMessage = error.error.message;
         state = AsyncError(error, StackTrace.current);
+        final responseMessage = error.error.message;
+
         return GenericResponseModel(
           isSuccessful: false,
           responseMessage: responseMessage
@@ -109,6 +111,13 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
 
   Future<GenericResponseModel> getLGAs() async {
+    //Incase the vendor decides to select a different state after selecting a state,
+    //then they should select new lga and street address entirely.
+    ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.LGA));
+    ref.invalidate(globalStringProvider(MealTripsOtherStrings.SELECT_LGA));
+    ref.invalidate(globalObjectProvider(MealTripsOtherStrings.SELECT_LGA));
+    _listOfLGAData = null;
+
     final selectedStateFromDropDown = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_STATE)) as StateData;
     final stateId = selectedStateFromDropDown.id;
 
@@ -135,8 +144,9 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       },
 
       error: (error) async {
-        final responseMessage = error.error.message;
         state = AsyncError(error, StackTrace.current);
+        final responseMessage = error.error.message;
+
         return GenericResponseModel(
           isSuccessful: false,
           responseMessage: responseMessage
@@ -201,8 +211,9 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       },
 
       error: (error) async {
-        final responseMessage = error.error.message;
         state = AsyncError(error, StackTrace.current);
+        final responseMessage = error.error.message;
+        
         return GenericResponseModel(
           isSuccessful: false,
           responseMessage: responseMessage
@@ -220,114 +231,122 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
     required String accountNumber
   }) async {
     state = const AsyncLoading();
-
-    final businessName = ref.read(globalStringProvider(MealTripsOtherStrings.BIZ_NAME));
-    final businessType = ref.read(globalStringProvider(MealTripsOtherStrings.BIZ_TYPE));
-    final prepTime = ref.read(globalStringProvider(MealTripsOtherStrings.PREP_TIME));
-    final streetAddress = ref.read(globalStringProvider(MealTripsOtherStrings.STREET_ADDRESS));
-    
-    final countryData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_COUNTRY)) as CountryData;
-    final stateData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_STATE)) as StateData;
-    final lgaData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_LGA)) as LgaData;
-    final bankData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK)) as BankData;
-
-    final countryId = countryData.id;
-    final stateId = stateData.id;
-    final lgaId = lgaData.id;
-    final bankId = bankData.id;
-
-    List<String> listOfSelectedDays = [];
-    List<String> listOfOpeningHours = [];
-    List<String> listOfClosingHours = [];
-
-    for (var dayOfWeek in listOfWeekDays){
-      final dayIsSelected = ref.read(globalBooleanProvider(dayOfWeek)) ?? false;
-      if(dayIsSelected){
-        listOfSelectedDays.add(dayOfWeek.toLowerCase());
-        
-        final openingIdentity = dayOfWeek + MealTripsOtherStrings.OPENS;
-        final closingIdentity = dayOfWeek + MealTripsOtherStrings.CLOSES;
-
-        final selectedOpeningHour = ref.read(globalStringProvider(openingIdentity));
-        final selectedClosingHour = ref.read(globalStringProvider(closingIdentity));
-        
-        listOfOpeningHours.add(selectedOpeningHour);
-        listOfClosingHours.add(selectedClosingHour);
-      }
-    }
-
-    final allDayIsSelected = ref.read(globalBooleanProvider(MealTripsOtherStrings.ALL_DAY));
-    if(allDayIsSelected ?? false){
-
-      listOfSelectedDays.clear();
+    try{
+      final businessName = ref.read(globalStringProvider(MealTripsOtherStrings.BIZ_NAME));
+      final businessType = await ref.read(robinStorageProvider).get((MealTripsOtherStrings.BIZ_TYPE)) as String;
+      final prepTime = ref.read(globalStringProvider(MealTripsOtherStrings.PREP_TIME));
+      final streetAddress = ref.read(globalStringProvider(MealTripsOtherStrings.STREET_ADDRESS));
       
-      final newList = listOfWeekDays.where(
-        (item) => item != MealTripsOtherStrings.ALL_DAY
-      ).toList();
-      
-      for(var item in newList){
-        listOfSelectedDays.add(item.toLowerCase());
+      final countryData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_COUNTRY)) as CountryData;
+      final stateData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_STATE)) as StateData;
+      final lgaData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_LGA)) as LgaData;
+      final bankData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK)) as BankData;
+
+      final countryId = countryData.id;
+      final stateId = stateData.id;
+      final lgaId = lgaData.id;
+      final bankId = bankData.id;
+
+      List<String> listOfSelectedDays = [];
+      List<String> listOfOpeningHours = [];
+      List<String> listOfClosingHours = [];
+
+      for (var dayOfWeek in listOfWeekDays){
+        final dayIsSelected = ref.read(globalBooleanProvider(dayOfWeek)) ?? false;
+        if(dayIsSelected){
+          listOfSelectedDays.add(dayOfWeek.toLowerCase());
+          
+          final openingIdentity = dayOfWeek + MealTripsOtherStrings.OPENS;
+          final closingIdentity = dayOfWeek + MealTripsOtherStrings.CLOSES;
+
+          final selectedOpeningHour = ref.read(globalStringProvider(openingIdentity));
+          final selectedClosingHour = ref.read(globalStringProvider(closingIdentity));
+          
+          listOfOpeningHours.add(selectedOpeningHour);
+          listOfClosingHours.add(selectedClosingHour);
+        }
       }
 
-      const allDayOpeningIdentity = MealTripsOtherStrings.ALL_DAY + MealTripsOtherStrings.OPENS;
-      const allDayClosingIdentity = MealTripsOtherStrings.ALL_DAY + MealTripsOtherStrings.CLOSES;
+      final allDayIsSelected = ref.read(globalBooleanProvider(MealTripsOtherStrings.ALL_DAY));
+      if(allDayIsSelected ?? false){
 
-      final selectedAllDayOpeningHour = ref.read(globalStringProvider(allDayOpeningIdentity));
-      final selectedAllDayClosingHour = ref.read(globalStringProvider(allDayClosingIdentity));
-
-      listOfOpeningHours = List.generate(
-        7,
-        (_) => selectedAllDayOpeningHour
-      );
-
-      listOfClosingHours = List.generate(
-        7,
-        (_) => selectedAllDayClosingHour
-      );
-
-    }
-
-    final profileModel = CompleteProfileRequestModel(
-      accountName: accountName,
-      accountNumber: accountNumber,
-      address: streetAddress,
-      bankId: bankId!,
-      businessName: businessName,
-      countryId: countryId!,
-      prepTime: int.parse(prepTime),
-      type: businessType.toLowerCase(),
-      lgaId: lgaId!,
-      stateId: stateId!,
-      dayOfWeek: listOfSelectedDays,
-      endTime: listOfClosingHours,
-      startTime: listOfOpeningHours
-    );
-    
-    final response = await postAuthRepo.completeUserProfile(data: profileModel);
-    //marach.log(response)
-
-    final result = response.when(
-      successful: (result) {
-        state = const AsyncData(null);
-
-        return GenericResponseModel(
-          isSuccessful: true,
-          responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
-        );
-      },
-      error: (error) {
-        final responseMessage = error.error.message;
-        marach.log(error.error.code.toString());
-        state = const AsyncData(null);
+        listOfSelectedDays.clear();
         
-        return GenericResponseModel(
-          isSuccessful: false,
-          responseMessage: responseMessage
-        );
-      },
-    );
+        final newList = listOfWeekDays.where(
+          (item) => item != MealTripsOtherStrings.ALL_DAY
+        ).toList();
+        
+        for(var item in newList){
+          listOfSelectedDays.add(item.toLowerCase());
+        }
 
-    return result;
+        const allDayOpeningIdentity = MealTripsOtherStrings.ALL_DAY + MealTripsOtherStrings.OPENS;
+        const allDayClosingIdentity = MealTripsOtherStrings.ALL_DAY + MealTripsOtherStrings.CLOSES;
+
+        final selectedAllDayOpeningHour = ref.read(globalStringProvider(allDayOpeningIdentity));
+        final selectedAllDayClosingHour = ref.read(globalStringProvider(allDayClosingIdentity));
+
+        listOfOpeningHours = List.generate(
+          7,
+          (_) => selectedAllDayOpeningHour
+        );
+
+        listOfClosingHours = List.generate(
+          7,
+          (_) => selectedAllDayClosingHour
+        );
+
+      }
+
+      final profileModel = CompleteProfileRequestModel(
+        accountName: accountName,
+        accountNumber: accountNumber,
+        address: streetAddress,
+        bankId: bankId ?? 1,
+        businessName: businessName,
+        countryId: countryId ?? 1,
+        prepTime: int.parse(prepTime),
+        type: businessType.toLowerCase(),
+        lgaId: lgaId ?? 131,
+        stateId: stateId ?? 7,
+        dayOfWeek: listOfSelectedDays,
+        endTime: listOfClosingHours,
+        startTime: listOfOpeningHours
+      );
+      
+      final response = await postAuthRepo.completeUserProfile(data: profileModel);
+
+      final result = response.when(
+        successful: (result) {
+          MealTripsHelperFunctions.resetProvidersUsedInCompleteProfile(ref: ref);
+          state = const AsyncData(null);
+
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+        error: (error) {
+          state = const AsyncData(null);
+          final responseMessage = error.error.message;          
+          
+          return GenericResponseModel(
+            isSuccessful: false,
+            responseMessage: responseMessage
+          );
+        },
+      );
+
+      return result;
+    }
+    catch (e){
+      state = const AsyncData(null);
+
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.FAILED
+      );
+    }
   }
 
 
@@ -344,7 +363,6 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
     final result = response.when(
       successful: (result) {
-        // marach.log(result.data);
         final secureUrl = result.data?.secureUrl;
         return secureUrl;
       },
@@ -382,13 +400,13 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
         images: [imageUrl]
       );
 
-      final response = await postAuthRepo.addAProduct(
-        data: requestModel
-      );
+      final response = await postAuthRepo.addAProduct(data: requestModel);
 
       final result = response.when(
-        successful: (result) {        
+        successful: (result) {    
+          ref.read(menuProvider.notifier).getAllProducts();
           state = AsyncData(result.data);
+          MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
 
           return GenericResponseModel(
             isSuccessful: true,
@@ -396,8 +414,8 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
           );
         },
         error: (error) {
-          final responseMessage = error.error.message;
           state = const AsyncData(null);
+          final responseMessage = error.error.message;
 
           return GenericResponseModel(
             isSuccessful: false,
@@ -409,6 +427,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       return result;
     }
 
+    state = const AsyncData(null);
     return GenericResponseModel(
       isSuccessful: false,
       responseMessage: MealTripsOtherStrings.FAILED
@@ -426,11 +445,6 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
     required String price
   }) async {
     state = const AsyncLoading();
-    //final categoryData = ref.read(globalObjectProvider(MealTripsOtherStrings.PRODUCT_CATEGORY)) as ProductData;
-    // final categoryId = categoryData.id;
-
-    // final productType = ref.read(globalStringProvider(MealTripsOtherStrings.PRODUCT_TYPE));
-
     final imageUrl = await uploadToCloudinary(pickedImage);
 
     if(imageUrl != null){
@@ -443,13 +457,13 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
         image: imageUrl
       );
 
-      final response = await postAuthRepo.addATopping(
-        data: requestModel
-      );
+      final response = await postAuthRepo.addATopping(data: requestModel);
 
       final result = response.when(
         successful: (result) {        
+          ref.read(menuProvider.notifier).getToppings();
           state = AsyncData(result.data);
+          MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
 
           return GenericResponseModel(
             isSuccessful: true,
@@ -457,8 +471,8 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
           );
         },
         error: (error) {
-          final responseMessage = error.error.message;
           state = const AsyncData(null);
+          final responseMessage = error.error.message;
 
           return GenericResponseModel(
             isSuccessful: false,
@@ -470,6 +484,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       return result;
     }
 
+    state = const AsyncData(null);
     return GenericResponseModel(
       isSuccessful: false,
       responseMessage: MealTripsOtherStrings.FAILED
@@ -478,24 +493,24 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
 
 
-
   Future<GenericResponseModel> getProductCategories() async {
     state = const AsyncLoading();
     final response = await postAuthRepo.getProductCategories();
 
     final result = response.when(
-      successful: (result) {
-        _listOfProductData = result.data?.data.data.whereType<ProductData>().toList();
-        
+      successful: (result){
+        _listOfProductData = result.data?.data.data.whereType<ProductData>().toList();        
         state = AsyncData(result.data);
+
         return GenericResponseModel(
           isSuccessful: true,
           responseMessage: MealTripsOtherStrings.SUCCESSFUL,
         );
       },
       error: (error) {
-        final responseMessage = error.error.message;
         state = const AsyncData(null);
+        final responseMessage = error.error.message;
+        
         return GenericResponseModel(
           isSuccessful: false,
           responseMessage: responseMessage

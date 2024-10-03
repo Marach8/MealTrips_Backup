@@ -2,19 +2,22 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsBackArrowWidget extends StatelessWidget {
   final Color? color;
+  final VoidCallback? additionalTask;
   const MealTripsBackArrowWidget({
     super.key,
-    this.color
+    this.color,
+    this.additionalTask
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     return Align(
       alignment: Alignment.centerLeft,
       child: GestureDetector(
         onTap: () {
+          MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
+          additionalTask != null ? additionalTask!() : {};
           context.pop();
-          MealTripsHelperFunctions.resetProviders(context);
         },
         child: Icon(Icons.keyboard_backspace_sharp, color: color),
       ),

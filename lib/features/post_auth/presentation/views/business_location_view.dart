@@ -100,6 +100,7 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
                       builder: (_, ref, __) {
                         final showLGAField = ref.watch(globalBooleanProvider(MealTripsOtherStrings.LGA));
                         final lGAsData = ref.read(businesDetailsProvider.notifier).getLocalGovtsData ?? [];
+                        
                         return MealTripsAnimatedCrossFadeWidget(
                           condition: showLGAField ?? false,
                           secondChild: const SizedBox.shrink(),
@@ -123,6 +124,7 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
                       builder: (_, ref, __) {
                         final selectedLGA = ref.watch(globalObjectProvider(MealTripsOtherStrings.SELECT_LGA));
                         final showStreetAddress = selectedLGA != null;
+
                         return MealTripsAnimatedCrossFadeWidget(
                           condition: showStreetAddress,
                           secondChild: const SizedBox.shrink(),
@@ -134,7 +136,7 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
                               MealTripsTextFieldWidget(
                                 controller: addressController,
                                 hintText: MealTripsOtherStrings.SAMPLE_ADDRESS,
-                                validator: (text) => validator.validateField(textString: text,),
+                                validator: (text) => validator.validateField(textString: text),
                               ),
                             ],
                           ),

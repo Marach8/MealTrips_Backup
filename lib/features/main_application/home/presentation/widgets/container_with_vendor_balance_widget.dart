@@ -23,9 +23,7 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
           const Gap(10),
           Consumer(
             builder: (_, ref, __) {
-              final walletBalance = ref.watch(
-                globalObjectProvider(MealTripsOtherStrings.WALLET_BALANCE)
-              ) as WalletBalanceModel?;
+              final walletBalance = ref.read(homeDetailsProvider.notifier).getWalletBalance;
 
               final showLoading = ref.watch(
                 globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE)
@@ -38,13 +36,13 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
                 return GestureDetector(
                   onTap: () async => await ref.read(homeDetailsProvider.notifier).getVendorBalance(),
                   child: Text(
-                    'Tap to refresh',
+                    MealTripsOtherStrings.REFRESH,
                     style: Theme.of(context).textTheme.bodySmall
                   ),
                 );
               }
               return Text(
-                'N ${walletBalance.data.toString()}',
+                '${MealTripsOtherStrings.N} ${walletBalance.data.toString()}',
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   color: MealTripsColors.white,
                   fontSize: MealTripsFontSizes.size24
@@ -61,7 +59,6 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
             child: MealTripsElevatedButtonWidget(
               onPressed: (){},
               height: 40,
-              margin: const EdgeInsets.fromLTRB(30, 0, 30, 25),
               buttonTitle: MealTripsOtherStrings.WITHDRAW,
               buttonBgColor: MealTripsColors.white,
               buttonFgColor: MealTripsColors.brandBlack,

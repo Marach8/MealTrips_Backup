@@ -41,7 +41,7 @@ class MealTripsException implements Exception {
                   kBadRequestError, err.response?.statusCode);
             case 403:
               return OtherExceptions(
-                  kUnAuthorizedError, err.response?.statusCode);
+                  err.response?.data['message'], err.response?.statusCode);
             case 401:
               return UnAuthorizedException(
                   statusCode: err.response?.statusCode);

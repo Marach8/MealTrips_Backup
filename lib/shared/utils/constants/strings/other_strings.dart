@@ -22,7 +22,9 @@ class MealTripsOtherStrings{
   static const DOT = '.';
   static const COLON = ':';
   static const CONTINUE = 'Continue';
+  static const REFRESH = 'Tap to refresh';
   static const SKIP = 'Skip';
+  static const ADD = 'Add';
   static const BECOME_A_VERIFIED = 'Become a verified ';
   static const MEALTRIPS = 'Mealtrips ';
   static const VENDOR = 'Vendor';
@@ -39,6 +41,7 @@ class MealTripsOtherStrings{
   static const CREATE_ACCT = 'Create an account';
   static const ALREADY_HAVE_AN_ACCT = 'Already have an account? '; 
   static const LOGIN = 'Login';
+  static const NEW_MEAL = 'New meal';
   static const FIRST_NAME = 'First name';
   static const BIZ_NAME = 'Business name';
   static const SAMPLE_BIZ_NAME = "E.g. Joy's Restaurant and Bar";
@@ -47,10 +50,14 @@ class MealTripsOtherStrings{
   static const LAST_NAME = 'Last name';
   static const SAMPLE_LAST_NAME = 'Emmanuel';
   static const SAMPLE_FIRST_NAME = 'Nnanna';
+  static const SAMPLE_LGA  = 'Markurdi';
+  static const SAMPLE_STATE = 'Benue';
   static const EMAIL = 'Email';
+  static const NO_PAYMENT = 'No payment yet';
   static const SAMPLE_EMAIL = 'youremail@example.com';
   static const PHONE = 'Phone number';
-  static const SAMPLE_PHONE_NO = '08123456789';
+  static const SAMPLE_PHONE_NO = '8022935013';
+  static const SAMPLE_BANK_NAME = 'First bank Nig Plc';
   static const STREET_ADDRESS = 'Street address';
   static const SAMPLE_ADDRESS = 'No.6 Blessed Hostel, Sabba, Makurdi';
   static const PASSWORD = 'Password';
@@ -87,8 +94,8 @@ class MealTripsOtherStrings{
   static const BIZ_ACCT_CREATED = 'Your business account has been created successfully. Go ahead and update your business details.';
   static const WE_OPERATE_IN_BENUE = 'We currently operate in cities within Benue. This migh be a boomer, but we will be close to you in no time.';
   static const YES_I_LIVE_IN_BENUE = 'Yes! I live in Benue State';
-  static const CONTINUE_AS_GUEST = 'Continue as a guest';
   static const EMPTY_FIELD = 'This field cannot be empty!';
+  static const ALL_FIELDS_MUST_BE_FILLED = 'All fields must be filled!';
   static const FILL_REQUIRED_INFO = 'You must fill in all necessay information!';
   static const INVALID_EMAIL = 'Please enter a valid email!';
   static const WEAK_PSWRD = 'Password must contain an upper and lower case letter, a digit and a symbol and must be at least 8 characters!';
@@ -100,7 +107,7 @@ class MealTripsOtherStrings{
   static const CODE_SENT = 'Verification code sent!';
   static const TYPE_CANNOT_BE_EMPTY = "'Select type' field cannot be empty!";
   static const REG_FAILED = 'Registration Failed';
-  static const FAILED = 'Operation failed!';
+  static const FAILED = 'Operation failed! Ensure you are entering the correct details...';
   static const SELECT_TYPE = 'Select Type';
   static const INCORRECT_CODE = 'Incorrect code';
 
@@ -162,21 +169,23 @@ class MealTripsOtherStrings{
   static const MAX_500_CHAR = 'Max 500 characters';
   static const POST_PRODUCT = 'Post product';
   static const PRICE = 'Price';
+  static const EXPIRED = 'Expired';
   static const UPLOAD_IMAGE = 'Upload image';
   static const SAMPLE_MEAL_CAT = 'Main meal';
   static const SAMPLE_PRODUCT_NAME = 'E.g. Fried rice';
   static const SAMPLE_MEAL_DESC = 'Give a little description here';
   static const SAMPLE_PRICE = '1500';
   static const PRICE_PER_SERVING = 'Price per serving';
-  static const ADD_TOPPING = 'Add toppings';
+  static const ADD_TOPPINGS = 'Add toppings';
   static const UPLOAD_MEAL_AS_TOPPING = 'Upload meal as a topping?';
   static const UPLOAD_AS_TOPPING = 'Upload as topping';
   
   static const PLS_USE_UR = 'Please, use your ';
   static const LEGAL_NAME = 'legal name ';
-  static const OR_NAME_ON_BANK = 'or the name onn your bank account';
+  static const OR_NAME_ON_BANK = 'or the name on your bank account';
 
   static const WALLET_BALANCE = 'Wallet balance';
+  static const PENDING_PAYMENT = 'pending_payment';
   static const WITHDRAW = 'Withdraw';
   static const PENDING_ORDERS = 'Pending Orders';
   static const TOP_SALES = 'Top Sales';
@@ -202,6 +211,7 @@ class MealTripsOtherStrings{
   static const ACCEPT_ORDER = 'Accept order';
   static const EXECUTE = 'Execute';
   static const ACCESS_TOKEN = 'access_token';
+  static const SIGNED_IN_WITH_GOOGLE = 'You signed in with google!';
   static const SUCCESSFUL = 'Operation Successful!';
   static const SELECT_STATE = 'Select your state';
   static const SELECT_BANK = 'Select your bank';
@@ -221,6 +231,7 @@ class MealTripsOtherStrings{
   static const REASON_4_REJECTION = 'Reason for rejection';
   static const CHOOSE_REASON = 'Choose your reason for rejecting this order below';
   static const MEAL_UNAVAILABLE = 'Meal unavailable';
+  static const UNAVAILABLE = 'Currently Unavailable';
   static const PAYMENT_LOW = 'Payment too low';
   static const RESTAURANT_CLOSED = 'Restaurant closed';
   static const CONFIRM_ACCEPT_ORDER = 'Confirm accept order';
@@ -244,6 +255,7 @@ class MealTripsOtherStrings{
   static const ORDER_ENROUTE = 'This order is currently enroute';
   static const WHEN_ORDER_GETS_2_CUSTOMER = 'As soon as the order gets to your customer, your wallet will be credited with ';
   static const GO_BACK_HOME = 'Go back home';
+  static const COULD_NT_LOAD_IMAGE = "Couldn't load image";
   static const ORDER_DELIVERED = 'Order delivered';
   static const ORDER_DELIVERED_SUCCESSFULLY = 'This order has been delivered successively. ';
   static const ADDED_2_UR_WALLET = ' has been added to your wallet';
@@ -262,8 +274,7 @@ class MealTripsOtherStrings{
 
   static const NO_ORDERS = 'You currently have no orders';
   static const QUICK_ACTIONS = 'Quick actions';
-  static const ADD_A_MEAL = 'Add a meal';
-  static const ADD_A_MEAL_DESC = 'Quickly add to your meal-list in few clicks';
+  static const ADD_A_PRODUCT_DESC = 'Quickly add to your product-list in few clicks';
   static const MY_EARNINGS = 'My earnings';
   static const MY_EARNINGS_DESC = 'Manage earnings and transfers via wallet';
   static const MANAGE_MY_PLAN = 'Manage my plan';
@@ -276,8 +287,47 @@ class MealTripsOtherStrings{
   static const WALLET = 'Wallet';
   static const WALLET_DESC = 'View your wallet';
   static const VOUCHER = 'Voucher';
+  static const VOUCHER_CREATED = 'Voucher created!';
+  static const UR_VOUCHER_CREATED = 'Your voucher has been created';
   static const MANAGE_VOUCHER = 'Manage vouchers';
   static const HELP_ND_SUPPORT = 'Reach out to our support team';
   static const HELP_SUPPORT = 'Help & Support';
   static const LOGOUT = 'Logout';
+  static const NO_AVAILABLE_TOPPINGS = 'You currently have no available toppings!';
+
+  static const PERSONAL_DETAILS = 'Personal details';
+  static const REMOVE = 'Remove';
+  static const UPDATE = 'Update';
+  static const EDIT_PROFILE = 'Edit profile';
+  static const SAVE_CHANGES = 'Save changes';
+  static const TXN_HISTORY = 'Transaction history';
+  static const REVOKE_VOUCHER = 'Revoke voucher';
+  static const CREATE_VOUCHER = 'Create voucher';
+  static const VOUCHER_NAME = 'Voucher name';
+  static const DESC = 'Description';
+  static const VALUE = 'Value';
+  static const EXPIRY_DATE = 'Expiry date';
+  static const ELIGIBILITY = 'Eligibility';
+  static const ALL_USERS = 'All users';
+  static const NEW_USERS_ONLY = 'New users only';
+  static const INDIVIDUAL = 'Individual';
+  static const VALID_UNTIL = 'Valid Until';
+  static const USAGE = 'Usage';
+  static const DELETE = 'Delete';
+  static const NEW_USER = 'New user';
+  static const CREATE_NEW_VOUCHER = 'Create new voucher';
+  static const SAMPLE_VOUCHER_NAME = 'Eg. Free Delivery or N500 off';
+  static const SAMPLE_VALUE = 'Eg. N500';
+  static const SAMPLE_USAGE = 'Eg 1';
+
+  static const FOOD_MENU = 'Food Menu';
+  static const SINGLE = 'Single';
+  static const COMBO = 'Combo';
+  static const TOPPINGS = 'Toppings';
+  static const OPENED = 'Open';
+  static const CLOSED = 'Closed';
+  static const CLOSE_SHOP = 'Close my shop';
+  static const OPEN_SHOP = 'Open my shop';
+  static const SAMPLE_FULL_NAME = 'Ajah Emmanuel Nnanna';
+  static const VENDOR_ACCOUNT_UNDER_REVIEW = "Dear vendor, your account is currently under review. You will be able to upload products once the review process is completed, within an estimated period of 2-3 business days.";
 }

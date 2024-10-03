@@ -52,7 +52,6 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
                   ),
                   Gap(200.h),
                   MealTripsElevatedButtonWidget(
-                    padding: EdgeInsets.zero,
                     showLoading: isLoading,
                     //This onpressed does not do anything.
                     //Its duty was moved to the onCompleted of the Otp fields

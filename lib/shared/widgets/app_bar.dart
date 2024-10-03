@@ -9,6 +9,7 @@ class MealTripsAppBarWithBackArrow extends StatelessWidget implements PreferredS
   final double? leadingWidth;
   final TextStyle? style;
   final String? titleText;
+  final VoidCallback? additionalTask;
 
 
   const MealTripsAppBarWithBackArrow({
@@ -22,7 +23,8 @@ class MealTripsAppBarWithBackArrow extends StatelessWidget implements PreferredS
     this.backgroundColor,
     this.leadingWidth,
     this.style,
-    this.titleText
+    this.titleText,
+    this.additionalTask
   });
 
   @override
@@ -35,7 +37,7 @@ class MealTripsAppBarWithBackArrow extends StatelessWidget implements PreferredS
         flexibleSpace: flexibleSpace,
         automaticallyImplyLeading: false,
         centerTitle: centerTitle,
-        leading: leading ?? const MealTripsBackArrowWidget(),
+        leading: leading ?? MealTripsBackArrowWidget(additionalTask: additionalTask),
         leadingWidth: leadingWidth ?? 20,
         title: title ?? Text(titleText ?? MealTripsOtherStrings.EMPTY_STRING),
         titleTextStyle: style ?? Theme.of(context).textTheme.bodyMedium?.copyWith(

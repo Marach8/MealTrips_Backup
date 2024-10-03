@@ -18,21 +18,22 @@ class MealTripsDeliveredOrdersTabView extends ConsumerWidget{
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.all(15),
       child: Column(
-        children: listOfPendingOrders.map(
-          (pendingOrder){
+        children: (deliveredOrders ?? []).map(
+          (deliveredOrder){
+            final orderTime = deliveredOrder.items?.first.product?.createdAt;
             return ListTile(
               dense: true,
               horizontalTitleGap: 10,
               contentPadding: EdgeInsets.zero,
               leading: MealTripsCircleAvatar(diameter: 40, color: MealTripsColors.darkGreenBgColor),
               title: Text(
-                pendingOrder.customerName + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
+                MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   fontSize: MealTripsFontSizes.size14
                 ),
               ),
               subtitle: Text(
-                pendingOrder.timeOfOrder,
+                MealTripsHelperFunctions.formatSendingTime(orderTime),
                 style: Theme.of(context).textTheme.bodySmall
               ),
               trailing: MealTripsCircleAvatar(

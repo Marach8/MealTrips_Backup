@@ -51,27 +51,28 @@ class MealTripsForgotPasswordScreen extends HookConsumerWidget {
             ),
           ),
         
-          bottomSheet: MealTripsElevatedButtonWidget(
-            margin: const EdgeInsets.only(bottom: 10),
-            showLoading: isLoading,
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            onPressed: () async{
-              if(MealTripsHelperFunctions.formIsValidated(formKey)){
-                final response = await ref.read(forgotPasswordProvider.notifier).sendForgotPasswordVerificationCode(
-                  email: emailController.text
-                );
-                if(context.mounted){
-                  await showSuccessOrFailureNotification(context: context, response: response);
-                  if(context.mounted && response.isSuccessful!){
-                    context.pushNamed(
-                      MealTripsRoutes.CHECK_UR_MAIL,
-                      extra: emailController.text
-                    );
+          bottomSheet: Padding(
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+            child: MealTripsElevatedButtonWidget(
+              showLoading: isLoading,
+              onPressed: () async{
+                if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                  final response = await ref.read(forgotPasswordProvider.notifier).sendForgotPasswordVerificationCode(
+                    email: emailController.text
+                  );
+                  if(context.mounted){
+                    await showSuccessOrFailureNotification(context: context, response: response);
+                    if(context.mounted && response.isSuccessful!){
+                      context.pushNamed(
+                        MealTripsRoutes.CHECK_UR_MAIL,
+                        extra: emailController.text
+                      );
+                    }
                   }
                 }
-              }
-            },
-            buttonTitle: MealTripsOtherStrings.CONTINUE,
+              },
+              buttonTitle: MealTripsOtherStrings.CONTINUE,
+            ),
           ),
         ),
       ),

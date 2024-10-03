@@ -1,8 +1,7 @@
-
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final GoRouter goRouter = GoRouter(
-  //redirectLimit: 1,
+  // redirectLimit: 1,
   // redirect: (context, _) async{
   //   final ref = MealTripsHelperFunctions.getRef(context);
   //   final bool? isLoggedIn = await ref.read(robinStorageProvider)
@@ -156,9 +155,20 @@ final GoRouter goRouter = GoRouter(
           builder: (_, __) => const MealTripsUploadFirstProductScreen()
         ),
         GoRoute(
-          name: MealTripsRoutes.UPLOAD_MEAL,
-          path: MealTripsRoutes.UPLOAD_MEAL,
-          builder: (_, __) => const MealTripsUploadMealsScreen()
+          name: MealTripsRoutes.UPLOAD_PRODUCT,
+          path: MealTripsRoutes.UPLOAD_PRODUCT,
+          builder: (_, state) {
+            final businessType = state.extra as String;
+            return MealTripsUploadMealsScreen(businessType: businessType);
+          }
+        ),
+        GoRoute(
+          name: MealTripsRoutes.VENDOR_TOPPINGS,
+          path: MealTripsRoutes.VENDOR_TOPPINGS,
+          builder: (_, state){
+            final toppings = state.extra as ToppingsResponseModel;
+            return MealTripsToppingsScreen(toppings: toppings);
+          }
         ),
       ]
     ),
@@ -175,7 +185,7 @@ final GoRouter goRouter = GoRouter(
           path: MealTripsRoutes.FULL_ORDER_REQUEST,
           builder: (_, state){
             final pendingOrder = state.extra as Order;
-            return MealTripsFullOrderRequestScreen(pendingOrder: pendingOrder);
+            return MealTripsFullOrderRequestScreen(order: pendingOrder);
           }
         ),
         GoRoute(
@@ -191,6 +201,37 @@ final GoRouter goRouter = GoRouter(
           path: MealTripsRoutes.CHOOSE_LOCATION,
           builder: (_, __) => const MealTripsChooseLocationScreen()
         ),
+
+        GoRoute(
+          name: MealTripsRoutes.EDIT_PROFILE,
+          path: MealTripsRoutes.EDIT_PROFILE,
+          builder: (_, __) => const MealTripsEditProfileAndBusinessScreen()
+        ),
+
+        GoRoute(
+          name: MealTripsRoutes.WALLET,
+          path: MealTripsRoutes.WALLET,
+          builder: (_, __) => const MealTripsWalletScreen()
+        ),
+
+        GoRoute(
+          name: MealTripsRoutes.MANAGE_VOUCHER,
+          path: MealTripsRoutes.MANAGE_VOUCHER,
+          builder: (_, __) => const MealTripsManageVoucherScreen()
+        ),
+
+        GoRoute(
+          name: MealTripsRoutes.CREATE_VOUCHER,
+          path: MealTripsRoutes.CREATE_VOUCHER,
+          builder: (_, __) => const MealTripsCreateNewVoucherScreen()
+        ),
+
+        GoRoute(
+          name: MealTripsRoutes.VOUCHER_SUCCESS,
+          path: MealTripsRoutes.VOUCHER_SUCCESS,
+          builder: (_, __) => const MealTripsVoucherCreatedSuccessScreen()
+        ),
+        
         GoRoute(
           name: MealTripsRoutes.ORDER_DELIVERED,
           path: MealTripsRoutes.ORDER_DELIVERED,

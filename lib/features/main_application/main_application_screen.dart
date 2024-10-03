@@ -1,3 +1,4 @@
+
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsHomeScreen extends StatelessWidget {
@@ -5,6 +6,18 @@ class MealTripsHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ref = MealTripsHelperFunctions.getRef(context);
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_){
+        ref.read(homeDetailsProvider.notifier).getVendorBalance();
+        ref.read(homeDetailsProvider.notifier).getAllOrders();
+        ref.read(menuProvider.notifier).getVendorOpeningHours();
+        ref.read(menuProvider.notifier).getToppings();
+        ref.read(menuProvider.notifier).getAllProducts();
+        ref.read(homeDetailsProvider.notifier).getAllTopSales();
+      }
+    );
+    
     return MealTripsAnnotatedRegionWidget(
       bgColor: MealTripsColors.uploadProductBgColor,
       child: Scaffold(
@@ -15,12 +28,12 @@ class MealTripsHomeScreen extends StatelessWidget {
               final index = ref.watch(globalIntProvider(MealTripsOtherStrings.BOTTOM_NAV_BAR));
               return IndexedStack(
                 index: index,
-                children: [
-                  const MealTripsHomeViewWidget(),
-                  const MealTripsAllOrdersViewWidget(),
-                  const MealTripsQuickActionsViewWidget(),
-                  Container(color: Colors.blue,),
-                  const MealTripsMainAccountViewWidget()
+                children: const [
+                  MealTripsHomeViewWidget(),
+                  MealTripsAllOrdersViewWidget(),
+                  MealTripsQuickActionsViewWidget(),
+                  MealTripsMainMenuView(),
+                  MealTripsMainAccountViewWidget()
                 ],
               );
             }

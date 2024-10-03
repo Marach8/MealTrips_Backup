@@ -41,8 +41,6 @@ class MealTripsVerifyLocationScreen extends StatelessWidget {
           )
         ),
         bottomNavigationBar: MealTripsElevatedButtonWidget(
-          margin: const EdgeInsets.fromLTRB(15, 0, 15, 10),
-          padding: EdgeInsets.zero,
           onPressed: (){
             context.goNamed(MealTripsRoutes.ONBOARDING);
           },
