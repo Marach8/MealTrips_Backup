@@ -164,7 +164,6 @@ class MealTripsBusinessDetailsTabView extends HookWidget {
                       
             const MealTripsBusinessDayHeader(
               dayOfWeek: MealTripsOtherStrings.ALL_DAY,
-              isTheChief: true,
             ),
             const MealTripsRowOfBusinessHoursModel(
               dayOfWeek: MealTripsOtherStrings.ALL_DAY,

@@ -21,8 +21,7 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
             showLoading: rejectBtnLoading,
             onPressed: ()async{
               final ref = MealTripsHelperFunctions.getRef(context);
-              final createdAt = pendingOrder.items?.first.product?.createdAt;
-              final orderIsValid = MealTripsHelperFunctions.orderIsStillValid(createdAt);
+              final orderIsValid = pendingOrder.status == OrderStatusEnum.pending.name;
               
               if(orderIsValid){
                 final rejectionReason = await showReasonForRejection(context);
@@ -74,39 +73,38 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
             showLoading: acceptBtnLoading,
             onPressed: () async{
               final ref = MealTripsHelperFunctions.getRef(context);
-              final createdAt = pendingOrder.items?.first.product?.createdAt;
-              final orderIsValid = MealTripsHelperFunctions.orderIsStillValid(createdAt);
+              final orderIsValid = pendingOrder.status == OrderStatusEnum.pending.name;
 
-              context.pushNamed(
-                MealTripsRoutes.ORDER_ACCEPTED,
-                extra: pendingOrder
-              );
+              // context.pushNamed(
+              //   MealTripsRoutes.ORDER_ACCEPTED,
+              //   extra: pendingOrder
+              // );
 
-              // if(orderIsValid){
-              //   final vendorChoice = await showConfirmOrderAcceptanceDialog(context);
-              //   if(vendorChoice == MealTripsOtherStrings.ACCEPT_ORDER && context.mounted){
-              //     final response = await ref.read(homeDetailsProvider.notifier).acceptAnOrder(pendingOrder.id!);
+              if(orderIsValid){
+                final vendorChoice = await showConfirmOrderAcceptanceDialog(context);
+                if(vendorChoice == MealTripsOtherStrings.ACCEPT_ORDER && context.mounted){
+                  final response = await ref.read(homeDetailsProvider.notifier).acceptAnOrder(pendingOrder.id!);
 
-              //     if(context.mounted){
-              //       await showSuccessOrFailureNotification(context: context, response: response);
-              //       if(context.mounted && response.isSuccessful!){
-              //         context.pushNamed(
-              //           MealTripsRoutes.ORDER_ACCEPTED,
-              //           extra: pendingOrder
-              //         );
-              //       }
-              //     }
-              //   }
-              // }
-              // else{
-              //   await showSuccessOrFailureNotification(
-              //     context: context,
-              //     response: GenericResponseModel(
-              //       isSuccessful: false,
-              //       responseMessage: MealTripsOtherStrings.ORDER_EXPIRED
-              //     )
-              //   );
-              // }
+                  if(context.mounted){
+                    await showSuccessOrFailureNotification(context: context, response: response);
+                    if(context.mounted && response.isSuccessful!){
+                      context.pushNamed(
+                        MealTripsRoutes.ORDER_ACCEPTED,
+                        extra: pendingOrder
+                      );
+                    }
+                  }
+                }
+              }
+              else{
+                await showSuccessOrFailureNotification(
+                  context: context,
+                  response: GenericResponseModel(
+                    isSuccessful: false,
+                    responseMessage: MealTripsOtherStrings.ORDER_EXPIRED
+                  )
+                );
+              }
             },
             
             child: Row(

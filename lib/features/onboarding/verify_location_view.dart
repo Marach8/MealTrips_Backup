@@ -1,8 +1,19 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsVerifyLocationScreen extends StatelessWidget {
+class MealTripsVerifyLocationScreen extends StatefulWidget {
   const MealTripsVerifyLocationScreen({super.key});
 
+  @override
+  State<MealTripsVerifyLocationScreen> createState() => _MealTripsVerifyLocationScreenState();
+}
+
+class _MealTripsVerifyLocationScreenState extends State<MealTripsVerifyLocationScreen> {
+  @override
+  void initState(){    
+    super.initState();
+    FlutterNativeSplash.remove();
+  }
+  
   @override
   Widget build(BuildContext context) {
     return MealTripsAnnotatedRegionWidget(
@@ -40,13 +51,14 @@ class MealTripsVerifyLocationScreen extends StatelessWidget {
             ),
           )
         ),
-        bottomNavigationBar: MealTripsElevatedButtonWidget(
-          onPressed: (){
-            context.goNamed(MealTripsRoutes.ONBOARDING);
-          },
-          buttonBgColor: MealTripsColors.white,
-          buttonFgColor: MealTripsColors.vendorSideBgColor,
-          buttonTitle: MealTripsOtherStrings.YES_I_LIVE_IN_BENUE,
+        bottomNavigationBar: Padding(
+          padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+          child: MealTripsElevatedButtonWidget(
+            onPressed: () => context.goNamed(MealTripsRoutes.ONBOARDING),
+            buttonBgColor: MealTripsColors.white,
+            buttonFgColor: MealTripsColors.vendorSideBgColor,
+            buttonTitle: MealTripsOtherStrings.YES_I_LIVE_IN_BENUE,
+          ),
         ),
       ),
     );

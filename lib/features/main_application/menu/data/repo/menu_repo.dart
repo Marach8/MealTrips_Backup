@@ -11,9 +11,13 @@ abstract class MenuRepo {
 
   Future<ApiResponse<GenericResponseModel>> deActivateAProduct({required String uid});
 
+  Future<ApiResponse<GenericResponseModel>> deleteAProduct({required String uid});
+
   Future<ApiResponse<GenericResponseModel>> activateOrDeactivateTopping({required String uid});
 
   Future<ApiResponse<OpenOrClosedResponseModel>> openOrCloseVendorShop();
+
+  Future<ApiResponse<dynamic>> deleteATopping({required String uid});
 
   Future<void> addAuthorization();
 

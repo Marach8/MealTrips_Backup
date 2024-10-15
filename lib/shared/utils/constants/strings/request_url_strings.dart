@@ -44,8 +44,14 @@ class MealTripsRequestUrlStrings{
   static const GET_TOP_SALES = '/account/vendors/top-sale';
   static const REQUEST_DISPATCHER = '/account/company/deliveries';
   static const ACTIVATE_PRODUCT = '/account/products/activate/';
+  static const DELETE_PRODUCT = '/account/products/delete/';
   static const DEACTIVATE_PRODUCT = '/account/products/deactivate/';
   static const CLOSE_OR_OPEN_SHOP = '/account/vendors/open-close';
   static const UPDATE_PRSNL_DETAILS = '/account/profile/vendor';
   static const UPDATE_BIZ_DETAILS = '/account/vendors/update-business';
+
+  static const FETCH_NOTIFICATIONS = '/account/notifications/unread';
+  static const FETCH_VOUCHERS = '/account/coupons/my-coupons';
+  static const TOGGLE_VOUCHER_ACTIVATION = '/account/coupons/';
+  static const CREATE_VOUCHER = '/account/coupons';
 }

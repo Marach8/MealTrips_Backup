@@ -23,6 +23,13 @@ abstract class NetworkService {
     Map<String, dynamic>? queryParameters,
   });
 
+  /// put
+  Future<Response> patch(
+    String uri, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+  });
+
   /// delete
   Future<Response> delete(
     String uri, {

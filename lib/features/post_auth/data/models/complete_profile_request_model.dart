@@ -8,7 +8,7 @@ class CompleteProfileRequestModel {
   final int lgaId;
   final int bankId;
   final String accountName;
-  final String accountNumber;
+  final int? accountNumber;
   final List<String> dayOfWeek;
   final List<String> startTime;
   final List<String> endTime;

@@ -2,7 +2,7 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealtripsCategoriesSelectionFieldWidget extends StatelessWidget {
   final String providerIdentity;
-  final List<ProductData> populatingData;
+  final List<CategoryData> populatingData;
   const MealtripsCategoriesSelectionFieldWidget({
     super.key,
     required this.providerIdentity,

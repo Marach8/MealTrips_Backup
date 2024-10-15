@@ -1,4 +1,3 @@
-
 import 'package:mealtrips_vendor_v2/global_export.dart';
 import 'dart:developer' as marach show log;
 
@@ -12,7 +11,7 @@ class MealTripsAllOrdersViewWidget extends ConsumerWidget {
     final isLoading = homeDetailsState is AsyncLoading;
 
     final pendingOrders = allOrders?.where(
-      (order) => order.status == OrderStatus.pending.name
+      (order) => order.status == OrderStatusEnum.pending.name
     ).toList();
 
     final processingOrders = allOrders?.where(
@@ -20,7 +19,7 @@ class MealTripsAllOrdersViewWidget extends ConsumerWidget {
     ).toList();
 
     final deliveredOrders = allOrders?.where(
-      (order) => order.status == OrderStatus.completed.name
+      (order) => order.status == OrderStatusEnum.completed.name
     ).toList();
 
     return MealTripsAnnotatedRegionWidget(

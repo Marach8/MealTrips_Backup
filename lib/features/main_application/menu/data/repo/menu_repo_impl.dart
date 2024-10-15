@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final menuRepoProvider = Provider<MenuRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
@@ -131,22 +130,61 @@ class MenuRepoImpl implements MenuRepo {
 
 
 
+   @override
+  Future<ApiResponse<GenericResponseModel>> deleteAProduct(
+    {required String uid}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.delete(
+        MealTripsRequestUrlStrings.DELETE_PRODUCT + uid,
+      );
+      
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }finally{
+      removeAuthorization();
+    }
+  }
+
+
+
   @override
   Future<ApiResponse<GenericResponseModel>> activateOrDeactivateTopping(
     {required String uid}) async{
     await addAuthorization();
     try {
-      final response = await networkService.get(
-        '${MealTripsRequestUrlStrings.TOPPINGS}/$uid/activation'
+      final response = await networkService.patch(
+        '${MealTripsRequestUrlStrings.TOPPINGS}/$uid/toggleStatus'
       );
-
-      marach.log(response.data.toString());
 
       return Successful(
         data: GenericResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      //marach.log(e.toString());
+      return Error(error: MealTripsException.getException(e));
+    }finally{
+      removeAuthorization();
+    }
+  }
+
+
+
+   @override
+  Future<ApiResponse<GenericResponseModel>> deleteATopping(
+    {required String uid}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.delete(
+        '${MealTripsRequestUrlStrings.TOPPINGS}/$uid/delete'
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
       return Error(error: MealTripsException.getException(e));
     }finally{
       removeAuthorization();
@@ -163,13 +201,10 @@ class MenuRepoImpl implements MenuRepo {
         MealTripsRequestUrlStrings.CLOSE_OR_OPEN_SHOP
       );
 
-      marach.log(response.data.toString());
-
       return Successful(
         data: OpenOrClosedResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     }finally{
       removeAuthorization();

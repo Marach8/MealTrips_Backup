@@ -8,8 +8,10 @@ class MealTripsComboAndSingleItemsWidget extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(context, ref) {
     final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.UPLOAD_PRODUCT));
+    //This is just to call the build method and get the latest products on line 24 after deletion
+    ref.watch(globalBooleanProvider(MealTripsRequestUrlStrings.DELETE_PRODUCT));
     
     if(isLoading ?? false){
       return Center(
@@ -20,17 +22,14 @@ class MealTripsComboAndSingleItemsWidget extends ConsumerWidget {
     }
 
     final productsData = ref.read(menuProvider.notifier).getVendorProducts;
-    if(productsData == null){
-      return Center(
-        child: GestureDetector(
-          onTap: () async{
-            final response = await ref.read(menuProvider.notifier).getAllProducts();
-            if(context.mounted && !response.isSuccessful!){
-              await showSuccessOrFailureNotification(context: context, response: response);
-            }
-          },
-          child: const Text(MealTripsOtherStrings.REFRESH),
-        )
+    if(productsData == null || (productsData.data?.data ?? []).isEmpty){
+      return  MealTripsRefreshWidget(
+        onRefresh: () async{
+          final response = await ref.read(menuProvider.notifier).getAllProducts();
+          if(context.mounted && !response.isSuccessful!){
+            await showSuccessOrFailureNotification(context: context, response: response);
+          }
+        }
       );
     }
 
@@ -48,12 +47,56 @@ class MealTripsComboAndSingleItemsWidget extends ConsumerWidget {
     return Column(
       children: (productsToShow ?? []).map(
         (product) {
-          return MealTripsMenuItemWidget(
-            id: product.id ?? '',
-            name: product.name ?? '',
-            price: (product.price ?? 0).toString(),
-            desc: product.description ?? '',
-            imagePath: product.images?.first ?? '',
+          return Consumer(
+            builder: (_, ref, __) {
+              final id = '${product.id}${MealTripsRequestUrlStrings.DELETE_PRODUCT}';
+              final isLoading = ref.watch(globalBooleanProvider(id)) ?? false;
+
+              if(isLoading){
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: MealTripsLoadingIndicatorWidget(
+                      color: MealTripsColors.vendorSideBgColor,
+                      size: 20,
+                    ),
+                  ),
+                );
+              }
+
+              return Dismissible(
+                key: ValueKey(product.id),
+                background: MealTripsCustomContainer(
+                  radius: 5.r,
+                  color: MealTripsColors.redColor,
+                  padding: const EdgeInsets.symmetric(horizontal: 30),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Icon(Iconsax.trash, color: MealTripsColors.white),
+                      Icon(Iconsax.trash, color: MealTripsColors.white),
+                    ],
+                  ),
+                ),
+                onDismissed: (_)async{
+                  final response = await ref.read(menuProvider.notifier).deleteAProduct(product.id ?? '');
+                  if(context.mounted){
+                    await showSuccessOrFailureNotification(context: context, response: response);
+                  }
+                },
+                confirmDismiss: (_) async => await showConfirmDeletionDialog(
+                  context: context,
+                  itemToDelete: product.name ?? ''
+                ),
+                child: MealTripsMenuItemWidget(
+                  id: product.id ?? '',
+                  name: product.name ?? '',
+                  price: (product.price ?? 0).toString(),
+                  desc: product.description ?? '',
+                  imagePath: product.images?.first ?? '',
+                ),
+              );
+            }
           );
         }
       ).toList()

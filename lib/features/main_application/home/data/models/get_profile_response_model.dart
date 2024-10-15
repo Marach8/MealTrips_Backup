@@ -81,7 +81,7 @@ class FullProfileData {
       longitude: json['longitude'],
       latitude: json['latitude'],
       address: json['address'] as String?,
-      isOnline: json['is_online'] as String?,
+      isOnline: json['is_online'],
       state: json['state'] != null ? StateInfo.fromJson(json['state']) : null,
       lga: json['lga'] != null ? Lga.fromJson(json['lga']) : null,
       bank: json['bank'] != null ? Bank.fromJson(json['bank']) : null,
@@ -145,7 +145,7 @@ class BusinessProfileData {
   final String? businessName;
   final String? prepTime;
   final String? type;
-  final String? status;
+  final dynamic status;
   final String? isApproved;
   final dynamic rating;
 
@@ -161,12 +161,12 @@ class BusinessProfileData {
 
   factory BusinessProfileData.fromJson(Map<String, dynamic> json) {
     return BusinessProfileData(
-      userId: json['user_id'] as String?,
-      businessName: json['business_name'] as String?,
-      prepTime: json['prep_time'] as String?,
-      type: json['type'] as String?,
-      status: json['status'] as String?,
-      isApproved: json['is_approved'] as String?,
+      userId: json['user_id'],
+      businessName: json['business_name'],
+      prepTime: json['prep_time'],
+      type: json['type'],
+      status: json['status'],
+      isApproved: json['is_approved'],
       rating: json['rating']
     );
   }

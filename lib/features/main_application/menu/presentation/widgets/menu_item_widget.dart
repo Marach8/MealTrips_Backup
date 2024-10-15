@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsMenuItemWidget extends StatelessWidget {
   final String imagePath, name, desc, price, id;
@@ -53,7 +52,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                           Text(
                             desc,
                             style: Theme.of(context).textTheme.bodySmall
-                          ),                          
+                          ),
                         ],
                       ),
                     ),
@@ -92,7 +91,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                             ),
                           ),
                           firstChild: MealTripsCustomSwitchWidget(
-                            value: isActive,
+                            value: isTopping ? !isActive : isActive,
                             onChanged: (value) async{
                               GenericResponseModel? response;                            
                               //We are dealing with toppings

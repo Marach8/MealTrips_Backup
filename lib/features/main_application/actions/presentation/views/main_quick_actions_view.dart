@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 
 class MealTripsQuickActionsViewWidget extends StatelessWidget {
@@ -6,6 +7,7 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ref = MealTripsHelperFunctions.getRef(context);
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
         backgroundColor: MealTripsColors.uploadProductBgColor,
@@ -25,26 +27,22 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
                   ),
                   Gap(20.h),
                   MealTripsListTileWithWhiteTileColor(
-                    onTap: () async{
-                      final ref = MealTripsHelperFunctions.getRef(context);
-                      await ref.read(homeDetailsProvider.notifier).getLoggedInUserProfile().then(
+                    onTap: () async{                      
+                      await ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile().then(
                         (response) async{
                           if(response.isSuccessful!){
-                            final loggedInVendorData = ref.read(homeDetailsProvider.notifier).getVendorProfile;
-                            final vendorIsApproved = loggedInVendorData?.data?.profile?.isApproved == 1.toString();
+                            final vendorData = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+                            final vendorIsApproved = vendorData?.data?.profile?.isApproved == 1.toString();
 
                             if(vendorIsApproved){
-                              final businessType = await ref.read(robinStorageProvider).get(
+                              String? businessType = vendorData?.data?.profile?.type;
+                              businessType ??= await ref.read(robinStorageProvider).get(
                                 MealTripsOtherStrings.BIZ_TYPE,
-                              ) as String;
+                              ) ?? '';                              
+
                               final response = await ref.read(businesDetailsProvider.notifier).getProductCategories();
                               
                               if(context.mounted && response.isSuccessful!){
-                                //An indication that we are going into the upload product screen from the main app
-                                ref.read(robinStorageProvider).saveObject(
-                                  MealTripsRoutes.UPLOAD_PRODUCT,
-                                  true
-                                );
                                 context.pushNamed(MealTripsRoutes.UPLOAD_PRODUCT, extra: businessType);
                               }
                               else{
@@ -76,13 +74,20 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
                         }
                       );
                     },
-                    showLoading: true,
                     leadingImagePath: MealTripsImageStrings.FORK_ICON,
                     subtitle: MealTripsOtherStrings.ADD_A_PRODUCT_DESC,
                     title: MealTripsOtherStrings.UPLOAD_PRODUCT,
                   ),
                   MealTripsListTileWithWhiteTileColor(
-                    onTap: (){},
+                    onTap: ()async{
+                      final response = await ref.read(accountProvider.notifier).getVendorTxns();
+                      if(context.mounted && !response.isSuccessful!){
+                        await showSuccessOrFailureNotification(context: context, response: response);
+                      }
+                      else if(context.mounted){
+                        context.pushNamed(MealTripsRoutes.WALLET);
+                      }
+                    },
                     leadingImagePath: MealTripsImageStrings.EYE_IN_BOX_ICON,
                     subtitle: MealTripsOtherStrings.MY_EARNINGS_DESC,
                     title: MealTripsOtherStrings.MY_EARNINGS,

@@ -131,7 +131,7 @@ class Meal {
 }
 
 class Product {
-  final int? id;
+  final String? id;
   final String? uuid;
   final String? name;
   final String? type;
@@ -169,7 +169,7 @@ class Product {
 
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
-      id: json['id'] as int?,
+      id: json['id'],
       uuid: json['uuid'] as String?,
       name: json['name'] as String?,
       type: json['type'] as String?,

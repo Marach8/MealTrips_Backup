@@ -21,12 +21,24 @@ class MealTripsProcessingOrdersTabView extends ConsumerWidget{
       child: Column(
         children: (processingOrders ?? []).map(
           (processingOrder){
-            final orderTime = processingOrder.items?.first.product?.createdAt;
+            final orderTime = processingOrder.items?.first.date;
+            final image = processingOrder.items?.first.product?.images?.first;
+
             return ListTile(
               dense: true,
               horizontalTitleGap: 10,
               contentPadding: EdgeInsets.zero,
-              leading: MealTripsCircleAvatar(diameter: 40, color: MealTripsColors.darkGreenBgColor),
+              leading: MealTripsCustomContainer(
+                boxShape: BoxShape.circle,
+                height: 40, width: 40,
+                radius: 20,
+                clipBehavior: Clip.hardEdge,
+                color: MealTripsColors.darkGreenBgColor,
+                child: MealTripsImageLoaderWidget(
+                  boxFit: BoxFit.fill,
+                  imagePath: image ?? ''
+                ),
+              ),
               title: Text(
                 processingOrder.user!.firstname! + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(

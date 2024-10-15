@@ -67,6 +67,55 @@ class MealTripsHelperFunctions{
 
 
 
+  static void selectOrUnselectToppingToBeAddedToAProduct({
+    required BuildContext context,
+    required ToppingModel topping,
+  }){
+    final ref = getRef(context);
+    final isSelected = ref.read(globalBooleanProvider(topping.image ?? ''));
+    final listOfSelectedTopping = ref.read(
+      globalObjectProvider(MealTripsOtherStrings.TOPPINGS)) as List<dynamic>?;
+
+    if(isSelected ?? false){
+      final newList = [...(listOfSelectedTopping ?? []), topping];
+      setAProvider(
+        provider: globalObjectProvider(MealTripsOtherStrings.TOPPINGS),
+        value: newList, context: context
+      );
+    }
+    else if(listOfSelectedTopping != null && listOfSelectedTopping.isNotEmpty){
+      final newList = List<ToppingModel>.from(listOfSelectedTopping)..remove(topping);
+      setAProvider(
+        provider: globalObjectProvider(MealTripsOtherStrings.TOPPINGS),
+        value: newList, context: context,
+      );
+    }
+  }
+
+
+
+  static void deselectATopping({
+    required BuildContext context,
+    required ToppingModel topping
+  }){
+    final ref = getRef(context);
+    // final listOfSelectedTopping = ref.read(
+    //   globalObjectProvider(MealTripsOtherStrings.TOPPINGS)) as List<dynamic>?;
+
+    // final newList = List<ToppingModel>.from(listOfSelectedTopping ?? [])..removeWhere(
+    //   (topping) => topping.id == topping.id
+    // );
+    //This line deselects this topping in the toppings view
+    //ref.invalidate(globalBooleanProvider(topping.image ?? ''));
+
+    // setAProvider(
+    //   provider: globalObjectProvider(MealTripsOtherStrings.TOPPINGS),
+    //   value: newList, context: context,
+    // );
+  }
+
+
+
   static resetProviders({
     BuildContext? context,
     required List<StateProvider> providers,
@@ -119,6 +168,7 @@ class MealTripsHelperFunctions{
       return MealTripsOtherStrings.EMPTY_STRING;
     }
   }
+
     
 
   static bool checkStringsEquality(
@@ -137,21 +187,45 @@ class MealTripsHelperFunctions{
 
   static void toggleABooleanProvider({
     required StateProvider<bool?> provider,
-    required BuildContext context
+    BuildContext? context,
+    WidgetRef? widgetRef,
+    Ref? ref
   }){
-    final ref = getRef(context);
-    final initialValue = ref.read(provider) ?? false;
-    ref.read(provider.notifier).state = !initialValue;
+    dynamic reference;
+
+    if(widgetRef != null){
+      reference = widgetRef;
+    }
+    else if(ref != null){
+      reference = ref;
+    }
+    else{
+      reference = getRef(context!);
+    }
+
+    final initialValue = reference.read(provider) ?? false;
+    reference.read(provider.notifier).state = !initialValue;
   }
 
 
-  static void unselectOtherWeekDays(BuildContext context){
-    final ref = getRef(context);
+  static void unselectOtherWeekDays(WidgetRef ref){
+    listOfWeekDays.removeWhere((weekDay) => weekDay == MealTripsOtherStrings.ALL_DAY);
 
     for(var i in listOfWeekDays){
       ref.invalidate(globalBooleanProvider(i));
     }
   }
+
+
+
+  static void unselectOtherCategories(WidgetRef ref){
+    final categoriesData = ref.read(businesDetailsProvider.notifier).getCategoriesData;
+
+    for(CategoryData i in categoriesData ?? []){
+      ref.invalidate(globalBooleanProvider(i.categoryName));
+    }
+  }
+
 
 
   static bool userMadeAtLeastASelection(BuildContext context){
@@ -173,6 +247,7 @@ class MealTripsHelperFunctions{
   }
 
 
+
   static bool openingAndClosingFieldAreNotTheSame(BuildContext context){
     final ref = getRef(context);
     listOfWeekDays.add(MealTripsOtherStrings.ALL_DAY);
@@ -184,27 +259,16 @@ class MealTripsHelperFunctions{
         final openingHour = ref.read(globalStringProvider(openingHourIdentity));
         final closingHour = ref.read(globalStringProvider(closingHourIdentity));
 
-        final dayOfWeekIsSelected = ref.read(globalBooleanProvider(dayOfWeek)) ?? true;
+        final dayOfWeekIsSelected = ref.read(globalBooleanProvider(dayOfWeek));
 
-        if(openingHour.isEmpty && closingHour.isEmpty){
-          return true;
+        if(dayOfWeekIsSelected ?? false){
+          return openingHour != closingHour;
         }
-        return openingHour != closingHour;
+        return true;
       }
     );
   }
 
-
-  static bool orderIsStillValid(String? isoDateTimeString) {
-    if(isoDateTimeString != null){
-      DateTime parsedDateTime = DateTime.parse(isoDateTimeString);
-      DateTime now = DateTime.now();
-
-      Duration difference = now.difference(parsedDateTime);
-      return difference.inHours < 1;
-    }
-    return false;
-  }
 
 
   static String formatSendingTime(String? time){
@@ -219,21 +283,24 @@ class MealTripsHelperFunctions{
   }
 
 
+
   static void setBusinessType({
     required BuildContext context,
     required String businessType
   }) async{
     final ref = getRef(context);
     await Future.delayed(const Duration(seconds: 1));
-    ref.read(robinStorageProvider).set(
+    await ref.read(robinStorageProvider).set(
       MealTripsOtherStrings.BIZ_TYPE,
       businessType
     );
   }
 
 
+
   static void hideAnyMountedMaterialBanner(BuildContext context)
     => ScaffoldMessenger.maybeOf(context)?.hideCurrentMaterialBanner();
+
 
 
   static Future<void> pickImage(BuildContext context) async{
@@ -284,7 +351,7 @@ class MealTripsHelperFunctions{
 
 
 
-  static List<dynamic> checkIfVendorIsOpen({
+  static WorkingPeriodData? getCurrentDayOfVendor({
     required WorkingPeriodsResponseModel? workingPeriods
   }){
     final today = DateFormat('EEEE').format(DateTime.now()).toLowerCase();
@@ -297,30 +364,12 @@ class MealTripsHelperFunctions{
       }
     }
 
-    if (currentDay == null || currentDay.isClosed != 1.toString()){
-      return [false, currentDay];
-    }
-    else{
-      bool? isOpen;
-      Timer.periodic(
-        const Duration(minutes: 1),
-        (_){
-          // isOpen = checkIfCurrentTimeIsInRange(
-          //   startTime: currentDay?.startTime,
-          //   endTime: currentDay?.endTime
-          // );
-        }
-      );
-      marach.log(currentDay.toString());
-      marach.log(isOpen.toString());
-      return [isOpen, currentDay];
-    }
+    return currentDay;
   }
 
 
 
-  static void resetProvidersInTheUploadProductView(dynamic ref){
-    
+  static void resetProvidersInTheUploadProductView(dynamic ref){    
     final list = [
       globalBooleanProvider(MealTripsOtherStrings.UPLOAD_AS_TOPPING),
       globalObjectProvider(MealTripsOtherStrings.SELECT_PRODUCT_CAT),
@@ -328,6 +377,21 @@ class MealTripsHelperFunctions{
       globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE),
       globalStringProvider(MealTripsOtherStrings.FREE_TOPPING),
       globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_CAT)
+    ];
+
+    for(var i in list){
+      ref.invalidate(i);
+    }
+  }
+
+
+  static void resetProvidersUsedInCreatingVoucher(dynamic ref){
+    final list = [
+      globalStringProvider(MealTripsOtherStrings.COUPON_OPTION),
+      globalObjectProvider(MealTripsOtherStrings.DISPLAY_CATS),
+      globalStringProvider(MealTripsOtherStrings.CHOOSE_ELIGIBLE_USERS),
+      globalStringProvider(MealTripsOtherStrings.FIXED),
+      globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL)
     ];
 
     for(var i in list){
@@ -365,6 +429,7 @@ class MealTripsHelperFunctions{
         globalBooleanProvider(MealTripsOtherStrings.ALL_DAY),
         globalStringProvider(MealTripsOtherStrings.SELECT_LGA),
         globalStringProvider(MealTripsOtherStrings.SELECT_STATE),
+        globalBooleanProvider(MealTripsOtherStrings.UR_BIZ_DAYS_ND_HOURS),
         globalStringProvider(allDayOpeningIdentity),
         globalStringProvider(allDayClosingIdentity)        
       ]
@@ -383,13 +448,13 @@ class MealTripsHelperFunctions{
 
 
   static List<dynamic> checkOrderStatus(String? orderStatus){
-    if(orderStatus == OrderStatus.cancelled.name){
+    if(orderStatus == OrderStatusEnum.cancelled.name){
       return [MealTripsOtherStrings.EXPIRED, MealTripsColors.redColor];
     }
-    else if(orderStatus == OrderStatus.completed.name){
+    else if(orderStatus == OrderStatusEnum.completed.name){
       return [MealTripsOtherStrings.DELIVERED, MealTripsColors.darkGreenBgColor];
     }
-    else if(orderStatus == OrderStatus.pending.name){
+    else if(orderStatus == OrderStatusEnum.pending.name){
       return [MealTripsOtherStrings.PENDING, MealTripsColors.brandOrange];
     }
     else if(orderStatus == MealTripsOtherStrings.PENDING_PAYMENT){

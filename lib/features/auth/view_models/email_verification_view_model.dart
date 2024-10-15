@@ -25,17 +25,16 @@ class EmailVerificationNotifier extends StateNotifier<AsyncValue<LoginResponseMo
     final result = await response.when(
       successful: (result) async {
         final responseMessage = result.data?.message;
-        final vrfctnSuccessData = result.data;
-
         final accessToken = result.data?.data?.token;
         await ref.read(robinStorageProvider).set(
           MealTripsOtherStrings.ACCESS_TOKEN, 
           accessToken
         );
-
-        authRepository.addAuthorization(accessToken);
-        //234|faoZkoCxCaF6izaQGDNGWI7uSJElQb1yUQls65hXc69a4e4b
-        state = AsyncData(vrfctnSuccessData);
+        MealTripsHelperFunctions.setAProvider(
+          provider: globalBooleanProvider(MealTripsOtherStrings.SIGNED_IN_WITH_GOOGLE),
+          value: false, ref: ref
+        );
+        state = const AsyncData(null);
 
         return GenericResponseModel(
           isSuccessful: true,

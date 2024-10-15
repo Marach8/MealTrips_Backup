@@ -1,11 +1,7 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsPurchaseCostWidget extends StatelessWidget {
-  const MealTripsPurchaseCostWidget({
-    super.key,
-    required this.order,
-  });
-
+  const MealTripsPurchaseCostWidget({super.key, required this.order});
   final Order order;
 
   @override
@@ -41,7 +37,7 @@ class MealTripsPurchaseCostWidget extends StatelessWidget {
                   : MealTripsColors.vendorSideBgColor.withOpacity(0.1),
                 padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
                 child: Text(
-                  paymentMade ? MealTripsOtherStrings.PAYMENT_CONFIRMED : MealTripsOtherStrings.NO_PAYMENT,
+                  paymentMade ? MealTripsOtherStrings.PAYMENT_CONFIRMED : MealTripsOtherStrings.PAYMENT_PENDING,
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                     color: paymentMade ?  MealTripsColors.greenColor : MealTripsColors.brandOrange
                   ),

@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 class MealTripsBusinessNameScreen extends HookConsumerWidget {
   const MealTripsBusinessNameScreen({super.key});
@@ -81,12 +82,7 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
                       Gap(15.h),
                       Consumer(
                         builder: (_, ref, __) {
-                          final groupValue = ref.watch(globalIntProvider(MealTripsOtherStrings.BIZ_TYPE));                     
-                          MealTripsHelperFunctions.setBusinessType(
-                            context: context,
-                            businessType: MealTripsOtherStrings.RESTAURANT
-                          );
-                          
+                          final groupValue = ref.watch(globalIntProvider(MealTripsOtherStrings.BIZ_TYPE));
                           return Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: listOfBizTypes.asMap().entries.map(
@@ -94,9 +90,10 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
                                 final isSelected = bizType.key == groupValue;
                                 return GestureDetector(
                                   onTap: (){
-                                    ref.read(
-                                      globalIntProvider(MealTripsOtherStrings.BIZ_TYPE).notifier
-                                    ).state = bizType.key;
+                                    MealTripsHelperFunctions.setAProvider(
+                                      provider: globalIntProvider(MealTripsOtherStrings.BIZ_TYPE),
+                                      value: bizType.key, widgetRef: ref
+                                    );
             
                                     MealTripsHelperFunctions.setBusinessType(
                                       context: context,
@@ -157,7 +154,15 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
                     provider: globalStringProvider(MealTripsOtherStrings.PREP_TIME),
                     value: prepTimeController.text.trim()
                   );
-            
+
+                  final bizType = await ref.read(robinStorageProvider).get(MealTripsOtherStrings.BIZ_TYPE);
+                  if(bizType == null && context.mounted){
+                    MealTripsHelperFunctions.setBusinessType(
+                      context: context,
+                      businessType: MealTripsOtherStrings.RESTAURANT
+                    );
+                  }
+
                   final response = await ref.read(businesDetailsProvider.notifier).getCountries();
                   if(context.mounted && !response.isSuccessful!){
                     await showSuccessOrFailureNotification(context: context, response: response);

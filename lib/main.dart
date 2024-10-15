@@ -1,11 +1,13 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+
   const storage = FlutterSecureStorage();
   await storage.write(
     key: MealTripsOtherStrings.SHOULD_REDIRECT,
-    value: MealTripsOtherStrings.TRUE
+    value: MealTripsOtherStrings.TRUE,
   );
   runApp(const ProviderScope(child: MealTripsApp()));
 }

@@ -20,7 +20,7 @@ class ProductCategoriesModel {
 }
 
 class ProductCategoriesData {
-  final List<ProductData> data;
+  final List<CategoryData> data;
 
   ProductCategoriesData({
     required this.data,
@@ -29,13 +29,13 @@ class ProductCategoriesData {
   // Factory method to create an instance from a JSON map
   factory ProductCategoriesData.fromJson(Map<String, dynamic> json) {
     return ProductCategoriesData(
-      data: List<ProductData>.from(
-          json['data'].map((item) => ProductData.fromJson(item))),
+      data: List<CategoryData>.from(
+          json['data'].map((item) => CategoryData.fromJson(item))),
     );
   }
 }
 
-class ProductData {
+class CategoryData {
   final int id;
   final String uuid;
   final int? vendorId;
@@ -44,7 +44,7 @@ class ProductData {
   final dynamic discount;
   final bool isActive;
 
-  ProductData({
+  CategoryData({
     required this.id,
     required this.uuid,
     this.vendorId,
@@ -55,8 +55,8 @@ class ProductData {
   });
 
   // Factory method to create an instance from a JSON map
-  factory ProductData.fromJson(Map<String, dynamic> json) {
-    return ProductData(
+  factory CategoryData.fromJson(Map<String, dynamic> json) {
+    return CategoryData(
       id: json['id'],
       uuid: json['uuid'],
       vendorId: json['vendor_id'],

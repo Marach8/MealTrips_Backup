@@ -1,6 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-
 class MealTripsCustomSwitchWidget extends ConsumerWidget {
   final bool value;
   final void Function(bool) onChanged;

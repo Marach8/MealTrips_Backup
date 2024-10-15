@@ -2,7 +2,7 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealtripsCustomStringsSelectionFieldWidget extends StatelessWidget {
   final String providerIdentity;
-  final List<dynamic> populatingData;
+  final List<String> populatingData;
   final Offset? offset;
   const MealtripsCustomStringsSelectionFieldWidget({
     super.key,

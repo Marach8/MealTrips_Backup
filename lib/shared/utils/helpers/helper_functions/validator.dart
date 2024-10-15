@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'package:mealtrips_vendor_v2/shared/shared_export.dart';
 
 
 class Validator{
@@ -27,6 +26,17 @@ class Validator{
   bool validateTime(String time){
     final RegExp regex = RegExp(r'^(0[1-9]|1[0-2]):[0-5][0-9] [AP]M$');
     return regex.hasMatch(time);
+  }
+
+
+  String? validateExpiryDate(String input){
+    final RegExp regex = RegExp(r'^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\s([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$');
+    if(regex.hasMatch(input)){
+      return null;
+    }
+    else{
+      return MealTripsOtherStrings.INCORRECT_DATE;
+    }
   }
 
 
@@ -86,6 +96,7 @@ class Validator{
     }
     return null;
   }
+  
 
 
   bool passwordEqualsConfirmPassword(

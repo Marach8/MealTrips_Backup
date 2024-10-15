@@ -4,14 +4,13 @@ class MealTripsListTileWithWhiteTileColor extends StatelessWidget {
   final VoidCallback onTap;
   final String leadingImagePath,
   title, subtitle;
-  final bool showLoading;
+
   const MealTripsListTileWithWhiteTileColor({
     super.key,
     required this.onTap,
     required this.leadingImagePath,
     required this.subtitle,
     required this.title,
-    this.showLoading = false
   });
 
   @override
@@ -35,18 +34,28 @@ class MealTripsListTileWithWhiteTileColor extends StatelessWidget {
           style: Theme.of(context).textTheme.bodySmall
         ),
         leading: MealTripsImageLoaderWidget(imagePath: leadingImagePath),
-        trailing: showLoading ? Consumer(
-          builder: (_, ref, __){
-            final isLoading = ref.watch(businesDetailsProvider) is AsyncLoading;
-            final isLoading2 = ref.watch(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER)) ?? false;
+        trailing: Consumer(
+          builder: (_, ref, __) {
+            bool? showLoading;
+
+            final bizDetailsLoading = ref.watch(businesDetailsProvider) is AsyncLoading;
+            final getProfileLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER)) ?? false;
+            final txnLoading = ref.watch(accountProvider) is AsyncLoading;
+            
+            if(title == MealTripsOtherStrings.UPLOAD_PRODUCT){
+              showLoading = bizDetailsLoading || getProfileLoading;
+            }
+            else if(title == MealTripsOtherStrings.MY_EARNINGS){
+              showLoading = txnLoading;
+            }
             
             return MealTripsTwoWidgetsScalingAnimatedSwitcher(
               firstChild: const SizedBox.shrink(),
               secondChild: MealTripsLoadingIndicatorWidget(size: 20, color: MealTripsColors.vendorSideBgColor),
-              condition: isLoading || isLoading2
+              condition: showLoading ?? false
             );
           }
-        ) : const SizedBox.shrink()
+        )
       ),
     );
   }

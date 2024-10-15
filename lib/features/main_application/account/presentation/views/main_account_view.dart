@@ -8,9 +8,8 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
     final acctDetailsLoading = ref.watch(accountProvider) is AsyncLoading;
     final bizDetailsLoading = ref.watch(businesDetailsProvider) is AsyncLoading;
     final logoutLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.LOGOUT)) ?? false;
-    final isLoading = acctDetailsLoading || bizDetailsLoading || logoutLoading;
-
-    final vendorData = ref.read(homeDetailsProvider.notifier).getLoggedInUserData;
+    final voucherLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.VOUCHER)) ?? false;
+    final isLoading = acctDetailsLoading || bizDetailsLoading || logoutLoading || voucherLoading;
 
     return MealTripsAnnotatedRegionWidget(
       child: MealTripsAbsorbPointerWidget(
@@ -36,18 +35,53 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                     ),
                   ),
                   Gap(10.h),
-                  Text(
-                    vendorData?.data?.user?.profile?.businessName ?? '',
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontSize: MealTripsFontSizes.size16
-                    ),
+                  Consumer(
+                    builder: (_, ref, __) {
+                      final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER));
+                      final vendorData = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+
+                      if(isLoading ?? false){
+                        return MealTripsLoadingIndicatorWidget(
+                          color: MealTripsColors.vendorSideBgColor,
+                          size: 15,
+                        );
+                      }
+                  
+                      if(vendorData == null){
+                        return  MealTripsRefreshWidget(
+                          onRefresh: () async{
+                            final response = await ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
+                            if(context.mounted && !response.isSuccessful!){
+                              await showSuccessOrFailureNotification(context: context, response: response);
+                            }
+                          }
+                        );
+                      }
+
+                      final bizName = vendorData.data?.profile?.businessName;
+                      final email = vendorData.data?.email;
+
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            bizName ?? '',
+                            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                              fontSize: MealTripsFontSizes.size16
+                            ),
+                          ),
+                          Gap(5.h),
+                          Text(
+                            email ?? '',
+                            style: Theme.of(context).textTheme.bodySmall
+                          ),
+                        ],
+                      );
+                    }
                   ),
+                  
                   Gap(5.h),
-                  Text(
-                    vendorData?.data?.user?.email ?? '',
-                    style: Theme.of(context).textTheme.bodySmall
-                  ),
-                  Gap(5.h),
+
                   MealTripsCustomContainer(
                     radius: 50,
                     padding: const EdgeInsets.fromLTRB(7, 2, 7, 2),
@@ -112,6 +146,7 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                       );
                     }
                   ),
+
                   MealTripsProfileInfoListTileWidget(
                     leadingIcon: Icons.security,
                     title: MealTripsOtherStrings.CHANGE_PSWRD,
@@ -135,6 +170,7 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                       }
                     }
                   ),
+
                   MealTripsProfileInfoListTileWidget(
                     leadingIcon: Iconsax.wallet_25,
                     title: MealTripsOtherStrings.WALLET,
@@ -150,12 +186,23 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                       }
                     }
                   ),
+
                   MealTripsProfileInfoListTileWidget(
                     leadingIcon: Iconsax.wallet_25,
                     title: MealTripsOtherStrings.VOUCHER,
+                    showLoading: voucherLoading,
                     subtitle: MealTripsOtherStrings.MANAGE_VOUCHER,
-                    onTap: () => context.pushNamed(MealTripsRoutes.MANAGE_VOUCHER),
+                    onTap: ()async{
+                      final response = await ref.read(accountProvider.notifier).getVendorVouchers();
+                      if(context.mounted && !response.isSuccessful!){
+                        await showSuccessOrFailureNotification(context: context, response: response);
+                      }
+                      else if(context.mounted){
+                        context.pushNamed(MealTripsRoutes.MANAGE_VOUCHER);
+                      }
+                    }
                   ),
+
                   MealTripsProfileInfoListTileWidget(
                     leadingIcon: Icons.headphones,
                     title: MealTripsOtherStrings.HELP_SUPPORT,
@@ -170,11 +217,6 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                       if(context.mounted){
                         await showSuccessOrFailureNotification(context: context, response: response);
                         if(response.isSuccessful! && context.mounted){
-                          //Incase the vendor wants to logout and use another new account
-                          ref.read(robinStorageProvider).saveObject(
-                            MealTripsRoutes.UPLOAD_PRODUCT,
-                            false
-                          );
                           context.goNamed(MealTripsRoutes.SIGN_IN);
                         }
                       }

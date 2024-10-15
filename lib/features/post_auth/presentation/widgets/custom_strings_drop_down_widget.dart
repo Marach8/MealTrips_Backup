@@ -2,7 +2,7 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsCustomStringsDropDownWidget extends ConsumerWidget {
   final String providerIdentity;
-  final List<dynamic> populatingList;
+  final List<String> populatingList;
   final Offset? offset;
 
   const MealTripsCustomStringsDropDownWidget({
@@ -16,7 +16,7 @@ class MealTripsCustomStringsDropDownWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final dropDownOpened = ref.watch(globalBooleanProvider(providerIdentity)) ?? true;
 
-    return PopupMenuButton<dynamic>(      
+    return PopupMenuButton<String>(      
       enabled: true,
       elevation: 0,
       color: MealTripsColors.darkGreenBgColor,
@@ -52,7 +52,7 @@ class MealTripsCustomStringsDropDownWidget extends ConsumerWidget {
         secondChild: const Icon(Icons.keyboard_arrow_up_outlined, size: 25),
       ),
       itemBuilder: (_) => populatingList.map(
-        (item) => PopupMenuItem<dynamic>(
+        (item) => PopupMenuItem<String>(
           height: 40,
           padding: const EdgeInsets.only(left: 20),
           value: item,

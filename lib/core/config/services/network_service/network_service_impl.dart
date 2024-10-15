@@ -67,6 +67,21 @@ class NetworkServiceImpl implements NetworkService {
     return response;
   }
 
+   @override
+  Future<Response> patch(
+    String uri, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    final response = await _dio.patch(
+      uri,
+      data: data,
+      queryParameters: queryParameters,
+    );
+
+    return response;
+  }
+
   @override
   Future<Response> delete(
     String uri, {

@@ -18,13 +18,13 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
   List<StateData>? _listOfStateData;
   List<LgaData>? _listOfLGAData;
   List<BankData>? _listOfBankData;
-  List<ProductData>? _listOfProductData;
+  List<CategoryData>? _listOfCategoryData;
 
   List<CountryData>? get  getCountriesData => _listOfCountryData;
   List<StateData>?  get getStatesData => _listOfStateData;
   List<LgaData>? get getLocalGovtsData => _listOfLGAData;
   List<BankData>? get getBanksData => _listOfBankData;
-  List<ProductData>? get getProductsData => _listOfProductData;
+  List<CategoryData>? get getCategoriesData => _listOfCategoryData;
 
   Future<GenericResponseModel> getCountries() async {
     state = const AsyncLoading();
@@ -45,6 +45,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
           provider: globalStringProvider(MealTripsOtherStrings.SELECT_COUNTRY),
           value: _listOfCountryData?.first.name
         );
+        
         state = const AsyncData(null);
 
         return GenericResponseModel(
@@ -196,32 +197,41 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
   Future<GenericResponseModel> getBanks() async {
     state = const AsyncLoading();
-    final response = await postAuthRepo.getAllBanks();
+    try{
+      final response = await postAuthRepo.getAllBanks();
 
-    final result = response.when(
-      successful: (result) async{
-        final banksData = result.data?.data;
-        _listOfBankData = banksData?.whereType<BankData>().toList();
-        state = const AsyncData(null);
-        
-        return GenericResponseModel(
-          isSuccessful: true,
-          responseMessage: MealTripsOtherStrings.SUCCESSFUL
-        );
-      },
+      final result = response.when(
+        successful: (result) async{
+          final banksData = result.data?.data;
+          _listOfBankData = banksData?.whereType<BankData>().toList();
+          state = const AsyncData(null);
+          
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
 
-      error: (error) async {
-        state = AsyncError(error, StackTrace.current);
-        final responseMessage = error.error.message;
-        
-        return GenericResponseModel(
-          isSuccessful: false,
-          responseMessage: responseMessage
-        );
-      },
-    );
+        error: (error) async {
+          state = AsyncError(error, StackTrace.current);
+          final responseMessage = error.error.message;
+          
+          return GenericResponseModel(
+            isSuccessful: false,
+            responseMessage: responseMessage
+          );
+        },
+      );
 
-    return result;
+      return result;
+    }
+    catch (_){
+      state = const AsyncData(null);      
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
   }
 
 
@@ -233,7 +243,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
     state = const AsyncLoading();
     try{
       final businessName = ref.read(globalStringProvider(MealTripsOtherStrings.BIZ_NAME));
-      final businessType = await ref.read(robinStorageProvider).get((MealTripsOtherStrings.BIZ_TYPE)) as String;
+      final businessType = await ref.read(robinStorageProvider).get((MealTripsOtherStrings.BIZ_TYPE));
       final prepTime = ref.read(globalStringProvider(MealTripsOtherStrings.PREP_TIME));
       final streetAddress = ref.read(globalStringProvider(MealTripsOtherStrings.STREET_ADDRESS));
       
@@ -299,8 +309,8 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       }
 
       final profileModel = CompleteProfileRequestModel(
-        accountName: accountName,
-        accountNumber: accountNumber,
+        accountName: accountName.trim(),
+        accountNumber: int.tryParse(accountNumber),
         address: streetAddress,
         bankId: bankId ?? 1,
         businessName: businessName,
@@ -313,11 +323,10 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
         endTime: listOfClosingHours,
         startTime: listOfOpeningHours
       );
-      
       final response = await postAuthRepo.completeUserProfile(data: profileModel);
 
       final result = response.when(
-        successful: (result) {
+        successful: (result){
           MealTripsHelperFunctions.resetProvidersUsedInCompleteProfile(ref: ref);
           state = const AsyncData(null);
 
@@ -341,13 +350,13 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
     }
     catch (e){
       state = const AsyncData(null);
-
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.FAILED
       );
     }
   }
+
 
 
   Future<String?> uploadToCloudinary(File pickedImage) async {
@@ -383,55 +392,78 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
     required String price
   }) async {
     state = const AsyncLoading();
-    final categoryData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_PRODUCT_CAT)) as ProductData;
-    final categoryId = categoryData.id;
+    try{
+      final categoryData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_PRODUCT_CAT)) as CategoryData;
+      final categoryId = categoryData.id;
 
-    final productType = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_TYPE));
+      final productType = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_TYPE));
 
-    final imageUrl = await uploadToCloudinary(pickedImage);
+      final listOfItems = ref.read(globalObjectProvider(MealTripsOtherStrings.TOPPINGS)) as List?;
+      List<ToppingModel> selectedToppings = [...(listOfItems ?? [])];
+      final toppings = selectedToppings.map(
+        (selectedTopping) => selectedTopping.id ?? ''
+      ).toList();
 
-    if(imageUrl != null){
-      final requestModel = AddProductRequestModel(
-        name: productName,
-        description: productDesc,
-        type: productType.toLowerCase(),
-        categoryId: categoryId,
-        price: price,
-        images: [imageUrl]
+      final imageUrl = await uploadToCloudinary(pickedImage);
+
+      if(imageUrl != null){
+        final requestModel = AddProductRequestModel(
+          name: productName,
+          description: productDesc,
+          type: productType.toLowerCase(),
+          categoryId: categoryId,
+          price: price,
+          images: [imageUrl],
+          toppings: toppings as List<String>?
+        );
+
+        final response = await postAuthRepo.addAProduct(data: requestModel);
+
+        final result = response.when(
+          successful: (result) {    
+            ref.read(menuProvider.notifier).getAllProducts();
+            state = AsyncData(result.data);
+            MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
+            //Reset the selection of any selected topping;
+            for(ToppingModel topping in selectedToppings){
+              ref.invalidate(globalBooleanProvider(topping.image ?? ''));
+            }
+            //Reset the list of selected toppings
+            ref.invalidate(globalObjectProvider(MealTripsOtherStrings.TOPPINGS));
+
+            return GenericResponseModel(
+              isSuccessful: true,
+              responseMessage: MealTripsOtherStrings.SUCCESSFUL
+            );
+          },
+          error: (error) {
+            state = const AsyncData(null);
+            final responseMessage = error.error.message;
+
+            return GenericResponseModel(
+              isSuccessful: false,
+              responseMessage: responseMessage
+            );
+          },
+        );
+
+        return result;
+      }
+
+      state = const AsyncData(null);
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.FAILED
       );
-
-      final response = await postAuthRepo.addAProduct(data: requestModel);
-
-      final result = response.when(
-        successful: (result) {    
-          ref.read(menuProvider.notifier).getAllProducts();
-          state = AsyncData(result.data);
-          MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
-
-          return GenericResponseModel(
-            isSuccessful: true,
-            responseMessage: MealTripsOtherStrings.SUCCESSFUL
-          );
-        },
-        error: (error) {
-          state = const AsyncData(null);
-          final responseMessage = error.error.message;
-
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: responseMessage
-          );
-        },
-      );
-
-      return result;
     }
-
-    state = const AsyncData(null);
-    return GenericResponseModel(
-      isSuccessful: false,
-      responseMessage: MealTripsOtherStrings.FAILED
-    );
+    catch (e){
+      state = const AsyncData(null);
+      marach.log(e.toString());
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
   }
 
 
@@ -445,35 +477,79 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
     required String price
   }) async {
     state = const AsyncLoading();
-    final imageUrl = await uploadToCloudinary(pickedImage);
+    try{
+      final imageUrl = await uploadToCloudinary(pickedImage);
 
-    if(imageUrl != null){
-      final requestModel = AddToppingRequestModel(
-        name: productName,
-        description: productDesc,
-        isFree: bool.parse(isFree.toLowerCase()),
-        productId: productId,
-        price: int.parse(price),
-        image: imageUrl
+      if(imageUrl != null){
+        final requestModel = AddToppingRequestModel(
+          name: productName,
+          description: productDesc,
+          isFree: bool.parse(isFree.toLowerCase()),
+          productId: productId,
+          price: int.parse(price),
+          image: imageUrl
+        );
+
+        final response = await postAuthRepo.addATopping(data: requestModel);
+
+        final result = response.when(
+          successful: (result) {        
+            ref.read(menuProvider.notifier).getToppings();
+            state = AsyncData(result.data);
+            MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
+
+            return GenericResponseModel(
+              isSuccessful: true,
+              responseMessage: MealTripsOtherStrings.SUCCESSFUL
+            );
+          },
+          error: (error) {
+            state = const AsyncData(null);
+            final responseMessage = error.error.message;
+
+            return GenericResponseModel(
+              isSuccessful: false,
+              responseMessage: responseMessage
+            );
+          },
+        );
+
+        return result;
+      }
+
+      state = const AsyncData(null);
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.FAILED
       );
+    }
+    catch (e){
+      state = const AsyncData(null);
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    
+  }
 
-      final response = await postAuthRepo.addATopping(data: requestModel);
+
+
+  Future<GenericResponseModel> getProductCategories() async {
+    state = const AsyncLoading();
+    try{
+      final response = await postAuthRepo.getProductCategories();
 
       final result = response.when(
-        successful: (result) {        
-          ref.read(menuProvider.notifier).getToppings();
-          state = AsyncData(result.data);
-          MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
-
+        successful: (result){
+          _listOfCategoryData = result.data?.data.data.whereType<CategoryData>().toList();
           return GenericResponseModel(
             isSuccessful: true,
-            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL,
           );
         },
         error: (error) {
-          state = const AsyncData(null);
           final responseMessage = error.error.message;
-
           return GenericResponseModel(
             isSuccessful: false,
             responseMessage: responseMessage
@@ -483,41 +559,12 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
       return result;
     }
-
-    state = const AsyncData(null);
-    return GenericResponseModel(
-      isSuccessful: false,
-      responseMessage: MealTripsOtherStrings.FAILED
-    );
-  }
-
-
-
-  Future<GenericResponseModel> getProductCategories() async {
-    state = const AsyncLoading();
-    final response = await postAuthRepo.getProductCategories();
-
-    final result = response.when(
-      successful: (result){
-        _listOfProductData = result.data?.data.data.whereType<ProductData>().toList();        
-        state = AsyncData(result.data);
-
-        return GenericResponseModel(
-          isSuccessful: true,
-          responseMessage: MealTripsOtherStrings.SUCCESSFUL,
-        );
-      },
-      error: (error) {
-        state = const AsyncData(null);
-        final responseMessage = error.error.message;
-        
-        return GenericResponseModel(
-          isSuccessful: false,
-          responseMessage: responseMessage
-        );
-      },
-    );
-
-    return result;
+    catch (e){     
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
   }
 }

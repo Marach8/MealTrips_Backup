@@ -30,8 +30,8 @@ class ProfileData {
   final String? gender;
   final String? phone;
   final String? photo;
-  final String? longitude;
-  final String? latitude;
+  final dynamic longitude;
+  final dynamic latitude;
   final String? address;
   final String? isOnline;
   final StateDetails? state;

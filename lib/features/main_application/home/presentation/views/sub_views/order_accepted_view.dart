@@ -45,7 +45,7 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
               
                     const MealTripsRowOfOrderSummaryWidget(), 
               
-                    ...pendingOrder.items!.map(
+                    ...(pendingOrder.items ?? []).map(
                       (item){
                         final plateNumber = (pendingOrder.items?.indexOf(item) ?? 0) + 1;
 

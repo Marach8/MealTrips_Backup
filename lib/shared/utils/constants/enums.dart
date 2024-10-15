@@ -1,3 +1,13 @@
+// ignore_for_file: constant_identifier_names
+
 enum VendorTypeEnum {restaurant, pharmacy, supermarket}
 
-enum OrderStatus {cancelled, completed, pending, pendingPayment}
+enum OrderStatusEnum {cancelled, completed, pending, pendingPayment}
+
+enum CouponOptionsEnum {Automatic, Manual}
+
+enum EligibleUsersEnum {all_users, new_users, individuals}
+
+enum AmountTypeEnum {fixed, percentage}
+
+enum ProductTypeEnum {single, combo}

@@ -9,8 +9,14 @@ abstract class AccountRepo {
     {required UpdatePersonalDetailsModel data});
 
   Future<ApiResponse<VendorProfileResponseModel>> updateBusinessDetails(
-    {required UpdateBusinessDetailsModel data
-  });
+    {required UpdateBusinessDetailsModel data});
+
+  Future<ApiResponse<dynamic>> getAllVouchers();
+
+  Future<ApiResponse<dynamic>> toggleVoucherActivation({required String voucherId});
+
+  Future<ApiResponse<CreateVoucherResponseModel>> createVoucher(
+    {required CreateVoucherRequestModel data});
 
   Future<void> addAuthorization();
 

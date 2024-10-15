@@ -10,7 +10,7 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
     //This will be removed when we have more than one country
     WidgetsBinding.instance.addPostFrameCallback(
       (_){
-        Future.delayed(const Duration(seconds: 1)).then(
+        Future.delayed(const Duration(milliseconds: 500)).then(
           (_){
             if(context.mounted){
               MealTripsHelperFunctions.executeOnlyOnce(
@@ -49,6 +49,7 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
             child: Form(
               key: formKey,
               child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -143,6 +144,7 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
                         );
                       }
                     ),
+                    Gap(100.h),
                   ],
                 ),
               ),

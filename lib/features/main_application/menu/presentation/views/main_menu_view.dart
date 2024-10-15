@@ -5,9 +5,6 @@ class MealTripsMainMenuView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ref = MealTripsHelperFunctions.getRef(context);
-    final userData = ref.read(homeDetailsProvider.notifier).getLoggedInUserData;
-
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       child: Column(
@@ -31,7 +28,6 @@ class MealTripsMainMenuView extends StatelessWidget {
             ),
           ),
 
-
           SizedBox(
             width: MealTripsHelperFunctions.getScreenWidth(context),
             child: const MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.ONBOARDING_RECT)
@@ -42,22 +38,53 @@ class MealTripsMainMenuView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  userData?.data?.user?.profile?.businessName ?? '',
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    fontSize: MealTripsFontSizes.size24,
-                  ),
+                Consumer(
+                  builder: (_, ref, __) {
+                    final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER));
+                    final vendorData = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+
+                    if(isLoading ?? false){
+                      return MealTripsLoadingIndicatorWidget(
+                        color: MealTripsColors.vendorSideBgColor
+                      );
+                    }
+                
+                    if(vendorData == null){
+                      return  MealTripsRefreshWidget(
+                        onRefresh: () async{
+                          final response = await ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
+                          if(context.mounted && !response.isSuccessful!){
+                            await showSuccessOrFailureNotification(context: context, response: response);
+                          }
+                        }
+                      );
+                    }
+
+                    final bizName = vendorData.data?.profile?.businessName;
+                    final address = vendorData.data?.address;
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          bizName ?? '',
+                          style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                            fontSize: MealTripsFontSizes.size24,
+                          ),
+                        ),
+                        Gap(5.h),
+                    
+                        Text(
+                          address ?? '',
+                          style: Theme.of(context).textTheme.bodySmall
+                        ),
+                        Gap(5.h),
+                      ],
+                    );
+                  }
                 ),
-                Gap(5.h),
 
-                Text(
-                  userData?.data?.user?.address ?? '',
-                  style: Theme.of(context).textTheme.bodySmall
-                ),
-                Gap(5.h),
-
-                const MealTripsVendorAvailableDaysWidget(),
-
+                const MealTripsVendorAvailabilityWidget(),
                 Gap(30.h),
 
                 Text(

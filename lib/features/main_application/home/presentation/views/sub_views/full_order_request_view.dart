@@ -15,10 +15,7 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
     final rejectBtnLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.REJECT_ORDER)) ?? false;
     final isLoading = acceptBtnLoading || rejectBtnLoading;  
 
-    final isValidPendingOrder = order.status == MealTripsOtherStrings.PENDING.toLowerCase()
-      && order.items?.first.product?.isActive == 1.toString();
-
-    //marach.log(order.items?.first.product?.isActive ?? '');
+    final isValidPendingOrder = order.status == OrderStatusEnum.pending.name;
 
     return MealTripsAnnotatedRegionWidget(
       child: MealTripsAbsorbPointerWidget(

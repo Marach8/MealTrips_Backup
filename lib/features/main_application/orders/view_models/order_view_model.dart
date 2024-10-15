@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final orderDetailProvider = StateNotifierProvider<OrderDetailsNotifier,
     AsyncValue<LoginResponseModel?>>((ref) {

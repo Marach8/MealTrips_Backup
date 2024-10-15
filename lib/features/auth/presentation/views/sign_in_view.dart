@@ -1,97 +1,123 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsSignInScreen extends HookConsumerWidget {
+class MealTripsSignInScreen extends StatefulHookConsumerWidget {
   const MealTripsSignInScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MealTripsSignInScreen> createState() => _MealTripsSignInScreenState();
+}
+
+class _MealTripsSignInScreenState extends ConsumerState<MealTripsSignInScreen> {
+  @override 
+  void initState(){
+    super.initState();
+    FlutterNativeSplash.remove();
+  }
+
+  @override
+  Widget build(context) {
     final emailController = useTextEditingController();
     final passwrdController = useTextEditingController();
 
-    final loginState = ref.watch(loginProvider);
-    final googleAuth = ref.watch(googleAuthProvider);
-    final isLoading = loginState is AsyncLoading;
-    final isLoading2 = googleAuth is AsyncLoading;
+    final isLoading1 = ref.watch(signInProvider) is AsyncLoading;
+    final isLoading2 = ref.watch(googleAuthProvider) is AsyncLoading;
 
     final formKey = GlobalKey<FormState>();
     final validator = Validator();
 
     return MealTripsAnnotatedRegionWidget(
-      child: Scaffold(
-        appBar: MealTripsAppBarWithBackArrow(
-          leadingWidth: 20,
-          title: Text(
-            MealTripsOtherStrings.SIGN_IN,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: MealTripsColors.brandBlack
-            ),
-          ),
-        ),
-        
-        body: MealTripsAbsorbPointerWidget(
-          shouldAbsorb: isLoading || isLoading2,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(15, 0, 15, 40),
-            child: Form(
-              key: formKey,
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      MealTripsOtherStrings.MEALTRIPS.toUpperCase(),
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: MealTripsColors.brandOrange,
+      child: Scaffold(        
+        body: SafeArea(
+          child: MealTripsAbsorbPointerWidget(
+            shouldAbsorb: isLoading1 || isLoading2,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(15, kToolbarHeight*0.3, 15, 40),
+              child: Form(
+                key: formKey,
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        MealTripsOtherStrings.SIGN_IN,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: MealTripsColors.brandBlack
+                        ),
                       ),
-                    ),
-                    Text(
-                      MealTripsOtherStrings.WELCOME_BACK,
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
-                    MealTripsTwoTextRichTextWidget(
-                      text1: MealTripsOtherStrings.DONT_HAVE_ACCT,
-                      text2: MealTripsOtherStrings.CREATE_NEW_ACCT,
-                      text2OnTap: () => context.goNamed(MealTripsRoutes.SIGN_UP),
-                      textStyle1: Theme.of(context).textTheme.bodyMedium,
-                      textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: MealTripsColors.vendorSideBgColor,
-                        decoration: TextDecoration.underline,
-                        fontWeight: MealTripsFontWeights.black
+                      Gap(20.h),
+                      Text(
+                        MealTripsOtherStrings.MEALTRIPS.toUpperCase(),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: MealTripsColors.brandOrange,
+                        ),
                       ),
-                    ),
-              
-                    Gap(40.h),
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EMAIL),
-                    MealTripsTextFieldWidget(
-                      controller: emailController,
-                      hintText: MealTripsOtherStrings.SAMPLE_EMAIL,
-                      validator: (text) => validator.validateField(textString: text,),
-                    ),
-                    Gap(20.h),
-              
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PASSWORD),
-                    Consumer(
-                      builder: (_, ref, __) {
-                        const signInPassword = MealTripsOtherStrings.SIGN_IN + MealTripsOtherStrings.PASSWORD;
-                        final hidePassword = ref.watch(globalBooleanProvider(signInPassword)) ?? true;
-                        return MealTripsTextFieldWidget(
-                          controller: passwrdController,
-                          obscureText: hidePassword,
-                          hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
-                          validator: (text) => validator.validateField(textString: text,),
-                          suffixIcon: const MealTripsTextFieldVisibilityWidget(suffixIdentity: signInPassword,)
-                        );
-                      }
-                    ),
-                    
-                    Gap(250.h),
-                    MealTripsElevatedButtonWidget(
-                      showLoading: isLoading,
-                      onPressed: () async{
-                        if(MealTripsHelperFunctions.formIsValidated(formKey)){
-                          final response = await ref.read(loginProvider.notifier).loginUser(
-                            email: emailController.text.trim(),
-                            password: passwrdController.text.trim(),
+                      Text(
+                        MealTripsOtherStrings.WELCOME_BACK,
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
+                      MealTripsTwoTextRichTextWidget(
+                        text1: MealTripsOtherStrings.DONT_HAVE_ACCT,
+                        text2: MealTripsOtherStrings.CREATE_NEW_ACCT,
+                        text2OnTap: () => context.goNamed(MealTripsRoutes.SIGN_UP),
+                        textStyle1: Theme.of(context).textTheme.bodyMedium,
+                        textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: MealTripsColors.vendorSideBgColor,
+                          decoration: TextDecoration.underline,
+                          fontWeight: MealTripsFontWeights.black
+                        ),
+                      ),
+                
+                      Gap(40.h),
+                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EMAIL),
+                      MealTripsTextFieldWidget(
+                        controller: emailController,
+                        hintText: MealTripsOtherStrings.SAMPLE_EMAIL,
+                        validator: (text) => validator.validateField(textString: text,),
+                      ),
+                      Gap(20.h),
+                
+                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PASSWORD),
+                      Consumer(
+                        builder: (_, ref, __) {
+                          const signInPassword = MealTripsOtherStrings.SIGN_IN + MealTripsOtherStrings.PASSWORD;
+                          final hidePassword = ref.watch(globalBooleanProvider(signInPassword)) ?? true;
+                          return MealTripsTextFieldWidget(
+                            controller: passwrdController,
+                            obscureText: hidePassword,
+                            hintText: MealTripsOtherStrings.SAMPLE_PSWRD,
+                            validator: (text) => validator.validateField(textString: text,),
+                            suffixIcon: const MealTripsTextFieldVisibilityWidget(suffixIdentity: signInPassword,)
+                          );
+                        }
+                      ),
+                      
+                      Gap(250.h),
+                      MealTripsElevatedButtonWidget(
+                        showLoading: isLoading1,
+                        onPressed: () async{
+                          if(MealTripsHelperFunctions.formIsValidated(formKey)){
+                            final response = await ref.read(signInProvider.notifier).loginUser(
+                              email: emailController.text.trim(),
+                              password: passwrdController.text.trim(),
+                            );
+                            if(context.mounted){
+                              await showSuccessOrFailureNotification(context: context, response: response);
+                              if(context.mounted && response.isSuccessful!){
+                                context.goNamed(MealTripsRoutes.HOME);
+                              }
+                            }
+                          }
+                        },
+                        buttonTitle: MealTripsOtherStrings.LOGIN,
+                      ),
+                      const Gap(5),
+                      
+                      MealTripsOutlinedButtonWidget(
+                        showLoading: isLoading2,
+                        padding: EdgeInsets.zero,
+                        onPressed: () async{
+                          final response = await ref.read(googleAuthProvider.notifier).continueWithGoogle(
+                            isSigningUp: false
                           );
                           if(context.mounted){
                             await showSuccessOrFailureNotification(context: context, response: response);
@@ -99,53 +125,35 @@ class MealTripsSignInScreen extends HookConsumerWidget {
                               context.goNamed(MealTripsRoutes.HOME);
                             }
                           }
-                        }
-                      },
-                      buttonTitle: MealTripsOtherStrings.LOGIN,
-                    ),
-                    const Gap(5),
-                    
-                    MealTripsOutlinedButtonWidget(
-                      showLoading: isLoading2,
-                      padding: EdgeInsets.zero,
-                      onPressed: () async{
-                        final response = await ref.read(googleAuthProvider.notifier).continueWithGoogle(
-                          isSigningUp: false
-                        );
-                        if(context.mounted){
-                          await showSuccessOrFailureNotification(context: context, response: response);
-                          if(context.mounted && response.isSuccessful!){
-                            context.goNamed(MealTripsRoutes.HOME);
-                          }
-                        }
-                      },
-                      child: const Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          MealTripsImageLoaderWidget(
-                            imagePath: MealTripsImageStrings.GOOGLE_ICON
-                          ),
-                          Gap(10),
-                          Text(MealTripsOtherStrings.CONTINUE_WITH_GOOGLE)
-                        ],
-                      ),
-                    ),
-                    Gap(30.h),
-                    GestureDetector(
-                      onTap: (){
-                        context.pushNamed(MealTripsRoutes.FORGOT_PSWRD);
-                      },
-                      child: Align(
-                        alignment: Alignment.center,
-                        child: Text(
-                          MealTripsOtherStrings.FORGOT_PSWRD,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: MealTripsColors.brandOrange
-                          ),
+                        },
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            MealTripsImageLoaderWidget(
+                              imagePath: MealTripsImageStrings.GOOGLE_ICON
+                            ),
+                            Gap(10),
+                            Text(MealTripsOtherStrings.CONTINUE_WITH_GOOGLE)
+                          ],
                         ),
                       ),
-                    )
-                  ],
+                      Gap(30.h),
+                      GestureDetector(
+                        onTap: (){
+                          context.pushNamed(MealTripsRoutes.FORGOT_PSWRD);
+                        },
+                        child: Align(
+                          alignment: Alignment.center,
+                          child: Text(
+                            MealTripsOtherStrings.FORGOT_PSWRD,
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: MealTripsColors.brandOrange
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsAllOrdersTabView extends ConsumerWidget{
   final List<Order>? orders;
@@ -23,12 +22,11 @@ class MealTripsAllOrdersTabView extends ConsumerWidget{
       child: Column(
         children: (orders ?? []).map(
           (order){
-            final orderTime = order.items?.first.product?.createdAt;
+            final orderTime = order.items?.first.date;
+            final image = order.items?.first.product?.images?.first;
             final orderStatusResult = MealTripsHelperFunctions.checkOrderStatus(order.status);
             final status = orderStatusResult.first as String;
             final statusColor = orderStatusResult.last as Color;
-
-            //final isActive = order.status != OrderStatus.cancelled.name;
 
             return ListTile(
               dense: true,
@@ -38,7 +36,17 @@ class MealTripsAllOrdersTabView extends ConsumerWidget{
               ),
               horizontalTitleGap: 10,
               contentPadding: EdgeInsets.zero,
-              leading: MealTripsCircleAvatar(diameter: 40, color: MealTripsColors.darkGreenBgColor),
+              leading: MealTripsCustomContainer(
+                boxShape: BoxShape.circle,
+                height: 40, width: 40,
+                radius: 20,
+                clipBehavior: Clip.hardEdge,
+                color: MealTripsColors.darkGreenBgColor,
+                child: MealTripsImageLoaderWidget(
+                  boxFit: BoxFit.fill,
+                  imagePath: image ?? ''
+                ),
+              ),
               title: Text(
                 (order.user?.firstname ?? MealTripsOtherStrings.NEW_USER) + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(

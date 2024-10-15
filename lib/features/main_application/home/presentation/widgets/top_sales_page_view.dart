@@ -17,18 +17,14 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
     }
 
     if(topMeals == null){
-      return Center(
-        child: GestureDetector(
-          onTap: () => ref.read(homeDetailsProvider.notifier).getAllTopSales(),
-          child: Text(
-            MealTripsOtherStrings.REFRESH,
-            style: Theme.of(context).textTheme.displaySmall?.copyWith(
-              fontSize: MealTripsFontSizes.size16,
-              color: MealTripsColors.darkGreenBgColor
-            ),
-          ),
-        ),
-      );  
+      return MealTripsRefreshWidget(
+        onRefresh: () async{
+          final response = await ref.read(homeDetailsProvider.notifier).getAllTopSales();
+          if(context.mounted && !response.isSuccessful!){
+            await showSuccessOrFailureNotification(context: context, response: response);
+          }
+        }
+      );
     }
 
     return Column(

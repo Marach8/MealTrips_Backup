@@ -90,6 +90,7 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                 showLoading: isLoading,
                 onPressed: () async{
                   final bankData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK));
+                  
                   if(MealTripsHelperFunctions.formIsValidated(formKey) && bankData != null){
                     final response = await ref.read(businesDetailsProvider.notifier).completeVendorProfile(
                       accountName: acctNameController.text.trim(),
@@ -97,18 +98,11 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                     );
                     if(context.mounted){
                       await showSuccessOrFailureNotification(context: context, response: response);
-              
                       if(response.isSuccessful! && context.mounted){
-                        context.goNamed(MealTripsRoutes.HOME);
-                        // context.goNamed(
-                        //   MealTripsRoutes.VENDOR_SUCCESS,
-                        //   extra: [
-                        //     MealTripsOtherStrings.BIZ_DETAILS_UPDATED,
-                        //     MealTripsOtherStrings.CONGRATS_UPLOAD_FIRST_PRODUCT,
-                        //     MealTripsOtherStrings.UPLOAD_PRODUCT,
-                        //     MealTripsRoutes.UPLOAD_1ST_PRODUCT
-                        //   ]
-                        // );
+                        await showAccountUnderReviewDialog(context);
+                        if(context.mounted){
+                          context.goNamed(MealTripsRoutes.HOME);
+                        }
                       }
                     }
                   }

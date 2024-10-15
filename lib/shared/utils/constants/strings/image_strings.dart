@@ -35,5 +35,5 @@ class MealTripsImageStrings{
   static const FORK_ICON = '$_generalSvgImagePath/ForkKnife.svg';
   static const EYE_IN_BOX_ICON = '$_generalSvgImagePath/Money.svg';
   static const BLUE_RECEIPT = '$_generalSvgImagePath/Receipt (1).svg';
-
+  static const WARNING_INFO = '$_generalSvgImagePath/information.svg';
 }

@@ -53,7 +53,7 @@ class MealTripsOtherStrings{
   static const SAMPLE_LGA  = 'Markurdi';
   static const SAMPLE_STATE = 'Benue';
   static const EMAIL = 'Email';
-  static const NO_PAYMENT = 'No payment yet';
+  static const PAYMENT_PENDING = 'Payment is pending';
   static const SAMPLE_EMAIL = 'youremail@example.com';
   static const PHONE = 'Phone number';
   static const SAMPLE_PHONE_NO = '8022935013';
@@ -61,6 +61,7 @@ class MealTripsOtherStrings{
   static const STREET_ADDRESS = 'Street address';
   static const SAMPLE_ADDRESS = 'No.6 Blessed Hostel, Sabba, Makurdi';
   static const PASSWORD = 'Password';
+  static const CATEGORIES = 'Categories';
   static const CONFIRM_PSWRD = 'Confirm password';
   static const AT_LEAST_8_CHAR = 'At least 8 characters';
   static const MUST_MATCH_CONFIRM_PSWRD = 'Must match confirm password';
@@ -73,7 +74,7 @@ class MealTripsOtherStrings{
 
   static const SIGN_IN = 'Sign in';
   static const WELCOME_BACK = 'Welcome back';
-  static const WElCOME = 'Welcome,';
+  static const WELCOME = 'Welcome,';
   static const DONT_HAVE_ACCT = "Don't have an account? ";
   static const CREATE_NEW_ACCT = 'Create a new account';
   static const FORGOT_PSWRD = 'Forgot password';
@@ -85,6 +86,7 @@ class MealTripsOtherStrings{
   static const RESEND_CODE = 'Resend code';
   static const CHECK_UR_EMAIL_FOR_CODE = 'Check your email and enter the 4 digit code sent to you.';
   static const VERIFY_EMAIL = 'Verify email';
+  static const AMOUNT = 'Amount';
   static const CHANGE_PSWRD = 'Change password';
   static const PSWRD_RESET_SUCCESS = 'Password reset successful!';
   static const U_HAVE_RESET_UR_PSWRD = 'You have successfully reset your password. You can now go back and login.';
@@ -108,6 +110,7 @@ class MealTripsOtherStrings{
   static const TYPE_CANNOT_BE_EMPTY = "'Select type' field cannot be empty!";
   static const REG_FAILED = 'Registration Failed';
   static const FAILED = 'Operation failed! Ensure you are entering the correct details...';
+  static const ERR_OCCURED = 'Oops! An error occured!';
   static const SELECT_TYPE = 'Select Type';
   static const INCORRECT_CODE = 'Incorrect code';
 
@@ -122,6 +125,8 @@ class MealTripsOtherStrings{
   static const RESTAURANT = 'Restaurant';
   static const SUPERMARKET = 'Supermarket';
   static const PHARMACY = 'Pharmacy';
+  static const DONE = 'Done';
+  static const SELECT_CATEGORIES_4_VOUCHER = 'Select categories for your voucher';
 
   static const UR_BIZ_LOCATION  = 'Where is your business located?';
   static const TELL_CUSTOMERS_UR_LOCATION = 'Tell your customers your location';
@@ -193,6 +198,7 @@ class MealTripsOtherStrings{
   static const FINISH_SETTING_UP = 'Finish setting up your profile!';
   static const UPDATE_PROFILE = 'Update my profile';
   static const JUST_PLACED_AN_ORDER = ' just placed an order';
+  static const INCORRECT_DATE = 'Must be in the form of yyyy-mm-dd hh:mm:ss';
 
   static const BOTTOM_NAV_BAR = 'Buttom_nav_bar';
   static const HOME = 'Home';
@@ -226,6 +232,7 @@ class MealTripsOtherStrings{
   static const INPUT_A_VALID_PRICE = 'Please, input a valid price!';
   static const CHOOSE_IF_FREE = 'You must choose if the product is free or not!';
   static const CHOOSE_TYPE_ND_CATEGORY = 'You must select the type and category of product!';
+  static const MUST_CHOOSE_CATEGORY = 'You must select at least a category';
   static const CHOOSE_IMAGE_2_UPLOAD = 'Please select the image you want to upload!';
 
   static const REASON_4_REJECTION = 'Reason for rejection';
@@ -292,8 +299,11 @@ class MealTripsOtherStrings{
   static const MANAGE_VOUCHER = 'Manage vouchers';
   static const HELP_ND_SUPPORT = 'Reach out to our support team';
   static const HELP_SUPPORT = 'Help & Support';
+  static const CANCEL = 'Cancel';
+  static const PROCEED = 'Proceed';
   static const LOGOUT = 'Logout';
   static const NO_AVAILABLE_TOPPINGS = 'You currently have no available toppings!';
+  static const EMAIL_ADDED = 'Email added!';
 
   static const PERSONAL_DETAILS = 'Personal details';
   static const REMOVE = 'Remove';
@@ -306,13 +316,17 @@ class MealTripsOtherStrings{
   static const VOUCHER_NAME = 'Voucher name';
   static const DESC = 'Description';
   static const VALUE = 'Value';
+  static const COUPON_CODE = 'Coupon code';
+  static const SAMPLE_COUPON_CODE = 'Enter a coupon code';
   static const EXPIRY_DATE = 'Expiry date';
   static const ELIGIBILITY = 'Eligibility';
   static const ALL_USERS = 'All users';
   static const NEW_USERS_ONLY = 'New users only';
   static const INDIVIDUAL = 'Individual';
   static const VALID_UNTIL = 'Valid Until';
+  static const USERS_EMAIL = "Users' email";
   static const USAGE = 'Usage';
+  static const INDIVIDUAL_EMAIL = 'Email of individual';
   static const DELETE = 'Delete';
   static const NEW_USER = 'New user';
   static const CREATE_NEW_VOUCHER = 'Create new voucher';
@@ -329,5 +343,22 @@ class MealTripsOtherStrings{
   static const CLOSE_SHOP = 'Close my shop';
   static const OPEN_SHOP = 'Open my shop';
   static const SAMPLE_FULL_NAME = 'Ajah Emmanuel Nnanna';
-  static const VENDOR_ACCOUNT_UNDER_REVIEW = "Dear vendor, your account is currently under review. You will be able to upload products once the review process is completed, within an estimated period of 2-3 business days.";
+  static const VENDOR_ACCOUNT_UNDER_REVIEW = "Dear vendor, your account is currently under review. You will be able to upload products and perform other important actions once the review process is completed, within few hours.";
+  static const ACCT_UNDER_REVIEW = 'Account under review';
+  static const UNREGISTERED_ACCT = "Oops! Your account is not registered. Kindly go to the create account page and complete your registration";
+  static const REGISTERED_ACCT = 'This account is already registered! Kindly go to the Login page to sign in.';
+  static const CONFIRM_DELETION = 'Are you sure you want to delete';
+
+  static const COUPON_OPTION = 'Coupon option';
+  static const ELIGIBLE_USERS = 'Eligible users';
+  static const CHOOSE_ELIGIBLE_USERS = 'Choose eligible users for this coupon';
+  static const AMOUNT_TYPE = 'Amount type';
+  static const CHOOSE_AMOUNT_TYPE = 'Choose amount type';
+  static const AUTOMATIC = 'Automatic';
+  static const MANUAL = 'Manual';
+  static const NEW_USERS = 'New users';
+  static const INDIVIDUALS = 'Individuals';
+  static const FIXED = 'Fixed';
+  static const PERCENTAGE = 'Percentage';
+  static const DISPLAY_CATS = 'Show Categories';
 }

@@ -16,7 +16,9 @@ abstract class HomeRepo {
 
   Future<ApiResponse<WalletBalanceModel>> getVendorBalance();
 
-  Future<ApiResponse<VendorProfileResponseModel>> getLoggedInUserProfile();
+  Future<ApiResponse<VendorProfileResponseModel>> getVendorProfile();
+
+  Future<ApiResponse<dynamic>> getNotifications();
 
   Future<void> addAuthorization();
 

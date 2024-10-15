@@ -33,12 +33,13 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
                 return const MealTripsLoadingIndicatorWidget(size: 15);
               }
               else if(walletBalance == null){
-                return GestureDetector(
-                  onTap: () async => await ref.read(homeDetailsProvider.notifier).getVendorBalance(),
-                  child: Text(
-                    MealTripsOtherStrings.REFRESH,
-                    style: Theme.of(context).textTheme.bodySmall
-                  ),
+                return  MealTripsRefreshWidget(
+                  onRefresh: () async{
+                    final response = await ref.read(homeDetailsProvider.notifier).getVendorBalance();
+                    if(context.mounted && !response.isSuccessful!){
+                      await showSuccessOrFailureNotification(context: context, response: response);
+                    }
+                  }
                 );
               }
               return Text(

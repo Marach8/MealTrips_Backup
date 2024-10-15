@@ -53,7 +53,7 @@ class _MealTripsSignUpScreenState extends ConsumerState<MealTripsSignUpScreen> {
     final formKey = GlobalKey<FormState>();
     final validator = Validator();
 
-    final signUpState = ref.watch(registrationProvider);
+    final signUpState = ref.watch(signUpProvider);
     final googleAuth = ref.watch(googleAuthProvider);
     final isLoading = signUpState is AsyncLoading;
     final isLoading2 = googleAuth is AsyncLoading;
@@ -202,7 +202,7 @@ class _MealTripsSignUpScreenState extends ConsumerState<MealTripsSignUpScreen> {
                           );
                           if(MealTripsHelperFunctions.formIsValidated(formKey)){
                             if(passwordsMatch){
-                              final response = await ref.read(registrationProvider.notifier).registerUser(
+                              final response = await ref.read(signUpProvider.notifier).registerUser(
                                 email: emailController.text.trim(),
                                 firstName: firstNameController.text.trim(),
                                 lastName: lastNameController.text.trim(),

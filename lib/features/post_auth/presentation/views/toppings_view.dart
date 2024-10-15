@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 class MealTripsToppingsScreen extends StatelessWidget {
   final ToppingsResponseModel toppings;
@@ -21,7 +22,15 @@ class MealTripsToppingsScreen extends StatelessWidget {
               (topping) => MealTripsAddToppingsWidget(topping: topping)
             ).toList(),
           ),
-        )
+        ),
+
+        bottomNavigationBar: Padding(
+          padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),
+          child: MealTripsElevatedButtonWidget(
+            onPressed: () => context.pop(),
+            buttonTitle: MealTripsOtherStrings.DONE,
+          ),
+        ),
       ),
     );
   }
@@ -83,10 +92,18 @@ class MealTripsAddToppingsWidget extends StatelessWidget {
           const Gap(10),
 
           GestureDetector(
-            onTap: () => MealTripsHelperFunctions.toggleABooleanProvider(
-              provider: globalBooleanProvider(topping.image ?? ''),
-              context: context
-            ),
+            onTap: ()async{              
+              MealTripsHelperFunctions.toggleABooleanProvider(
+                provider: globalBooleanProvider(topping.image ?? ''),
+                context: context
+              );
+              
+              if(context.mounted){
+                MealTripsHelperFunctions.selectOrUnselectToppingToBeAddedToAProduct(
+                  context: context, topping: topping
+                );
+              }
+            },
             child: MealTripsCustomContainer(
               padding: const EdgeInsets.fromLTRB(15, 5, 15, 5),
               radius: 20,

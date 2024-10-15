@@ -1,41 +1,36 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final GoRouter goRouter = GoRouter(
-  // redirectLimit: 1,
-  // redirect: (context, _) async{
-  //   final ref = MealTripsHelperFunctions.getRef(context);
-  //   final bool? isLoggedIn = await ref.read(robinStorageProvider)
-  //     .getObject(MealTripsOtherStrings.USER_AUTH_STATUS);
+  redirectLimit: 1,
+  redirect: (context, _) async{
+    final ref = MealTripsHelperFunctions.getRef(context);
+    final bool? isLoggedIn = await ref.read(robinStorageProvider)
+      .getObject(MealTripsOtherStrings.USER_LOGGED_IN_STATUS);
 
-  //   final bool? shouldRedirect = await ref.read(robinStorageProvider)
-  //     .getObject(MealTripsOtherStrings.SHOULD_REDIRECT);
+    final bool? shouldRedirect = await ref.read(robinStorageProvider)
+      .getObject(MealTripsOtherStrings.SHOULD_REDIRECT);
 
-  //   if(shouldRedirect ?? true){
-  //     if(isLoggedIn == null){
-  //       await ref.read(robinStorageProvider).saveObject(
-  //         MealTripsOtherStrings.SHOULD_REDIRECT, false
-  //       );
-  //       return MealTripsRouteStrings.VERIFY_LOCATION.addStartingSlash;
-  //     }
-  //     else if(isLoggedIn){
-  //       await ref.read(robinStorageProvider).saveObject(
-  //         MealTripsOtherStrings.SHOULD_REDIRECT, false
-  //       );
-  //       return MealTripsRouteStrings.HOME.addStartingSlash;
-  //     }
-  //     else{
-  //       await ref.read(robinStorageProvider).saveObject(
-  //         MealTripsOtherStrings.SHOULD_REDIRECT, false
-  //       );
-  //       return MealTripsRouteStrings.SIGN_IN.addStartingSlash;
-  //     }
-  //   }
+    if(shouldRedirect ?? true){
+      await ref.read(robinStorageProvider).saveObject(
+        MealTripsOtherStrings.SHOULD_REDIRECT, false
+      );
+      if(isLoggedIn == null){
+        return MealTripsRoutes.VERIFY_LOCATION.addStartingSlash;
+      }
+      else if(isLoggedIn){
+        return MealTripsRoutes.HOME.addStartingSlash;
+      }
+      else{
+        return MealTripsRoutes.SIGN_IN.addStartingSlash;
+      }
+    }
 
-  //   else{
-  //     return null;
-  //   }
-  // },
-  initialLocation: MealTripsRoutes.SIGN_UP.addStartingSlash,
+    else{
+      return null;
+    }
+  },
+  
+  //initialLocation: MealTripsRoutes.VERIFY_LOCATION.addStartingSlash,
   routes: [
     //ONBOARDING
     GoRoute(
@@ -53,14 +48,14 @@ final GoRouter goRouter = GoRouter(
 
     //AUTHENTICATION
     GoRoute(
-      name: MealTripsRoutes.SIGN_UP,
-      path: MealTripsRoutes.SIGN_UP.addStartingSlash,
-      builder: (_, __) => const MealTripsSignUpScreen(),
+      name: MealTripsRoutes.SIGN_IN,
+      path: MealTripsRoutes.SIGN_IN.addStartingSlash,
+      builder: (_, __) => const MealTripsSignInScreen(),
       routes: [
         GoRoute(
-          name: MealTripsRoutes.SIGN_IN,
-          path: MealTripsRoutes.SIGN_IN,
-          builder: (_, __) => const MealTripsSignInScreen()
+          name: MealTripsRoutes.SIGN_UP,
+          path: MealTripsRoutes.SIGN_UP,
+          builder: (_, __) => const MealTripsSignUpScreen()
         ),
         GoRoute(
           name: MealTripsRoutes.VENDOR_SUCCESS,

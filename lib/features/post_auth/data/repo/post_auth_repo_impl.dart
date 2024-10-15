@@ -20,13 +20,13 @@ class PostAuthRepoImpl implements PostAuthRepo {
         MealTripsRequestUrlStrings.ALL_COUNTRIES,
       );
       
-      removeAuthorization();
       return Successful(
         data: CountriesModel.fromJson(response.data),
       );
     } catch (e) {
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
 
@@ -39,14 +39,13 @@ class PostAuthRepoImpl implements PostAuthRepo {
         MealTripsRequestUrlStrings.STATES_IN_NIGERIA + countryId.toString(),
       );
 
-      removeAuthorization();
       return Successful(
         data: StatesModel.fromJson(response.data),
       );
     } catch (e) {
-      
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
 
@@ -58,15 +57,14 @@ class PostAuthRepoImpl implements PostAuthRepo {
       final response = await networkService.get(
         MealTripsRequestUrlStrings.LGAS_IN_A_STATE + stateId.toString(),
       );
-
-      removeAuthorization();
       
       return Successful(
         data: LGAsModels.fromJson(response.data),
       );
     } catch (e) {
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
 
@@ -78,17 +76,17 @@ class PostAuthRepoImpl implements PostAuthRepo {
       final response = await networkService.get(
         MealTripsRequestUrlStrings.BANKS
       );
-
-      removeAuthorization();
       
       return Successful(
         data: BanksModel.fromJson(response.data),
       );
     } catch (e) {
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
+
 
 
   @override
@@ -101,19 +99,19 @@ class PostAuthRepoImpl implements PostAuthRepo {
         data: data.toJson()
       );
 
-      removeAuthorization();
-      
       return Successful(
         data: CompleteProfileResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
 
   
-    @override
+  
+  @override
   Future<ApiResponse<GenericResponseModel>> addAProduct({
     required AddProductRequestModel data
   })async{
@@ -123,15 +121,14 @@ class PostAuthRepoImpl implements PostAuthRepo {
         MealTripsRequestUrlStrings.ADD_PRODUCT,
         data: data.toJson()
       );
-
-      removeAuthorization();
       
       return Successful(
         data: GenericResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
 
@@ -143,15 +140,14 @@ class PostAuthRepoImpl implements PostAuthRepo {
       final response = await networkService.get(
         MealTripsRequestUrlStrings.PRODUCT_CATEGORIES
       );
-
-      removeAuthorization();
       
       return Successful(
         data: ProductCategoriesModel.fromJson(response.data),
       );
     } catch (e) {
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
 
@@ -166,15 +162,14 @@ class PostAuthRepoImpl implements PostAuthRepo {
         MealTripsRequestUrlStrings.TOPPINGS,
         data: data.toJson()
       );
-
-      removeAuthorization();
       
       return Successful(
         data: GenericResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      removeAuthorization();
       return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
     }
   }
 
@@ -191,8 +186,7 @@ class PostAuthRepoImpl implements PostAuthRepo {
           headers: {'X-Requested-With': 'XMLHttpRequest'}, 
         ), 
       );
-      marach.log(response.data.toString());
-      
+
       return Successful(
         data: CloudinaryResponseModel.fromJson(response.data),
       );

@@ -15,6 +15,25 @@ final listOfBizTypes = [
 ];
 
 
+final listOfCouponOptions = [
+  MealTripsOtherStrings.AUTOMATIC,
+  MealTripsOtherStrings.MANUAL
+];
+
+
+final listOfEligibleUsers = [
+  MealTripsOtherStrings.ALL_USERS,
+  MealTripsOtherStrings.NEW_USERS,
+  MealTripsOtherStrings.INDIVIDUALS
+];
+
+
+final listOfAmountType = [
+  MealTripsOtherStrings.FIXED,
+  MealTripsOtherStrings.PERCENTAGE
+];
+
+
 final listOfIconsAndNames = [
   [MealTripsOtherStrings.HOME, Iconsax.home],
   [MealTripsOtherStrings.ORDERS, Icons.menu],

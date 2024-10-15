@@ -35,8 +35,6 @@ class AccountRepoImpl implements AccountRepo {
         MealTripsRequestUrlStrings.GET_VENDOR_TXNS
       );
 
-      marach.log(response.data.toString());
-
       return Successful(
         data: GenericResponseModel.fromJson(response.data),
       );
@@ -115,5 +113,73 @@ class AccountRepoImpl implements AccountRepo {
     } finally{
       removeAuthorization();
     }
-  }  
+  }
+  
+
+  
+  @override
+  Future<ApiResponse> getAllVouchers()async {
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.FETCH_VOUCHERS
+      );
+
+      return Successful(
+        data: VendorProfileResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse> toggleVoucherActivation({required String voucherId})async{
+    await addAuthorization();
+    try {
+      final response = await networkService.patch(
+        MealTripsRequestUrlStrings.TOGGLE_VOUCHER_ACTIVATION + voucherId
+      );
+
+      return Successful(
+        data: VendorProfileResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } finally{
+      removeAuthorization();
+    }
+  } 
+
+
+
+  @override
+  Future<ApiResponse<CreateVoucherResponseModel>> createVoucher(
+    {required CreateVoucherRequestModel data})async{
+    await addAuthorization();
+    try {
+      final response = await networkService.post(
+        MealTripsRequestUrlStrings.CREATE_VOUCHER,
+        data: data.toJson()
+      );
+
+      return Successful(
+        data: CreateVoucherResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } finally{
+      removeAuthorization();
+    } 
+  }
 }

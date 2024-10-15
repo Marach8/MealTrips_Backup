@@ -1,6 +1,6 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-final registrationProvider = 
+final signUpProvider = 
   StateNotifierProvider<RegistrationNotifier, AsyncValue<RegistrationModel?>>(
     (ref) => RegistrationNotifier(ref)
 );

@@ -1,47 +1,78 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
-class MealTripsHomeViewWidget extends ConsumerWidget {
+class MealTripsHomeViewWidget extends StatelessWidget {
   const MealTripsHomeViewWidget({
     super.key,
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final userData = ref.read(homeDetailsProvider.notifier).getLoggedInUserData;
-    
+  Widget build(context) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(15, 20, 15, 0),
+            padding: const EdgeInsets.fromLTRB(15, kToolbarHeight*0.3, 15, 20),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '${MealTripsOtherStrings.WElCOME} ${(userData?.data?.user?.fullname ?? 'New User')}',
-                  style: Theme.of(context).textTheme.titleSmall,
+                Consumer(
+                  builder: (_, ref, __) {                      
+                    final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER));
+                    final vendorData = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+
+                    if(isLoading ?? false){
+                      return MealTripsLoadingIndicatorWidget(
+                        color: MealTripsColors.vendorSideBgColor
+                      );
+                    }
+                
+                    if(vendorData == null){
+                      return  MealTripsRefreshWidget(
+                        onRefresh: () async{
+                          final response = await ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
+                          if(context.mounted && !response.isSuccessful!){
+                            await showSuccessOrFailureNotification(context: context, response: response);
+                          }
+                        }
+                      );
+                    }
+
+                    final fullName = vendorData.data?.fullname;
+                    final bizName = vendorData.data?.profile?.businessName;
+                
+                    return Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${MealTripsOtherStrings.WELCOME} ${fullName ?? MealTripsOtherStrings.NEW_USER}',
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
+                          Text(
+                            bizName ?? '',
+                            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                              fontWeight: MealTripsFontWeights.black
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
                 ),
-                const Spacer(),
+                Gap(10.w),
                 GestureDetector(
-                  onTap: (){},
+                  onTap: ()async{
+                    final ref = MealTripsHelperFunctions.getRef(context);
+                    ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
+                    //await ref.read(homeDetailsProvider.notifier).getNotifications();
+                  },
                   child: const MealTripsNotificationIcon()
                 ),
               ],
             ),
           ),
-          MealTripsCustomContainer(
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-            alignment: Alignment.centerLeft,
-            child: Text(
-              userData?.data?.user?.profile?.businessName ?? '',
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                fontWeight: MealTripsFontWeights.black
-              ),
-            ),
-          ),
-          
-          Gap(20.h),
     
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 15),
@@ -131,15 +162,13 @@ class MealTripsHomeViewWidget extends ConsumerWidget {
 
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 15),
-                      child: (pendingOrders == null || pendingOrders.isEmpty) ? GestureDetector(
-                        onTap: () => ref.read(homeDetailsProvider.notifier).getAllOrders(),
-                        child: Text(
-                          MealTripsOtherStrings.REFRESH,
-                          style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                            fontSize: MealTripsFontSizes.size16,
-                            color: MealTripsColors.darkGreenBgColor
-                          ),
-                        ),
+                      child: (pendingOrders == null || pendingOrders.isEmpty) ? MealTripsRefreshWidget(
+                        onRefresh: () async{
+                          final response = await ref.read(homeDetailsProvider.notifier).getAllOrders();
+                          if(context.mounted && !response.isSuccessful!){
+                            await showSuccessOrFailureNotification(context: context, response: response);
+                          }
+                        }
                       ) : GestureDetector(
                         onTap: () => MealTripsHelperFunctions.setAProvider(
                           provider: globalIntProvider(MealTripsOtherStrings.BOTTOM_NAV_BAR),
@@ -167,7 +196,6 @@ class MealTripsHomeViewWidget extends ConsumerWidget {
                     ),
                   ]
                 );
-                
               },
             ),
           ),

@@ -5,6 +5,7 @@ class AddProductRequestModel {
   final int categoryId;
   final String price;
   final List<String> images;
+  final List<String>? toppings;
 
   AddProductRequestModel({
     required this.name,
@@ -13,6 +14,7 @@ class AddProductRequestModel {
     required this.categoryId,
     required this.price,
     required this.images,
+    this.toppings
   });
 
   Map<String, dynamic> toJson() {
@@ -23,6 +25,7 @@ class AddProductRequestModel {
       'category_id': categoryId,
       'price': price,
       'images': images,
+      'toppings': toppings
     };
   }
 
