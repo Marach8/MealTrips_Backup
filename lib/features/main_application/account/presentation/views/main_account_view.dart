@@ -8,8 +8,8 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
     final acctDetailsLoading = ref.watch(accountProvider) is AsyncLoading;
     final bizDetailsLoading = ref.watch(businesDetailsProvider) is AsyncLoading;
     final logoutLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.LOGOUT)) ?? false;
-    final voucherLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.VOUCHER)) ?? false;
-    final isLoading = acctDetailsLoading || bizDetailsLoading || logoutLoading || voucherLoading;
+    final voucherAndCategoriesLoading = ref.watch(globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER)) ?? false;
+    final isLoading = acctDetailsLoading || bizDetailsLoading || logoutLoading || voucherAndCategoriesLoading;
 
     return MealTripsAnnotatedRegionWidget(
       child: MealTripsAbsorbPointerWidget(
@@ -190,14 +190,18 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                   MealTripsProfileInfoListTileWidget(
                     leadingIcon: Iconsax.wallet_25,
                     title: MealTripsOtherStrings.VOUCHER,
-                    showLoading: voucherLoading,
+                    showLoading: voucherAndCategoriesLoading,
                     subtitle: MealTripsOtherStrings.MANAGE_VOUCHER,
-                    onTap: ()async{
-                      final response = await ref.read(accountProvider.notifier).getVendorVouchers();
-                      if(context.mounted && !response.isSuccessful!){
-                        await showSuccessOrFailureNotification(context: context, response: response);
+                    onTap: ()async{                      
+                      final response = await ref.read(accountProvider.notifier).getVouchersAndCategories();
+
+                      if(context.mounted && !response.first!.isSuccessful!){
+                        await showSuccessOrFailureNotification(context: context, response: response.first!);
                       }
-                      else if(context.mounted){
+                      else if(context.mounted && !(response.last?.isSuccessful ?? true)){
+                        await showSuccessOrFailureNotification(context: context, response: response.first!);
+                      }
+                      else if(context.mounted && response.first!.isSuccessful! && response.last!.isSuccessful!){
                         context.pushNamed(MealTripsRoutes.MANAGE_VOUCHER);
                       }
                     }
@@ -213,13 +217,19 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                   Gap(20.h),
                   GestureDetector(
                     onTap: () async {
-                      final response = await ref.read(accountProvider.notifier).logout();
-                      if(context.mounted){
-                        await showSuccessOrFailureNotification(context: context, response: response);
-                        if(response.isSuccessful! && context.mounted){
-                          context.goNamed(MealTripsRoutes.SIGN_IN);
+                      showLogoutDialog(context).then(
+                        (result) async{
+                          if(result ?? false){
+                            final response = await ref.read(accountProvider.notifier).logout();
+                            if(context.mounted){
+                              await showSuccessOrFailureNotification(context: context, response: response);
+                              if(response.isSuccessful! && context.mounted){
+                                context.goNamed(MealTripsRoutes.SIGN_IN);
+                              }
+                            }
+                          }
                         }
-                      }
+                      );
                     },
                     
                     child: Row(

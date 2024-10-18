@@ -27,12 +27,15 @@ class MealTripsRoutes{
   static const FULL_ORDER_REQUEST = 'full_order_request';
   static const ORDER_ACCEPTED = 'order_accepted';
   static const CHOOSE_LOCATION = 'choose_location';
+  static const EDIT_PRODUCT = 'edit_product';
+  static const EDIT_TOPPINGS = 'edit_toppings';
   static const ORDER_DELIVERED = 'order_delivered';
   static const ORDER_ENROUTE = 'order_enroute';
   static const EDIT_PROFILE = 'edit_profile_tab_view';
   static const WALLET = 'wallet_screen';
   static const MANAGE_VOUCHER = 'manage_voucher';
   static const CREATE_VOUCHER = 'create_voucher';
+  static const EDIT_VOUCHER = 'edit_voucher';
   static const VOUCHER_SUCCESS = 'voucher_success';
   static const VENDOR_TOPPINGS = 'vendor_toppings';
 }

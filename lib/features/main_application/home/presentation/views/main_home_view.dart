@@ -65,8 +65,7 @@ class MealTripsHomeViewWidget extends StatelessWidget {
                 GestureDetector(
                   onTap: ()async{
                     final ref = MealTripsHelperFunctions.getRef(context);
-                    ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
-                    //await ref.read(homeDetailsProvider.notifier).getNotifications();
+                    await ref.read(homeDetailsProvider.notifier).getNotifications();
                   },
                   child: const MealTripsNotificationIcon()
                 ),

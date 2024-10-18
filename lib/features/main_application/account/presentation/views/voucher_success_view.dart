@@ -5,6 +5,9 @@ class MealTripsVoucherCreatedSuccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ref = MealTripsHelperFunctions.getRef(context);
+    final voucher = ref.read(globalStringProvider(MealTripsOtherStrings.UR_VOUCHER_CREATED));
+
     return MealTripsAnnotatedRegionWidget(
       brightness: Brightness.light,
       bgColor: MealTripsColors.vendorSideBgColor,
@@ -50,16 +53,28 @@ class MealTripsVoucherCreatedSuccessScreen extends StatelessWidget {
               Expanded(
                 flex: 4,
                 child: MealTripsElevatedButtonWidget(
-                  onPressed: () => context.goNamed(MealTripsRoutes.HOME),
+                  onPressed: (){},
                   buttonBgColor: MealTripsColors.white,
                   buttonFgColor: MealTripsColors.lightVendorColor,
-                  buttonTitle: 'MLT - 12348485878'
+                  buttonTitle: voucher
                 ),
               ),
               Gap(10.w),
               Expanded(
                 child: MealTripsElevatedButtonWidget(
-                  onPressed: () {},
+                  onPressed: ()async{
+                    await Clipboard.setData(ClipboardData(text: voucher));
+                    if(context.mounted){
+                      await showSuccessOrFailureNotification(
+                        context: context,
+                        response: GenericResponseModel(
+                          isSuccessful: true,
+                          responseMessage: MealTripsOtherStrings.COUPON_COPIED
+                        )
+                      );
+                      if(context.mounted){context.goNamed(MealTripsRoutes.HOME);}
+                    }
+                  },
                   buttonBgColor: MealTripsColors.white,
                   buttonFgColor: MealTripsColors.lightVendorColor,
                   child: const Icon(Iconsax.copy),

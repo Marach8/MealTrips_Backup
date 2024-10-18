@@ -27,7 +27,8 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
                   ),
                   Gap(20.h),
                   MealTripsListTileWithWhiteTileColor(
-                    onTap: () async{                      
+                    onTap: () async{
+                                           
                       await ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile().then(
                         (response) async{
                           if(response.isSuccessful!){

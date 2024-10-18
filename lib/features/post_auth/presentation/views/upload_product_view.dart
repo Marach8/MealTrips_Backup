@@ -1,9 +1,9 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 import 'dart:developer' as marach show log;
 
-class MealTripsUploadMealsScreen extends HookConsumerWidget {
+class MealTripsUploadProductScreen extends HookConsumerWidget {
   final String businessType;
-  const MealTripsUploadMealsScreen({
+  const MealTripsUploadProductScreen({
     super.key,
     required this.businessType
   });

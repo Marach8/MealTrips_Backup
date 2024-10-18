@@ -82,6 +82,7 @@ class MealTripsToppingItemsWidget extends ConsumerWidget {
                   price: topping.price ?? '',
                   desc: topping.description ?? '',
                   imagePath: topping.image ?? '',
+                  isFree: topping.isFree,
                 ),
               );
             }

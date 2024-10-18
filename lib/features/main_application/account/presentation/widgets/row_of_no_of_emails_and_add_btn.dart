@@ -1,7 +1,7 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsAddUserEmailButtonWidget extends ConsumerWidget {
-  const MealTripsAddUserEmailButtonWidget({
+class MealTripsRowOfCounterAddAndClearAllBtnsWidget extends ConsumerWidget {
+  const MealTripsRowOfCounterAddAndClearAllBtnsWidget({
     super.key,
     required this.usersEmailCntrl,
   });
@@ -16,6 +16,7 @@ class MealTripsAddUserEmailButtonWidget extends ConsumerWidget {
     final showUsersEmailField = selectedUsersOption == MealTripsOtherStrings.INDIVIDUALS;
 
     final selectedEmails = ref.watch(globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL)) as List?;
+    final enableClearAllBtn = (selectedEmails ?? []).isNotEmpty;
 
     return MealTripsAnimatedCrossFadeWidget(
       condition: showUsersEmailField,
@@ -32,6 +33,27 @@ class MealTripsAddUserEmailButtonWidget extends ConsumerWidget {
               (selectedEmails ?? []).length.toString(),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: MealTripsColors.darkGreenBgColor
+              ),
+            ),
+          ),
+
+
+          const Spacer(),
+          MealTripsCustomContainer(
+            onTap: enableClearAllBtn ? () async{
+              ref.invalidate(globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL));
+              usersEmailCntrl.clear();
+            } : null,
+            radius: 5,
+            margin: const EdgeInsets.only(top: 5),
+            padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
+            color: enableClearAllBtn ? MealTripsColors.darkGreenBgColor 
+              : MealTripsColors.darkGreenBgColor.withOpacity(0.2),
+            border: Border.all(color: MealTripsColors.darkGreenBgColor),
+            child: Text(
+              MealTripsOtherStrings.CLEAR_ALL,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: MealTripsColors.white
               ),
             ),
           ),

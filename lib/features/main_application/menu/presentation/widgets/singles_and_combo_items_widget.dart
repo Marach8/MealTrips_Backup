@@ -94,6 +94,8 @@ class MealTripsComboAndSingleItemsWidget extends ConsumerWidget {
                   price: (product.price ?? 0).toString(),
                   desc: product.description ?? '',
                   imagePath: product.images?.first ?? '',
+                  productType: product.type,
+                  category: product.category
                 ),
               );
             }

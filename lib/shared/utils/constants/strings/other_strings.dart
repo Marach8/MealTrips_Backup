@@ -169,6 +169,7 @@ class MealTripsOtherStrings{
   static const PRODUCT_TYPE = 'Product type';
   static const FREE_TOPPING = 'Select whether this topping is free';
   static const IS_TOPPING_FREE = 'Is free?';
+  static const VOUCHERS_WILL_APPEAR_HERE = 'Your vouchers will appear here...';
   static const SELECT_PRODUCT_TYPE = 'Select product type';
   static const DESCRIPTION = 'Description';
   static const MAX_500_CHAR = 'Max 500 characters';
@@ -240,6 +241,7 @@ class MealTripsOtherStrings{
   static const MEAL_UNAVAILABLE = 'Meal unavailable';
   static const UNAVAILABLE = 'Currently Unavailable';
   static const PAYMENT_LOW = 'Payment too low';
+  static const COUPON_COPIED = 'Voucher code copied successfully!';
   static const RESTAURANT_CLOSED = 'Restaurant closed';
   static const CONFIRM_ACCEPT_ORDER = 'Confirm accept order';
   static const ACCEPT_ORDER_DESC = 'Are you sure you want to accep this order? Do check if you have all requested items in stock before proceeding';
@@ -275,6 +277,7 @@ class MealTripsOtherStrings{
   static const NO_PROCESSING_ORDERS = 'You have no processing orders';
   static const NO_DELIVERED_ORDERS = 'You have no delivered orders';
   static const A_NEW_USER = 'A new user';
+  static const CLEAR_ALL = 'Clear all';
   static const ORDER_EXPIRED = 'This order has expired!';
   static const ALL = 'All';
   static const EDIT = 'Edit';
@@ -312,6 +315,7 @@ class MealTripsOtherStrings{
   static const SAVE_CHANGES = 'Save changes';
   static const TXN_HISTORY = 'Transaction history';
   static const REVOKE_VOUCHER = 'Revoke voucher';
+  static const ENABLE_VOUCHER = 'Enable voucher';
   static const CREATE_VOUCHER = 'Create voucher';
   static const VOUCHER_NAME = 'Voucher name';
   static const DESC = 'Description';
@@ -348,6 +352,7 @@ class MealTripsOtherStrings{
   static const UNREGISTERED_ACCT = "Oops! Your account is not registered. Kindly go to the create account page and complete your registration";
   static const REGISTERED_ACCT = 'This account is already registered! Kindly go to the Login page to sign in.';
   static const CONFIRM_DELETION = 'Are you sure you want to delete';
+  static const CONFIRM_LOGOUT = 'Are you sure you want to logout?';
 
   static const COUPON_OPTION = 'Coupon option';
   static const ELIGIBLE_USERS = 'Eligible users';

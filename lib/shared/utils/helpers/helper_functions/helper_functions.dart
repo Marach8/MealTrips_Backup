@@ -94,24 +94,49 @@ class MealTripsHelperFunctions{
 
 
 
-  static void deselectATopping({
+  static void initializeEditFields({
     required BuildContext context,
-    required ToppingModel topping
+    required CouponData couponData
   }){
-    final ref = getRef(context);
-    // final listOfSelectedTopping = ref.read(
-    //   globalObjectProvider(MealTripsOtherStrings.TOPPINGS)) as List<dynamic>?;
+    List<String> listOfCatNames = [];
 
-    // final newList = List<ToppingModel>.from(listOfSelectedTopping ?? [])..removeWhere(
-    //   (topping) => topping.id == topping.id
-    // );
-    //This line deselects this topping in the toppings view
-    //ref.invalidate(globalBooleanProvider(topping.image ?? ''));
+    if((couponData.categories ?? []).isEmpty){
+      final ref = getRef(context);
+      final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
+      listOfCatNames = (data).map(
+        (cat) => cat.categoryName
+      ).toList();
 
-    // setAProvider(
-    //   provider: globalObjectProvider(MealTripsOtherStrings.TOPPINGS),
-    //   value: newList, context: context,
-    // );
+      setAProvider(
+        provider: globalBooleanProvider(MealTripsOtherStrings.ALL),
+        value: true, context: context
+      );
+      //This provider ensures that the "All" controls the other checkboxes
+      setAProvider(
+        provider: globalBooleanProvider(MealTripsOtherStrings.VOUCHER_NAME),
+        value: true, context: context
+      );
+      
+    }
+
+    for(VoucherCategory cat in couponData.categories ?? []){
+      listOfCatNames.add(cat.name ?? '');
+      setAProvider(
+        provider: globalBooleanProvider(cat.name ?? ''),
+        value: true, context: context
+      );
+    }
+    setAProvider(
+      provider: globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL),
+      value: List<String>.from(couponData.usersEmail ?? []),
+      context: context
+    );
+
+    setAProvider(
+      provider: globalObjectProvider(MealTripsOtherStrings.DISPLAY_CATS),
+      value: listOfCatNames,
+      context: context
+    );
   }
 
 
@@ -394,6 +419,11 @@ class MealTripsHelperFunctions{
       globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL)
     ];
 
+    final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
+    for(CategoryData i in data){
+      ref.invalidate(globalBooleanProvider(i.categoryName));
+    }
+    
     for(var i in list){
       ref.invalidate(i);
     }

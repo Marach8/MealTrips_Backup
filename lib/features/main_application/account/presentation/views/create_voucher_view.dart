@@ -178,7 +178,7 @@ class MealTripsCreateNewVoucherScreen extends HookConsumerWidget {
                   
                   Align(
                     alignment: Alignment.centerRight,
-                    child: MealTripsAddUserEmailButtonWidget(usersEmailCntrl: usersEmailCntrl),
+                    child: MealTripsRowOfCounterAddAndClearAllBtnsWidget(usersEmailCntrl: usersEmailCntrl),
                   ),
               
                   Gap(20.h),

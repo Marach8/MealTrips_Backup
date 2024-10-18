@@ -5,7 +5,7 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
   final bool? showLoading;
   final String buttonTitle;
   final VoidCallback onPressed;
-  final Color? buttonBgColor,
+  final Color? buttonBgColor, loadingIndicatorColor,
   buttonFgColor;
   final double? height;
   final Widget? child;
@@ -17,6 +17,7 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
     this.buttonBgColor,
     this.buttonFgColor,
     this.showLoading,
+    this.loadingIndicatorColor,
     this.height,
     this.child
   });
@@ -32,7 +33,9 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
       onPressed: onPressed,
       child: MealTripsTwoWidgetsScalingAnimatedSwitcher(
         condition: (showLoading ?? false),
-        secondChild: MealTripsLoadingIndicatorWidget(color: MealTripsColors.white),
+        secondChild: MealTripsLoadingIndicatorWidget(
+          color: loadingIndicatorColor ?? MealTripsColors.white
+        ),
         firstChild: child ?? Text(buttonTitle),
       )
     );

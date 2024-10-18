@@ -14,6 +14,10 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
   final Ref ref;
   final AccountRepo accountRepo;
 
+  GetVendorVouchersResponseModel? _vendorVouchers;
+  GetVendorVouchersResponseModel? get getVendorCoupons => _vendorVouchers;
+
+
   Future<GenericResponseModel> getVendorTxns() async {
     state = const AsyncLoading();
     try{
@@ -281,6 +285,29 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
 
 
+  Future<List<GenericResponseModel?>> getVouchersAndCategories() async{
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER),
+      value: true, ref: ref
+    );
+    GenericResponseModel? response;
+    final getVoucherResponse = await getVendorVouchers();
+    if(getVoucherResponse.isSuccessful!){
+      final data = ref.read(businesDetailsProvider.notifier).getCategoriesData;
+      if((data ?? []).isEmpty){
+        response = await ref.read(businesDetailsProvider.notifier).getProductCategories();
+      }
+      else{
+        response = GenericResponseModel(isSuccessful: true,);
+      }
+    }
+
+    ref.invalidate(globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER));
+    return [getVoucherResponse, response];
+  }
+
+
+
   Future<GenericResponseModel> getVendorVouchers() async {
     MealTripsHelperFunctions.setAProvider(
       provider: globalBooleanProvider(MealTripsOtherStrings.VOUCHER),
@@ -290,16 +317,17 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
     try{
       final response = await accountRepo.getAllVouchers();
 
-      final result = await response.when(
-        successful: (result) async{
-          final responseMessage = result.data?.message;          
+      final result = response.when(
+        successful: (result){
+          final responseMessage = result.data?.message; 
+          _vendorVouchers = result.data;         
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
           );
         },
 
-        error: (error) async {
+        error: (error){
           final responseMessage = error.error.message;
           return GenericResponseModel(
             isSuccessful: false,
@@ -321,20 +349,49 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
 
 
-  Future<GenericResponseModel> activateOrDeactivateVoucher(String voucherId) async {
+  Future<GenericResponseModel> activateOrDeactivateVoucher({
+    required int voucherId,
+    required String uuid
+  }) async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(uuid),
+      value: true, ref: ref
+    );
     try{
-      final response = await accountRepo.toggleVoucherActivation(voucherId: voucherId);
+      final response = await accountRepo.toggleVoucherActivation(voucherId: voucherId.toString());
 
-      final result = await response.when(
-        successful: (result) async{
-          final responseMessage = result.data?.message;          
+      final result = response.when(
+        successful: (result){
+          final responseMessage = result.data?.responseMessage; 
+
+          final indexOfVoucher = _vendorVouchers?.data?.data?.indexWhere(
+            (voucher) => voucher.id == voucherId
+          );
+
+          if(indexOfVoucher != null && indexOfVoucher != -1) {
+            final activeValue = _vendorVouchers?.data?.data?[indexOfVoucher].isActive;
+            if(activeValue == 1.toString()){
+              _vendorVouchers?.data?.data?[indexOfVoucher].isActive = 0.toString();
+            }
+            else{
+              _vendorVouchers?.data?.data?[indexOfVoucher].isActive = 1.toString();
+            }
+          }
+
+          //Controls showing revoke or enable voucher.
+          final newText = MealTripsOtherStrings.ENABLE_VOUCHER + uuid;
+          MealTripsHelperFunctions.toggleABooleanProvider(
+            provider: globalBooleanProvider(newText),
+            ref: ref
+          );
+
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
           );
         },
 
-        error: (error) async {
+        error: (error){
           final responseMessage = error.error.message;
           return GenericResponseModel(
             isSuccessful: false,
@@ -351,7 +408,61 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
-    finally{}
+    finally{ref.invalidate(globalBooleanProvider(uuid));}
+  }
+
+
+
+  Future<GenericResponseModel> deleteVoucher({
+    required int voucherId,
+    required String uuid
+  }) async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(uuid+voucherId.toString()),
+      value: true, ref: ref
+    );
+
+    try{
+      final response = await accountRepo.deleteVoucher(voucherId: voucherId.toString());
+
+      final result = response.when(
+        successful: (result){
+          final responseMessage = result.data?.responseMessage;
+
+          _vendorVouchers?.data?.data?.removeWhere(
+            (voucher) => voucher.id == voucherId
+          );
+
+          final identity = uuid + MealTripsOtherStrings.DELETE;
+          MealTripsHelperFunctions.setAProvider(
+            value: true, ref: ref,
+            provider: globalBooleanProvider(identity)
+          );
+          
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error){
+          final responseMessage = error.error.message;
+          return GenericResponseModel(
+            isSuccessful: false,
+            responseMessage: responseMessage
+          );
+        },
+      );
+
+      return result;
+    }
+    catch (e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{ref.invalidate(globalBooleanProvider(uuid+voucherId.toString()));}
   }
 
 
@@ -393,7 +504,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       final addedEmails = ref.read(globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL)) as List?;
       final usersEmail = List<String>.from(addedEmails ?? []);
 
-      final voucherModel = CreateVoucherRequestModel(
+      final voucherModel = CreateOrEditVoucherRequestModel(
         name: name,
         description: desc,
         couponOption: selectedCouponOption.toLowerCase(),
@@ -409,17 +520,108 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
       final response = await accountRepo.createVoucher(data: voucherModel);
 
-      final result = await response.when(
-        successful: (result) async{
+      final result = response.when(
+        successful: (result){
           final responseMessage = result.data?.message; 
-          MealTripsHelperFunctions.resetProvidersUsedInCreatingVoucher(ref);       
+          MealTripsHelperFunctions.resetProvidersUsedInCreatingVoucher(ref); 
+          getVendorVouchers();
+
+          MealTripsHelperFunctions.setAProvider(
+            ref: ref, 
+            value: result.data?.data?.couponCode,
+            provider: globalStringProvider(MealTripsOtherStrings.UR_VOUCHER_CREATED)
+          );
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
           );
         },
 
-        error: (error) async {
+        error: (error) {
+          final responseMessage = error.error.message;
+          return GenericResponseModel(
+            isSuccessful: false,
+            responseMessage: responseMessage
+          );
+        },
+      );
+
+      return result;
+    }
+    catch (e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
+  }
+
+
+
+  Future<GenericResponseModel> editVoucher({
+    required String name,
+    required String desc,
+    required String usage,
+    required String amount,
+    required String expiryDate,
+    required String voucherId
+   }) async {
+    state = const AsyncLoading();
+    try{
+      final selectedCategoryNames = ref.read(globalObjectProvider(MealTripsOtherStrings.DISPLAY_CATS)) as List?;
+      final categories = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
+      List<int> listOfCatIds = [];
+
+      if(selectedCategoryNames?.length == 10){
+        listOfCatIds = [0];
+      }
+      else{
+        final selectedCategories = (categories).where(
+          (category) => (selectedCategoryNames ?? []).contains(category.categoryName)
+        );
+        
+        for(CategoryData cat in selectedCategories){
+          listOfCatIds.add(cat.id);
+        }
+      }
+
+      final selectedUsers = ref.read(globalStringProvider(MealTripsOtherStrings.CHOOSE_ELIGIBLE_USERS));
+      final eligibleUsers = selectedUsers.toLowerCase().split(' ').join('-');
+
+      final amountType = ref.read(globalStringProvider(MealTripsOtherStrings.FIXED)).toLowerCase();
+
+      final addedEmails = ref.read(globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL)) as List?;
+      final usersEmail = List<String>.from(addedEmails ?? []);
+
+      final voucherModel = CreateOrEditVoucherRequestModel(
+        name: name,
+        description: desc,
+        categories: listOfCatIds,
+        eligibleUsers: eligibleUsers,
+        usage: int.tryParse(usage) ?? 0,
+        amountType: amountType,
+        amount: double.tryParse(amount) ?? 0.0,
+        expiryDate: expiryDate,
+        usersEmail: usersEmail
+      );
+
+      final response = await accountRepo.editVoucher(
+        voucherId: voucherId,
+        data: voucherModel
+      );
+
+      final result = response.when(
+        successful: (result){
+          final responseMessage = result.data?.responseMessage; 
+          MealTripsHelperFunctions.resetProvidersUsedInCreatingVoucher(ref); 
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) {
           final responseMessage = error.error.message;
           return GenericResponseModel(
             isSuccessful: false,

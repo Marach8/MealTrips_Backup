@@ -3,6 +3,9 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 class MealTripsMenuItemWidget extends StatelessWidget {
   final String imagePath, name, desc, price, id;
   final bool isTopping;
+  final bool? isFree;
+  final String? productType;
+  final CategoryModel? category;
   const MealTripsMenuItemWidget({
     super.key,
     required this.imagePath,
@@ -10,6 +13,9 @@ class MealTripsMenuItemWidget extends StatelessWidget {
     required this.desc,
     required this.price,
     required this.id,
+    this.productType,
+    this.isFree,
+    this.category,
     this.isTopping = false
   });
 
@@ -131,8 +137,42 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                       )
                     ),
                     const Spacer(),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 5),
+                    MealTripsCustomContainer(
+                      onTap: (){
+                        if(isTopping){
+                          context.pushNamed(
+                            MealTripsRoutes.EDIT_TOPPINGS,
+                            extra: ToppingModel(
+                              name: name,
+                              price: price,
+                              description: desc,
+                              image: imagePath,
+                              id: id,
+                              isFree: isFree
+                            )
+                          );
+                        } 
+                        else{
+                          context.pushNamed(
+                            MealTripsRoutes.EDIT_PRODUCT,
+                            extra: ProductModel(
+                              name: name,
+                              price: int.tryParse(price),
+                              description: desc,
+                              images: [imagePath],
+                              type: productType,
+                              id: id,
+                              category: category
+                            )
+                          );
+                        }
+                      },
+                      radius: 2, 
+                      border: Border.all(
+                        width: 0.2,
+                        color: MealTripsColors.darkGreenBgColor
+                      ),
+                      padding: const EdgeInsets.only(right: 5, left: 5),
                       child: Text(
                         MealTripsOtherStrings.EDIT,
                         style: Theme.of(context).textTheme.bodyMedium,

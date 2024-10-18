@@ -4,3 +4,4 @@ export 'wallet_view.dart';
 export 'manage_voucher_view.dart';
 export 'create_voucher_view.dart';
 export 'voucher_success_view.dart';
+export 'edit_voucher_view.dart';

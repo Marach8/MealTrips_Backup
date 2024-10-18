@@ -118,7 +118,7 @@ class AccountRepoImpl implements AccountRepo {
 
   
   @override
-  Future<ApiResponse> getAllVouchers()async {
+  Future<ApiResponse<GetVendorVouchersResponseModel>> getAllVouchers()async {
     await addAuthorization();
     try {
       final response = await networkService.get(
@@ -126,9 +126,10 @@ class AccountRepoImpl implements AccountRepo {
       );
 
       return Successful(
-        data: VendorProfileResponseModel.fromJson(response.data)
+        data: GetVendorVouchersResponseModel.fromJson(response.data)
       );
     } catch (e) {
+      marach.log(e.toString());
       return Error(
         error: MealTripsException.getException(e),
       );
@@ -140,15 +141,37 @@ class AccountRepoImpl implements AccountRepo {
 
 
   @override
-  Future<ApiResponse> toggleVoucherActivation({required String voucherId})async{
+  Future<ApiResponse<GenericResponseModel>> toggleVoucherActivation({required String voucherId})async{
     await addAuthorization();
     try {
       final response = await networkService.patch(
-        MealTripsRequestUrlStrings.TOGGLE_VOUCHER_ACTIVATION + voucherId
+        MealTripsRequestUrlStrings.TOGGLE_OR_DELETE_VOUCHER + voucherId
       );
 
       return Successful(
-        data: VendorProfileResponseModel.fromJson(response.data)
+        data: GenericResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } finally{
+      removeAuthorization();
+    }
+  }
+
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> deleteVoucher({required String voucherId})async{
+    await addAuthorization();
+    try {
+      final response = await networkService.delete(
+        MealTripsRequestUrlStrings.TOGGLE_OR_DELETE_VOUCHER + voucherId
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data)
       );
     } catch (e) {
       return Error(
@@ -163,18 +186,42 @@ class AccountRepoImpl implements AccountRepo {
 
   @override
   Future<ApiResponse<CreateVoucherResponseModel>> createVoucher(
-    {required CreateVoucherRequestModel data})async{
+    {required CreateOrEditVoucherRequestModel data})async{
     await addAuthorization();
     try {
       final response = await networkService.post(
         MealTripsRequestUrlStrings.CREATE_VOUCHER,
-        data: data.toJson()
+        data: data.toCreateJson()
       );
 
       return Successful(
         data: CreateVoucherResponseModel.fromJson(response.data)
       );
     } catch (e) {
+      marach.log(e.toString());
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } finally{
+      removeAuthorization();
+    } 
+  }
+  
+  @override
+  Future<ApiResponse<GenericResponseModel>> editVoucher(
+    {required String voucherId, required CreateOrEditVoucherRequestModel data}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.put(
+        MealTripsRequestUrlStrings.TOGGLE_OR_DELETE_VOUCHER + voucherId,
+        data: data.toEditJson()
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      marach.log(e.toString());
       return Error(
         error: MealTripsException.getException(e),
       );

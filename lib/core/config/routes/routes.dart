@@ -154,7 +154,7 @@ final GoRouter goRouter = GoRouter(
           path: MealTripsRoutes.UPLOAD_PRODUCT,
           builder: (_, state) {
             final businessType = state.extra as String;
-            return MealTripsUploadMealsScreen(businessType: businessType);
+            return MealTripsUploadProductScreen(businessType: businessType);
           }
         ),
         GoRoute(
@@ -183,6 +183,7 @@ final GoRouter goRouter = GoRouter(
             return MealTripsFullOrderRequestScreen(order: pendingOrder);
           }
         ),
+
         GoRoute(
           name: MealTripsRoutes.ORDER_ACCEPTED,
           path: MealTripsRoutes.ORDER_ACCEPTED,
@@ -191,6 +192,7 @@ final GoRouter goRouter = GoRouter(
             return MealTripsOrderAcceptedScreen(pendingOrder: pendingOrder);
           } 
         ),
+
         GoRoute(
           name: MealTripsRoutes.CHOOSE_LOCATION,
           path: MealTripsRoutes.CHOOSE_LOCATION,
@@ -216,9 +218,36 @@ final GoRouter goRouter = GoRouter(
         ),
 
         GoRoute(
+          name: MealTripsRoutes.EDIT_PRODUCT,
+          path: MealTripsRoutes.EDIT_PRODUCT,
+          builder: (_, state){
+            final product = state.extra as ProductModel;
+            return MealTripsEditProductScreen(productModel: product);
+          }
+        ),
+
+        GoRoute(
+          name: MealTripsRoutes.EDIT_TOPPINGS,
+          path: MealTripsRoutes.EDIT_TOPPINGS,
+          builder: (_, state){
+            final topping = state.extra as ToppingModel;
+            return MealTripsEditToppingsScreen(toppingModel: topping);
+          }
+        ),
+
+        GoRoute(
           name: MealTripsRoutes.CREATE_VOUCHER,
           path: MealTripsRoutes.CREATE_VOUCHER,
           builder: (_, __) => const MealTripsCreateNewVoucherScreen()
+        ),
+
+        GoRoute(
+          name: MealTripsRoutes.EDIT_VOUCHER,
+          path: MealTripsRoutes.EDIT_VOUCHER,
+          builder: (_, state){
+            final voucher = state.extra as CouponData;
+            return MealTripsEditVoucherScreen(voucher: voucher);
+          }
         ),
 
         GoRoute(

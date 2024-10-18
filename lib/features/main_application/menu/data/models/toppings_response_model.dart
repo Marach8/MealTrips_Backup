@@ -43,6 +43,7 @@ class ToppingModel {
   String? isActive;
   final DateTime? createdAt;
   final DateTime? updatedAt;
+  final bool? isFree;
 
   ToppingModel({
     this.id,
@@ -52,7 +53,8 @@ class ToppingModel {
     this.image,
     this.createdAt,
     this.updatedAt,
-    this.isActive
+    this.isActive,
+    this.isFree
   });
 
   factory ToppingModel.fromJson(Map<String, dynamic> json) {
