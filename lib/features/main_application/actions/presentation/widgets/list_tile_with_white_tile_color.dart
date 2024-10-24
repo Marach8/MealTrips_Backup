@@ -37,13 +37,13 @@ class MealTripsListTileWithWhiteTileColor extends StatelessWidget {
         trailing: Consumer(
           builder: (_, ref, __) {
             bool? showLoading;
+            const actionsProduct = MealTripsOtherStrings.ACTIONS + MealTripsOtherStrings.UPLOAD_PRODUCT;
 
-            final bizDetailsLoading = ref.watch(businesDetailsProvider) is AsyncLoading;
-            final getProfileLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER)) ?? false;
+            final vendorChecksLoading = ref.watch(globalBooleanProvider(actionsProduct)) ?? false;
             final txnLoading = ref.watch(accountProvider) is AsyncLoading;
             
             if(title == MealTripsOtherStrings.UPLOAD_PRODUCT){
-              showLoading = bizDetailsLoading || getProfileLoading;
+              showLoading = vendorChecksLoading;
             }
             else if(title == MealTripsOtherStrings.MY_EARNINGS){
               showLoading = txnLoading;

@@ -43,10 +43,10 @@ class CouponData {
   final List<VoucherCategory>? categories;
   final String? eligibleUsers;
   final List<String>? usersEmail;
-  String? isActive;
+  int? isActive;
   final Creator? creator;
   final String? couponType;
-  final String? usage;
+  final int? usage;
   final String? amountType;
   final String? amount;
   final String? expiryDate;
@@ -85,12 +85,12 @@ class CouponData {
           .toList(),
       eligibleUsers: json['eligible_users'] as String?,
       usersEmail: (json['users_email'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      isActive: json['is_active'] as String?,
+      isActive: json['is_active'],
       creator: json['creator'] != null ? Creator.fromJson(json['creator']) : null,
       couponType: json['coupon_type'] as String?,
-      usage: json['usage'] as String?,
+      usage: json['usage'],
       amountType: json['amount_type'] as String?,
-      amount: json['amount'] as String?,
+      amount: json['amount'],
       expiryDate: json['expiry_date'] as String?,
       createdAt: json['created_at'] as String?,
       updatedAt: json['updated_at'] as String?,
@@ -129,11 +129,11 @@ class Creator {
   final String? lastname;
   final String? fullname;
   final String? businessName;
-  final String? prepTime;
+  final int? prepTime;
   final String? longitude;
   final String? latitude;
   final String? address;
-  final String? rating;
+  final dynamic rating;
 
   Creator({
     this.id,
@@ -157,7 +157,7 @@ class Creator {
       lastname: json['lastname'] as String?,
       fullname: json['fullname'] as String?,
       businessName: json['business_name'] as String?,
-      prepTime: json['prep_time'] as String?,
+      prepTime: json['prep_time'],
       longitude: json['longitude'] as String?,
       latitude: json['latitude'] as String?,
       address: json['address'] as String?,

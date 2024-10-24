@@ -1,7 +1,8 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsHomeScreen extends ConsumerStatefulWidget {
-  const MealTripsHomeScreen({super.key});
+  final String? vendorStatus;
+  const MealTripsHomeScreen({super.key, this.vendorStatus});
 
   @override
   ConsumerState<MealTripsHomeScreen> createState() => _MealTripsHomeScreenState();
@@ -50,15 +51,18 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
           child: Consumer(
             builder: (_, ref, __) {
               final index = ref.watch(globalIntProvider(MealTripsOtherStrings.BOTTOM_NAV_BAR));
-              return IndexedStack(
-                index: index,
-                children: const [
-                  MealTripsHomeViewWidget(),
-                  MealTripsAllOrdersViewWidget(),
-                  MealTripsQuickActionsViewWidget(),
-                  MealTripsMainMenuView(),
-                  MealTripsMainAccountViewWidget()
-                ],
+              return VendorStatusProvider(
+                vendorStatus: widget.vendorStatus,
+                child: IndexedStack(
+                  index: index,
+                  children: const [
+                    MealTripsHomeViewWidget(),
+                    MealTripsAllOrdersViewWidget(),
+                    MealTripsQuickActionsViewWidget(),
+                    MealTripsMainMenuView(),
+                    MealTripsMainAccountViewWidget()
+                  ],
+                ),
               );
             }
           ),
@@ -67,4 +71,25 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
       ),
     );
   }
+}
+
+
+
+
+class VendorStatusProvider extends InheritedWidget{
+  final String? vendorStatus;
+
+  const VendorStatusProvider({
+    super.key, 
+    required super.child,
+    required this.vendorStatus,
+  });
+
+  static VendorStatusProvider? of(BuildContext context)
+    => context.dependOnInheritedWidgetOfExactType<VendorStatusProvider>();
+
+  
+  @override
+  bool updateShouldNotify(covariant VendorStatusProvider oldWidget)
+    => oldWidget.vendorStatus != vendorStatus;
 }

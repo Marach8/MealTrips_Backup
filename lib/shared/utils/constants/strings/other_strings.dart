@@ -145,6 +145,7 @@ class MealTripsOtherStrings{
   static const THURSDAY = 'Thursday';
   static const FRIDAY = 'Friday';
   static const SATURDAY = 'Saturday';
+  static const BENUE = 'Benue';
 
   static const ACCT_DETAILS = 'Account Details';
   static const PROVIDE_ACCT_DETAILS = 'Please provide your account information below';
@@ -161,6 +162,7 @@ class MealTripsOtherStrings{
   static const UPLOAD_UR_1ST_PRODUCT = 'Upload your first product';
   static const HIT_D_GROUND_RUNNING = 'Hit the ground running and put out your first meal on Mealtrips';
   static const DO_LATER = "I'll do this later";
+  static const NO_TOP_SALES = 'You currently have no top sales';
 
   static const UPLOAD_MEAL = 'Upload meal';
   static const PRODUCT_CATEGORY = 'Product category';
@@ -304,6 +306,8 @@ class MealTripsOtherStrings{
   static const HELP_SUPPORT = 'Help & Support';
   static const CANCEL = 'Cancel';
   static const PROCEED = 'Proceed';
+  static const EXIT = 'Exit';
+  static const CONFIRM_EXIT = "Are you sure you want to exit this screen? To come back here, you may need to start the process afresh with different credentials";
   static const LOGOUT = 'Logout';
   static const NO_AVAILABLE_TOPPINGS = 'You currently have no available toppings!';
   static const EMAIL_ADDED = 'Email added!';
@@ -364,6 +368,7 @@ class MealTripsOtherStrings{
   static const NEW_USERS = 'New users';
   static const INDIVIDUALS = 'Individuals';
   static const FIXED = 'Fixed';
+  static const NO_PRODUCTS = 'You currently have no products';
   static const PERCENTAGE = 'Percentage';
   static const DISPLAY_CATS = 'Show Categories';
 }

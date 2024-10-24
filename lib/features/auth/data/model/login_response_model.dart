@@ -53,7 +53,7 @@ class User {
   final dynamic longitude;
   final dynamic latitude;
   final String? address;
-  final String? isOnline;
+  final int? isOnline;
   final StateOrLGA? state;
   final StateOrLGA? lga;
   final dynamic bank;
@@ -135,8 +135,9 @@ class StateOrLGA {
 
 class Profile {
   final String? businessName,
-  typeOfVendor, approvalStatus,
-  userId, prepTime, isApproved;
+  typeOfVendor, approvalStatus;
+  final int? prepTime, isApproved,
+  userId;
 
   Profile({
     this.userId,

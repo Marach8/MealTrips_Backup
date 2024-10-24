@@ -33,30 +33,18 @@ class MealTripsFinishSettingUpProfileWidget extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(30, 20, 30, 0),
             child: Consumer(
               builder: (_, ref, __) {
-                final isLoading = ref.watch(businesDetailsProvider) is AsyncLoading;
+                const homeUpdate = MealTripsOtherStrings.HOME + MealTripsOtherStrings.UPDATE_PROFILE;
+                final isLoading = ref.watch(globalBooleanProvider(homeUpdate));
                 return MealTripsElevatedButtonWidget(
                   showLoading: isLoading,
                   onPressed: ()async{
-                    ref.read(businesDetailsProvider.notifier).getStates().then(
-                      (response1) async{
-                        if(response1.isSuccessful!){
-                          ref.read(businesDetailsProvider.notifier).getBanks().then(
-                            (response2) async{
-                              if(context.mounted && response2.isSuccessful!){
-                                context.pushNamed(MealTripsRoutes.EDIT_PROFILE);
-                              }
-                              else{
-                                if(context.mounted){
-                                  await showSuccessOrFailureNotification(context: context, response: response2);
-                                }
-                              }
-                            }
-                          );
+                    ref.read(homeDetailsProvider.notifier).gotToUpdateProfileScreen().then(
+                      (response) async{
+                        if(context.mounted && !response.isSuccessful!){
+                          await showSuccessOrFailureNotification(context: context, response: response);
                         }
-                        else{
-                          if(context.mounted){
-                            await showSuccessOrFailureNotification(context: context, response: response1);
-                          }
+                        else if(context.mounted){
+                          context.pushNamed(MealTripsRoutes.EDIT_PROFILE);
                         }
                       }
                     );

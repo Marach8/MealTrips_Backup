@@ -16,7 +16,7 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
       );
     }
 
-    if(topMeals == null){
+    if((topMeals?.meals ?? []).isEmpty){
       return MealTripsRefreshWidget(
         onRefresh: () async{
           final response = await ref.read(homeDetailsProvider.notifier).getAllTopSales();
@@ -48,7 +48,7 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
               Expanded(
                 child: PageView(
                   controller: pageController,
-                  children: (topMeals.data?.meals ?? []).map(
+                  children: (topMeals?.meals ?? []).map(
                     (item){
                       return  SingleChildScrollView(
                         physics: const BouncingScrollPhysics(),
@@ -131,7 +131,7 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
             alignment: Alignment.center,
             child: SmoothPageIndicator(
               controller: pageController,
-              count: topMeals?.data?.meals?.length ?? 0,
+              count: topMeals?.meals?.length ?? 0,
               effect: ExpandingDotsEffect(
                 dotColor: MealTripsColors.unselectedIndicatorColor,
                 activeDotColor: MealTripsColors.brandOrange,

@@ -173,7 +173,10 @@ final GoRouter goRouter = GoRouter(
     GoRoute(
       name: MealTripsRoutes.HOME,
       path: MealTripsRoutes.HOME.addStartingSlash,
-      builder: (_, __) => const MealTripsHomeScreen(),
+      builder: (_, state){
+        final vendorStatus = state.extra as String?;
+        return MealTripsHomeScreen();
+      },
       routes: [
         GoRoute(
           name: MealTripsRoutes.FULL_ORDER_REQUEST,

@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 final menuRepoProvider = Provider<MenuRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
@@ -39,6 +40,7 @@ class MenuRepoImpl implements MenuRepo {
         data: WorkingPeriodsResponseModel.fromJson(response.data),
       );
     } catch (e) {
+      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     } finally{
       removeAuthorization();
@@ -79,6 +81,7 @@ class MenuRepoImpl implements MenuRepo {
         data: ProductsResponseModel.fromJson(response.data),
       );
     } catch (e) {
+      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     }finally{
       removeAuthorization();
@@ -172,7 +175,7 @@ class MenuRepoImpl implements MenuRepo {
 
 
 
-   @override
+  @override
   Future<ApiResponse<GenericResponseModel>> deleteATopping(
     {required String uid}) async{
     await addAuthorization();

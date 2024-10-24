@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsBusinessNameScreen extends HookConsumerWidget {
   const MealTripsBusinessNameScreen({super.key});
@@ -168,6 +167,11 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
                     await showSuccessOrFailureNotification(context: context, response: response);
                   }
                   else if(context.mounted && response.isSuccessful!){
+                    //Trigger auto Benue state selection
+                    MealTripsHelperFunctions.setAProvider(
+                      provider: globalBooleanProvider(MealTripsOtherStrings.BENUE),
+                      value: true, widgetRef: ref
+                    );
                     context.pushNamed(MealTripsRoutes.BIZ_LOCATION);
                   }
                 }

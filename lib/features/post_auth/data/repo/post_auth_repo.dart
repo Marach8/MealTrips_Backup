@@ -9,7 +9,9 @@ abstract class PostAuthRepo {
 
   Future<ApiResponse<BanksModel>> getAllBanks();
 
-  Future<ApiResponse<CompleteProfileResponseModel>> completeUserProfile({required CompleteProfileRequestModel data});
+  Future<ApiResponse<GenericResponseModel>> completeUserProfile({
+    required CompleteProfileRequestModel data, required int stage
+  });
 
   Future<ApiResponse<GenericResponseModel>> addAProduct({required AddProductRequestModel data});
 

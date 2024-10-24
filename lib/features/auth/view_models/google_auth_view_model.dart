@@ -46,8 +46,6 @@ class GoogleAuthNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>
             provider: globalBooleanProvider(MealTripsOtherStrings.SIGNED_IN_WITH_GOOGLE),
             value: true, ref: ref
           );
-          
-          state = const AsyncData(null);
 
           return GenericResponseModel(
             isSuccessful: true,
@@ -70,8 +68,6 @@ class GoogleAuthNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>
       return result;
     }
     catch(e){
-      state = const AsyncData(null);
-      
       if(e == MealTripsOtherStrings.UNREGISTERED_ACCT || e == MealTripsOtherStrings.REGISTERED_ACCT){
         return GenericResponseModel(
           isSuccessful: false,
@@ -82,6 +78,7 @@ class GoogleAuthNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
-    }
+    } 
+    finally{state = const AsyncData(null);}
   }
 }

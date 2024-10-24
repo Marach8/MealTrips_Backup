@@ -68,7 +68,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                       builder: (_, ref, __) {
                         final isLoading = ref.watch(globalBooleanProvider(id)) ?? false;
 
-                        String? switchState;
+                        int? switchState;
                         bool isActive;
 
                         if(isTopping){
@@ -86,7 +86,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                           switchState = toggledProduct?.isActive;
                         }
 
-                        switchState == 1.toString() ? isActive = true : isActive = false;
+                        switchState == 1 ? isActive = true : isActive = false;
 
                         return MealTripsTwoWidgetsScalingAnimatedSwitcher(
                           condition: isLoading, duration: 500,

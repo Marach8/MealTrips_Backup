@@ -1,36 +1,25 @@
 class TopMealsResponseModel {
   final bool? success;
   final String? message;
-  final MealsData? data;
+  final List<TopMeal>? meals;
 
   TopMealsResponseModel({
     this.success,
     this.message,
-    this.data,
+    this.meals,
   });
 
   factory TopMealsResponseModel.fromJson(Map<String, dynamic> json) {
     return TopMealsResponseModel(
       success: json['success'] as bool?,
       message: json['message'] as String?,
-      data: json['data'] != null ? MealsData.fromJson(json['data']) : null,
-    );
-  }
-}
-
-class MealsData {
-  final List<TopMeal>? meals;
-
-  MealsData({this.meals});
-
-  factory MealsData.fromJson(Map<String, dynamic> json) {
-    return MealsData(
       meals: json['data'] != null
           ? (json['data'] as List).map((meal) => TopMeal.fromJson(meal)).toList()
           : null,
     );
   }
 }
+
 
 class TopMeal {
   final String? id;

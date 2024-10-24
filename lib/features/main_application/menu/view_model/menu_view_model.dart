@@ -77,8 +77,9 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         successful: (result) async{
           final responseMessage = result.data?.message;
           _vendorToppings = result.data;
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.VENDOR_TOPPINGS));
-          
+          if((result.data?.data?.toppings ?? []).isEmpty){
+            throw MealTripsOtherStrings.NO_AVAILABLE_TOPPINGS;
+          }
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
@@ -86,9 +87,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         },
 
         error: (error) async {
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.VENDOR_TOPPINGS));
           final responseMessage = error.error.message;
-
           return GenericResponseModel(
             isSuccessful: false,
             responseMessage: responseMessage
@@ -99,12 +98,18 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       return result;
     }
     catch(e){
-      ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.VENDOR_TOPPINGS));
+      if(e == MealTripsOtherStrings.NO_AVAILABLE_TOPPINGS){
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: e.toString()
+        );
+      }
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.VENDOR_TOPPINGS));}
   }
 
 
@@ -122,8 +127,9 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         successful: (result) async{
           final responseMessage = result.data?.message;
           _vendorProducts = result.data;
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.UPLOAD_PRODUCT));
-          
+          if((result.data?.data?.data ?? []).isEmpty){
+            throw MealTripsOtherStrings.NO_PRODUCTS;
+          }          
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
@@ -131,7 +137,6 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         },
 
         error: (error) async {
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.UPLOAD_PRODUCT));
           final responseMessage = error.error.message;       
 
           return GenericResponseModel(
@@ -144,12 +149,18 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       return result;
     } 
     catch(e){
-      ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.UPLOAD_PRODUCT));
+      if(e == MealTripsOtherStrings.NO_PRODUCTS){
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: e.toString()
+        );
+      }
       return GenericResponseModel(
         isSuccessful: false,
-        responseMessage: MealTripsOtherStrings.FAILED
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.UPLOAD_PRODUCT));}
   }
 
 
@@ -171,7 +182,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
           );
 
           if (indexOfProduct != null && indexOfProduct != -1) {
-            _vendorProducts?.data?.data?[indexOfProduct].isActive = 1.toString();
+            _vendorProducts?.data?.data?[indexOfProduct].isActive = 1;
           }
 
           final responseMessage = result.data?.responseMessage;
@@ -224,7 +235,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
           );
 
           if (indexOfProduct != null && indexOfProduct != -1) {
-            _vendorProducts?.data?.data?[indexOfProduct].isActive = 0.toString();
+            _vendorProducts?.data?.data?[indexOfProduct].isActive = 0;
           }
           
           final responseMessage = result.data?.responseMessage;
@@ -329,11 +340,11 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
           if(indexOfTopping != null && indexOfTopping != -1) {
             final activeValue = _vendorToppings?.data?.toppings?[indexOfTopping].isActive;
-            if(activeValue == 1.toString()){
-              _vendorToppings?.data?.toppings?[indexOfTopping].isActive = 0.toString();
+            if(activeValue == 1){
+              _vendorToppings?.data?.toppings?[indexOfTopping].isActive = 0;
             }
             else{
-              _vendorToppings?.data?.toppings?[indexOfTopping].isActive = 1.toString();
+              _vendorToppings?.data?.toppings?[indexOfTopping].isActive = 1;
             }
           }
 
@@ -435,8 +446,8 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
     try{
       final response = await menuRepo.openOrCloseVendorShop();
 
-      final result = await response.when(
-        successful: (result) async{
+      final result = response.when(
+        successful: (result) {
           final responseMessage = result.data?.message;
           _vendorIsOpenOrClosed = result.data;
           ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.CLOSE_SHOP));
@@ -447,26 +458,20 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
           );
         },
 
-        error: (error) async {
-          final responseMessage = error.error.message;
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.CLOSE_SHOP));
-
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: responseMessage
-          );
-        },
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        ),
       );
 
       return result;
     }
     catch(e){
-      ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.CLOSE_SHOP));
-
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.CLOSE_SHOP));}
   }
 }

@@ -94,18 +94,27 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                   if(MealTripsHelperFunctions.formIsValidated(formKey) && bankData != null){
                     final response = await ref.read(businesDetailsProvider.notifier).completeVendorProfile(
                       accountName: acctNameController.text.trim(),
-                      accountNumber: acctNoController.text.trim()
+                      accountNumber: acctNoController.text.trim(),
+                      stage: 3
                     );
                     if(context.mounted){
                       await showSuccessOrFailureNotification(context: context, response: response);
                       if(response.isSuccessful! && context.mounted){
                         await showAccountUnderReviewDialog(context);
+
+                        final businessType = await ref.read(robinStorageProvider).get(
+                          MealTripsOtherStrings.BIZ_TYPE,
+                        ) as String?;
                         if(context.mounted){
-                          context.goNamed(MealTripsRoutes.HOME);
+                          context.goNamed(
+                            MealTripsRoutes.HOME,
+                            extra: businessType
+                          );
                         }
                       }
                     }
                   }
+                  
                   else{
                     if(context.mounted){
                       await showSuccessOrFailureNotification(

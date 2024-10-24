@@ -23,11 +23,10 @@ class WorkingPeriodsResponseModel {
 }
 
 class WorkingPeriodData {
-  final String? vendorId;
+  final int? vendorId, isClosed;
   final String? dayOfWeek;
   final String? startTime;
   final String? endTime;
-  final String? isClosed;
 
   WorkingPeriodData({
     this.vendorId,
@@ -40,11 +39,11 @@ class WorkingPeriodData {
 
   factory WorkingPeriodData.fromJson(Map<String, dynamic> json) {
     return WorkingPeriodData(
-      vendorId: json['vendor_id'] as String?,
-      dayOfWeek: json['day_of_week'] as String?,
-      startTime: json['start_time'] as String?,
-      endTime: json['end_time'] as String?,
-      isClosed: json['is_closed'] as String?,
+      vendorId: json['vendor_id'],
+      dayOfWeek: json['day_of_week'],
+      startTime: json['start_time'],
+      endTime: json['end_time'],
+      isClosed: json['is_closed'],
     );
   }
 

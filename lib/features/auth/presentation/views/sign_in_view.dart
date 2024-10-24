@@ -102,8 +102,14 @@ class _MealTripsSignInScreenState extends ConsumerState<MealTripsSignInScreen> {
                             );
                             if(context.mounted){
                               await showSuccessOrFailureNotification(context: context, response: response);
+                              final businessType = await ref.read(robinStorageProvider).get(
+                                MealTripsOtherStrings.BIZ_TYPE,
+                              ) as String?;
                               if(context.mounted && response.isSuccessful!){
-                                context.goNamed(MealTripsRoutes.HOME);
+                                context.goNamed(
+                                  MealTripsRoutes.HOME,
+                                  extra: businessType
+                                );
                               }
                             }
                           }
@@ -121,8 +127,15 @@ class _MealTripsSignInScreenState extends ConsumerState<MealTripsSignInScreen> {
                           );
                           if(context.mounted){
                             await showSuccessOrFailureNotification(context: context, response: response);
+
+                            final businessType = await ref.read(robinStorageProvider).get(
+                              MealTripsOtherStrings.BIZ_TYPE,
+                            ) as String?;
                             if(context.mounted && response.isSuccessful!){
-                              context.goNamed(MealTripsRoutes.HOME);
+                              context.goNamed(
+                                MealTripsRoutes.HOME,
+                                extra: businessType
+                              );
                             }
                           }
                         },

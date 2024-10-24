@@ -45,7 +45,7 @@ class MealTripsVoucherWidget extends StatelessWidget {
               builder: (_, ref, __) {
                 final isLoading = ref.watch(globalBooleanProvider(couponData.uuid ?? '')) ?? false;
 
-                String? switchState;
+                int? switchState;
                 bool isActive;
 
                 final vouchers = ref.read(accountProvider.notifier).getVendorCoupons;
@@ -54,7 +54,7 @@ class MealTripsVoucherWidget extends StatelessWidget {
                 );
                 switchState = toggledCoupon?.isActive;
 
-                switchState == 1.toString() ? isActive = true : isActive = false;
+                switchState == 1 ? isActive = true : isActive = false;
 
                 return MealTripsTwoWidgetsScalingAnimatedSwitcher(
                   condition: isLoading, duration: 500,
@@ -93,24 +93,25 @@ class MealTripsVoucherWidget extends StatelessWidget {
                 padding: const EdgeInsets.all(15),
                 child: Row(
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          couponData.name ?? '',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontSize: MealTripsFontSizes.size20
-                          ),                    
-                        ),
-                        Text(
-                          couponData.description ?? '',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontSize: MealTripsFontSizes.size14
-                          ),                    
-                        ),
-                      ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            couponData.name ?? '',
+                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontSize: MealTripsFontSizes.size20
+                            ),                    
+                          ),
+                          Text(
+                            couponData.description ?? '',
+                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontSize: MealTripsFontSizes.size14
+                            ),                    
+                          ),
+                        ],
+                      ),
                     ),
-                    const Spacer(),
                     const MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.COUPON_ICON)
                   ],
                 ),
@@ -152,7 +153,7 @@ class MealTripsVoucherWidget extends StatelessWidget {
                           ),                    
                         ),
                         Text(
-                          couponData.usage ?? '',
+                          (couponData.usage ?? 0).toString(),
                           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                             fontSize: MealTripsFontSizes.size14
                           ),                    

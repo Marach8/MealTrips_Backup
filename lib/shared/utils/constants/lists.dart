@@ -36,9 +36,9 @@ final listOfAmountType = [
 
 final listOfIconsAndNames = [
   [MealTripsOtherStrings.HOME, Iconsax.home],
-  [MealTripsOtherStrings.ORDERS, Icons.menu],
+  [MealTripsOtherStrings.ORDERS, Iconsax.menu_board5],
   [MealTripsOtherStrings.ACTIONS, Iconsax.heart],
-  [MealTripsOtherStrings.MENU, Icons.menu],
+  [MealTripsOtherStrings.MENU, Iconsax.menu_15],
   [MealTripsOtherStrings.ACCT, Iconsax.user]
 ];
 
@@ -51,21 +51,4 @@ final listOfWeekDays = [
   MealTripsOtherStrings.THURSDAY,
   MealTripsOtherStrings.FRIDAY,
   MealTripsOtherStrings.SATURDAY
-];
-
-
-//All the providers in this list will be invalidated when ever the
-//back button is pressed
-final listOfProviders = [
-  // globalBooleanProvider(MealTripsOtherStrings.UR_BIZ_DAYS_ND_HOURS),
-  // globalIntProvider(MealTripsOtherStrings.UR_BIZ_DAYS_ND_HOURS),
-  // globalBooleanProvider(MealTripsOtherStrings.EXECUTE),
-  // globalBooleanProvider(MealTripsOtherStrings.STATE),
-  // globalBooleanProvider(MealTripsOtherStrings.LGA),
-  // globalObjectProvider(MealTripsOtherStrings.SELECT_LGA),
-  // globalObjectProvider(MealTripsOtherStrings.SELECT_COUNTRY),
-  // globalObjectProvider(MealTripsOtherStrings.SELECT_STATE),
-  // globalStringProvider(MealTripsOtherStrings.SELECT_LGA),
-  // globalStringProvider(MealTripsOtherStrings.SELECT_STATE),
-  // globalStringProvider(MealTripsOtherStrings.SELECT_COUNTRY),
 ];

@@ -28,90 +28,135 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
   Future<GenericResponseModel> getCountries() async {
     state = const AsyncLoading();
-    final response = await postAuthRepo.getCountries();
+    try{
+      final response1 = await completeVendorProfile(stage: 0);
+      if(!response1.isSuccessful!){
+        throw response1.responseMessage ?? MealTripsOtherStrings.EMPTY_FIELD;
+      }
 
-    final result = await response.when(
-      successful: (result) async{
-        final countriesData = result.data?.data;
-        _listOfCountryData = countriesData?.whereType<CountryData>().toList();
+      final response = await postAuthRepo.getCountries();
 
-        MealTripsHelperFunctions.setAProvider(
-          ref: ref,
-          provider: globalObjectProvider(MealTripsOtherStrings.SELECT_COUNTRY),
-          value: _listOfCountryData?.first
-        );
-        MealTripsHelperFunctions.setAProvider(
-          ref: ref,
-          provider: globalStringProvider(MealTripsOtherStrings.SELECT_COUNTRY),
-          value: _listOfCountryData?.first.name
-        );
+      final result = await response.when(
+        successful: (result) async{
+          final countriesData = result.data?.data;
+          _listOfCountryData = countriesData?.whereType<CountryData>().toList();
+
+          MealTripsHelperFunctions.setAProvider(
+            ref: ref,
+            provider: globalObjectProvider(MealTripsOtherStrings.SELECT_COUNTRY),
+            value: _listOfCountryData?.first
+          );
+          MealTripsHelperFunctions.setAProvider(
+            ref: ref,
+            provider: globalStringProvider(MealTripsOtherStrings.SELECT_COUNTRY),
+            value: _listOfCountryData?.first.name
+          );
+
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) async {
+          final responseMessage = error.error.message;
         
-        state = const AsyncData(null);
+          return GenericResponseModel(
+            isSuccessful: false,
+            responseMessage: responseMessage
+          );
+        },
+      );
 
-        return GenericResponseModel(
-          isSuccessful: true,
-          responseMessage: MealTripsOtherStrings.SUCCESSFUL
-        );
-      },
-
-      error: (error) async {
-        state = AsyncError(error, StackTrace.current);
-        final responseMessage = error.error.message;
-      
-        return GenericResponseModel(
-          isSuccessful: false,
-          responseMessage: responseMessage
-        );
-      },
-    );
-
-    return result;
+      return result;
+    }
+    catch(e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: e.toString()
+      );
+    }
+    finally{state = const AsyncData(null);}
   }
 
 
   Future<GenericResponseModel> getStates() async {
+    //Incase the vendor decides to select a different Country after selecting a Country,
+    //or Network fails during the initial auto api call to get states,
+    //then they should select new state, lga and street address entirely by
+    //tapping on "Nigeria" (or any other country) in the countries dropdown
+    ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.LGA));
+    ref.invalidate(globalStringProvider(MealTripsOtherStrings.SELECT_LGA));
+    ref.invalidate(globalObjectProvider(MealTripsOtherStrings.SELECT_LGA));
+    _listOfLGAData = null;
+
+    ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.STATE));
+    ref.invalidate(globalStringProvider(MealTripsOtherStrings.SELECT_STATE));
+    ref.invalidate(globalObjectProvider(MealTripsOtherStrings.SELECT_STATE));
+    _listOfStateData = null;
+
     final selectedCountryFromDropDown = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_COUNTRY));
     final countryId = selectedCountryFromDropDown?.id;
 
     state = const AsyncLoading();
-    final response = await postAuthRepo.getStates(countryId: countryId ?? 1);
+    try{
+      final response = await postAuthRepo.getStates(countryId: countryId ?? 1);
 
-    final result = await response.when(
-      successful: (result) async{
-        final statesData = result.data?.data;
-        _listOfStateData = statesData?.whereType<StateData>().toList();
-        state = const AsyncData(null);
-        //Bring the state field into view
-        await Future.delayed(const Duration(seconds: 1));
-        MealTripsHelperFunctions.setAProvider(
-          ref: ref,
-          provider: globalBooleanProvider(MealTripsOtherStrings.STATE),
-          value: true
-        );
+      final result = await response.when(
+        successful: (result) async{
+          final statesData = result.data?.data;
+          _listOfStateData = statesData?.whereType<StateData>().toList();
 
-        return GenericResponseModel(
-          isSuccessful: true,
-          responseMessage: MealTripsOtherStrings.SUCCESSFUL
-        );
-      },
+          //Set the state field to Benue (Remove lines under this comment for operation with multiple states)
+          final autoSelectState = ref.read(globalBooleanProvider(MealTripsOtherStrings.BENUE));
+          if(autoSelectState ?? false){
+            MealTripsHelperFunctions.setAProvider(
+              value: MealTripsOtherStrings.BENUE, ref: ref,
+              provider: globalStringProvider(MealTripsOtherStrings.SELECT_STATE)
+            );
+            final benueData = _listOfStateData?.firstWhere(
+              (state) => state.id == 7,
+              orElse: () => StateData()
+            );
+            MealTripsHelperFunctions.setAProvider(
+              value: benueData, ref: ref,
+              provider: globalObjectProvider(MealTripsOtherStrings.SELECT_STATE)
+            );
+          }
 
-      error: (error) async {
-        state = AsyncError(error, StackTrace.current);
-        final responseMessage = error.error.message;
+          //Bring the state field into view
+          await Future.delayed(const Duration(seconds: 1));
+          MealTripsHelperFunctions.setAProvider(
+            ref: ref, value: true,
+            provider: globalBooleanProvider(MealTripsOtherStrings.STATE)
+          );
 
-        return GenericResponseModel(
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) async => GenericResponseModel(
           isSuccessful: false,
-          responseMessage: responseMessage
-        );
-      },
-    );
+          responseMessage: error.error.message
+        )
+      );
 
-    return result;
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
   }
 
 
 
-  Future<GenericResponseModel> getLGAs() async {
+  Future<GenericResponseModel> getLGAs({int? id}) async {
     //Incase the vendor decides to select a different state after selecting a state,
     //then they should select new lga and street address entirely.
     ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.LGA));
@@ -123,7 +168,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
     final stateId = selectedStateFromDropDown.id;
 
     state = const AsyncLoading();
-    final response = await postAuthRepo.getLGAs(stateId: stateId ?? 0);
+    final response = await postAuthRepo.getLGAs(stateId: id ?? stateId ?? 0);
 
     final result = await response.when(
       successful: (result) async{
@@ -158,54 +203,24 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
     return result;
   }
 
-  
-  void goToBusinesHoursScreen({
-    required BuildContext context,
-    required String selectedCountry,
-    required String selectedState,
-    required String selectedLGA,
-    required String address
-  }) async{
-    final shouldExecute = MealTripsHelperFunctions.checkConditionsAndExecute(
-      constraints: [
-        selectedCountry != MealTripsOtherStrings.EMPTY_STRING,
-        selectedState != MealTripsOtherStrings.EMPTY_STRING,
-        selectedLGA != MealTripsOtherStrings.EMPTY_STRING,
-      ],
-      function: (){
-        MealTripsHelperFunctions.setAProvider(
-          ref: ref,
-          provider: globalStringProvider(MealTripsOtherStrings.STREET_ADDRESS),
-          value: address
-        );
-        context.pushNamed(MealTripsRoutes.BIZ_HOURS);
-      }
-    );
-    
-    if(!shouldExecute){
-      await showSuccessOrFailureNotification(
-        context: context,
-        response: GenericResponseModel(
-          isSuccessful: false,
-          responseMessage: MealTripsOtherStrings.EMPTY_FIELD
-        )
-      );
-    }
-  }
 
 
-
-  Future<GenericResponseModel> getBanks() async {
+  Future<GenericResponseModel> getBanks({bool? isInPostAuth}) async {
     state = const AsyncLoading();
     try{
+      if(isInPostAuth ?? true){
+        final response1 = await completeVendorProfile(stage: 2);
+        if(!response1.isSuccessful!){
+          throw response1.responseMessage ?? MealTripsOtherStrings.ERR_OCCURED;
+        }
+      }
+
       final response = await postAuthRepo.getAllBanks();
 
       final result = response.when(
         successful: (result) async{
           final banksData = result.data?.data;
-          _listOfBankData = banksData?.whereType<BankData>().toList();
-          state = const AsyncData(null);
-          
+          _listOfBankData = banksData?.whereType<BankData>().toList();          
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: MealTripsOtherStrings.SUCCESSFUL
@@ -213,9 +228,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
         },
 
         error: (error) async {
-          state = AsyncError(error, StackTrace.current);
-          final responseMessage = error.error.message;
-          
+          final responseMessage = error.error.message;          
           return GenericResponseModel(
             isSuccessful: false,
             responseMessage: responseMessage
@@ -225,20 +238,21 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
       return result;
     }
-    catch (_){
-      state = const AsyncData(null);      
+    catch (e){
       return GenericResponseModel(
         isSuccessful: false,
-        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+        responseMessage: e.toString()
       );
     }
+    finally{state = const AsyncData(null);}
   }
 
 
 
   Future<GenericResponseModel> completeVendorProfile({
-    required String accountName,
-    required String accountNumber
+    String? accountName,
+    String? accountNumber,
+    required int stage
   }) async {
     state = const AsyncLoading();
     try{
@@ -247,15 +261,15 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       final prepTime = ref.read(globalStringProvider(MealTripsOtherStrings.PREP_TIME));
       final streetAddress = ref.read(globalStringProvider(MealTripsOtherStrings.STREET_ADDRESS));
       
-      final countryData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_COUNTRY)) as CountryData;
-      final stateData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_STATE)) as StateData;
-      final lgaData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_LGA)) as LgaData;
-      final bankData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK)) as BankData;
+      final countryData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_COUNTRY)) as CountryData?;
+      final stateData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_STATE)) as StateData?;
+      final lgaData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_LGA)) as LgaData?;
+      final bankData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK)) as BankData?;
 
-      final countryId = countryData.id;
-      final stateId = stateData.id;
-      final lgaId = lgaData.id;
-      final bankId = bankData.id;
+      final countryId = countryData?.id;
+      final stateId = stateData?.id;
+      final lgaId = lgaData?.id;
+      final bankId = bankData?.id;
 
       List<String> listOfSelectedDays = [];
       List<String> listOfOpeningHours = [];
@@ -309,8 +323,8 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       }
 
       final profileModel = CompleteProfileRequestModel(
-        accountName: accountName.trim(),
-        accountNumber: int.tryParse(accountNumber),
+        accountName: accountName?.trim(),
+        accountNumber: int.tryParse(accountNumber ?? ''),
         address: streetAddress,
         bankId: bankId ?? 1,
         businessName: businessName,
@@ -323,20 +337,21 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
         endTime: listOfClosingHours,
         startTime: listOfOpeningHours
       );
-      final response = await postAuthRepo.completeUserProfile(data: profileModel);
+
+      final response = await postAuthRepo.completeUserProfile(data: profileModel, stage: stage);
 
       final result = response.when(
         successful: (result){
-          MealTripsHelperFunctions.resetProvidersUsedInCompleteProfile(ref: ref);
-          state = const AsyncData(null);
+          if(stage == 3){
+            MealTripsHelperFunctions.resetProvidersUsedInCompleteProfile(ref: ref);
+          }
 
           return GenericResponseModel(
             isSuccessful: true,
-            responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
+            responseMessage: result.data?.responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
           );
         },
         error: (error) {
-          state = const AsyncData(null);
           final responseMessage = error.error.message;          
           
           return GenericResponseModel(
@@ -349,12 +364,12 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       return result;
     }
     catch (e){
-      state = const AsyncData(null);
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.FAILED
       );
     }
+    finally {state = const AsyncData(null);}
   }
 
 

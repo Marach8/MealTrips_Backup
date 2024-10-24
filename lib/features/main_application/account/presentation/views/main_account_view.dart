@@ -5,11 +5,13 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    const homeUpdate = MealTripsOtherStrings.HOME + MealTripsOtherStrings.UPDATE_PROFILE;
+
     final acctDetailsLoading = ref.watch(accountProvider) is AsyncLoading;
-    final bizDetailsLoading = ref.watch(businesDetailsProvider) is AsyncLoading;
+    final updateProfileLoading = ref.watch(globalBooleanProvider(homeUpdate)) ?? false;
     final logoutLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.LOGOUT)) ?? false;
     final voucherAndCategoriesLoading = ref.watch(globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER)) ?? false;
-    final isLoading = acctDetailsLoading || bizDetailsLoading || logoutLoading || voucherAndCategoriesLoading;
+    final isLoading = acctDetailsLoading || updateProfileLoading || logoutLoading || voucherAndCategoriesLoading;
 
     return MealTripsAnnotatedRegionWidget(
       child: MealTripsAbsorbPointerWidget(
@@ -119,28 +121,15 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                     title: MealTripsOtherStrings.BIZ_INFO,
                     subtitle: MealTripsOtherStrings.BIZ_INFO_DESC,
                     addTrailingEdit: true,
-                    showLoading: bizDetailsLoading,
+                    showLoading: updateProfileLoading,
                     onTap: ()async{
-                      ref.read(businesDetailsProvider.notifier).getStates().then(
-                        (response1) async{
-                          if(response1.isSuccessful!){
-                            ref.read(businesDetailsProvider.notifier).getBanks().then(
-                              (response2) async{
-                                if(context.mounted && response2.isSuccessful!){
-                                  context.pushNamed(MealTripsRoutes.EDIT_PROFILE);
-                                }
-                                else{
-                                  if(context.mounted){
-                                    await showSuccessOrFailureNotification(context: context, response: response2);
-                                  }
-                                }
-                              }
-                            );
+                      ref.read(homeDetailsProvider.notifier).gotToUpdateProfileScreen().then(
+                        (response) async{
+                          if(context.mounted && !response.isSuccessful!){
+                            await showSuccessOrFailureNotification(context: context, response: response);
                           }
-                          else{
-                            if(context.mounted){
-                              await showSuccessOrFailureNotification(context: context, response: response1);
-                            }
+                          else if(context.mounted){
+                            context.pushNamed(MealTripsRoutes.EDIT_PROFILE);
                           }
                         }
                       );

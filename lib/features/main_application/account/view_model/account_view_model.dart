@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final accountProvider = StateNotifierProvider<AccountNotifier,
     AsyncValue<GenericResponseModel?>>((ref) {
@@ -25,9 +24,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
       final result = await response.when(
         successful: (result) async{
-          final responseMessage = result.data?.responseMessage;
-          state = AsyncData(result.data);
-          
+          final responseMessage = result.data?.responseMessage;          
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: responseMessage ?? MealTripsOtherStrings.PSWRD_RESET_SUCCESS
@@ -36,7 +33,6 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
         error: (error) async {
           final responseMessage = error.error.message;
-          state = AsyncError(error, StackTrace.current);
 
           return GenericResponseModel(
             isSuccessful: false,
@@ -48,12 +44,12 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       return result;
     }
     catch (_){
-      state = const AsyncData(null);
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{state = const AsyncData(null);}
   }
 
 
@@ -75,35 +71,28 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
             MealTripsOtherStrings.USER_LOGGED_IN_STATUS,
             false
           );
-          
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.LOGOUT));
-          
+
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: responseMessage ?? MealTripsOtherStrings.PSWRD_RESET_SUCCESS
           );
         },
 
-        error: (error) async {
-          final responseMessage = error.error.message;
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.LOGOUT));
-
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: responseMessage
-          );
-        },
+        error: (error) async => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
       );
 
       return result;
     }
     catch (e){
-      ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.LOGOUT));
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.LOGOUT));}
   }
 
 
@@ -135,7 +124,6 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
       final result = response.when(
         successful: (result) {
-          state = const AsyncData(null);
           ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
           ref.invalidate(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK));
 
@@ -144,27 +132,21 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
             responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
           );
         },
-        error: (error) {
-          state = const AsyncData(null);
-          final responseMessage = error.error.message;          
-          
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: responseMessage
-          );
-        },
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
       );
 
       return result;
     }
-    catch (e){
-      state = const AsyncData(null);
-
+    catch (_){
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally {state = const AsyncData(null);}
   }
 
 
@@ -254,33 +236,27 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         successful: (result) {          
           ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
           MealTripsHelperFunctions.resetProvidersUsedInCompleteProfile(ref: ref);
-          state = const AsyncData(null);
 
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
           );
         },
-        error: (error) {
-          state = const AsyncData(null);
-          final responseMessage = error.error.message;          
-          
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: responseMessage
-          );
-        },
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
       );
 
       return result;
     }
     catch (e){
-      state = const AsyncData(null);
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{state = const AsyncData(null);}
   }
 
 
@@ -370,11 +346,11 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
           if(indexOfVoucher != null && indexOfVoucher != -1) {
             final activeValue = _vendorVouchers?.data?.data?[indexOfVoucher].isActive;
-            if(activeValue == 1.toString()){
-              _vendorVouchers?.data?.data?[indexOfVoucher].isActive = 0.toString();
+            if(activeValue == 1){
+              _vendorVouchers?.data?.data?[indexOfVoucher].isActive = 0;
             }
             else{
-              _vendorVouchers?.data?.data?[indexOfVoucher].isActive = 1.toString();
+              _vendorVouchers?.data?.data?[indexOfVoucher].isActive = 1;
             }
           }
 
@@ -537,13 +513,10 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
           );
         },
 
-        error: (error) {
-          final responseMessage = error.error.message;
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: responseMessage
-          );
-        },
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
       );
 
       return result;

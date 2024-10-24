@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 final authRepoProvider = Provider<AuthRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
@@ -136,7 +137,6 @@ class AuthRepoImpl implements AuthRepo {
       return Error(error: MealTripsException.getException(e));
     }
   }
-  
   
   
   @override

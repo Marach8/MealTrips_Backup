@@ -42,11 +42,11 @@ class ProductModel {
   final List<String>? images;
   final String? type;
   final CategoryModel? category;
-  String? isActive;
+  int? isActive;
   final VendorModel? vendor;
   final double? rating;
   final String? vendorType;
-  final String? prepTime;
+  final int? prepTime;
   final List<dynamic>? toppings;
 
   ProductModel({
@@ -123,7 +123,7 @@ class VendorModel {
   final String? lastname;
   final String? fullname;
   final String? businessName;
-  final String? prepTime;
+  final int? prepTime;
   final dynamic longitude;
   final dynamic latitude;
   final String? address;

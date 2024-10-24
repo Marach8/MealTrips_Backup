@@ -40,7 +40,7 @@ class ToppingModel {
   final String? description;
   final String? price;
   final String? image;
-  String? isActive;
+  int? isActive;
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final bool? isFree;

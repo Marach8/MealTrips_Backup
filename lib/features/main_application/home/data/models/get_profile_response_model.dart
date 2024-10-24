@@ -33,7 +33,7 @@ class FullProfileData {
   final dynamic longitude;
   final dynamic latitude;
   final String? address;
-  final String? isOnline;
+  final int? isOnline;
   final StateInfo? state;
   final Lga? lga;
   final Bank? bank;
@@ -141,12 +141,12 @@ class Bank {
 }
 
 class BusinessProfileData {
-  final String? userId;
+  final int? userId;
   final String? businessName;
-  final String? prepTime;
+  final int? prepTime;
   final String? type;
   final dynamic status;
-  final String? isApproved;
+  final int? isApproved;
   final dynamic rating;
 
   BusinessProfileData({

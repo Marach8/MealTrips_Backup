@@ -17,8 +17,8 @@ class MealTripsEditVoucherScreen extends HookConsumerWidget {
     final nameCntlr = useTextEditingController(text: voucherToEdit?.name);
     final descCntrl = useTextEditingController(text: voucherToEdit?.description);
     final usersEmailCntrl = useTextEditingController(text: voucherToEdit?.usersEmail?.join(', '));
-    final usageCntrl = useTextEditingController(text: voucherToEdit?.usage);
-    final amountCntrl = useTextEditingController(text: voucherToEdit?.amount);
+    final usageCntrl = useTextEditingController(text: voucherToEdit?.usage.toString());
+    final amountCntrl = useTextEditingController(text: voucherToEdit?.amount.toString());
     final expiryDateCntrl = useTextEditingController(text: voucherToEdit?.expiryDate);
     
     final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];

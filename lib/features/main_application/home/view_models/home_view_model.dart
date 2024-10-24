@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 final homeDetailsProvider = StateNotifierProvider<HomeDetailsNotifier,
     AsyncValue<LoginResponseModel?>>((ref) {
@@ -45,8 +46,9 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       final result = await response.when(
         successful: (result) async{
           _listOfOrders = result.data?.data;
-          state = const AsyncData(null);         
-          
+          if((result.data?.data ?? []).isEmpty){
+            throw MealTripsOtherStrings.NO_ORDERS;
+          }
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: MealTripsOtherStrings.SUCCESSFUL
@@ -54,9 +56,7 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
         },
 
         error: (error) async {
-          state = AsyncError(error, StackTrace.current);
           final responseMessage = error.error.message;
-          
           return GenericResponseModel(
             isSuccessful: false,
             responseMessage: responseMessage
@@ -67,12 +67,18 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       return result;
     }
     catch (e){
-      state = const AsyncData(null); 
+      if(e == MealTripsOtherStrings.NO_ORDERS){
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: e.toString()
+        );
+      }
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally {state = const AsyncData(null);}
   }
 
 
@@ -85,37 +91,39 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
     try{
       final response = await homeRepo.getTopSales();
 
-      final result = await response.when(
-        successful: (result) async{
-          _topMeals = result.data;
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.TOP_SALES));
-          
+      final result = response.when(
+        successful: (result) {
+          _topMeals = result.data;  
+          if((result.data?.meals ?? []).isEmpty){
+            throw MealTripsOtherStrings.NO_TOP_SALES;
+          }
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: MealTripsOtherStrings.SUCCESSFUL
           );
         },
 
-        error: (error) async {
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.TOP_SALES));
-          final responseMessage = error.error.message;
-
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: responseMessage
-          );
-        },
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
       );
 
       return result;
     }
     catch (e){
-      ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.TOP_SALES));
+      if(e == MealTripsOtherStrings.NO_TOP_SALES){
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: e.toString()
+        );
+      }
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.TOP_SALES));}
   }
 
 
@@ -259,7 +267,6 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       final result = await response.when(
         successful: (result) async{      
           setWalletBalance = result.data;
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE));
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
@@ -267,7 +274,6 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
         },
 
         error: (error) async {
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE));
           return GenericResponseModel(
             isSuccessful: false,
             responseMessage: error.error.message
@@ -277,12 +283,12 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       return result;
     }
     catch(_){
-      ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE));
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE));}
   }
 
 
@@ -299,9 +305,6 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       final result = await response.when(
         successful: (result) async{
           _vendorProfile = result.data;
-          
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER));
-
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
@@ -319,14 +322,13 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
       return result; 
     }
-    catch (e){
-      ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER));
-
+    catch (_){
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
-    } 
+    }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER));}
   }
 
 
@@ -353,4 +355,33 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
     return result;
   }
+
+
+  
+  Future<GenericResponseModel> gotToUpdateProfileScreen() async {
+    const homeUpdate = MealTripsOtherStrings.HOME + MealTripsOtherStrings.UPDATE_PROFILE;
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(homeUpdate),
+      value: true, ref: ref
+    );
+
+    final response1 = await ref.read(businesDetailsProvider.notifier).getStates();
+    if(!response1.isSuccessful!){
+      ref.invalidate(globalBooleanProvider(homeUpdate));
+      return response1;
+    }
+    
+    final response2 = await ref.read(businesDetailsProvider.notifier).getBanks(isInPostAuth: false);
+    if(!response2.isSuccessful!){
+      ref.invalidate(globalBooleanProvider(homeUpdate));
+      return response2;
+    }
+    
+    ref.invalidate(globalBooleanProvider(homeUpdate));
+    return GenericResponseModel(
+      isSuccessful: true,
+      responseMessage: MealTripsOtherStrings.SUCCESSFUL
+    );
+  }
+  
 }

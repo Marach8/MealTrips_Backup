@@ -146,7 +146,8 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
                         await showSuccessOrFailureNotification(context: context, response: response);
                         if(response.isSuccessful! && context.mounted){
                           MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
-                          context.pop();
+                          await Future.delayed(const Duration(milliseconds: 200));
+                          if(context.mounted){context.pop();}
                         }
                       }
                     },

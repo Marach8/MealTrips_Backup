@@ -28,52 +28,16 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
                   Gap(20.h),
                   MealTripsListTileWithWhiteTileColor(
                     onTap: () async{
-                                           
-                      await ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile().then(
-                        (response) async{
-                          if(response.isSuccessful!){
-                            final vendorData = ref.read(homeDetailsProvider.notifier).getVendorProfile;
-                            final vendorIsApproved = vendorData?.data?.profile?.isApproved == 1.toString();
-
-                            if(vendorIsApproved){
-                              String? businessType = vendorData?.data?.profile?.type;
-                              businessType ??= await ref.read(robinStorageProvider).get(
-                                MealTripsOtherStrings.BIZ_TYPE,
-                              ) ?? '';                              
-
-                              final response = await ref.read(businesDetailsProvider.notifier).getProductCategories();
-                              
-                              if(context.mounted && response.isSuccessful!){
-                                context.pushNamed(MealTripsRoutes.UPLOAD_PRODUCT, extra: businessType);
-                              }
-                              else{
-                                if(context.mounted){
-                                  await showSuccessOrFailureNotification(context: context, response: response);
-                                }
-                              }
-                            }
-
-                            else{
-                              if(context.mounted){
-                                await showSuccessOrFailureNotification(
-                                  duration: 6,
-                                  context: context,
-                                  response: GenericResponseModel(
-                                    isSuccessful: false,
-                                    responseMessage: MealTripsOtherStrings.VENDOR_ACCOUNT_UNDER_REVIEW
-                                  )
-                                );
-                              }
-                            }
-                          }
-
-                          else{
-                            if(context.mounted){
-                              await showSuccessOrFailureNotification(context: context, response: response);
-                            }
-                          }
-                        }
-                      );
+                      final response = await ref.read(actionsProvider.notifier).gotoUploadProductScreen();
+                      final response1 = response.first as GenericResponseModel;
+                      final response2 = response.last as String?;
+                      
+                      if(context.mounted && response1.isSuccessful!){
+                        context.pushNamed(MealTripsRoutes.UPLOAD_PRODUCT, extra: response2 ?? '');
+                      }
+                      else if(context.mounted){
+                        await showSuccessOrFailureNotification(context: context, response: response1);
+                      }
                     },
                     leadingImagePath: MealTripsImageStrings.FORK_ICON,
                     subtitle: MealTripsOtherStrings.ADD_A_PRODUCT_DESC,

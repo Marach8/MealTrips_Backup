@@ -90,19 +90,24 @@ class PostAuthRepoImpl implements PostAuthRepo {
 
 
   @override
-  Future<ApiResponse<CompleteProfileResponseModel>> completeUserProfile(
-    {required CompleteProfileRequestModel data}) async{
+  Future<ApiResponse<GenericResponseModel>> completeUserProfile(
+    {required CompleteProfileRequestModel data, required int stage}) async{
+
     await addAuthorization();
     try {
       final response = await networkService.post(
         MealTripsRequestUrlStrings.COMPLETE_VENDOR_PROFILE,
-        data: data.toJson()
+        data: stage == 0 ? data.toJsonStage0() 
+          : stage == 1 ? data.toJsonStage1() 
+          : stage == 2 ? data.toJsonStage2()
+          : data.toJsonStage3()
       );
 
       return Successful(
-        data: CompleteProfileResponseModel.fromJson(response.data),
+        data: GenericResponseModel.fromJson(response.data),
       );
     } catch (e) {
+      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     } finally{
       removeAuthorization();

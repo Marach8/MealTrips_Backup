@@ -4,7 +4,10 @@ class MealTripsMainMenuView extends StatelessWidget {
   const MealTripsMainMenuView({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
+    final businessType = VendorStatusProvider.of(context)?.vendorStatus;
+    final isRestaurant = businessType?.toLowerCase() == MealTripsOtherStrings.RESTAURANT.toLowerCase();
+
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       child: Column(
@@ -22,7 +25,6 @@ class MealTripsMainMenuView extends StatelessWidget {
                 ),
 
                 const Spacer(),
-
                 const MealTripsCloseOrOpenShopWidget()
               ],
             ),
@@ -107,14 +109,14 @@ class MealTripsMainMenuView extends StatelessWidget {
                 const MealTripsComboAndSingleItemsWidget(showCombos: true),
 
                 Gap(20.h),
-                Text(
+                isRestaurant ? Text(
                   MealTripsOtherStrings.TOPPINGS,
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                     fontSize: MealTripsFontSizes.size16,
                   )
-                ),
+                ) : const SizedBox.shrink(),
                 Gap(20.h),
-                const MealTripsToppingItemsWidget()
+                isRestaurant ? const MealTripsToppingItemsWidget() : const SizedBox.shrink()
               ],
             ),
           )

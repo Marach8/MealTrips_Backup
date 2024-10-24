@@ -44,11 +44,13 @@ class MealTripsHelperFunctions{
   }) async{
     final ref = getRef(context);
 
-    if(locationData is StateData){
-      await ref.read(businesDetailsProvider.notifier).getLGAs();
+    if(locationData is CountryData){
+      //Do not auto select state
+      ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.BENUE));
+      await ref.read(businesDetailsProvider.notifier).getStates();
     }
-    else if(locationData is LgaData){
-
+    else if(locationData is StateData){
+      await ref.read(businesDetailsProvider.notifier).getLGAs();
     }
   }
 
@@ -459,6 +461,7 @@ class MealTripsHelperFunctions{
         globalBooleanProvider(MealTripsOtherStrings.ALL_DAY),
         globalStringProvider(MealTripsOtherStrings.SELECT_LGA),
         globalStringProvider(MealTripsOtherStrings.SELECT_STATE),
+        globalStringProvider(MealTripsOtherStrings.PREP_TIME),
         globalBooleanProvider(MealTripsOtherStrings.UR_BIZ_DAYS_ND_HOURS),
         globalStringProvider(allDayOpeningIdentity),
         globalStringProvider(allDayClosingIdentity)        
