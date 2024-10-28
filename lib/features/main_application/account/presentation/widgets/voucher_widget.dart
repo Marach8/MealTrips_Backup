@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsVoucherWidget extends StatelessWidget {
   final CouponData couponData;
@@ -53,7 +52,6 @@ class MealTripsVoucherWidget extends StatelessWidget {
                   (voucher) => voucher.id == couponData.id
                 );
                 switchState = toggledCoupon?.isActive;
-
                 switchState == 1 ? isActive = true : isActive = false;
 
                 return MealTripsTwoWidgetsScalingAnimatedSwitcher(
@@ -170,7 +168,7 @@ class MealTripsVoucherWidget extends StatelessWidget {
                             showLoading: isLoading,
                             loadingIndicatorColor: MealTripsColors.vendorSideBgColor,
                             onPressed: () async{                              
-                              MealTripsHelperFunctions.initializeEditFields(
+                              MealTripsHelperFunctions.initializeVoucherEditFields(
                                 context: context, couponData: couponData
                               );
                               context.pushNamed(

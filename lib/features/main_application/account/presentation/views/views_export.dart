@@ -5,3 +5,5 @@ export 'manage_voucher_view.dart';
 export 'create_voucher_view.dart';
 export 'voucher_success_view.dart';
 export 'edit_voucher_view.dart';
+export 'referrals_view.dart';
+export 'help_and_support_screen.dart';

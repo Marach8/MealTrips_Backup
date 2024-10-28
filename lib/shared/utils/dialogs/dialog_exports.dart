@@ -7,3 +7,4 @@ export 'account_under_review_dialog.dart';
 export 'confirm_deletion_dialog.dart';
 export 'logout_dialog.dart';
 export 'confirm_exiting_verify_email_screen_dialog.dart';
+export 'referrals_display_dialog.dart';

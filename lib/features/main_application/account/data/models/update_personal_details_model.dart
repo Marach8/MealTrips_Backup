@@ -4,7 +4,7 @@ class UpdatePersonalDetailsModel {
   final String? phone;
   final int? bankId;
   final String? accountName;
-  final String? accountNumber;
+  final String? accountNumber, username;
 
   UpdatePersonalDetailsModel({
     this.firstname,
@@ -13,6 +13,7 @@ class UpdatePersonalDetailsModel {
     this.bankId,
     this.accountName,
     this.accountNumber,
+    this.username
   });
 
 
@@ -20,6 +21,7 @@ class UpdatePersonalDetailsModel {
     return {
       'firstname': firstname,
       'lastname': lastname,
+      'username':username,
       'phone': phone,
       'bank_id': bankId,
       'account_name': accountName,

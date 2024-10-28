@@ -3,9 +3,9 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 class MealTripsMenuItemWidget extends StatelessWidget {
   final String imagePath, name, desc, price, id;
   final bool isTopping;
-  final bool? isFree;
+  final int? isFree;
   final String? productType;
-  final CategoryModel? category;
+  final CategoryData? category;
   const MealTripsMenuItemWidget({
     super.key,
     required this.imagePath,
@@ -20,7 +20,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 15),
       child: Row(
@@ -129,30 +129,60 @@ class MealTripsMenuItemWidget extends StatelessWidget {
             
                 Row(
                   children: [
-                    Text(
+                    (isTopping && (isFree == 1)) ? MealTripsCustomContainer(
+                      border: Border.all(color: MealTripsColors.brandOrange),
+                      radius: 2,
+                      padding: const EdgeInsets.all(0.5),
+                      child: Text(
+                        MealTripsOtherStrings.FREE,
+                        style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                          fontSize: MealTripsFontSizes.size14,
+                          color: MealTripsColors.brandOrange
+                        )
+                      ),
+                    ) : Text(
                       MealTripsOtherStrings.N + price,
                       style: Theme.of(context).textTheme.displayLarge?.copyWith(
                         fontSize: MealTripsFontSizes.size14,
                         color: MealTripsColors.brandOrange
                       )
                     ),
+
                     const Spacer(),
                     MealTripsCustomContainer(
                       onTap: (){
                         if(isTopping){
+                          MealTripsHelperFunctions.setAProvider(
+                            provider: globalStringProvider(MealTripsOtherStrings.FREE_TOPPING),
+                            value: isFree == 1 ? 'True' : 'False', context: context
+                          );
                           context.pushNamed(
                             MealTripsRoutes.EDIT_TOPPINGS,
                             extra: ToppingModel(
                               name: name,
-                              price: price,
+                              price: int.tryParse(price),
                               description: desc,
-                              image: imagePath,
+                              images: [imagePath],
                               id: id,
                               isFree: isFree
                             )
                           );
                         } 
+
                         else{
+                          MealTripsHelperFunctions.setAProvider(
+                            provider: globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_TYPE),
+                            value: productType, context: context
+                          );
+                          MealTripsHelperFunctions.setAProvider(
+                            provider: globalObjectProvider(MealTripsOtherStrings.SELECT_PRODUCT_CAT),
+                            value: category, context: context
+                          );
+                          MealTripsHelperFunctions.setAProvider(
+                            provider: globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_CAT),
+                            value: category?.categoryName, context: context
+                          );
+
                           context.pushNamed(
                             MealTripsRoutes.EDIT_PRODUCT,
                             extra: ProductModel(

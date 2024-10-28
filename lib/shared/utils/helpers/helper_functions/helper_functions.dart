@@ -74,7 +74,7 @@ class MealTripsHelperFunctions{
     required ToppingModel topping,
   }){
     final ref = getRef(context);
-    final isSelected = ref.read(globalBooleanProvider(topping.image ?? ''));
+    final isSelected = ref.read(globalBooleanProvider(topping.images?.first ?? ''));
     final listOfSelectedTopping = ref.read(
       globalObjectProvider(MealTripsOtherStrings.TOPPINGS)) as List<dynamic>?;
 
@@ -96,7 +96,7 @@ class MealTripsHelperFunctions{
 
 
 
-  static void initializeEditFields({
+  static void initializeVoucherEditFields({
     required BuildContext context,
     required CouponData couponData
   }){
@@ -403,7 +403,8 @@ class MealTripsHelperFunctions{
       globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_TYPE),
       globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE),
       globalStringProvider(MealTripsOtherStrings.FREE_TOPPING),
-      globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_CAT)
+      globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_CAT),
+      globalObjectProvider(MealTripsOtherStrings.TOPPINGS)
     ];
 
     for(var i in list){

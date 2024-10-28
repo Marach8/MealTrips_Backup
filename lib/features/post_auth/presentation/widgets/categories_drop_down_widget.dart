@@ -21,13 +21,11 @@ class MealTripsCategoriesDropDownWidget extends ConsumerWidget {
       elevation: 0,
       color: MealTripsColors.darkGreenBgColor,
       onOpened: () => MealTripsHelperFunctions.setAProvider(
-        context: context,
-        value: false,
+        context: context, value: false,
         provider: globalBooleanProvider(providerIdentity)
       ),
       onCanceled: () => MealTripsHelperFunctions.setAProvider(
-        context: context,
-        value: true,
+        context: context, value: true,
         provider: globalBooleanProvider(providerIdentity)
       ),
       offset: offset ?? const Offset(10, 45),
@@ -35,20 +33,17 @@ class MealTripsCategoriesDropDownWidget extends ConsumerWidget {
       onSelected: (item) async{
         //For the dropdown icon
         MealTripsHelperFunctions.setAProvider(
-          context: context,
-          value: true,
+          context: context, value: true,
           provider: globalBooleanProvider(providerIdentity)
         );
-        //For the time that will be selected which will be displayed
+        //For the item that will be selected which will be displayed
         MealTripsHelperFunctions.setAProvider(
-          context: context,
-          value: item,
+          context: context, value: item,
           provider: globalObjectProvider(providerIdentity)
         );
 
         MealTripsHelperFunctions.setAProvider(
-          context: context,
-          value: item.categoryName,
+          context: context, value: item.categoryName,
           provider: globalStringProvider(providerIdentity)
         );
       },

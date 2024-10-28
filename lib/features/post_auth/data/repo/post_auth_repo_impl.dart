@@ -118,13 +118,13 @@ class PostAuthRepoImpl implements PostAuthRepo {
   
   @override
   Future<ApiResponse<GenericResponseModel>> addAProduct({
-    required AddProductRequestModel data
+    required AddOrEditProductRequestModel data
   })async{
     await addAuthorization();
     try {
       final response = await networkService.post(
-        MealTripsRequestUrlStrings.ADD_PRODUCT,
-        data: data.toJson()
+        MealTripsRequestUrlStrings.PRODUCTS,
+        data: data.toJsonAdd()
       );
       
       return Successful(
@@ -159,13 +159,13 @@ class PostAuthRepoImpl implements PostAuthRepo {
 
   @override
   Future<ApiResponse<GenericResponseModel>> addATopping({
-    required AddToppingRequestModel data
+    required AddOrEditToppingRequestModel data
   }) async{
     await addAuthorization();
     try {
       final response = await networkService.post(
         MealTripsRequestUrlStrings.TOPPINGS,
-        data: data.toJson()
+        data: data.toJsonAdd()
       );
       
       return Successful(

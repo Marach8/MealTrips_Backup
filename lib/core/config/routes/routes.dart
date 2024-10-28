@@ -18,6 +18,15 @@ final GoRouter goRouter = GoRouter(
         return MealTripsRoutes.VERIFY_LOCATION.addStartingSlash;
       }
       else if(isLoggedIn){
+        final businessType = await ref.read(robinStorageProvider).get(
+          MealTripsOtherStrings.BIZ_TYPE,
+        ) as String?;
+        if(context.mounted && businessType != null){
+          MealTripsHelperFunctions.setAProvider(
+            provider: globalStringProvider(MealTripsOtherStrings.HOME),
+            value: businessType, context: context
+          );
+        }
         return MealTripsRoutes.HOME.addStartingSlash;
       }
       else{
@@ -173,9 +182,11 @@ final GoRouter goRouter = GoRouter(
     GoRoute(
       name: MealTripsRoutes.HOME,
       path: MealTripsRoutes.HOME.addStartingSlash,
-      builder: (_, state){
-        final vendorStatus = state.extra as String?;
-        return MealTripsHomeScreen();
+      builder: (context, state) {
+        final ref = MealTripsHelperFunctions.getRef(context);
+        String? bizType = state.extra as String?;
+        bizType ??= ref.read(globalStringProvider(MealTripsOtherStrings.HOME));
+        return MealTripsHomeScreen(bizType: bizType ?? '');
       },
       routes: [
         GoRoute(
@@ -212,6 +223,18 @@ final GoRouter goRouter = GoRouter(
           name: MealTripsRoutes.WALLET,
           path: MealTripsRoutes.WALLET,
           builder: (_, __) => const MealTripsWalletScreen()
+        ),
+
+        GoRoute(
+          name: MealTripsRoutes.REFERRAL_SCREEN,
+          path: MealTripsRoutes.REFERRAL_SCREEN,
+          builder: (_, __) => const MealTripsReferralScreen()
+        ),
+
+        GoRoute(
+          name: MealTripsRoutes.HELP_SUPPORT,
+          path: MealTripsRoutes.HELP_SUPPORT,
+          builder: (_, __) => const MealTripsHelpAndSupportScreen()
         ),
 
         GoRoute(

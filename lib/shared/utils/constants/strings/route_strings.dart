@@ -33,6 +33,8 @@ class MealTripsRoutes{
   static const ORDER_ENROUTE = 'order_enroute';
   static const EDIT_PROFILE = 'edit_profile_tab_view';
   static const WALLET = 'wallet_screen';
+  static const REFERRAL_SCREEN = 'referral_screen';
+  static const HELP_SUPPORT = 'help_and_support';
   static const MANAGE_VOUCHER = 'manage_voucher';
   static const CREATE_VOUCHER = 'create_voucher';
   static const EDIT_VOUCHER = 'edit_voucher';

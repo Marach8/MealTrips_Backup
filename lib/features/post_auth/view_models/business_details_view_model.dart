@@ -422,7 +422,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       final imageUrl = await uploadToCloudinary(pickedImage);
 
       if(imageUrl != null){
-        final requestModel = AddProductRequestModel(
+        final requestModel = AddOrEditProductRequestModel(
           name: productName,
           description: productDesc,
           type: productType.toLowerCase(),
@@ -437,11 +437,10 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
         final result = response.when(
           successful: (result) {    
             ref.read(menuProvider.notifier).getAllProducts();
-            state = AsyncData(result.data);
             MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
             //Reset the selection of any selected topping;
             for(ToppingModel topping in selectedToppings){
-              ref.invalidate(globalBooleanProvider(topping.image ?? ''));
+              ref.invalidate(globalBooleanProvider(topping.images?.first ?? ''));
             }
             //Reset the list of selected toppings
             ref.invalidate(globalObjectProvider(MealTripsOtherStrings.TOPPINGS));
@@ -451,34 +450,27 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
               responseMessage: MealTripsOtherStrings.SUCCESSFUL
             );
           },
-          error: (error) {
-            state = const AsyncData(null);
-            final responseMessage = error.error.message;
-
-            return GenericResponseModel(
-              isSuccessful: false,
-              responseMessage: responseMessage
-            );
-          },
+          error: (error) => GenericResponseModel(
+            isSuccessful: false,
+            responseMessage: error.error.message
+          )
         );
 
         return result;
       }
 
-      state = const AsyncData(null);
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.FAILED
       );
     }
     catch (e){
-      state = const AsyncData(null);
-      marach.log(e.toString());
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{state = const AsyncData(null);}
   }
 
 
@@ -496,13 +488,13 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       final imageUrl = await uploadToCloudinary(pickedImage);
 
       if(imageUrl != null){
-        final requestModel = AddToppingRequestModel(
+        final requestModel = AddOrEditToppingRequestModel(
           name: productName,
           description: productDesc,
           isFree: bool.parse(isFree.toLowerCase()),
           productId: productId,
           price: int.parse(price),
-          image: imageUrl
+          images: [imageUrl]
         );
 
         final response = await postAuthRepo.addATopping(data: requestModel);
@@ -510,7 +502,6 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
         final result = response.when(
           successful: (result) {        
             ref.read(menuProvider.notifier).getToppings();
-            state = AsyncData(result.data);
             MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
 
             return GenericResponseModel(
@@ -518,34 +509,26 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
               responseMessage: MealTripsOtherStrings.SUCCESSFUL
             );
           },
-          error: (error) {
-            state = const AsyncData(null);
-            final responseMessage = error.error.message;
-
-            return GenericResponseModel(
-              isSuccessful: false,
-              responseMessage: responseMessage
-            );
-          },
+          error: (error) => GenericResponseModel(
+            isSuccessful: false,
+            responseMessage: error.error.message
+          )
         );
 
         return result;
       }
-
-      state = const AsyncData(null);
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.FAILED
       );
     }
     catch (e){
-      state = const AsyncData(null);
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
-    
+    finally{state = const AsyncData(null);}    
   }
 
 
@@ -563,13 +546,10 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
             responseMessage: MealTripsOtherStrings.SUCCESSFUL,
           );
         },
-        error: (error) {
-          final responseMessage = error.error.message;
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: responseMessage
-          );
-        },
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
       );
 
       return result;

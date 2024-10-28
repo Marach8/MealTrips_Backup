@@ -1,3 +1,5 @@
+import 'package:mealtrips_vendor_v2/features/features_exports.dart';
+
 class ProductsResponseModel {
   final bool? success;
   final String? message;
@@ -41,7 +43,7 @@ class ProductModel {
   final int? price;
   final List<String>? images;
   final String? type;
-  final CategoryModel? category;
+  final CategoryData? category;
   int? isActive;
   final VendorModel? vendor;
   final double? rating;
@@ -73,45 +75,13 @@ class ProductModel {
       price: json['price'],
       images: json['images'] != null ? List<String>.from(json['images']) : null,
       type: json['type'],
-      category: json['category'] != null ? CategoryModel.fromJson(json['category']) : null,
+      category: json['category'] != null ? CategoryData.fromJson(json['category']) : null,
       isActive: json['is_active'],
       vendor: json['vendor'] != null ? VendorModel.fromJson(json['vendor']) : null,
       rating: json['rating']?.toDouble(),
       vendorType: json['vendor_type'],
       prepTime: json['prep_time'],
       toppings: json['toppings'] != null ? List<dynamic>.from(json['toppings']) : null,
-    );
-  }
-}
-
-class CategoryModel {
-  final int? id;
-  final String? uuid;
-  final String? vendorId;
-  final String? categoryName;
-  final String? categoryDescription;
-  final dynamic discount;
-  final bool? isActive;
-
-  CategoryModel({
-    this.id,
-    this.uuid,
-    this.vendorId,
-    this.categoryName,
-    this.categoryDescription,
-    this.discount,
-    this.isActive,
-  });
-
-  factory CategoryModel.fromJson(Map<String, dynamic> json) {
-    return CategoryModel(
-      id: json['id'],
-      uuid: json['uuid'],
-      vendorId: json['vendor_id'],
-      categoryName: json['category_name'],
-      categoryDescription: json['category_description'],
-      discount: json['discount'],
-      isActive: json['is_active'],
     );
   }
 }

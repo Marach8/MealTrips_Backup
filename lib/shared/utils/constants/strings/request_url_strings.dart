@@ -31,7 +31,7 @@ class MealTripsRequestUrlStrings{
 
   static const CREATE_MEAL = '/account/meal';
   static const PRODUCT_CATEGORIES = '/account/categories/my-active-categories';
-  static const ADD_PRODUCT = '/account/products';
+  static const PRODUCTS = '/account/products';
   static const GET_ALL_PRODUCTS = '/account/products/my-products';
   static const TOPPINGS = '/account/meal-toppings';
   static const GET_ALL_ORDERS = '/account/orders/vendor';
@@ -54,4 +54,11 @@ class MealTripsRequestUrlStrings{
   static const FETCH_VOUCHERS = '/account/coupons/my-coupons';
   static const TOGGLE_OR_DELETE_VOUCHER = '/account/coupons/';
   static const CREATE_VOUCHER = '/account/coupons';
+
+  static const GET_REFERRALS = '/account/referrals';
+  static const GET_ACTIVE_PROGRAMS = '/account/referrals/programs';
+  static const GET_REFFERAL_CODE = '/account/referrals/referral-code';
+  static const GET_EARNINGS = '/account/referrals/programs/my-earnings/';
+  static const GET_CALL_NO = '/support/call';
+  static const GET_CHAT_NO = '/support/whatsapp';
 }

@@ -1,4 +1,6 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'dart:developer' as marach show log;
 
 final accountProvider = StateNotifierProvider<AccountNotifier,
     AsyncValue<GenericResponseModel?>>((ref) {
@@ -14,7 +16,14 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
   final AccountRepo accountRepo;
 
   GetVendorVouchersResponseModel? _vendorVouchers;
+  GenericResponseModel? _referralLink;
+  GetProgramsResponseModel? _activePrograms;
+  GetEarningsResponseModel? _myEarnings;
+
   GetVendorVouchersResponseModel? get getVendorCoupons => _vendorVouchers;
+  GenericResponseModel? get getVendorReferralLink => _referralLink;
+  GetProgramsResponseModel? get getActivePrograms => _activePrograms;
+  GetEarningsResponseModel? get getMyEarnings => _myEarnings;
 
 
   Future<GenericResponseModel> getVendorTxns() async {
@@ -105,6 +114,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       final lastName = ref.read(globalStringProvider(personalDetails + MealTripsOtherStrings.LAST_NAME));
       final phoneNumber = ref.read(globalStringProvider(personalDetails + MealTripsOtherStrings.PHONE));
       final acctNumber = ref.read(globalStringProvider(personalDetails + MealTripsOtherStrings.ACCT_NO));
+      final username = ref.read(globalStringProvider(personalDetails + MealTripsOtherStrings.USERNAME));
 
       final bankData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK)) as BankData;
       final bankId = bankData.id;
@@ -114,6 +124,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       final updateDetailsModel = UpdatePersonalDetailsModel(
         firstname: firstName,
         lastname: lastName,
+        username: username,
         phone: '+234$phoneNumber',
         accountName: acctName,
         accountNumber: acctNumber,
@@ -443,14 +454,14 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
 
 
-   Future<GenericResponseModel> createVoucher({
+  Future<GenericResponseModel> createVoucher({
     required String name,
     required String desc,
     String? couponCode,
     required String usage,
     required String amount,
     required String expiryDate
-   }) async {
+  }) async {
     state = const AsyncLoading();
     try{
       final selectedCouponOption = ref.read(globalStringProvider(MealTripsOtherStrings.COUPON_OPTION));
@@ -612,5 +623,291 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       );
     }
     finally{state = const AsyncData(null);}
+  }
+
+
+
+  Future<GenericResponseModel> getActiveReferralPrograms() async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.REFERRAL_LINK_COPIED),
+      value: true, ref: ref
+    );
+
+    try{
+      final response = await accountRepo.getActiveReferralPrograms();
+
+      final result = response.when(
+        successful: (result){ 
+          _activePrograms = result.data;
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error){
+          final responseMessage = error.error.message;
+          return GenericResponseModel(
+            isSuccessful: false,
+            responseMessage: responseMessage
+          );
+        },
+      );
+
+      return result;
+    }
+    catch (e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.REFERRAL_LINK_COPIED));}
+  }
+
+
+
+  Future<GenericResponseModel> getEarnings(String progamCode) async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.MY_EARNINGS),
+      value: true, ref: ref
+    );
+
+    try{
+      final response = await accountRepo.getEarnings(programCode: progamCode);
+
+      final result = response.when(
+        successful: (result){
+          _myEarnings = result.data;
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.MY_EARNINGS));}
+  }
+
+
+
+  Future<GenericResponseModel> getMyReferrals() async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.VIEW_PERFOMANCE),
+      value: true, ref: ref
+    );
+
+    try{
+      final response = await accountRepo.getReferrals();
+
+      final result = response.when(
+        successful: (result){
+          final responseMessage = result.data?.message;
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL,
+            data: result.data?.data?.data
+          );
+        },
+
+        error: (error){
+          final responseMessage = error.error.message;
+          return GenericResponseModel(
+            isSuccessful: false,
+            responseMessage: responseMessage
+          );
+        },
+      );
+
+      return result;
+    }
+    catch (e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.VIEW_PERFOMANCE));}
+  }
+
+
+  
+  Future<GenericResponseModel> getMyProgramsAndMyEarnings() async {
+    const text = MealTripsOtherStrings.REFERAL_PROGRAM + MealTripsOtherStrings.MY_EARNINGS;
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(text),
+      value: true, ref: ref
+    );
+
+    final response1 = await getActiveReferralPrograms();
+    if(!response1.isSuccessful!){
+      ref.invalidate(globalBooleanProvider(text));
+      return response1;
+    }
+
+    final programCode = _activePrograms?.data?.data?.first.id;
+    final response2 = await getEarnings(programCode ?? '');
+    if(!response2.isSuccessful!){
+      ref.invalidate(globalBooleanProvider(text));
+      return response2;
+    }
+
+    ref.invalidate(globalBooleanProvider(text));
+    return GenericResponseModel(
+      isSuccessful: true,
+      responseMessage: MealTripsOtherStrings.SUCCESSFUL
+    );
+  }
+
+
+
+  Future<GenericResponseModel> getPhoneCallNumber() async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.CALL),
+      value: true, ref: ref
+    );
+
+    try{
+      final response = await accountRepo.getPhoneCallNumber();
+
+      final result = response.when(
+        successful: (result) async{
+          final callLink = result.data?.data as String?;
+          final tel = callLink?.replaceFirst('http://tel:+', '+');
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: tel ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) async => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.CALL));}
+  }
+
+
+
+  Future<GenericResponseModel> getWhatsAppChatNumber() async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.CHAT),
+      value: true, ref: ref
+    );
+
+    try{
+      final response = await accountRepo.getWhatsAppNumber();
+
+      final result = response.when(
+        successful: (result){
+          Uri uri = Uri.parse(result.data?.data ?? '');
+          String? phoneNumber = uri.queryParameters['phone'];
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: phoneNumber ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.CHAT));}
+  }
+
+
+
+  Future<GenericResponseModel> chatWithSupport(String phoneNumber) async {
+    String text = 'Hello MealTrips, I need help with';
+    String encodedText = Uri.encodeComponent(text);
+    String androidUrl = "whatsapp://send?phone=$phoneNumber&text=$encodedText";
+    
+    String iosUrl = "https://wa.me/$phoneNumber?text=$encodedText";
+    String webUrl = "https://api.whatsapp.com/send/?phone=$phoneNumber&text=$encodedText";
+
+    try {
+      if (Platform.isIOS) {
+        if (await canLaunchUrl(Uri.parse(iosUrl))) {
+          await launchUrl(Uri.parse(iosUrl), mode: LaunchMode.externalApplication);
+        }
+        else {
+          await launchUrl(Uri.parse(webUrl), mode: LaunchMode.externalApplication);
+        }
+      }
+      else {
+        if (await canLaunchUrl(Uri.parse(androidUrl))) {
+          await launchUrl(Uri.parse(androidUrl), mode: LaunchMode.externalApplication);
+        }
+        else {
+          await launchUrl(Uri.parse(webUrl), mode: LaunchMode.externalApplication);
+        }
+      }
+      return GenericResponseModel(
+        isSuccessful: true,
+        responseMessage: MealTripsOtherStrings.SUCCESSFUL
+      );
+    } catch (_) {
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+  }
+
+
+  
+  Future<GenericResponseModel> callSupport(String phoneNumber) async{
+    final Uri url = Uri(scheme: 'tel', path: '+2347012387934');
+    try{
+      if (await canLaunchUrl(url)) {
+        await launchUrl(url);
+      }
+      else {
+        throw MealTripsOtherStrings.CANNOT_PLACE_CALL;
+      }
+      return GenericResponseModel(
+        isSuccessful: true,
+        responseMessage: MealTripsOtherStrings.SUCCESSFUL
+      );
+    }
+    catch(e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: e.toString()
+      );
+    }
   }
 }

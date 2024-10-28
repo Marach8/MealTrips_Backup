@@ -40,6 +40,7 @@ class MealTripsFinishSettingUpProfileWidget extends StatelessWidget {
                   onPressed: ()async{
                     ref.read(homeDetailsProvider.notifier).gotToUpdateProfileScreen().then(
                       (response) async{
+                        await Future.delayed(const Duration(seconds:1));
                         if(context.mounted && !response.isSuccessful!){
                           await showSuccessOrFailureNotification(context: context, response: response);
                         }

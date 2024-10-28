@@ -1,8 +1,8 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsHomeScreen extends ConsumerStatefulWidget {
-  final String? vendorStatus;
-  const MealTripsHomeScreen({super.key, this.vendorStatus});
+  final String bizType;
+  const MealTripsHomeScreen({super.key, required this.bizType});
 
   @override
   ConsumerState<MealTripsHomeScreen> createState() => _MealTripsHomeScreenState();
@@ -52,7 +52,7 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
             builder: (_, ref, __) {
               final index = ref.watch(globalIntProvider(MealTripsOtherStrings.BOTTOM_NAV_BAR));
               return VendorStatusProvider(
-                vendorStatus: widget.vendorStatus,
+                bizType: widget.bizType,
                 child: IndexedStack(
                   index: index,
                   children: const [
@@ -77,12 +77,12 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
 
 
 class VendorStatusProvider extends InheritedWidget{
-  final String? vendorStatus;
+  final String? bizType;
 
   const VendorStatusProvider({
     super.key, 
     required super.child,
-    required this.vendorStatus,
+    required this.bizType,
   });
 
   static VendorStatusProvider? of(BuildContext context)
@@ -91,5 +91,5 @@ class VendorStatusProvider extends InheritedWidget{
   
   @override
   bool updateShouldNotify(covariant VendorStatusProvider oldWidget)
-    => oldWidget.vendorStatus != vendorStatus;
+    => oldWidget.bizType != bizType;
 }

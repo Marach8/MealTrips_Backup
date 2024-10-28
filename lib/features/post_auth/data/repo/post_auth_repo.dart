@@ -13,9 +13,9 @@ abstract class PostAuthRepo {
     required CompleteProfileRequestModel data, required int stage
   });
 
-  Future<ApiResponse<GenericResponseModel>> addAProduct({required AddProductRequestModel data});
+  Future<ApiResponse<GenericResponseModel>> addAProduct({required AddOrEditProductRequestModel data});
 
-  Future<ApiResponse<GenericResponseModel>> addATopping({required AddToppingRequestModel data});
+  Future<ApiResponse<GenericResponseModel>> addATopping({required AddOrEditToppingRequestModel data});
 
   Future<ApiResponse<ProductCategoriesModel>> getProductCategories();
 

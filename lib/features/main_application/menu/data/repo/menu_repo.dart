@@ -13,6 +13,10 @@ abstract class MenuRepo {
 
   Future<ApiResponse<GenericResponseModel>> deleteAProduct({required String uid});
 
+  Future<ApiResponse<GenericResponseModel>> editATopping({required AddOrEditToppingRequestModel data});
+
+  Future<ApiResponse<GenericResponseModel>> editAProduct({required AddOrEditProductRequestModel data});
+
   Future<ApiResponse<GenericResponseModel>> activateOrDeactivateTopping({required String uid});
 
   Future<ApiResponse<OpenOrClosedResponseModel>> openOrCloseVendorShop();

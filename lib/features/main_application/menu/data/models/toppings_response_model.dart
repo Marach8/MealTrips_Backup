@@ -38,19 +38,17 @@ class ToppingModel {
   final String? id;
   final String? name;
   final String? description;
-  final String? price;
-  final String? image;
+  final int? price, isFree;
+  final List<dynamic>? images;
   int? isActive;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
-  final bool? isFree;
+  final DateTime? createdAt, updatedAt;
 
   ToppingModel({
     this.id,
     this.name,
     this.description,
     this.price,
-    this.image,
+    this.images,
     this.createdAt,
     this.updatedAt,
     this.isActive,
@@ -64,7 +62,8 @@ class ToppingModel {
       name: json['name'],
       description: json['description'],
       price: json['price'],
-      image: json['image'],
+      images: json['images'],
+      isFree: json['is_free'],
       createdAt: json['created_at'] != null ? DateTime.parse(json['created_at']) : null,
       updatedAt: json['updated_at'] != null ? DateTime.parse(json['updated_at']) : null,
     );

@@ -41,7 +41,7 @@ class MealTripsButtomNavBarItem extends ConsumerWidget {
   final void Function(int) onNavbarItemChanged;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(context, ref) {
     final currentPageIndex = ref.watch(globalIntProvider(MealTripsOtherStrings.BOTTOM_NAV_BAR));
     final isSelected = currentPageIndex == index;
 
@@ -51,7 +51,10 @@ class MealTripsButtomNavBarItem extends ConsumerWidget {
         onTap: (){
           //if the user taps on a nav bar item, update the provider handling the index
           //to be the index of the tapped item.
-          ref.read(globalIntProvider(MealTripsOtherStrings.BOTTOM_NAV_BAR).notifier).state = index;
+          MealTripsHelperFunctions.setAProvider(
+            provider: globalIntProvider(MealTripsOtherStrings.BOTTOM_NAV_BAR),
+            value: index, widgetRef: ref,
+          );
           onNavbarItemChanged(index);
         },
         child: MealTripsCustomContainer(

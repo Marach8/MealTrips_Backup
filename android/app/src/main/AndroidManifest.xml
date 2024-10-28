@@ -1,4 +1,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    
+    <!-- Optional: Required if you need to initiate calls directly -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+
+    <!-- Required for Android 11 and above to allow URL launch with certain apps -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="tel" />
+        </intent>
+    </queries>
+    
     <application
         android:label="mealtrips_vendor_v2"
         android:name="${applicationName}"

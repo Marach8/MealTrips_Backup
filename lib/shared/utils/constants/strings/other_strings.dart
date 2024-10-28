@@ -126,6 +126,7 @@ class MealTripsOtherStrings{
   static const SUPERMARKET = 'Supermarket';
   static const PHARMACY = 'Pharmacy';
   static const DONE = 'Done';
+  static const PICTURE_UPLOAD_FAILED = 'Failed to upload image to cloud!';
   static const SELECT_CATEGORIES_4_VOUCHER = 'Select categories for your voucher';
 
   static const UR_BIZ_LOCATION  = 'Where is your business located?';
@@ -170,6 +171,8 @@ class MealTripsOtherStrings{
   static const PRODUCT_NAME = 'Product name';
   static const PRODUCT_TYPE = 'Product type';
   static const FREE_TOPPING = 'Select whether this topping is free';
+  static const FREE = 'Free';
+  static const PAID = 'Paid';
   static const IS_TOPPING_FREE = 'Is free?';
   static const VOUCHERS_WILL_APPEAR_HERE = 'Your vouchers will appear here...';
   static const SELECT_PRODUCT_TYPE = 'Select product type';
@@ -187,6 +190,7 @@ class MealTripsOtherStrings{
   static const ADD_TOPPINGS = 'Add toppings';
   static const UPLOAD_MEAL_AS_TOPPING = 'Upload meal as a topping?';
   static const UPLOAD_AS_TOPPING = 'Upload as topping';
+  static const CANNOT_PLACE_CALL = 'Cannot place this call!';
   
   static const PLS_USE_UR = 'Please, use your ';
   static const LEGAL_NAME = 'legal name ';
@@ -202,6 +206,7 @@ class MealTripsOtherStrings{
   static const UPDATE_PROFILE = 'Update my profile';
   static const JUST_PLACED_AN_ORDER = ' just placed an order';
   static const INCORRECT_DATE = 'Must be in the form of yyyy-mm-dd hh:mm:ss';
+  static const MY_REFERRAL_LINK = 'This is my referral link...';
 
   static const BOTTOM_NAV_BAR = 'Buttom_nav_bar';
   static const HOME = 'Home';
@@ -297,8 +302,16 @@ class MealTripsOtherStrings{
   static const BIZ_INFO_DESC = 'Edit your account information';
   static const CHANGE_PSWRD_DESC = 'Change your password';
   static const WALLET = 'Wallet';
+  static const REFERAL_PROGRAM = 'Referral program';
+  static const ACTIVE_PROGRAM = 'Active program';
+  static const EARN_REWARD = 'Earn reward';
+  static const VIEW_PERFOMANCE = 'View performance';
+  static const COPY_CODE = 'Copy code';
   static const WALLET_DESC = 'View your wallet';
+  static const REFERRAL_DESC = 'Check your referrals';
   static const VOUCHER = 'Voucher';
+  static const USERNAME = 'Username';
+  static const SAMPLE_USERNAME = '@boo_bae';
   static const VOUCHER_CREATED = 'Voucher created!';
   static const UR_VOUCHER_CREATED = 'Your voucher has been created';
   static const MANAGE_VOUCHER = 'Manage vouchers';
@@ -371,4 +384,12 @@ class MealTripsOtherStrings{
   static const NO_PRODUCTS = 'You currently have no products';
   static const PERCENTAGE = 'Percentage';
   static const DISPLAY_CATS = 'Show Categories';
+  static const CALL = 'Call';
+  static const CHAT = 'Chat';
+  static const PLACE_A_CALL = 'Quickly place a call to our reps!';
+  static const CHAT_WITH_REPS = 'Quickly chat with our reps!';
+  static const REFERRAL_LINK_COPIED = 'Referral link successfully copied!';
+
+  static const U_REFERRED = 'You have successfully referred ';
+  static const KEEP_GOING = 'Keep going until you reach your goal!';
 }

@@ -6,12 +6,16 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     const homeUpdate = MealTripsOtherStrings.HOME + MealTripsOtherStrings.UPDATE_PROFILE;
+    const text = MealTripsOtherStrings.REFERAL_PROGRAM + MealTripsOtherStrings.MY_EARNINGS;
 
     final acctDetailsLoading = ref.watch(accountProvider) is AsyncLoading;
     final updateProfileLoading = ref.watch(globalBooleanProvider(homeUpdate)) ?? false;
     final logoutLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.LOGOUT)) ?? false;
     final voucherAndCategoriesLoading = ref.watch(globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER)) ?? false;
-    final isLoading = acctDetailsLoading || updateProfileLoading || logoutLoading || voucherAndCategoriesLoading;
+    final referralLoading = ref.watch(globalBooleanProvider(text)) ?? false;
+
+    final isLoading = acctDetailsLoading || updateProfileLoading ||
+      logoutLoading || voucherAndCategoriesLoading || referralLoading;
 
     return MealTripsAnnotatedRegionWidget(
       child: MealTripsAbsorbPointerWidget(
@@ -200,9 +204,28 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                     leadingIcon: Icons.headphones,
                     title: MealTripsOtherStrings.HELP_SUPPORT,
                     subtitle: MealTripsOtherStrings.HELP_ND_SUPPORT,
-                    onTap: (){},
+                    onTap: (){
+                      context.pushNamed(MealTripsRoutes.HELP_SUPPORT);
+                    },
                   ),
-        
+
+                  MealTripsProfileInfoListTileWidget(
+                    leadingIcon: Icons.share,
+                    title: MealTripsOtherStrings.REFERAL_PROGRAM,
+                    subtitle: MealTripsOtherStrings.REFERRAL_DESC,
+                    showLoading: referralLoading,
+                    onTap: ()async{
+                      final response = await ref.read(accountProvider.notifier).getMyProgramsAndMyEarnings();
+                      if(context.mounted && !response.isSuccessful!){
+                        await showSuccessOrFailureNotification(context: context, response: response);
+                      }
+                      else if(context.mounted){
+                        ref.invalidate(globalIntProvider(MealTripsOtherStrings.REFERAL_PROGRAM));
+                        context.pushNamed(MealTripsRoutes.REFERRAL_SCREEN);
+                      }
+                    }
+                  ),
+                  
                   Gap(20.h),
                   GestureDetector(
                     onTap: () async {

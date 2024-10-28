@@ -52,7 +52,7 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                             width: 178.w, height: 169.h,
                             color: MealTripsColors.uploadProductBgColor,
                             child: imageFile == null ? const SizedBox()
-                              : FittedBox(fit: BoxFit.fill, child: Image.file(imageFile))
+                              : FittedBox(fit: BoxFit.cover, child: Image.file(imageFile))
                           );
                         }
                       ),

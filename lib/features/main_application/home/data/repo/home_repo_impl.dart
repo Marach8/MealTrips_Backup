@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final homeRepoProvider = Provider<HomeRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
@@ -40,14 +39,11 @@ class HomeRepoImpl implements HomeRepo {
       final response = await networkService.get(
         MealTripsRequestUrlStrings.GET_ALL_ORDERS,
       );
-
-      //marach.log(response.data.toString());
       
       return Successful(
         data: AllOrdersResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     } finally{
       removeAuthorization();
@@ -107,13 +103,11 @@ class HomeRepoImpl implements HomeRepo {
       final response = await networkService.get(
         MealTripsRequestUrlStrings.GET_TOP_SALES
       );
-      marach.log(response.toString());
       
       return Successful(
         data: TopMealsResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     } finally{
       removeAuthorization();

@@ -207,6 +207,8 @@ class AccountRepoImpl implements AccountRepo {
     } 
   }
   
+
+
   @override
   Future<ApiResponse<GenericResponseModel>> editVoucher(
     {required String voucherId, required CreateOrEditVoucherRequestModel data}) async{
@@ -221,12 +223,181 @@ class AccountRepoImpl implements AccountRepo {
         data: GenericResponseModel.fromJson(response.data)
       );
     } catch (e) {
-      marach.log(e.toString());
       return Error(
         error: MealTripsException.getException(e),
       );
     } finally{
       removeAuthorization();
+    } 
+  }
+  
+
+
+  @override
+  Future<ApiResponse<GetProgramsResponseModel>> getActiveReferralPrograms() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_ACTIVE_PROGRAMS
+      );
+
+      return Successful(
+        data: GetProgramsResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse<GetEarningsResponseModel>> getEarnings(
+    {required String programCode}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_EARNINGS + programCode
+      );
+
+      return Successful(
+        data: GetEarningsResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> getReferralLink() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_REFFERAL_CODE
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse<MyReferralsResponseModel>> getReferrals() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_REFERRALS
+      );
+
+      return Successful(
+        data: MyReferralsResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> getPhoneCallNumber() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_CALL_NO
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } finally{
+      removeAuthorization();
+    }
+  }
+  
+
+  
+  @override
+  Future<ApiResponse<GenericResponseModel>> getWhatsAppNumber() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_CHAT_NO
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> callSupport(
+    {required String url}) async{
+    try {
+      final response = await networkService.get(url);
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      marach.log(e.toString());
+      return Error(
+        error: MealTripsException.getException(e),
+      );
+    } 
+  }
+  
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> chatWithSupport(
+    {required String url})async {
+    try {
+      final response = await networkService.get(url);
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data)
+      );
+    } catch (e) {
+      return Error(
+        error: MealTripsException.getException(e),
+      );
     } 
   }
 }

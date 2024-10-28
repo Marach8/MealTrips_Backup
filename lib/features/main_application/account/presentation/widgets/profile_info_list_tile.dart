@@ -42,7 +42,10 @@ class MealTripsProfileInfoListTileWidget extends StatelessWidget {
           condition: showLoading ?? false,
           secondChild: Padding(
             padding: const EdgeInsets.all(5),
-            child: MealTripsLoadingIndicatorWidget(size: 10, color: MealTripsColors.vendorSideBgColor),
+            child: MealTripsLoadingIndicatorWidget(
+              size: 10, strokeWidth: 2,
+              color: MealTripsColors.vendorSideBgColor,
+            ),
           ),
           firstChild: (addTrailingEdit ?? false) ? MealTripsCustomContainer(
             radius: 20,
@@ -60,7 +63,7 @@ class MealTripsProfileInfoListTileWidget extends StatelessWidget {
                 const Icon(Icons.arrow_forward_ios_outlined, size: 10)
               ],
             ),
-          ) : Icon(Icons.arrow_forward_ios_outlined, size: 13, color: MealTripsColors.lightBlack,),
+          ) : Icon(Icons.arrow_forward_ios_outlined, size: 13, color: MealTripsColors.lightBlack),
         )
       ),
     );

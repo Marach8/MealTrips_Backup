@@ -21,6 +21,7 @@ class MealTripsImageStrings{
   static const VENDOR_ELIPSE = '$_generalPngImagePath/Ellipse 1601.png';
   static const COUPON_ICON = '$_generalPngImagePath/coupon-illustration-256x206-96jgo15r 1.png';
   static const VOUCHER_SUCCESS = '$_generalPngImagePath/Group 33825 (3).png';
+  static const SUCCESS_INFO = '$_generalPngImagePath/information.png';
 
   static const GOOGLE_ICON = '$_generalSvgImagePath/flat-color-icons_google.svg';
   static const ROUND_CHECK = '$_generalSvgImagePath/Starcheck.svg';
@@ -36,4 +37,5 @@ class MealTripsImageStrings{
   static const EYE_IN_BOX_ICON = '$_generalSvgImagePath/Money.svg';
   static const BLUE_RECEIPT = '$_generalSvgImagePath/Receipt (1).svg';
   static const WARNING_INFO = '$_generalSvgImagePath/information.svg';
+  static const REFERRAL_ICON = '$_generalSvgImagePath/material-symbols-light_social-leaderboard.svg';
 }

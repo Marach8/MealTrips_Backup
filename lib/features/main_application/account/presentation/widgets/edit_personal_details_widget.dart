@@ -85,6 +85,18 @@ class MealTripsPersonalDetailsTabVIew extends StatelessWidget {
                 )
               ],
             ),
+
+            Gap(20.h),
+            const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.USERNAME),
+            MealTripsTextFieldWidget(
+              controller: TextEditingController(),
+              validator: (value) => validator.validateField(textString: value),
+              hintText: MealTripsOtherStrings.SAMPLE_USERNAME,
+              onSaved: (value) => MealTripsHelperFunctions.setAProvider(
+                provider: globalStringProvider(personalDetails + MealTripsOtherStrings.USERNAME),
+                context: context, value: value
+              ),
+            ),
                           
             Gap(20.h),
             const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PHONE),

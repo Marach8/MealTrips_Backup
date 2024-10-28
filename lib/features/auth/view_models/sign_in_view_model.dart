@@ -26,12 +26,17 @@ class LoginNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>> {
       final result = await response.when(
         successful: (result) async{
           final responseMessage = result.data?.message;
+          final bizType = result.data?.data?.user?.profile?.typeOfVendor;
+          await ref.read(robinStorageProvider).set(
+            MealTripsOtherStrings.BIZ_TYPE,
+            bizType
+          );
 
           await ref.read(robinStorageProvider).set(
             MealTripsOtherStrings.ACCESS_TOKEN,
             result.data?.data?.token
           );
-                  
+  
           MealTripsHelperFunctions.setAProvider(
             provider: globalBooleanProvider(MealTripsOtherStrings.SIGNED_IN_WITH_GOOGLE),
             value: false, ref: ref

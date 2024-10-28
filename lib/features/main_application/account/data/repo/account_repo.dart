@@ -17,6 +17,22 @@ abstract class AccountRepo {
 
   Future<ApiResponse<GenericResponseModel>> deleteVoucher({required String voucherId});
 
+  Future<ApiResponse<MyReferralsResponseModel>> getReferrals();
+
+  Future<ApiResponse<GenericResponseModel>> getWhatsAppNumber();
+
+  Future<ApiResponse<GenericResponseModel>> getPhoneCallNumber();
+
+  Future<ApiResponse<GenericResponseModel>> chatWithSupport({required String url});
+
+  Future<ApiResponse<GenericResponseModel>> callSupport({required String url});
+
+  Future<ApiResponse<GetProgramsResponseModel>>getActiveReferralPrograms();
+
+  Future<ApiResponse<GenericResponseModel>>getReferralLink();
+
+  Future<ApiResponse<GetEarningsResponseModel>> getEarnings({required String programCode});
+
   Future<ApiResponse<GenericResponseModel>> editVoucher({
     required String voucherId,
     required CreateOrEditVoucherRequestModel data

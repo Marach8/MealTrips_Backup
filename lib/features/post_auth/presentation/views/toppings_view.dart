@@ -59,7 +59,7 @@ class MealTripsAddToppingsWidget extends StatelessWidget {
             radius: 5, height: 64.h, width: 64.h,
             color: MealTripsColors.darkGreenBgColor,
             child: MealTripsImageLoaderWidget(
-              imagePath: topping.image ?? '', boxFit: BoxFit.fill,
+              imagePath: topping.images?.first ?? '', boxFit: BoxFit.fill,
             ),
           ),
           Gap(10.h),
@@ -80,7 +80,7 @@ class MealTripsAddToppingsWidget extends StatelessWidget {
                 ),
                 const Gap(5),
                 Text(
-                  MealTripsOtherStrings.N + (topping.price ?? ''),
+                  MealTripsOtherStrings.N + (topping.price ?? 0).toString(),
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                     fontSize: MealTripsFontSizes.size14,
                     color: MealTripsColors.darkGreenBgColor
@@ -94,7 +94,7 @@ class MealTripsAddToppingsWidget extends StatelessWidget {
           GestureDetector(
             onTap: ()async{              
               MealTripsHelperFunctions.toggleABooleanProvider(
-                provider: globalBooleanProvider(topping.image ?? ''),
+                provider: globalBooleanProvider(topping.images?.first ?? ''),
                 context: context
               );
               
@@ -110,7 +110,7 @@ class MealTripsAddToppingsWidget extends StatelessWidget {
               color: MealTripsColors.darkGreenBgColor,
               child: Consumer(
                 builder: (_, ref, __) {
-                  final isSelected = ref.watch(globalBooleanProvider(topping.image ?? '')) ?? false;
+                  final isSelected = ref.watch(globalBooleanProvider(topping.images?.first ?? '')) ?? false;
                   return MealTripsTwoWidgetsScalingAnimatedSwitcher(
                     condition: isSelected, duration: 500,
                     secondChild: Icon(

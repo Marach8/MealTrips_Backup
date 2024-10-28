@@ -34,6 +34,11 @@ class GoogleAuthNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>
             if(address == null){
               throw MealTripsOtherStrings.UNREGISTERED_ACCT;
             }
+            final bizType = result.data?.data?.user?.profile?.typeOfVendor;
+            await ref.read(robinStorageProvider).set(
+              MealTripsOtherStrings.BIZ_TYPE,
+              bizType
+            );
             ref.invalidate(globalIntProvider(MealTripsOtherStrings.BOTTOM_NAV_BAR));
           }
       

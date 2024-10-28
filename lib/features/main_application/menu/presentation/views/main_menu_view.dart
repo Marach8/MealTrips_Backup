@@ -5,7 +5,7 @@ class MealTripsMainMenuView extends StatelessWidget {
 
   @override
   Widget build(context) {
-    final businessType = VendorStatusProvider.of(context)?.vendorStatus;
+    final businessType = VendorStatusProvider.of(context)?.bizType;
     final isRestaurant = businessType?.toLowerCase() == MealTripsOtherStrings.RESTAURANT.toLowerCase();
 
     return SingleChildScrollView(

@@ -61,6 +61,7 @@ class MenuRepoImpl implements MenuRepo {
         data: ToppingsResponseModel.fromJson(response.data),
       );
     } catch (e) {
+      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     }finally{
       removeAuthorization();
@@ -194,6 +195,48 @@ class MenuRepoImpl implements MenuRepo {
     }
   }
 
+    
+  @override
+  Future<ApiResponse<GenericResponseModel>> editAProduct(
+    {required AddOrEditProductRequestModel data}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.put(
+        '${MealTripsRequestUrlStrings.PRODUCTS}/${data.uid}',
+        data: data.toJsonEdit()
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> editATopping(
+    {required AddOrEditToppingRequestModel data}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.put(
+        '${MealTripsRequestUrlStrings.TOPPINGS}/${data.toppingId}',
+        data: data.toJsonEdit()
+      );
+
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }finally{
+      removeAuthorization();
+    }
+  }
 
 
   @override

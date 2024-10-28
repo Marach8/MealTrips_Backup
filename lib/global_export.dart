@@ -24,3 +24,4 @@ export 'package:iconsax/iconsax.dart';
 export 'package:google_sign_in/google_sign_in.dart';
 export 'package:intl/intl.dart' hide TextDirection;
 export 'package:flutter_native_splash/flutter_native_splash.dart';
+export 'package:font_awesome_flutter/font_awesome_flutter.dart';

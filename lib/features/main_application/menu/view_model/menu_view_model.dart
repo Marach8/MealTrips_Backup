@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 final menuProvider = StateNotifierProvider<MenuNotifier,
     AsyncValue<GenericResponseModel?>>((ref) {
@@ -393,7 +394,6 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
       final result = await response.when(
         successful: (result) async{
-
           _vendorToppings?.data?.toppings?.removeWhere(
             (topping) => topping.id == toppingId
           );
@@ -402,38 +402,168 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
             provider: globalBooleanProvider(MealTripsOtherStrings.FREE_TOPPING),
             ref: ref
           );
-
           final responseMessage = result.data?.responseMessage;
-          ref.invalidate(globalBooleanProvider(id));
-          
+
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
           );
         },
 
-        error: (error) async {
-          final responseMessage = error.error.message;
-          ref.invalidate(globalBooleanProvider(id));
-
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: responseMessage
-          );
-        },
+        error: (error) async => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
       );
 
       return result;
     }
-    catch (_){
-      ref.invalidate(globalBooleanProvider(id));
+    catch (_){      
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{ref.invalidate(globalBooleanProvider(id));}
   }
 
+
+
+  Future<GenericResponseModel> editATopping({
+    required File? pickedImage,
+    required String productName,
+    required String productDesc,
+    required String isFree,
+    required String toppingId,
+    required String price,
+    required String imagePath
+  }) async {
+    state = const AsyncLoading();
+    try{
+
+      String? imageUrl;
+      if(pickedImage != null){
+        imageUrl = await ref.read(businesDetailsProvider.notifier).uploadToCloudinary(pickedImage);
+        if(imageUrl == null){
+          throw MealTripsOtherStrings.PICTURE_UPLOAD_FAILED;
+        }
+      }
+      else{imageUrl = imagePath;}
+
+      final requestModel = AddOrEditToppingRequestModel(
+        name: productName,
+        description: productDesc,
+        isFree: bool.parse(isFree.toLowerCase()),
+        price: int.parse(price),
+        toppingId: toppingId,
+        images: [imageUrl]
+      );
+
+      final response = await menuRepo.editATopping(data: requestModel);
+
+      final result = response.when(
+        successful: (result) {        
+          ref.read(menuProvider.notifier).getToppings();
+          MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
+
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (e){
+      if(e == MealTripsOtherStrings.PICTURE_UPLOAD_FAILED){
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: e.toString()
+        );
+      }
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}    
+  }
+
+
+
+  Future<GenericResponseModel> editAProduct({
+    required File? pickedImage,
+    required String productName,
+    required String productDesc,
+    required String price,
+    required String productId,
+    required String imagePath
+  }) async {
+    state = const AsyncLoading();
+    try{
+      final categoryData = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_PRODUCT_CAT)) as CategoryData;
+      final categoryId = categoryData.id;
+
+      final productType = ref.read(globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_TYPE));
+      
+      String? imageUrl;
+      if(pickedImage != null){
+        imageUrl = await ref.read(businesDetailsProvider.notifier).uploadToCloudinary(pickedImage);
+        if(imageUrl == null){
+          throw MealTripsOtherStrings.PICTURE_UPLOAD_FAILED;
+        }
+      }
+      else{imageUrl = imagePath;}
+
+      final requestModel = AddOrEditProductRequestModel(
+        name: productName,
+        description: productDesc,
+        type: productType.toLowerCase(),
+        categoryId: categoryId,
+        price: price,
+        uid: productId,
+        images: [imageUrl],
+      );
+
+      final response = await menuRepo.editAProduct(data: requestModel);
+
+      final result = response.when(
+        successful: (result) {    
+          ref.read(menuProvider.notifier).getAllProducts();
+          MealTripsHelperFunctions.resetProvidersInTheUploadProductView(ref);
+
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (e){
+      if(e == MealTripsOtherStrings.PICTURE_UPLOAD_FAILED){
+        return GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: e.toString()
+        );
+      }
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
+  }
 
 
 
@@ -450,7 +580,6 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         successful: (result) {
           final responseMessage = result.data?.message;
           _vendorIsOpenOrClosed = result.data;
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.CLOSE_SHOP));
           
           return GenericResponseModel(
             isSuccessful: true,
