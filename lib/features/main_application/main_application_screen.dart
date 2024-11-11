@@ -57,7 +57,7 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
                   index: index,
                   children: const [
                     MealTripsHomeViewWidget(),
-                    MealTripsAllOrdersViewWidget(),
+                    MealTripsOrdersViewWidget(),
                     MealTripsQuickActionsViewWidget(),
                     MealTripsMainMenuView(),
                     MealTripsMainAccountViewWidget()

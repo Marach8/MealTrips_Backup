@@ -1,24 +1,39 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsNotificationIcon extends StatelessWidget {
-  const MealTripsNotificationIcon({
+class MealTripsNotificationWidget extends ConsumerWidget {
+  const MealTripsNotificationWidget({
     super.key,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        const Icon(Iconsax.notification),
-        Positioned(
-          top: 0,
-          right: 0,
-          child: CircleAvatar(
-            radius: 6,
-            backgroundColor: MealTripsColors.redColor,
-          ),
-        )
-      ],
+  Widget build(context, ref) {
+    final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.NOTIFICATIONS)) ?? false;
+
+    return MealTripsTwoWidgetsScalingAnimatedSwitcher(
+      condition: isLoading, duration: 900,
+      secondChild: MealTripsLoadingIndicatorWidget(size: 20, color: MealTripsColors.vendorSideBgColor),
+      firstChild: GestureDetector(
+        onTap: ()async{
+          final response = await ref.read(homeDetailsProvider.notifier).fetchNotifications();
+          await Future.delayed(const Duration(milliseconds: 900));
+          if(context.mounted && response.isSuccessful!){
+            context.pushNamed(MealTripsRoutes.NOTIFICATIONS);
+          }
+        },
+        child: Stack(
+          children: [
+            const Icon(Iconsax.notification),
+            Positioned(
+              top: 0,
+              right: 0,
+              child: CircleAvatar(
+                radius: 6,
+                backgroundColor: MealTripsColors.redColor,
+              ),
+            )
+          ],
+        ),
+      ),
     );
   }
 }

@@ -28,7 +28,7 @@ class AccountRepoImpl implements AccountRepo {
 
   
   @override
-  Future<ApiResponse<GenericResponseModel>> getVendorTxns() async{
+  Future<ApiResponse<TxnResponseModel>> getVendorTxns() async{
     await addAuthorization();
     try {
       final response = await networkService.get(
@@ -36,7 +36,7 @@ class AccountRepoImpl implements AccountRepo {
       );
 
       return Successful(
-        data: GenericResponseModel.fromJson(response.data),
+        data: TxnResponseModel.fromJson(response.data),
       );
     } catch (e) {
       return Error(error: MealTripsException.getException(e));

@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
   final Order pendingOrder;
@@ -27,16 +26,14 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
                 final rejectionReason = await showReasonForRejection(context);
                 if(rejectionReason != null){
                   final response = await ref.read(homeDetailsProvider.notifier).rejectAnOrder(
-                    orderUid: pendingOrder.id!,
+                    orderUid: pendingOrder.id.toString(),
                     reason: rejectionReason
                   );
                   if(context.mounted){
                     await showSuccessOrFailureNotification(context: context, response: response);
                     if(context.mounted && response.isSuccessful!){
                       final orders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
-                      orders!.removeWhere(
-                        (order) => order.id == pendingOrder.id
-                      );
+                      orders!.removeWhere((order) => order.id == pendingOrder.id);
                       ref.read(homeDetailsProvider.notifier).setOrders = orders;
                     }
                   }
@@ -67,32 +64,25 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
             ),
           ),
         ),
+
         Gap(15.w),
+
         Expanded(
           child: MealTripsElevatedButtonWidget(
             showLoading: acceptBtnLoading,
             onPressed: () async{
               final ref = MealTripsHelperFunctions.getRef(context);
               final orderIsValid = pendingOrder.status == OrderStatusEnum.pending.name;
-
-              // context.pushNamed(
-              //   MealTripsRoutes.ORDER_ACCEPTED,
-              //   extra: pendingOrder
-              // );
-
               if(orderIsValid){
                 final vendorChoice = await showConfirmOrderAcceptanceDialog(context);
                 if(vendorChoice == MealTripsOtherStrings.ACCEPT_ORDER && context.mounted){
-                  final response = await ref.read(homeDetailsProvider.notifier).acceptAnOrder(pendingOrder.id!);
+                  final response = await ref.read(homeDetailsProvider.notifier).acceptAnOrder(pendingOrder.id.toString());
 
-                  if(context.mounted){
-                    await showSuccessOrFailureNotification(context: context, response: response);
-                    if(context.mounted && response.isSuccessful!){
-                      context.pushNamed(
-                        MealTripsRoutes.ORDER_ACCEPTED,
-                        extra: pendingOrder
-                      );
-                    }
+                  if(context.mounted && !response.isSuccessful!){
+                    await showSuccessOrFailureNotification(context: context, response: response);                    
+                  }
+                  else if(context.mounted){
+                    context.pushNamed(MealTripsRoutes.ORDER_ACCEPTED, extra: pendingOrder);
                   }
                 }
               }

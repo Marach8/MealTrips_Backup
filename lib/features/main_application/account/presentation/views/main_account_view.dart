@@ -4,7 +4,7 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
   const MealTripsMainAccountViewWidget({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(context, ref) {
     const homeUpdate = MealTripsOtherStrings.HOME + MealTripsOtherStrings.UPDATE_PROFILE;
     const text = MealTripsOtherStrings.REFERAL_PROGRAM + MealTripsOtherStrings.MY_EARNINGS;
 
@@ -165,12 +165,12 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                   ),
 
                   MealTripsProfileInfoListTileWidget(
-                    leadingIcon: Iconsax.wallet_25,
+                    leadingIcon: Icons.wallet_giftcard_rounded,
                     title: MealTripsOtherStrings.WALLET,
                     subtitle: MealTripsOtherStrings.WALLET_DESC,
                     showLoading: acctDetailsLoading,
                     onTap: ()async{
-                      final response = await ref.read(accountProvider.notifier).getVendorTxns();
+                      final response = await ref.read(accountProvider.notifier).getAllVendorTxns();
                       if(context.mounted && !response.isSuccessful!){
                         await showSuccessOrFailureNotification(context: context, response: response);
                       }
@@ -181,7 +181,7 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                   ),
 
                   MealTripsProfileInfoListTileWidget(
-                    leadingIcon: Iconsax.wallet_25,
+                    leadingIcon: Icons.wallet_membership_sharp,
                     title: MealTripsOtherStrings.VOUCHER,
                     showLoading: voucherAndCategoriesLoading,
                     subtitle: MealTripsOtherStrings.MANAGE_VOUCHER,
@@ -208,7 +208,7 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                       context.pushNamed(MealTripsRoutes.HELP_SUPPORT);
                     },
                   ),
-
+                  
                   MealTripsProfileInfoListTileWidget(
                     leadingIcon: Icons.share,
                     title: MealTripsOtherStrings.REFERAL_PROGRAM,

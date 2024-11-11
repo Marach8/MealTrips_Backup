@@ -6,7 +6,7 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     return MealTripsCustomContainer(
       height: 190, radius: 8,
       width: MealTripsHelperFunctions.getScreenWidth(context),
@@ -24,16 +24,16 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
           Consumer(
             builder: (_, ref, __) {
               final walletBalance = ref.read(homeDetailsProvider.notifier).getWalletBalance;
-
-              final showLoading = ref.watch(
+              final isLoading = ref.watch(
                 globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE)
               ) ?? false;
 
-              if(showLoading){
+              if(isLoading){
                 return const MealTripsLoadingIndicatorWidget(size: 15);
               }
               else if(walletBalance == null){
                 return  MealTripsRefreshWidget(
+                  color: MealTripsColors.white,
                   onRefresh: () async{
                     final response = await ref.read(homeDetailsProvider.notifier).getVendorBalance();
                     if(context.mounted && !response.isSuccessful!){

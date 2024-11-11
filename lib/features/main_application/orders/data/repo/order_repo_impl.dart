@@ -1,4 +1,3 @@
-import 'package:mealtrips_vendor_v2/features/main_application/orders/data/models/order_model.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 import 'dart:developer' as marach show log;
 
@@ -14,16 +13,17 @@ class OrderRepoImpl implements OrderRepo {
   final Ref ref;
   
   @override
-  Future<ApiResponse> requestDispatcher() async{
+  Future<ApiResponse<GenericResponseModel>> requestDispatcher({
+    required String orderUid
+  }) async{
     await addAuthorization();
     try {
       final response = await networkService.get(
-        MealTripsRequestUrlStrings.REQUEST_DISPATCHER
+        MealTripsRequestUrlStrings.REQUEST_DISPATCHER + orderUid
       );
-      marach.log(response.data.toString());
       
       return Successful(
-        data: WalletBalanceModel.fromJson(response.data),
+        data: GenericResponseModel.fromJson(response.data),
       );
     } catch (e) {
       return Error(error: MealTripsException.getException(e));

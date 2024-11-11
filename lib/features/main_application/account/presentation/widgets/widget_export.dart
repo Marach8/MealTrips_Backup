@@ -7,3 +7,4 @@ export 'show_selected_categories_widget.dart';
 export 'categories_selection_widget.dart';
 export 'row_of_no_of_emails_and_add_btn.dart';
 export 'referral_widget.dart';
+export 'txn_history_listtile_widget.dart';

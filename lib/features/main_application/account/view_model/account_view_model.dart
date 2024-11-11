@@ -1,6 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'dart:developer' as marach show log;
 
 final accountProvider = StateNotifierProvider<AccountNotifier,
     AsyncValue<GenericResponseModel?>>((ref) {
@@ -19,24 +18,25 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
   GenericResponseModel? _referralLink;
   GetProgramsResponseModel? _activePrograms;
   GetEarningsResponseModel? _myEarnings;
+  TxnResponseModel? _vendorTxns;
 
   GetVendorVouchersResponseModel? get getVendorCoupons => _vendorVouchers;
   GenericResponseModel? get getVendorReferralLink => _referralLink;
   GetProgramsResponseModel? get getActivePrograms => _activePrograms;
   GetEarningsResponseModel? get getMyEarnings => _myEarnings;
+  TxnResponseModel? get getVendorTxns => _vendorTxns;
 
-
-  Future<GenericResponseModel> getVendorTxns() async {
+  Future<GenericResponseModel> getAllVendorTxns() async {
     state = const AsyncLoading();
     try{
       final response = await accountRepo.getVendorTxns();
 
       final result = await response.when(
         successful: (result) async{
-          final responseMessage = result.data?.responseMessage;          
+          _vendorTxns = result.data;         
           return GenericResponseModel(
             isSuccessful: true,
-            responseMessage: responseMessage ?? MealTripsOtherStrings.PSWRD_RESET_SUCCESS
+            responseMessage: result.data?.message ?? MealTripsOtherStrings.PSWRD_RESET_SUCCESS
           );
         },
 

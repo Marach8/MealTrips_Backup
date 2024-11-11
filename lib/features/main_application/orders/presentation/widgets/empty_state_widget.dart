@@ -2,10 +2,12 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsEmptyOrderStateWidget extends StatelessWidget {
   final String subtitle;
+  final VoidCallback onTap;
 
   const MealTripsEmptyOrderStateWidget({
     super.key,
-    required this.subtitle
+    required this.subtitle,
+    required this.onTap
   });
 
   @override
@@ -14,10 +16,7 @@ class MealTripsEmptyOrderStateWidget extends StatelessWidget {
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: GestureDetector(
-          onTap: (){
-            final ref = MealTripsHelperFunctions.getRef(context);
-            ref.read(homeDetailsProvider.notifier).getAllOrders();
-          },
+          onTap: onTap,
           child: Column(
             children: [
               const MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.EMPTY_STATE_ICON),

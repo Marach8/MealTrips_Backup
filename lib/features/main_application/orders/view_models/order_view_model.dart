@@ -14,31 +14,32 @@ class OrderDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>
   final OrderRepo orderRepo;
 
 
-  Future<GenericResponseModel> requestDispatcher() async {
+  Future<GenericResponseModel> requestDispatcher(String orderUid) async {
     state = const AsyncLoading();
-    final response = await orderRepo.requestDispatcher();
+    try{
+      final response = await orderRepo.requestDispatcher(orderUid: orderUid);
 
-    final result = await response.when(
-      successful: (result) async{
-        state = const AsyncData(null);
-        
-        return GenericResponseModel(
+      final result = response.when(
+        successful: (result) => GenericResponseModel(
           isSuccessful: true,
           responseMessage: MealTripsOtherStrings.SUCCESSFUL
-        );
-      },
+        ),
 
-      error: (error) async {
-        final responseMessage = error.error.message;
-        state = AsyncError(error, StackTrace.current);
-
-        return GenericResponseModel(
+        error: (error) => GenericResponseModel(
           isSuccessful: false,
-          responseMessage: responseMessage
-        );
-      },
-    );
+          responseMessage: error.error.message
+        )
+      );
 
-    return result;
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
+    
   }
 }

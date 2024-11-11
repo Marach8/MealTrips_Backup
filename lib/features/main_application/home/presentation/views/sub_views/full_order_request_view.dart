@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsFullOrderRequestScreen extends ConsumerWidget {
   final Order order;
@@ -10,7 +9,7 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(context, ref) {
     final acceptBtnLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.ACCEPT_ORDER)) ?? false;
     final rejectBtnLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.REJECT_ORDER)) ?? false;
     final isLoading = acceptBtnLoading || rejectBtnLoading;  
@@ -69,7 +68,7 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
                             child: Row(
                               children: [
                                 Text(
-                                  item.itemsCount! + MealTripsOtherStrings.X,
+                                  item.itemsCount.toString() + MealTripsOtherStrings.X,
                                   style: Theme.of(context).textTheme.bodySmall,
                                 ),
                                 Gap(5.h),
@@ -85,7 +84,7 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
                                   radius: 25,
                                   color: MealTripsColors.brandOrange.withOpacity(0.1),
                                   child: Text(
-                                    MealTripsOtherStrings.N + (item.total ?? 0.toString()) ,
+                                    MealTripsOtherStrings.N + item.total.toString() ,
                                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                                       color: MealTripsColors.brandOrange,
                                       fontSize: MealTripsFontSizes.size14

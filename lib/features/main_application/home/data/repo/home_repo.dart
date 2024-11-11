@@ -18,7 +18,7 @@ abstract class HomeRepo {
 
   Future<ApiResponse<VendorProfileResponseModel>> getVendorProfile();
 
-  Future<ApiResponse<dynamic>> getNotifications();
+  Future<ApiResponse<NotificationResponseModel>> getNotifications();
 
   Future<void> addAuthorization();
 

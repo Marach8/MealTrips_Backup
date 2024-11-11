@@ -77,7 +77,7 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                                 child: Row(
                                   children: [
                                     Text(
-                                      item.itemsCount! + MealTripsOtherStrings.X,
+                                      item.itemsCount.toString() + MealTripsOtherStrings.X,
                                       style: Theme.of(context).textTheme.bodySmall,
                                     ),
                                     Gap(5.h),
@@ -93,7 +93,7 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                                       radius: 25,
                                       color: MealTripsColors.brandOrange.withOpacity(0.1),
                                       child: Text(
-                                        MealTripsOtherStrings.N + item.total!,
+                                        MealTripsOtherStrings.N + item.total.toString(),
                                         style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                                           color: MealTripsColors.brandOrange,
                                           fontSize: MealTripsFontSizes.size14
@@ -111,7 +111,7 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                     Gap(30.h),
             
                     Text(
-                      MealTripsOtherStrings.N + (pendingOrder.total ?? 0.toString()),
+                      MealTripsOtherStrings.N + (pendingOrder.total.toString()),
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
                         fontSize: MealTripsFontSizes.size24
                       )
@@ -125,6 +125,7 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
               ),
             ),
           ),
+
           bottomNavigationBar: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Column(
@@ -133,17 +134,18 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                 MealTripsElevatedButtonWidget(
                   showLoading: isLoading,
                   onPressed: ()async{
-                    final response = await ref.read(orderDetailProvider.notifier).requestDispatcher();
+                    final response = await ref.read(orderDetailProvider.notifier).requestDispatcher(pendingOrder.id ?? '');
                     
-                    if(context.mounted){
+                    if(context.mounted && !response.isSuccessful!){
                       await showSuccessOrFailureNotification(context: context, response: response);
                     }
-                    if(context.mounted && response.isSuccessful!){
+                    else if(context.mounted){
                       context.pushNamed(MealTripsRoutes.CHOOSE_LOCATION);
                     }
                   },
                   buttonTitle: MealTripsOtherStrings.PROCEED_2_REQUEST_DISPATCHER,
                 ),
+                const Gap(5),
                 MealTripsOutlinedButtonWidget(
                   onPressed: () => context.pop(),
                   buttonTitle: MealTripsOtherStrings.REJECT_ORDER,

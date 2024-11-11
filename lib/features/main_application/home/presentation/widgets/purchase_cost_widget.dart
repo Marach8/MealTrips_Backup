@@ -25,7 +25,7 @@ class MealTripsPurchaseCostWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                MealTripsOtherStrings.N + (order.total ?? 0.toString()),
+                MealTripsOtherStrings.N + order.total.toString(),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontSize: MealTripsFontSizes.size20
                 ),

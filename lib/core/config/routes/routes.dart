@@ -214,6 +214,12 @@ final GoRouter goRouter = GoRouter(
         ),
 
         GoRoute(
+          name: MealTripsRoutes.NOTIFICATIONS,
+          path: MealTripsRoutes.NOTIFICATIONS,
+          builder: (_, __) => const MealTripsNotificationsScreen()
+        ),
+        
+        GoRoute(
           name: MealTripsRoutes.EDIT_PROFILE,
           path: MealTripsRoutes.EDIT_PROFILE,
           builder: (_, __) => const MealTripsEditProfileAndBusinessScreen()

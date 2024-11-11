@@ -1,7 +1,7 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 abstract class AccountRepo {
-  Future<ApiResponse<GenericResponseModel>> getVendorTxns();
+  Future<ApiResponse<TxnResponseModel>> getVendorTxns();
 
   Future<ApiResponse<LogoutResponseModel>> logout();
 

@@ -1,6 +1,7 @@
-
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
+
+
+abstract class HasCreatedAt {DateTime? get createdAt;}
 
 class MealTripsHelperFunctions{
   const MealTripsHelperFunctions._();
@@ -353,7 +354,6 @@ class MealTripsHelperFunctions{
     required String? endTime
   }) {
     if(startTime != null && endTime != null){
-      marach.log('I am null');
       DateTime now = DateTime.now();
       String currentTimeString = DateFormat.Hms().format(now);
       
@@ -497,5 +497,42 @@ class MealTripsHelperFunctions{
     else{
       return [MealTripsOtherStrings.EMPTY_STRING, MealTripsColors.transparent];
     }
+  }
+
+
+  static Map<String, List<dynamic>> sortItemsAccording2Date<T extends HasCreatedAt>(List<dynamic>? items) {
+    String formatDay(DateTime timestamp) {
+      final now = DateTime.now();
+      final differenceInDays = now.difference(timestamp).inDays;
+
+      if (differenceInDays == 0) {
+        return MealTripsOtherStrings.TODAY;
+      } else if (differenceInDays == 1) {
+        return MealTripsOtherStrings.YESTERDAY;
+      } else {
+        final DateFormat formatter = DateFormat('dd MMMM yyyy');
+        return formatter.format(timestamp);
+      }
+    }
+
+    final groupedEntities = <String, List<dynamic>>{};
+    items?.sort(
+      (a, b) => (b.createdAt ?? DateTime.now()).compareTo((a.createdAt ?? DateTime.now())),
+    );
+
+    for (dynamic item in items ?? []) {
+      final datetime = item.createdAt;
+      if (datetime == null) continue;
+
+      final formattedDayKey = formatDay(datetime);
+
+      if (!groupedEntities.containsKey(formattedDayKey)) {
+        groupedEntities[formattedDayKey] = [];
+      }
+
+      groupedEntities[formattedDayKey]!.add(item);
+    }
+
+    return groupedEntities;
   }
 }

@@ -1,12 +1,10 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
-
 
 class MealTripsQuickActionsViewWidget extends StatelessWidget {
   const MealTripsQuickActionsViewWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     final ref = MealTripsHelperFunctions.getRef(context);
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
@@ -26,6 +24,7 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
                     ),
                   ),
                   Gap(20.h),
+
                   MealTripsListTileWithWhiteTileColor(
                     onTap: () async{
                       final response = await ref.read(actionsProvider.notifier).gotoUploadProductScreen();
@@ -43,20 +42,29 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
                     subtitle: MealTripsOtherStrings.ADD_A_PRODUCT_DESC,
                     title: MealTripsOtherStrings.UPLOAD_PRODUCT,
                   ),
+
                   MealTripsListTileWithWhiteTileColor(
                     onTap: ()async{
-                      final response = await ref.read(accountProvider.notifier).getVendorTxns();
-                      if(context.mounted && !response.isSuccessful!){
-                        await showSuccessOrFailureNotification(context: context, response: response);
-                      }
-                      else if(context.mounted){
+                      final txns = ref.read(accountProvider.notifier).getVendorTxns;
+                      if(txns != null){
                         context.pushNamed(MealTripsRoutes.WALLET);
+                      }
+                      else{
+                        final response = await ref.read(accountProvider.notifier).getAllVendorTxns();
+                        await Future.delayed(const Duration(milliseconds: 700));
+                        if(context.mounted && !response.isSuccessful!){
+                          await showSuccessOrFailureNotification(context: context, response: response);
+                        }
+                        else if(context.mounted){
+                          context.pushNamed(MealTripsRoutes.WALLET);
+                        }
                       }
                     },
                     leadingImagePath: MealTripsImageStrings.EYE_IN_BOX_ICON,
                     subtitle: MealTripsOtherStrings.MY_EARNINGS_DESC,
                     title: MealTripsOtherStrings.MY_EARNINGS,
                   ),
+
                   MealTripsListTileWithWhiteTileColor(
                     onTap: (){},
                     leadingImagePath: MealTripsImageStrings.BLUE_RECEIPT,

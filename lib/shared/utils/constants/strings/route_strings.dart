@@ -40,4 +40,5 @@ class MealTripsRoutes{
   static const EDIT_VOUCHER = 'edit_voucher';
   static const VOUCHER_SUCCESS = 'voucher_success';
   static const VENDOR_TOPPINGS = 'vendor_toppings';
+  static const NOTIFICATIONS = 'notifications';
 }

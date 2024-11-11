@@ -6,3 +6,4 @@ export 'get_vouchers_response_model.dart';
 export 'get_all_programs_response_model.dart';
 export 'get_earnings_response_model.dart';
 export 'get_my_referrals_response_model.dart';
+export 'get_txns_response_model.dart';

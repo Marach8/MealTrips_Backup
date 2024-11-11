@@ -62,13 +62,7 @@ class MealTripsHomeViewWidget extends StatelessWidget {
                   }
                 ),
                 Gap(10.w),
-                GestureDetector(
-                  onTap: ()async{
-                    final ref = MealTripsHelperFunctions.getRef(context);
-                    await ref.read(homeDetailsProvider.notifier).getNotifications();
-                  },
-                  child: const MealTripsNotificationIcon()
-                ),
+                const MealTripsNotificationWidget()
               ],
             ),
           ),

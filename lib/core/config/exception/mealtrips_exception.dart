@@ -1,6 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-
 /// custom exception class for handling exceptions in the api_client
 class MealTripsException implements Exception {
   MealTripsException(this.message, {this.code});
@@ -38,7 +37,7 @@ class MealTripsException implements Exception {
                   statusCode: err.response?.statusCode);
             case 400:
               return OtherExceptions(
-                  kBadRequestError, err.response?.statusCode);
+                  err.response?.data['message'], err.response?.statusCode);
             case 403:
               return OtherExceptions(
                   err.response?.data['message'], err.response?.statusCode);

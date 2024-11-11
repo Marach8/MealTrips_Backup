@@ -359,6 +359,7 @@ class MealTripsOtherStrings{
   static const SINGLE = 'Single';
   static const COMBO = 'Combo';
   static const TOPPINGS = 'Toppings';
+  static const NOTIFICATIONS = 'Notifications';
   static const OPENED = 'Open';
   static const CLOSED = 'Closed';
   static const CLOSE_SHOP = 'Close my shop';
@@ -386,6 +387,8 @@ class MealTripsOtherStrings{
   static const DISPLAY_CATS = 'Show Categories';
   static const CALL = 'Call';
   static const CHAT = 'Chat';
+  static const TODAY = 'Today';
+  static const YESTERDAY = 'Yesterday';
   static const PLACE_A_CALL = 'Quickly place a call to our reps!';
   static const CHAT_WITH_REPS = 'Quickly chat with our reps!';
   static const REFERRAL_LINK_COPIED = 'Referral link successfully copied!';

@@ -17,11 +17,13 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
   WalletBalanceModel? _walletBalance;
   TopMealsResponseModel? _topMeals;
   VendorProfileResponseModel? _vendorProfile;
+  NotificationResponseModel? _notifications;
 
   List<Order>? get getListOfOrders => _listOfOrders;
   WalletBalanceModel? get getWalletBalance => _walletBalance;
   TopMealsResponseModel? get getTopMeals => _topMeals;
   VendorProfileResponseModel? get getVendorProfile => _vendorProfile;
+  NotificationResponseModel? get getNotifications => _notifications;
 
 
   set setWalletBalance(WalletBalanceModel? value) {
@@ -333,27 +335,38 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
 
 
-  Future<GenericResponseModel> getNotifications() async {
-    
-    final response = await homeRepo.getNotifications();
-
-    final result = await response.when(
-      successful: (result) async{
-        return GenericResponseModel(
-          isSuccessful: true,
-          responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
-        );
-      },
-
-      error: (error) async {
-        return GenericResponseModel(
-          isSuccessful: false,
-          responseMessage: error.error.message
-        );
-      },
+  Future<GenericResponseModel> fetchNotifications() async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.NOTIFICATIONS),
+      value: true, ref: ref
     );
 
-    return result;
+    try{
+      final response = await homeRepo.getNotifications();
+
+      final result = response.when(
+        successful: (result){
+          _notifications = result.data;
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.NOTIFICATIONS));}
   }
 
 

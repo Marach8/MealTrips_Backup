@@ -1,18 +1,10 @@
-
 import '../../../../../global_export.dart';
 
 class MealTripsWalletScreen extends StatelessWidget {
   const MealTripsWalletScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_){
-        final ref = MealTripsHelperFunctions.getRef(context);
-        ref.read(accountProvider.notifier).getVendorTxns();
-      }
-    );
-
+  Widget build(context) {
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
         appBar: const MealTripsAppBarWithBackArrow(titleText: MealTripsOtherStrings.WALLET),
@@ -32,118 +24,55 @@ class MealTripsWalletScreen extends StatelessWidget {
                 ),
               ),
               Gap(20.h),
+              Consumer(
+                builder: (_, ref, __) {
+                  final isLoading = ref.watch(accountProvider) is AsyncLoading;
+                  final vendorTxns = ref.read(accountProvider.notifier).getVendorTxns;
 
-              // Consumer(
-              //   builder: (_, ref, __){
-              //     final tra
-              //     return Column(
-              //       children: [
+                  if(isLoading){
+                    return Padding(
+                      padding: EdgeInsets.only(top: 150.h),
+                      child: Center(
+                        child: MealTripsLoadingIndicatorWidget(color: MealTripsColors.vendorSideBgColor)
+                      ),
+                    );
+                  }
 
-              //       ],
-              //     );
-              //   }
-              // )
-              Text(
-                'Today',
-                style: Theme.of(context).textTheme.bodySmall
-              ),
+                  if((vendorTxns?.data?.data ?? []).isEmpty ){
+                    return MealTripsEmptyOrderStateWidget(
+                      subtitle: 'Your transactions will appear here...',
+                      onTap: () => ref.read(accountProvider.notifier).getAllVendorTxns()
+                    );
+                  }
+                  
+                  final sortedTxns = MealTripsHelperFunctions.sortItemsAccording2Date(vendorTxns?.data?.data);
 
-              MealTripsTxnHistoryListTileWidget(
-                leadingIcon: Icons.u_turn_right_outlined,
-                onTap: (){},
-                subtitle: '10:51 AM, Bank Transfer',
-                title: 'Order received',
-                trailingPrice: '+N10,400',
-              ),
-              MealTripsTxnHistoryListTileWidget(
-                leadingIcon: Icons.u_turn_right_outlined,
-                onTap: (){},
-                subtitle: '10:51 AM, Bank Transfer',
-                title: 'Order received',
-                trailingPrice: '+N10,400',
-              ),
-              MealTripsTxnHistoryListTileWidget(
-                leadingIcon: Icons.translate,
-                onTap: (){},
-                subtitle: '10:51 AM, Bank Transfer',
-                title: 'Order received',
-                trailingPrice: '+N10,400',
-              ),
-
-              Gap(10.h),
-
-              Text(
-                '23rd June, 2024',
-                style: Theme.of(context).textTheme.bodySmall
-              ),
-
-              MealTripsTxnHistoryListTileWidget(
-                leadingIcon: Icons.u_turn_right_outlined,
-                onTap: (){},
-                subtitle: '10:51 AM, Bank Transfer',
-                title: 'Order received',
-                trailingPrice: '+N10,400',
-              ),
-
-              MealTripsTxnHistoryListTileWidget(
-                leadingIcon: Icons.close,
-                onTap: (){},
-                subtitle: '10:51 AM, Bank Transfer',
-                title: 'Order received',
-                trailingPrice: '+N10,400',
-              ),
+                  return Column(
+                    children: sortedTxns.entries.map(
+                      (mapEntry) => Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            mapEntry.key,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          ...mapEntry.value.map(
+                            (txn) => MealTripsTxnHistoryListTileWidget(
+                              leadingIcon: Icons.u_turn_right_outlined,
+                              onTap: () {},
+                              subtitle: '10:51 AM, Bank Transfer',
+                              title: 'Order received',
+                              trailingPrice: '+N10,400',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ).toList(),
+                  );
+                }
+              )
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-
-
-
-class MealTripsTxnHistoryListTileWidget extends StatelessWidget {
-  final VoidCallback onTap;
-  final IconData leadingIcon;
-  final String title, subtitle,
-  trailingPrice;
-  const MealTripsTxnHistoryListTileWidget({
-    super.key,
-    required this.onTap,
-    required this.leadingIcon,
-    required this.subtitle,
-    required this.title,
-    required this.trailingPrice
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 5),
-      child: ListTile(
-        contentPadding: EdgeInsets.zero,
-        onTap: onTap,
-        tileColor: MealTripsColors.transparent,
-        title: Text(
-          title,
-          style: Theme.of(context).textTheme.displayLarge?.copyWith(
-            color: MealTripsColors.darkGreenBgColor,
-            fontSize: MealTripsFontSizes.size14
-          )
-        ),
-        subtitle: Text(
-          maxLines: 2,
-          subtitle,
-          style: Theme.of(context).textTheme.bodySmall
-        ),
-        leading: Icon(leadingIcon, color: MealTripsColors.lightBlack),
-        trailing: Text(
-          trailingPrice,
-          style: Theme.of(context).textTheme.displayLarge?.copyWith(
-            color: MealTripsColors.darkGreenBgColor,
-            fontSize: MealTripsFontSizes.size14
-          )
         ),
       ),
     );
