@@ -253,6 +253,8 @@ class MealTripsOtherStrings{
   static const CONFIRM_ACCEPT_ORDER = 'Confirm accept order';
   static const ACCEPT_ORDER_DESC = 'Are you sure you want to accep this order? Do check if you have all requested items in stock before proceeding';
   static const TAKE_ME_BACK = 'Take me back';
+  static const NTHG_HERE = 'Nothing here!';
+  static const NO_NTFCTNS = 'You have no notifications yet';
   static const YES_ACCEPT = 'Yes, accept this order';
   static const ORDER_ACCEPTED =  'Order Accepted';
   static const START_PACKAGING = 'You can start packaging. When you are done, proceed to reques a dispatcher.';
@@ -285,6 +287,7 @@ class MealTripsOtherStrings{
   static const NO_DELIVERED_ORDERS = 'You have no delivered orders';
   static const A_NEW_USER = 'A new user';
   static const CLEAR_ALL = 'Clear all';
+  static const CLEAR_ALL_DESC = 'Are you sure you want to clear all your notifications? This action cannot be undone!';
   static const ORDER_EXPIRED = 'This order has expired!';
   static const ALL = 'All';
   static const EDIT = 'Edit';
@@ -395,4 +398,7 @@ class MealTripsOtherStrings{
 
   static const U_REFERRED = 'You have successfully referred ';
   static const KEEP_GOING = 'Keep going until you reach your goal!';
+  static const MARK_ALL_AS_READ = 'Mark all as read';
+  static const SELECT_MSGS = 'Select Messages';
+  static const CLEAR_MSGS = 'Clear all messages';
 }

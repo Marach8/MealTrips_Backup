@@ -218,6 +218,12 @@ final GoRouter goRouter = GoRouter(
           path: MealTripsRoutes.NOTIFICATIONS,
           builder: (_, __) => const MealTripsNotificationsScreen()
         ),
+
+        GoRoute(
+          name: MealTripsRoutes.FULL_NOTIFICATION,
+          path: MealTripsRoutes.FULL_NOTIFICATION,
+          builder: (_, state) => MealTripsNotificationFullScreen(item: state.extra as NotificationItem)
+        ),
         
         GoRoute(
           name: MealTripsRoutes.EDIT_PROFILE,

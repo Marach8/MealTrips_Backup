@@ -1,13 +1,15 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsEmptyOrderStateWidget extends StatelessWidget {
+class MealTripsEmptyStateWidget extends StatelessWidget {
   final String subtitle;
-  final VoidCallback onTap;
+  final String? title;
+  final VoidCallback? onTap;
 
-  const MealTripsEmptyOrderStateWidget({
+  const MealTripsEmptyStateWidget({
     super.key,
     required this.subtitle,
-    required this.onTap
+    this.onTap,
+    this.title
   });
 
   @override
@@ -21,7 +23,7 @@ class MealTripsEmptyOrderStateWidget extends StatelessWidget {
             children: [
               const MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.EMPTY_STATE_ICON),
               Text(
-                MealTripsOtherStrings.NOTHING_HERE,
+                title ?? MealTripsOtherStrings.NOTHING_HERE,
                 style: Theme.of(context).textTheme.displaySmall?.copyWith(
                   fontSize: MealTripsFontSizes.size24
                 )

@@ -16,7 +16,7 @@ class MealTripsCustomContainer extends StatelessWidget {
   final Clip clipBehavior;
   final List<BoxShadow>? boxShadow;
   final Curve curve;
-  final VoidCallback? onTap;
+  final VoidCallback? onTap, onLongPress;
 
   const MealTripsCustomContainer({
     super.key,
@@ -38,13 +38,15 @@ class MealTripsCustomContainer extends StatelessWidget {
     this.clipBehavior = Clip.none,
     this.boxShadow,
     this.curve = Curves.linear,
-    this.onTap
+    this.onTap,
+    this.onLongPress
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
+      onLongPress: onLongPress,
       child: AnimatedContainer(
         curve: curve,
         clipBehavior: clipBehavior,

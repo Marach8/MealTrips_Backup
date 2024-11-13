@@ -38,7 +38,7 @@ class NotificationItem {
   final String? body;
   final String? url;
   final bool? hasButton;
-  final DateTime? readAt;
+  DateTime? readAt;
   final DateTime? createdAt;
 
   NotificationItem({

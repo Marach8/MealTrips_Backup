@@ -7,10 +7,10 @@ class MealTripsHelperFunctions{
   const MealTripsHelperFunctions._();
 
   static double getScreenWidth (BuildContext context)
-    => MediaQuery.of(context).size.width;
+    => MediaQuery.sizeOf(context).width;
 
   static double getScreenHeight (BuildContext context)
-    => MediaQuery.of(context).size.height;
+    => MediaQuery.sizeOf(context).height;
 
 
   static ProviderContainer getRef(BuildContext context) 

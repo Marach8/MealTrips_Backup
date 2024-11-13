@@ -39,7 +39,7 @@ class MealTripsWalletScreen extends StatelessWidget {
                   }
 
                   if((vendorTxns?.data?.data ?? []).isEmpty ){
-                    return MealTripsEmptyOrderStateWidget(
+                    return MealTripsEmptyStateWidget(
                       subtitle: 'Your transactions will appear here...',
                       onTap: () => ref.read(accountProvider.notifier).getAllVendorTxns()
                     );

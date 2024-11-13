@@ -50,7 +50,10 @@ class MealTripsRequestUrlStrings{
   static const UPDATE_PRSNL_DETAILS = '/account/profile/vendor';
   static const UPDATE_BIZ_DETAILS = '/account/vendors/update-business';
 
-  static const FETCH_NOTIFICATIONS = '/account/notifications';
+  static const NOTIFICATIONS = '/account/notifications';
+  static const DELETE_ALL_NOTIFICATIONS = '/account/notifications/all';
+  static const SELECTED_NOTIFICATIONS = '/account/notifications/selected';
+  static const SHOW_SELECTED_NOTIFICATON = '/account/notifications/';
   static const FETCH_VOUCHERS = '/account/coupons/my-coupons';
   static const TOGGLE_OR_DELETE_VOUCHER = '/account/coupons/';
   static const CREATE_VOUCHER = '/account/coupons';

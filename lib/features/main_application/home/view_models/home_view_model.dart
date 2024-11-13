@@ -130,6 +130,212 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
 
 
+  Future<GenericResponseModel> fetchNotifications() async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.NOTIFICATIONS),
+      value: true, ref: ref
+    );
+
+    try{
+      final response = await homeRepo.getNotifications();
+
+      final result = response.when(
+        successful: (result){
+          _notifications = result.data;
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.NOTIFICATIONS));}
+  }
+
+
+
+  Future<GenericResponseModel> deleteAllNotificationMsgs() async {
+    state = const AsyncLoading();
+    try{
+      final response = await homeRepo.deleteAllNotifMessages();
+
+      final result = response.when(
+        successful: (result){
+          _notifications = null;
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: result.data?.responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
+  }
+
+
+
+  Future<GenericResponseModel> deleteSelectedNotifs(List<String> notifMsgs) async {
+    state = const AsyncLoading();
+    try{
+      final response = await homeRepo.deleteSelectedNotifMsgs(selectedNotifs: notifMsgs);
+
+      final result = response.when(
+        successful: (result) => GenericResponseModel(
+          isSuccessful: true,
+          responseMessage: MealTripsOtherStrings.SUCCESSFUL
+        ),
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
+  }
+
+
+
+  Future<GenericResponseModel> markSelectedNotifsAsRead(List<String> notifMsgsIds) async {
+    state = const AsyncLoading();
+    try{
+      final response = await homeRepo.markSelectedNotifMsgs(selectedNotifs: notifMsgsIds);
+
+      final result = response.when(
+        successful: (result){
+          final indexOfNotif = _notifications?.data?.notifications?.indexWhere(
+            (notif) => notif.id == notifMsgsIds.first
+          );
+
+          if(indexOfNotif != null && indexOfNotif != -1) {
+            _notifications?.data?.notifications?[indexOfNotif].readAt = DateTime.now();
+          }
+
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
+  }
+
+
+
+  Future<GenericResponseModel> markAllNotificationMsgsAsRead() async {
+    state = const AsyncLoading();
+    try{
+      final response = await homeRepo.markAllNotifsAsRead();
+
+      final result = response.when(
+        successful: (result){
+          for(NotificationItem item in (_notifications?.data?.notifications ?? [])){
+            item.readAt ??= DateTime.now();
+          }
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: result.data?.responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
+  }
+
+
+
+  Future<GenericResponseModel> showFullNotificationMsg(String msgId) async {
+    state = const AsyncLoading();
+    try{
+      final response = await homeRepo.showFullNotifMsg(msgId: msgId);
+
+      final result = response.when(
+        successful: (result){
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
+  }
+
+
+
   Future<GenericResponseModel> getAParticularOrder(String uid) async {
     state = const AsyncLoading();
     try{
@@ -331,42 +537,6 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       );
     }
     finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER));}
-  }
-
-
-
-  Future<GenericResponseModel> fetchNotifications() async {
-    MealTripsHelperFunctions.setAProvider(
-      provider: globalBooleanProvider(MealTripsOtherStrings.NOTIFICATIONS),
-      value: true, ref: ref
-    );
-
-    try{
-      final response = await homeRepo.getNotifications();
-
-      final result = response.when(
-        successful: (result){
-          _notifications = result.data;
-          return GenericResponseModel(
-            isSuccessful: true,
-            responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
-          );
-        },
-
-        error: (error) => GenericResponseModel(
-          isSuccessful: false,
-          responseMessage: error.error.message
-        )
-      );
-      return result;
-    }
-    catch (_){
-      return GenericResponseModel(
-        isSuccessful: false,
-        responseMessage: MealTripsOtherStrings.ERR_OCCURED
-      );
-    }
-    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.NOTIFICATIONS));}
   }
 
 

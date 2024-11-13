@@ -6,6 +6,18 @@ abstract class HomeRepo {
 
   Future<ApiResponse<TopMealsResponseModel>> getTopSales();
 
+    Future<ApiResponse<NotificationResponseModel>> getNotifications();
+
+  Future<ApiResponse<GenericResponseModel>> deleteAllNotifMessages();
+
+  Future<ApiResponse<GenericResponseModel>> deleteSelectedNotifMsgs({required List<String> selectedNotifs});
+
+  Future<ApiResponse<GenericResponseModel>> markSelectedNotifMsgs({required List<String> selectedNotifs});
+
+  Future<ApiResponse<GenericResponseModel>> showFullNotifMsg({required String msgId});
+
+  Future<ApiResponse<GenericResponseModel>> markAllNotifsAsRead();
+
   Future<ApiResponse<dynamic>> getAParticularOrder({required String uid});
 
   Future<ApiResponse<AllOrdersResponseModel>> acceptOrder({required String uid});
@@ -17,8 +29,6 @@ abstract class HomeRepo {
   Future<ApiResponse<WalletBalanceModel>> getVendorBalance();
 
   Future<ApiResponse<VendorProfileResponseModel>> getVendorProfile();
-
-  Future<ApiResponse<NotificationResponseModel>> getNotifications();
 
   Future<void> addAuthorization();
 

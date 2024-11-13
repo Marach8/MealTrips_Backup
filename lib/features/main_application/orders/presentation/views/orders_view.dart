@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsOrdersViewWidget extends ConsumerWidget {
   const MealTripsOrdersViewWidget({super.key});
@@ -35,20 +34,21 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
                   color: MealTripsColors.darkGreenBgColor, size: 15,
                 ) : const SizedBox.shrink(),
                 isLoading ? const Gap(30) : const SizedBox.shrink(),
+
                 MealTripsCustomContainer(
                   width: MealTripsHelperFunctions.getScreenWidth(context),
                   child: TabBar(
                     physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.zero,
                     indicatorPadding: EdgeInsets.zero,
-                    labelPadding: EdgeInsets.zero,
                     labelStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       color: MealTripsColors.darkGreenBgColor,
                     ),
                     unselectedLabelStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       color: MealTripsColors.lightBlack
                     ),
-                    tabAlignment: TabAlignment.fill,
+                    isScrollable: true,
+                    tabAlignment: TabAlignment.center,
                     indicatorColor: MealTripsColors.darkGreenBgColor,
                     labelColor: MealTripsColors.darkGreenBgColor,
                     splashFactory: NoSplash.splashFactory,
@@ -68,6 +68,7 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
                     ).toList()
                   ),
                 ),
+                
                 Expanded(
                   child: TabBarView(
                     physics: const BouncingScrollPhysics(),

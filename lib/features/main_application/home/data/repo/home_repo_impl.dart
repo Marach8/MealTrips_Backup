@@ -12,6 +12,21 @@ class HomeRepoImpl implements HomeRepo {
   final NetworkService networkService;
   final Ref ref;
 
+
+  @override
+  Future<void> addAuthorization() async {
+    final accessToken = await ref.read(robinStorageProvider).get(
+      MealTripsOtherStrings.ACCESS_TOKEN
+    );
+    networkService.addAuthorization(accessToken);
+  }
+  
+
+  @override
+  void removeAuthorization() {
+    networkService.removeAuthorization();
+  }
+
   @override
   Future<ApiResponse<AllOrdersResponseModel>> getAParticularOrder(
     {required String uid}) async{
@@ -72,7 +87,6 @@ class HomeRepoImpl implements HomeRepo {
     }
   }
   
-
 
   @override
   Future<ApiResponse<AllOrdersResponseModel>> rejectOrder(
@@ -161,14 +175,75 @@ class HomeRepoImpl implements HomeRepo {
     await addAuthorization();
     try {
       final response = await networkService.get(
-        MealTripsRequestUrlStrings.FETCH_NOTIFICATIONS
+        MealTripsRequestUrlStrings.NOTIFICATIONS
       );
       
       return Successful(
         data: NotificationResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      //marach.log(e.toString());
+      return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> deleteAllNotifMessages() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.delete(
+        MealTripsRequestUrlStrings.DELETE_ALL_NOTIFICATIONS
+      );
+      
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> deleteSelectedNotifMsgs(
+    {required List<String> selectedNotifs}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.delete(
+        MealTripsRequestUrlStrings.SELECTED_NOTIFICATIONS,
+        data: {"notification_ids": selectedNotifs}
+      );
+      
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse<GenericResponseModel>> markAllNotifsAsRead() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.patch(
+        MealTripsRequestUrlStrings.NOTIFICATIONS
+      );
+      
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
       return Error(error: MealTripsException.getException(e));
     } finally{
       removeAuthorization();
@@ -176,18 +251,44 @@ class HomeRepoImpl implements HomeRepo {
   }
 
 
-  
   @override
-  Future<void> addAuthorization() async {
-    final accessToken = await ref.read(robinStorageProvider).get(
-      MealTripsOtherStrings.ACCESS_TOKEN
-    );
-    networkService.addAuthorization(accessToken);
+  Future<ApiResponse<GenericResponseModel>> markSelectedNotifMsgs(
+    {required List<String> selectedNotifs}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.patch(
+        MealTripsRequestUrlStrings.SELECTED_NOTIFICATIONS,
+        data: {"notification_ids": selectedNotifs}
+      );
+      
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
+    }
   }
   
 
+
   @override
-  void removeAuthorization() {
-    networkService.removeAuthorization();
+  Future<ApiResponse<GenericResponseModel>> showFullNotifMsg(
+    {required String msgId})async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        '${MealTripsRequestUrlStrings.NOTIFICATIONS}/$msgId'
+      );
+      
+      return Successful(
+        data: GenericResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
+    }
   }
 }
