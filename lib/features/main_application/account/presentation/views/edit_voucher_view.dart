@@ -221,17 +221,16 @@ class MealTripsEditVoucherScreen extends HookConsumerWidget {
                       voucherId: (voucher.id).toString()
                     );
                     
-                    if(context.mounted){
-                      await showSuccessOrFailureNotification(context: context, response: response);
-                      if(context.mounted && response.isSuccessful!){
-                        context.pop(); context.pop();
-                      }
+                    if(context.mounted && response.isSuccessful!){
+                      context.pop(); context.pop();
+                    }
+                    else{
+                      showSuccessOrFailureNotification(response: response);
                     }
                   }
 
                   else{
-                    await showSuccessOrFailureNotification(
-                      context: context,
+                    showSuccessOrFailureNotification(
                       response: GenericResponseModel(
                         isSuccessful: false,
                         responseMessage: MealTripsOtherStrings.MUST_CHOOSE_CATEGORY

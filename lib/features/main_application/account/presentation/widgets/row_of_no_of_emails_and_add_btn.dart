@@ -28,7 +28,7 @@ class MealTripsRowOfCounterAddAndClearAllBtnsWidget extends ConsumerWidget {
             height: 20, width: 20,
             alignment: Alignment.center,
             boxShape: BoxShape.circle,
-            color: MealTripsColors.brandOrange.withOpacity(0.5),
+            color: MealTripsColors.brandrange.withOpacity(0.5),
             child: Text(
               (selectedEmails ?? []).length.toString(),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
@@ -70,8 +70,7 @@ class MealTripsRowOfCounterAddAndClearAllBtnsWidget extends ConsumerWidget {
               );
           
               if(isValidEmail != null){
-                await showSuccessOrFailureNotification(
-                  context: context,
+                showSuccessOrFailureNotification(
                   response: GenericResponseModel(
                     isSuccessful: false,
                     responseMessage: MealTripsOtherStrings.INVALID_EMAIL
@@ -85,8 +84,7 @@ class MealTripsRowOfCounterAddAndClearAllBtnsWidget extends ConsumerWidget {
                   widgetRef: ref
                 );
                 usersEmailCntrl.clear();
-                await showSuccessOrFailureNotification(
-                  context: context,
+                showSuccessOrFailureNotification(
                   response: GenericResponseModel(
                     isSuccessful: true,
                     responseMessage: MealTripsOtherStrings.EMAIL_ADDED

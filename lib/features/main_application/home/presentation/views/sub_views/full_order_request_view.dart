@@ -82,11 +82,11 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
                                 MealTripsCustomContainer(
                                   padding: const EdgeInsets.fromLTRB(6, 3, 6, 3),
                                   radius: 25,
-                                  color: MealTripsColors.brandOrange.withOpacity(0.1),
+                                  color: MealTripsColors.brandrange.withOpacity(0.1),
                                   child: Text(
                                     MealTripsOtherStrings.N + item.total.toString() ,
                                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                      color: MealTripsColors.brandOrange,
+                                      color: MealTripsColors.brandrange,
                                       fontSize: MealTripsFontSizes.size14
                                     ),
                                   )

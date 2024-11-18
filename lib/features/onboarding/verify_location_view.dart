@@ -18,7 +18,7 @@ class _MealTripsVerifyLocationScreenState extends State<MealTripsVerifyLocationS
   Widget build(BuildContext context) {
     return MealTripsAnnotatedRegionWidget(
       brightness: Brightness.light,
-      bgColor: MealTripsColors.vendorSideBgColor,
+      bgColor: MealTripsColors.brandPurple,
       child: Scaffold(
         backgroundColor: MealTripsColors.vendorSideBgColor,
         body: Center(
@@ -33,19 +33,19 @@ class _MealTripsVerifyLocationScreenState extends State<MealTripsVerifyLocationS
                   Gap(40.h),
                   Text(
                     MealTripsOtherStrings.VERIFY_UR_LOCATION,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: MealTripsColors.white
+                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      color: MealTripsColors.secondaryWhite
                     ),
                   ),
                   Gap(10.h),
                   Text(
-                    textAlign: TextAlign.center,
-                    maxLines: 5,
+                    textAlign: TextAlign.center, maxLines: 5,
                     MealTripsOtherStrings.WE_OPERATE_IN_BENUE,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: MealTripsColors.white
+                      color: MealTripsColors.secondaryWhite,
+                      fontWeight: MealTripsFontWeights.bold
                     ),
-                  ),                  
+                  )
                 ],
               ),
             ),
@@ -57,7 +57,7 @@ class _MealTripsVerifyLocationScreenState extends State<MealTripsVerifyLocationS
             onPressed: () => context.goNamed(MealTripsRoutes.ONBOARDING),
             buttonBgColor: MealTripsColors.white,
             buttonFgColor: MealTripsColors.vendorSideBgColor,
-            buttonTitle: MealTripsOtherStrings.YES_I_LIVE_IN_BENUE,
+            buttonTitle: MealTripsOtherStrings.CONTINUE
           ),
         ),
       ),

@@ -4,7 +4,7 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
   const MealTripsOrdersViewWidget({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(context, ref) {
     final allOrders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
     final homeDetailsState = ref.watch(homeDetailsProvider);
     final isLoading = homeDetailsState is AsyncLoading;
@@ -21,69 +21,65 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
       (order) => order.status == OrderStatusEnum.completed.name
     ).toList();
 
-    return MealTripsAnnotatedRegionWidget(
-      child: Scaffold(
-        backgroundColor: MealTripsColors.uploadProductBgColor,
-        body: SafeArea(
-          child: DefaultTabController(
-            length: 4,
-            child: Column(
-              children: [
-                const Gap(30),
-                isLoading ? MealTripsLoadingIndicatorWidget(
-                  color: MealTripsColors.darkGreenBgColor, size: 15,
-                ) : const SizedBox.shrink(),
-                isLoading ? const Gap(30) : const SizedBox.shrink(),
-
-                MealTripsCustomContainer(
-                  width: MealTripsHelperFunctions.getScreenWidth(context),
-                  child: TabBar(
-                    physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.zero,
-                    indicatorPadding: EdgeInsets.zero,
-                    labelStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: MealTripsColors.darkGreenBgColor,
-                    ),
-                    unselectedLabelStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: MealTripsColors.lightBlack
-                    ),
-                    isScrollable: true,
-                    tabAlignment: TabAlignment.center,
-                    indicatorColor: MealTripsColors.darkGreenBgColor,
-                    labelColor: MealTripsColors.darkGreenBgColor,
-                    splashFactory: NoSplash.splashFactory,
-                    dividerColor: MealTripsColors.radioBttnColor,
-                    tabs: [
-                      MealTripsOtherStrings.ALL,
-                      MealTripsOtherStrings.PENDING,
-                      MealTripsOtherStrings.PROCESSING,
-                      MealTripsOtherStrings.DELIVERED
-                    ].map(
-                      (string){
-                        return Tab(
-                          height: 25,
-                          text: string,
-                        );
-                      }
-                    ).toList()
+    return MealTripsAbsorbPointerWidget(
+      shouldAbsorb: isLoading,
+      child: SafeArea(
+        child: DefaultTabController(
+          length: 3,
+          child: Column(
+            children: [
+              const Gap(30),
+              isLoading ? MealTripsLoadingIndicatorWidget(
+                color: MealTripsColors.brandPurple, 
+                size: 25.dg, strokeWidth: 2,
+              ) : const SizedBox.shrink(),
+              isLoading ? const Gap(30) : const SizedBox.shrink(),
+      
+              MealTripsCustomContainer(
+                width: MealTripsHelperFunctions.getScreenWidth(context),
+                child: TabBar(
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.zero,
+                  indicatorPadding: EdgeInsets.zero,
+                  labelStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: MealTripsColors.darkGreenBgColor,
                   ),
+                  unselectedLabelStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: MealTripsColors.lightBlack
+                  ),
+                  tabAlignment: TabAlignment.fill,
+                  indicatorColor: MealTripsColors.brandGreen,
+                  labelColor: MealTripsColors.brandGreen,
+                  splashFactory: NoSplash.splashFactory,
+                  dividerColor: MealTripsColors.secondaryWhite,
+                  tabs: [
+                    MealTripsOtherStrings.PENDING,
+                    MealTripsOtherStrings.PROCESSING,
+                    MealTripsOtherStrings.DELIVERED
+                  ].map(
+                    (string){
+                      return Tab(
+                        height: 30.h,
+                        text: string,
+                      );
+                    }
+                  ).toList()
                 ),
-                
-                Expanded(
-                  child: TabBarView(
-                    physics: const BouncingScrollPhysics(),
-                    children: [
-                      MealTripsAllOrdersTabView(orders: allOrders),
-                      MealTripsPendingOrdersTabView(pendingOrders: pendingOrders),
-                      MealTripsProcessingOrdersTabView(processingOrders: processingOrders),
-                      MealTripsDeliveredOrdersTabView(deliveredOrders: deliveredOrders)
-                    ],
-                  ),
-                )
-              ],
-            ),
+              ),
+              
+              Expanded(
+                child: TabBarView(
+                  physics: const BouncingScrollPhysics(),
+                  children: [
+                    MealTripsPendingOrdersTabView(pendingOrders: pendingOrders),
+                    MealTripsProcessingOrdersTabView(processingOrders: processingOrders),
+                    MealTripsDeliveredOrdersTabView(deliveredOrders: deliveredOrders)
+                  ],
+                ),
+              )
+            ],
           ),
-        )
+        ),
       ),
     );
   }

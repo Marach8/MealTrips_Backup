@@ -163,8 +163,8 @@ class MealTripsBusinessNameScreen extends HookConsumerWidget {
                   }
 
                   final response = await ref.read(businesDetailsProvider.notifier).getCountries();
-                  if(context.mounted && !response.isSuccessful!){
-                    await showSuccessOrFailureNotification(context: context, response: response);
+                  if(!response.isSuccessful!){
+                    showSuccessOrFailureNotification(response: response);
                   }
                   else if(context.mounted && response.isSuccessful!){
                     //Trigger auto Benue state selection

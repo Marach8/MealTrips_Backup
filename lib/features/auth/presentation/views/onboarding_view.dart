@@ -23,19 +23,19 @@ class MealTripsOnboardingScreen extends StatelessWidget {
                           TextSpan(
                             text: MealTripsOtherStrings.BECOME_A_VERIFIED,
                             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                              color: MealTripsColors.darkGreenBgColor
+                              color: MealTripsColors.brandGreen
                             )
                           ),
                           TextSpan(
                             text: MealTripsOtherStrings.MEALTRIPS,
                             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                              color: MealTripsColors.brandOrange
+                              color: MealTripsColors.brandrange
                             )
                           ),
                           TextSpan(
                             text: MealTripsOtherStrings.VENDOR.toLowerCase(),
                             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                              color: MealTripsColors.darkGreenBgColor
+                              color: MealTripsColors.brandGreen
                             )
                           )
                         ]
@@ -50,12 +50,12 @@ class MealTripsOnboardingScreen extends StatelessWidget {
                         child: Row(
                           children: [
                             const MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.ROUND_CHECK),
-                            const Gap(10),
+                            Gap(10.w),
                             Expanded(
                               child: Text(
                                 item,
                                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  color: MealTripsColors.onboardMenuColor
+                                  color: MealTripsColors.lightBlack1
                                 ),
                               ),
                             )
@@ -66,17 +66,17 @@ class MealTripsOnboardingScreen extends StatelessWidget {
                     Gap(70.h),
                     MealTripsElevatedButtonWidget(
                       onPressed: () => context.pushNamed(MealTripsRoutes.SIGN_UP),
-                      buttonBgColor: MealTripsColors.darkGreenBgColor,
+                      buttonBgColor: MealTripsColors.brandGreen,
                       buttonFgColor: MealTripsColors.white,
                       buttonTitle: MealTripsOtherStrings.BECOME_A_VENDOR
                     ),
                     Gap(10.h),
                     MealTripsOutlinedButtonWidget(
                       padding: EdgeInsets.zero,
-                      borderColor: MealTripsColors.darkGreenBgColor,
+                      borderColor: MealTripsColors.brandGreen,
                       onPressed: () => context.pushNamed(MealTripsRoutes.SIGN_IN),
-                      buttonFgColor: MealTripsColors.darkGreenBgColor,
-                      buttonTitle: MealTripsOtherStrings.LOGIN,
+                      buttonFgColor: MealTripsColors.textDark,
+                      buttonTitle: MealTripsOtherStrings.CONTINUE,
                     )
                   ],
                 ),

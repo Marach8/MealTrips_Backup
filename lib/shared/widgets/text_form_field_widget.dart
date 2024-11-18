@@ -57,26 +57,28 @@ class MealTripsTextFieldWidget extends StatelessWidget {
           maxWidth: 30,
         ),
         contentPadding: contentPadding ?? const EdgeInsets.fromLTRB(10, 13, 10, 13),
-        fillColor: fillColor ?? MealTripsColors.dimWhite.withOpacity(0.3),
+        fillColor: fillColor ?? MealTripsColors.almostWhite,
         filled: filled ?? true,
         prefixIconConstraints: BoxConstraints(
           maxWidth: 150.w,
           maxHeight: 50
         ),
         hintText: hintText,
-        hintStyle: Theme.of(context).textTheme.bodySmall,
+        hintStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: MealTripsColors.veryLightWhite
+        ),
         suffixIcon: suffixIcon,
         prefixIcon: prefixIcon,
         enabledBorder: hideBorder ?? false ? null : const OutlineInputBorder().copyWith(
           borderRadius: BorderRadius.circular(6).r,
           borderSide: BorderSide(
-            color: MealTripsColors.lightBlack,
-            width: 0.2
+            color: MealTripsColors.grey,
+            width: 1
           )
         ),
         errorMaxLines: 3,
         errorStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: MealTripsColors.brandOrange
+          color: MealTripsColors.brandrange
         ),
         errorBorder: const OutlineInputBorder().copyWith(
           borderRadius: BorderRadius.circular(6).r,

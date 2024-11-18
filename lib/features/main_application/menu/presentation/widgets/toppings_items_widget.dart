@@ -24,8 +24,8 @@ class MealTripsToppingItemsWidget extends ConsumerWidget {
       return MealTripsRefreshWidget(
         onRefresh: () async{
           final response = await ref.read(menuProvider.notifier).getToppings();
-          if(context.mounted && !response.isSuccessful!){
-            await showSuccessOrFailureNotification(context: context, response: response);
+          if(!response.isSuccessful!){
+            showSuccessOrFailureNotification(response: response);
           }
         }
       );
@@ -51,38 +51,40 @@ class MealTripsToppingItemsWidget extends ConsumerWidget {
                 );
               }
 
-              return Dismissible(
-                key: ValueKey(topping.id),
-                background: MealTripsCustomContainer(
-                  radius: 5.r,
-                  color: MealTripsColors.redColor,
-                  padding: const EdgeInsets.symmetric(horizontal: 30),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Icon(Iconsax.trash, color: MealTripsColors.white),
-                      Icon(Iconsax.trash, color: MealTripsColors.white),
-                    ],
+              return Padding(
+                padding: EdgeInsets.only(bottom: 20.h),
+                child: Dismissible(
+                  key: ValueKey(topping.id),
+                  background: MealTripsCustomContainer(
+                    radius: 5.r, color: MealTripsColors.redColor,
+                    padding: const EdgeInsets.symmetric(horizontal: 30),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Icon(Iconsax.trash, color: MealTripsColors.white),
+                        Icon(Iconsax.trash, color: MealTripsColors.white),
+                      ],
+                    ),
                   ),
-                ),
-                onDismissed: (_) async{
-                  final response = await ref.read(menuProvider.notifier).deleteATopping(topping.id ?? '');
-                  if(context.mounted){
-                    await showSuccessOrFailureNotification(context: context, response: response);
-                  }
-                },
-                confirmDismiss: (_) async => await showConfirmDeletionDialog(
-                  context: context,
-                  itemToDelete: topping.name ?? ''
-                ),
-                child: MealTripsMenuItemWidget(
-                  isTopping: true,
-                  id: topping.id ?? '',
-                  name: topping.name ?? '',
-                  price: (topping.price ?? 0).toString(),
-                  desc: topping.description ?? '',
-                  imagePath: topping.images?.first ?? '',
-                  isFree: topping.isFree,
+                  onDismissed: (_) async{
+                    final response = await ref.read(menuProvider.notifier).deleteATopping(topping.id ?? '');
+                    if(!response.isSuccessful!){
+                      showSuccessOrFailureNotification(response: response);
+                    }
+                  },
+                  confirmDismiss: (_) async => await showConfirmDeletionDialog(
+                    context: context,
+                    itemToDelete: topping.name ?? ''
+                  ),
+                  child: MealTripsMenuItemWidget(
+                    isTopping: true,
+                    id: topping.id ?? '',
+                    name: topping.name ?? '',
+                    price: (topping.price ?? 0).toString(),
+                    desc: topping.description ?? '',
+                    imagePath: topping.images?.first ?? '',
+                    isFree: topping.isFree,
+                  ),
                 ),
               );
             }

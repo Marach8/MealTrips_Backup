@@ -1,6 +1,6 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsPersonalDetailsTabVIew extends StatelessWidget {
+class MealTripsPersonalDetailsTabVIew extends HookWidget {
   final GlobalKey<FormState> globalKey;
   const MealTripsPersonalDetailsTabVIew({
     super.key,
@@ -8,7 +8,18 @@ class MealTripsPersonalDetailsTabVIew extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
+    final ref = MealTripsHelperFunctions.getRef(context);
+    final vendorProfile = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+    final data = vendorProfile?.data;
+
+    final firstNameCntrl = useTextEditingController(text: data?.firstname);
+    final lastNameCntrl = useTextEditingController(text: data?.lastname);
+    final userNameCntrl = useTextEditingController(text: data?.username);
+    final phoneCntrl = useTextEditingController(text: (data?.phone as String?)?.substring(4));
+    final acctNoCntrl = useTextEditingController(text: data?.bank?.accountNumber);
+    final acctNameCntrl = useTextEditingController(text: data?.bank?.accountName);
+
     const personalDetails = MealTripsOtherStrings.PERSONAL_DETAILS;
     final validator = Validator();
 
@@ -42,54 +53,32 @@ class MealTripsPersonalDetailsTabVIew extends StatelessWidget {
             ),
             
             Gap(20.h),
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.FIRST_NAME),
-                      MealTripsTextFieldWidget(
-                        validator: (value) => validator.validateField(textString: value),
-                        controller: TextEditingController(),
-                        onSaved: (value) => MealTripsHelperFunctions.setAProvider(
-                          provider: globalStringProvider(personalDetails + MealTripsOtherStrings.FIRST_NAME),
-                          context: context, value: value
-                        ),
-                        hintText: MealTripsOtherStrings.SAMPLE_FIRST_NAME
-                      ),
-                    ],
-                  ),
-                ),
-
-                Gap(20.w),
-
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.LAST_NAME),
-                      MealTripsTextFieldWidget(
-                        controller: TextEditingController(),
-                        validator: (value) => validator.validateField(textString: value),
-                        hintText: MealTripsOtherStrings.SAMPLE_LAST_NAME,
-                        onSaved: (value) => MealTripsHelperFunctions.setAProvider(
-                          provider: globalStringProvider(personalDetails + MealTripsOtherStrings.LAST_NAME),
-                          context: context, value: value
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              ],
+            const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.FIRST_NAME),
+            MealTripsTextFieldWidget(
+              validator: (value) => validator.validateField(textString: value),
+              controller: firstNameCntrl,
+              onSaved: (value) => MealTripsHelperFunctions.setAProvider(
+                provider: globalStringProvider(personalDetails + MealTripsOtherStrings.FIRST_NAME),
+                context: context, value: value
+              ),
+              hintText: MealTripsOtherStrings.SAMPLE_FIRST_NAME
             ),
+            Gap(20.h),
 
+            const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.LAST_NAME),
+            MealTripsTextFieldWidget(
+              controller: lastNameCntrl,
+              validator: (value) => validator.validateField(textString: value),
+              hintText: MealTripsOtherStrings.SAMPLE_LAST_NAME,
+              onSaved: (value) => MealTripsHelperFunctions.setAProvider(
+                provider: globalStringProvider(personalDetails + MealTripsOtherStrings.LAST_NAME),
+                context: context, value: value
+              ),
+            ),
             Gap(20.h),
             const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.USERNAME),
             MealTripsTextFieldWidget(
-              controller: TextEditingController(),
+              controller: userNameCntrl,
               validator: (value) => validator.validateField(textString: value),
               hintText: MealTripsOtherStrings.SAMPLE_USERNAME,
               onSaved: (value) => MealTripsHelperFunctions.setAProvider(
@@ -102,7 +91,7 @@ class MealTripsPersonalDetailsTabVIew extends StatelessWidget {
             const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PHONE),
             MealTripsTextFieldWidget(
               contentPadding: EdgeInsets.zero,
-              controller: TextEditingController(),
+              controller: phoneCntrl,
               validator: (value) => validator.validateField(
                 textString: value,
                 specialNumberCheck: true
@@ -140,7 +129,7 @@ class MealTripsPersonalDetailsTabVIew extends StatelessWidget {
             Gap(20.h),
             const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.ACCT_NO),
             MealTripsTextFieldWidget(
-              controller: TextEditingController(),
+              controller: acctNoCntrl,
               validator: (value) => validator.validateBankAcctNo(value),
               hintText: MealTripsOtherStrings.SAMPLE_PHONE_NO,
               keyBoardType: TextInputType.number,
@@ -155,7 +144,7 @@ class MealTripsPersonalDetailsTabVIew extends StatelessWidget {
             Consumer(
               builder: (_, ref, __) {
                 final banksData = ref.read(businesDetailsProvider.notifier).getBanksData ?? [];
-                return MealtripsSelectionFieldWidget(
+                return MealtripsBanksAndLocationSelectionFieldWidget(
                   dropDownPopulatingData: banksData,
                   providerIdentity: MealTripsOtherStrings.SELECT_BANK,
                 );
@@ -165,7 +154,7 @@ class MealTripsPersonalDetailsTabVIew extends StatelessWidget {
             Gap(20.h),
             const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.ACCT_NAME),
             MealTripsTextFieldWidget(
-              controller: TextEditingController(),
+              controller: acctNameCntrl,
               validator: (value) => validator.validateField(textString: value),
               hintText: MealTripsOtherStrings.SAMPLE_FULL_NAME,
               onSaved: (value) => MealTripsHelperFunctions.setAProvider(

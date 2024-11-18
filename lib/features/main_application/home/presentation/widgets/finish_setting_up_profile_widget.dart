@@ -38,14 +38,15 @@ class MealTripsFinishSettingUpProfileWidget extends StatelessWidget {
                 return MealTripsElevatedButtonWidget(
                   showLoading: isLoading,
                   onPressed: ()async{
-                    ref.read(homeDetailsProvider.notifier).gotToUpdateProfileScreen().then(
+                    ref.read(accountProvider.notifier).gotToUpdateProfileScreen().then(
                       (response) async{
-                        await Future.delayed(const Duration(milliseconds: 900));
-                        if(context.mounted && !response.isSuccessful!){
-                          await showSuccessOrFailureNotification(context: context, response: response);
-                        }
-                        else if(context.mounted){
+                        await Future.delayed(const Duration(milliseconds: 500));
+                        if(context.mounted && response.isSuccessful!){
                           context.pushNamed(MealTripsRoutes.EDIT_PROFILE);
+                          
+                        }
+                        else {
+                          showSuccessOrFailureNotification(response: response);
                         }
                       }
                     );

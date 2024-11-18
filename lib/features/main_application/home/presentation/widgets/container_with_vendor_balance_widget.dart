@@ -1,71 +1,94 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsContainerWithVendorBalance extends StatelessWidget {
-  const MealTripsContainerWithVendorBalance({
-    super.key,
-  });
+  const MealTripsContainerWithVendorBalance({super.key});
 
   @override
   Widget build(context) {
-    return MealTripsCustomContainer(
-      height: 190, radius: 8,
-      width: MealTripsHelperFunctions.getScreenWidth(context),
-      color: MealTripsColors.vendorSideBgColor,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Text(
-            MealTripsOtherStrings.WALLET_BALANCE,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: MealTripsColors.dimWhite
-            ),
-          ),
-          const Gap(10),
-          Consumer(
-            builder: (_, ref, __) {
-              final walletBalance = ref.read(homeDetailsProvider.notifier).getWalletBalance;
-              final isLoading = ref.watch(
-                globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE)
-              ) ?? false;
+    final ref = MealTripsHelperFunctions.getRef(context);
+    final allOrders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
 
-              if(isLoading){
-                return const MealTripsLoadingIndicatorWidget(size: 15);
-              }
-              else if(walletBalance == null){
-                return  MealTripsRefreshWidget(
-                  color: MealTripsColors.white,
-                  onRefresh: () async{
-                    final response = await ref.read(homeDetailsProvider.notifier).getVendorBalance();
-                    if(context.mounted && !response.isSuccessful!){
-                      await showSuccessOrFailureNotification(context: context, response: response);
+    final pendingOrders = allOrders?.where(
+      (order) => order.status == OrderStatusEnum.pending.name
+    ).toList();
+
+    final deliveredOrders = allOrders?.where(
+      (order) => order.status == OrderStatusEnum.completed.name
+    ).toList();
+
+    final noPendingOrders = (pendingOrders ?? []).isEmpty;
+    final noDeliveredOrders = (deliveredOrders ?? []).isEmpty;
+
+    return MealTripsCustomContainer(
+      radius: 8.r,
+      padding: EdgeInsets.symmetric(vertical: 25.r),
+      alignment: Alignment.center,
+      width: MealTripsHelperFunctions.getScreenWidth(context),
+      color: MealTripsColors.brandPurple,
+      gradient: noPendingOrders ? LinearGradient(
+        begin: Alignment.topCenter, end: Alignment.bottomCenter,
+        colors: [
+          MealTripsColors.brandPurple,
+          MealTripsColors.gradientPurple
+        ]
+      ) : null,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Text(
+              MealTripsOtherStrings.WALLET_BALANCE,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: MealTripsColors.almostWhite
+              ),
+            ),
+            Gap(10.h),
+            Consumer(
+              builder: (_, ref, __) {
+                final isLoading = ref.watch(
+                  globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE)
+                ) ?? false;
+                final walletBalance = ref.read(homeDetailsProvider.notifier).getWalletBalance;
+        
+                if(isLoading){
+                  return MealTripsLoadingIndicatorWidget(size: 15.r, strokeWidth: 2);
+                }
+        
+                else if(walletBalance == null){
+                  return  MealTripsRefreshWidget(
+                    color: MealTripsColors.white,
+                    onRefresh: () async{
+                      final response = await ref.read(homeDetailsProvider.notifier).getVendorBalance();
+                      if(!response.isSuccessful!){
+                        showSuccessOrFailureNotification(response: response);
+                      }
                     }
-                  }
+                  );
+                }
+                return Text(
+                  '${MealTripsOtherStrings.N} ${walletBalance.data.toString()}',
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: MealTripsColors.white,
+                    fontSize: MealTripsFontSizes.size24
+                  ),
                 );
               }
-              return Text(
-                '${MealTripsOtherStrings.N} ${walletBalance.data.toString()}',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  color: MealTripsColors.white,
-                  fontSize: MealTripsFontSizes.size24
-                ),
-              );
-            }
-          ),
-    
-          const Gap(30),
-    
-          MealTripsCustomContainer(
-            margin: const EdgeInsets.fromLTRB(40, 0, 40, 20),
-            width: double.infinity,
-            child: MealTripsElevatedButtonWidget(
-              onPressed: (){},
-              height: 40,
-              buttonTitle: MealTripsOtherStrings.WITHDRAW,
-              buttonBgColor: MealTripsColors.white,
-              buttonFgColor: MealTripsColors.brandBlack,
             ),
-          ),
-        ],
+            
+            Gap(25.h),
+            
+            noDeliveredOrders ? const SizedBox.shrink() : MealTripsCustomContainer(
+              margin: EdgeInsets.fromLTRB(40.w, 0, 40.w, 0),
+              width: double.infinity,
+              child: MealTripsElevatedButtonWidget(
+                onPressed: (){},
+                buttonTitle: MealTripsOtherStrings.CONTINUE,
+                buttonBgColor: MealTripsColors.white,
+                buttonFgColor: MealTripsColors.textDark,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

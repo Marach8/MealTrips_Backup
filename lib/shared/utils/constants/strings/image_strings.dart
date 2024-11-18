@@ -22,6 +22,7 @@ class MealTripsImageStrings{
   static const COUPON_ICON = '$_generalPngImagePath/coupon-illustration-256x206-96jgo15r 1.png';
   static const VOUCHER_SUCCESS = '$_generalPngImagePath/Group 33825 (3).png';
   static const SUCCESS_INFO = '$_generalPngImagePath/information.png';
+  static const EMPTY_ORDERS_ICON = '$_generalPngImagePath/Group 26808.png';
 
   static const GOOGLE_ICON = '$_generalSvgImagePath/flat-color-icons_google.svg';
   static const ROUND_CHECK = '$_generalSvgImagePath/Starcheck.svg';

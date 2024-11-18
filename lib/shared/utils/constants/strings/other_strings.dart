@@ -94,7 +94,7 @@ class MealTripsOtherStrings{
   static const VERIFY_UR_LOCATION = 'Verify your location';
   static const ACCT_CREATED = 'Account created!';
   static const BIZ_ACCT_CREATED = 'Your business account has been created successfully. Go ahead and update your business details.';
-  static const WE_OPERATE_IN_BENUE = 'We currently operate in cities within Benue. This migh be a boomer, but we will be close to you in no time.';
+  static const WE_OPERATE_IN_BENUE = 'We currently operate in cities within Benue. This might be a boomer, but we will be close to you in no time.';
   static const YES_I_LIVE_IN_BENUE = 'Yes! I live in Benue State';
   static const EMPTY_FIELD = 'This field cannot be empty!';
   static const ALL_FIELDS_MUST_BE_FILLED = 'All fields must be filled!';
@@ -163,7 +163,8 @@ class MealTripsOtherStrings{
   static const UPLOAD_UR_1ST_PRODUCT = 'Upload your first product';
   static const HIT_D_GROUND_RUNNING = 'Hit the ground running and put out your first meal on Mealtrips';
   static const DO_LATER = "I'll do this later";
-  static const NO_TOP_SALES = 'You currently have no top sales';
+  static const NO_TOP_SALES = 'No top-sales yet, tap to referesh';
+  static const TOP_SALES_WILL_APPEAR = 'Your top sales will appear here when you make successful deliveries';
 
   static const UPLOAD_MEAL = 'Upload meal';
   static const PRODUCT_CATEGORY = 'Product category';
@@ -180,6 +181,8 @@ class MealTripsOtherStrings{
   static const MAX_500_CHAR = 'Max 500 characters';
   static const POST_PRODUCT = 'Post product';
   static const PRICE = 'Price';
+  static const REFERRAL_CODE = 'Referral Code (optional)';
+  static const CODE = 'Code';
   static const EXPIRED = 'Expired';
   static const UPLOAD_IMAGE = 'Upload image';
   static const SAMPLE_MEAL_CAT = 'Main meal';
@@ -281,7 +284,9 @@ class MealTripsOtherStrings{
   static const PENDING = 'Pending';
   static const PROCESSING = 'Processing';
   static const DELIVERED = 'Delivered';
+  static const NO_ORDERS = 'No orders yet';
   static const NOTHING_HERE = 'Nothing here! Tap to refresh';
+  static const ORDERS_WILL_APPEAR = 'Orders will appear here when your users place them';
   static const NO_PENDING_ORDERS = 'You have no pending orders';
   static const NO_PROCESSING_ORDERS = 'You have no processing orders';
   static const NO_DELIVERED_ORDERS = 'You have no delivered orders';
@@ -292,7 +297,6 @@ class MealTripsOtherStrings{
   static const ALL = 'All';
   static const EDIT = 'Edit';
 
-  static const NO_ORDERS = 'You currently have no orders';
   static const QUICK_ACTIONS = 'Quick actions';
   static const ADD_A_PRODUCT_DESC = 'Quickly add to your product-list in few clicks';
   static const MY_EARNINGS = 'My earnings';

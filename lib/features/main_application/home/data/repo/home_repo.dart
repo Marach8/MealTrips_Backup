@@ -2,7 +2,7 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 abstract class HomeRepo {
   
-  Future<ApiResponse<AllOrdersResponseModel>> getAllOrders();
+  Future<ApiResponse<AllOrdersResponseModel>> fetchAllOrders();
 
   Future<ApiResponse<TopMealsResponseModel>> getTopSales();
 

@@ -12,7 +12,7 @@ class MealTripsCustomSwitchWidget extends ConsumerWidget {
   @override
   Widget build(context, ref) {
     return SizedBox(
-      height: 30,
+      height: 31.h,
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: Switch.adaptive(

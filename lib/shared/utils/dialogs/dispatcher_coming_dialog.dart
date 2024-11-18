@@ -115,7 +115,7 @@ Future<String?> showDispatcherComingDialog({
                     MealTripsOtherStrings.CANCEL_REQUEST,
                     style: Theme.of(context).textTheme.displayLarge?.copyWith(
                       fontSize: MealTripsFontSizes.size14,
-                      color: MealTripsColors.brandOrange
+                      color: MealTripsColors.brandrange
                     )
                   ),
                 ),

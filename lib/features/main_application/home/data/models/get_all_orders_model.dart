@@ -7,15 +7,21 @@ class AllOrdersResponseModel {
   final Links? links;
   final Meta? meta;
 
-  AllOrdersResponseModel({this.status, this.message, this.data, this.links, this.meta});
+  AllOrdersResponseModel({
+    this.status,
+    this.message,
+    this.data,
+    this.links,
+    this.meta,
+  });
 
   factory AllOrdersResponseModel.fromJson(Map<String, dynamic> json) {
     return AllOrdersResponseModel(
-      status: json['status'] as bool?,
-      message: json['message'] as String?,
-      data: (json['data'] as List<dynamic>?)
-          ?.map((item) => Order.fromJson(item as Map<String, dynamic>))
-          .toList(),
+      status: json['status'],
+      message: json['message'],
+      data: json['data'] != null
+          ? (json['data'] as List).map((i) => Order.fromJson(i)).toList()
+          : null,
       links: json['links'] != null ? Links.fromJson(json['links']) : null,
       meta: json['meta'] != null ? Meta.fromJson(json['meta']) : null,
     );
@@ -34,7 +40,7 @@ class Order {
   final String? vendor;
   final List<Item>? items;
   final DeliveryInfo? deliveryInfo;
-  final DateTime? orderDate;
+  final String? orderDate;
   final String? logisticsPartner;
   final String? riderName;
   final String? riderPhone;
@@ -47,7 +53,7 @@ class Order {
   final DateTime? arrivedAt;
   final DateTime? riderAssignedAt;
   final double? distance;
-  final String? estimatedDuration;
+  final int? estimatedDuration;
   final DateTime? completedAt;
 
   Order({
@@ -81,27 +87,25 @@ class Order {
 
   factory Order.fromJson(Map<String, dynamic> json) {
     return Order(
-      id: json['id'] as String?,
-      deliveryFee: json['delivery_fee'] as int?,
-      total: json['total'] as int?,
-      status: json['status'] as String?,
-      paymentMethod: json['payment_method'] as String?,
-      orderNumber: json['order_number'] as String?,
-      mealCount: json['meal_count'] as int?,
+      id: json['id'],
+      deliveryFee: json['delivery_fee'],
+      total: json['total'],
+      status: json['status'],
+      paymentMethod: json['payment_method'],
+      orderNumber: json['order_number'],
+      mealCount: json['meal_count'],
       user: json['user'] != null ? User.fromJson(json['user']) : null,
-      vendor: json['vendor'] as String?,
-      items: (json['items'] as List<dynamic>?)
-          ?.map((item) => Item.fromJson(item as Map<String, dynamic>))
-          .toList(),
+      vendor: json['vendor'],
+      items: json['items'] != null
+          ? (json['items'] as List).map((i) => Item.fromJson(i)).toList()
+          : null,
       deliveryInfo: json['delivery_info'] != null
           ? DeliveryInfo.fromJson(json['delivery_info'])
           : null,
-      orderDate: json['order_date'] != null
-          ? DateTime.parse(json['order_date'])
-          : null,
-      logisticsPartner: json['logistics_partner'] as String?,
-      riderName: json['rider_name'] as String?,
-      riderPhone: json['rider_phone'] as String?,
+      orderDate: json['order_date'],
+      logisticsPartner: json['logistics_partner'],
+      riderName: json['rider_name'],
+      riderPhone: json['rider_phone'],
       acceptedAt: json['accepted_at'] != null
           ? DateTime.parse(json['accepted_at'])
           : null,
@@ -126,8 +130,8 @@ class Order {
       riderAssignedAt: json['rider_assigned_at'] != null
           ? DateTime.parse(json['rider_assigned_at'])
           : null,
-      distance: json['distance'],
-      estimatedDuration: json['estimated_duration'] as String?,
+      distance: json['distance']?.toDouble(),
+      estimatedDuration: json['estimated_duration'],
       completedAt: json['completed_at'] != null
           ? DateTime.parse(json['completed_at'])
           : null,
@@ -142,15 +146,21 @@ class OrderUser {
   final String? lastname;
   final String? fullname;
 
-  OrderUser({this.id, this.email, this.firstname, this.lastname, this.fullname});
+  OrderUser({
+    this.id,
+    this.email,
+    this.firstname,
+    this.lastname,
+    this.fullname,
+  });
 
   factory OrderUser.fromJson(Map<String, dynamic> json) {
     return OrderUser(
-      id: json['id'] as int?,
-      email: json['email'] as String?,
-      firstname: json['firstname'] as String?,
-      lastname: json['lastname'] as String?,
-      fullname: json['fullname'] as String?,
+      id: json['id'],
+      email: json['email'],
+      firstname: json['firstname'],
+      lastname: json['lastname'],
+      fullname: json['fullname'],
     );
   }
 }
@@ -163,15 +173,22 @@ class Item {
   final int? total;
   final String? date;
 
-  Item({this.id, this.meal, this.product, this.itemsCount, this.total, this.date});
+  Item({
+    this.id,
+    this.meal,
+    this.product,
+    this.itemsCount,
+    this.total,
+    this.date,
+  });
 
   factory Item.fromJson(Map<String, dynamic> json) {
     return Item(
-      id: json['id'] as String?,
+      id: json['id'],
       meal: json['meal'] != null ? Meal.fromJson(json['meal']) : null,
       product: json['product'] != null ? Product.fromJson(json['product']) : null,
-      itemsCount: json['items_count'] as int?,
-      total: json['total'] as int?,
+      itemsCount: json['items_count'],
+      total: json['total'],
       date: json['date'],
     );
   }
@@ -185,7 +202,8 @@ class Meal {
   final List<String>? images;
   final String? type;
   final int? categoryId;
-  final int? vendorId, isActive;
+  final int? vendorId;
+  final int? isActive;
 
   Meal({
     this.id,
@@ -201,18 +219,19 @@ class Meal {
 
   factory Meal.fromJson(Map<String, dynamic> json) {
     return Meal(
-      id: json['id'] as String?,
-      name: json['name'] as String?,
-      description: json['description'] as String?,
-      price: json['price'] as int?,
-      images: (json['images'] as List<dynamic>?)?.cast<String>(),
-      type: json['type'] as String?,
-      categoryId: json['category_id'] as int?,
-      vendorId: json['vendor_id'] as int?,
-      isActive: json['is_active']
+      id: json['id'],
+      name: json['name'],
+      description: json['description'],
+      price: json['price'],
+      images: json['images'] != null ? List<String>.from(json['images']) : null,
+      type: json['type'],
+      categoryId: json['category_id'],
+      vendorId: json['vendor_id'],
+      isActive: json['is_active'],
     );
   }
 }
+
 
 class Product {
   final String? id;
@@ -221,8 +240,9 @@ class Product {
   final int? price;
   final List<String>? images;
   final String? type;
-  final int? categoryId,
-  vendorId, isActive;
+  final int? categoryId;
+  final int? vendorId;
+  final int? isActive;
 
   Product({
     this.id,
@@ -238,13 +258,13 @@ class Product {
 
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
-      id: json['id'] as String?,
-      name: json['name'] as String?,
-      description: json['description'] as String?,
-      price: json['price'] as int?,
-      images: (json['images'] as List<dynamic>?)?.cast<String>(),
-      type: json['type'] as String?,
-      categoryId: json['category_id'] as int?,
+      id: json['id'],
+      name: json['name'],
+      description: json['description'],
+      price: json['price'],
+      images: json['images'] != null ? List<String>.from(json['images']) : null,
+      type: json['type'],
+      categoryId: json['category_id'],
       vendorId: json['vendor_id'],
       isActive: json['is_active'],
     );
@@ -256,8 +276,8 @@ class DeliveryInfo {
   final String? name;
   final String? address;
   final String? phone;
-  final dynamic longitude,
-  latitude;
+  final String? longitude;
+  final String? latitude;
 
   DeliveryInfo({
     this.id,
@@ -270,13 +290,32 @@ class DeliveryInfo {
 
   factory DeliveryInfo.fromJson(Map<String, dynamic> json) {
     return DeliveryInfo(
-      id: json['id'] as int?,
-      name: json['name'] as String?,
-      address: json['address'] as String?,
-      phone: json['phone'] as String?,
+      id: json['id'],
+      name: json['name'],
+      address: json['address'],
+      phone: json['phone'],
       longitude: json['longitude'],
-      latitude: json['latitude']
+      latitude: json['latitude'],
     );
   }
 }
 
+class MetaLink {
+  final String? url;
+  final String? label;
+  final bool? active;
+
+  MetaLink({
+    this.url,
+    this.label,
+    this.active,
+  });
+
+  factory MetaLink.fromJson(Map<String, dynamic> json) {
+    return MetaLink(
+      url: json['url'],
+      label: json['label'],
+      active: json['active'],
+    );
+  }
+}

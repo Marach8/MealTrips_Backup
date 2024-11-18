@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 
 abstract class HasCreatedAt {DateTime? get createdAt;}
@@ -51,7 +52,7 @@ class MealTripsHelperFunctions{
       await ref.read(businesDetailsProvider.notifier).getStates();
     }
     else if(locationData is StateData){
-      await ref.read(businesDetailsProvider.notifier).getLGAs();
+      await ref.read(businesDetailsProvider.notifier).fetchLGAs();
     }
   }
 
@@ -98,13 +99,17 @@ class MealTripsHelperFunctions{
 
 
   static void initializeVoucherEditFields({
-    required BuildContext context,
+    required WidgetRef ref,
     required CouponData couponData
   }){
     List<String> listOfCatNames = [];
 
+    setAProvider(
+      provider: globalStringProvider(MealTripsOtherStrings.FIXED),
+      value: couponData.amountType?.capitalize, widgetRef: ref
+    );
+
     if((couponData.categories ?? []).isEmpty){
-      final ref = getRef(context);
       final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
       listOfCatNames = (data).map(
         (cat) => cat.categoryName
@@ -112,33 +117,31 @@ class MealTripsHelperFunctions{
 
       setAProvider(
         provider: globalBooleanProvider(MealTripsOtherStrings.ALL),
-        value: true, context: context
+        value: true, widgetRef: ref
       );
       //This provider ensures that the "All" controls the other checkboxes
       setAProvider(
         provider: globalBooleanProvider(MealTripsOtherStrings.VOUCHER_NAME),
-        value: true, context: context
-      );
-      
+        value: true, widgetRef: ref
+      );      
     }
 
     for(VoucherCategory cat in couponData.categories ?? []){
       listOfCatNames.add(cat.name ?? '');
       setAProvider(
         provider: globalBooleanProvider(cat.name ?? ''),
-        value: true, context: context
+        value: true, widgetRef: ref
       );
     }
     setAProvider(
       provider: globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL),
       value: List<String>.from(couponData.usersEmail ?? []),
-      context: context
+      widgetRef: ref
     );
 
     setAProvider(
       provider: globalObjectProvider(MealTripsOtherStrings.DISPLAY_CATS),
-      value: listOfCatNames,
-      context: context
+      value: listOfCatNames, widgetRef: ref
     );
   }
 
@@ -326,6 +329,113 @@ class MealTripsHelperFunctions{
 
 
 
+  static void initializeBankDetails({
+    required Ref ref,
+    required String bankName
+  }){
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalStringProvider(MealTripsOtherStrings.SELECT_BANK),
+      value: bankName, ref: ref
+    );
+
+    final banksData = ref.read(businesDetailsProvider.notifier).getBanksData ?? [];
+    final selectedBank = banksData.firstWhere(
+      (bankData) => bankData.name?.toLowerCase() == bankName.toLowerCase(),
+      orElse: () => BankData()
+    );
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalObjectProvider(MealTripsOtherStrings.SELECT_BANK),
+      value: selectedBank, ref: ref
+    );
+  }
+
+
+
+  static void initializeStateDetails({
+    required Ref ref,
+    required String stateName,
+  }){
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalStringProvider(MealTripsOtherStrings.SELECT_STATE),
+      value: stateName, ref: ref
+    );
+
+    final statesData = ref.read(businesDetailsProvider.notifier).getStatesData ?? [];
+    final selectedState = statesData.firstWhere(
+      (stateData) => stateData.name?.toLowerCase() == stateName.toLowerCase(),
+      orElse: () => StateData()
+    );
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalObjectProvider(MealTripsOtherStrings.SELECT_STATE),
+      value: selectedState, ref: ref
+    );
+  }
+
+
+
+  static void initializeLGADetails({
+    required Ref ref,
+    required String lgaName
+  }){
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalStringProvider(MealTripsOtherStrings.SELECT_LGA),
+      value: lgaName, ref: ref
+    );
+
+    final lgasData = ref.read(businesDetailsProvider.notifier).getLocalGovtsData ?? [];
+    final selectedLGA = lgasData.firstWhere(
+      (lgaData) => lgaData.name?.toLowerCase() == lgaName.toLowerCase(),
+      orElse: () => LgaData()
+    );
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalObjectProvider(MealTripsOtherStrings.SELECT_LGA),
+      value: selectedLGA, ref: ref
+    );
+  }
+
+
+
+  static void initializeOrResetAvailablePeriods({
+    required Ref ref,
+    bool? shouldReset
+  }){
+    Future.delayed(
+      Duration(milliseconds: shouldReset ?? false ? 0 : 500),
+      (){
+        final vendorAvailability = ref.read(menuProvider.notifier).getOpeningHours;
+        for(WorkingPeriodData i in (vendorAvailability?.data ?? [])){
+          final openingHourIdentity = (i.dayOfWeek?.capitalize ?? '') + MealTripsOtherStrings.OPENS;
+          final closingHourIdentity = (i.dayOfWeek?.capitalize ?? '') + MealTripsOtherStrings.CLOSES;
+
+          if(shouldReset ?? false){
+            ref.invalidate(globalBooleanProvider(i.dayOfWeek?.capitalize ?? ''));
+            ref.invalidate(globalStringProvider(openingHourIdentity));
+            ref.invalidate(globalStringProvider(closingHourIdentity));
+          }
+
+          else{              
+            MealTripsHelperFunctions.setAProvider(
+              provider: globalBooleanProvider(i.dayOfWeek?.capitalize ?? ''),
+              value: true, ref: ref
+            );
+
+            MealTripsHelperFunctions.setAProvider(
+              provider: globalStringProvider(openingHourIdentity),
+              value: i.startTime?.substring(0, 5), ref: ref
+            );
+
+            MealTripsHelperFunctions.setAProvider(
+              provider: globalStringProvider(closingHourIdentity),
+              value: i.endTime?.substring(0, 5), ref: ref
+            );
+          }
+        }
+      }
+    );
+  }
+
+
+
   static void hideAnyMountedMaterialBanner(BuildContext context)
     => ScaffoldMessenger.maybeOf(context)?.hideCurrentMaterialBanner();
 
@@ -489,10 +599,10 @@ class MealTripsHelperFunctions{
       return [MealTripsOtherStrings.DELIVERED, MealTripsColors.darkGreenBgColor];
     }
     else if(orderStatus == OrderStatusEnum.pending.name){
-      return [MealTripsOtherStrings.PENDING, MealTripsColors.brandOrange];
+      return [MealTripsOtherStrings.PENDING, MealTripsColors.brandrange];
     }
     else if(orderStatus == MealTripsOtherStrings.PENDING_PAYMENT){
-      return [MealTripsOtherStrings.PROCESSING, MealTripsColors.brandOrange];
+      return [MealTripsOtherStrings.PROCESSING, MealTripsColors.brandrange];
     }
     else{
       return [MealTripsOtherStrings.EMPTY_STRING, MealTripsColors.transparent];

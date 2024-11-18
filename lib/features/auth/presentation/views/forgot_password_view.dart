@@ -30,12 +30,17 @@ class MealTripsForgotPasswordScreen extends HookConsumerWidget {
                   children: [
                     Text(
                       MealTripsOtherStrings.FORGOT_PSWRD,
-                      style: Theme.of(context).textTheme.headlineMedium,
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                        fontWeight: MealTripsFontWeights.bold,
+                        color: MealTripsColors.darkGreen
+                      ),
                     ),
                     Text(
                       MealTripsOtherStrings.ENTER_EMAIL_TO_PROCEED,
                       maxLines: 10,
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: MealTripsColors.lightDark
+                      ),
                     ),
                     Gap(25.h),
                         
@@ -60,14 +65,14 @@ class MealTripsForgotPasswordScreen extends HookConsumerWidget {
                   final response = await ref.read(forgotPasswordProvider.notifier).sendForgotPasswordVerificationCode(
                     email: emailController.text
                   );
-                  if(context.mounted){
-                    await showSuccessOrFailureNotification(context: context, response: response);
-                    if(context.mounted && response.isSuccessful!){
-                      context.pushNamed(
-                        MealTripsRoutes.CHECK_UR_MAIL,
-                        extra: emailController.text
-                      );
-                    }
+                  if(!response.isSuccessful!){
+                    showSuccessOrFailureNotification(response: response);
+                  }
+                  else if(context.mounted){
+                    context.pushNamed(
+                      MealTripsRoutes.CHECK_UR_MAIL,
+                      extra: emailController.text
+                    );
                   }
                 }
               },

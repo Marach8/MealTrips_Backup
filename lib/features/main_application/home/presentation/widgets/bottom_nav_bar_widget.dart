@@ -61,7 +61,7 @@ class MealTripsButtomNavBarItem extends ConsumerWidget {
           curve: Curves.fastLinearToSlowEaseIn,
           height: isSelected ? 43 : null,
           radius: 100,
-          color: isSelected ? MealTripsColors.brandOrange : MealTripsColors.transparent,
+          color: isSelected ? MealTripsColors.brandrange : MealTripsColors.transparent,
           child: isSelected ? Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

@@ -3,13 +3,34 @@ import 'package:flutter/material.dart';
 class MealTripsColors{
   const MealTripsColors._();
 
-  static Color get white => Colors.white;
+  static Color get textDark => const Color(0xFF393939);
+  static Color get white => const Color(0xFFFFFFFF);
+  static Color get secondaryWhite => const Color(0xFFE8EEED);
+  static Color get brandPurple => const Color(0xFF6E10E5);
+  static Color get brandGreen => const Color(0xFF165049);
+  static Color get brandOrange => const Color(0xFFDC6F19);
+  static Color get lightBlack1 => const Color(0xFF555555);
+  static Color get lightOrange => const Color(0xFFFF792E);
+  static Color get darkGreen => const Color(0xFF09221F);
+  static Color get veryLightWhite => const Color(0xFF8E98A8);
+  static Color get lightDark => const Color(0xFF666666);
+  static Color get grey => const Color(0xFFE9EBF8);
+  static Color get almostWhite => const Color(0xFFF8FAFC);
+  static Color get darkGrey => const Color(0xFF8D8F9C);
+  static Color get darkerGrey => const Color(0xFF4D4D4D);
+  static Color get brandBlack => const Color(0xFF333333);
+  static Color get lightDark2 => const Color(0xFF2B2D3A);
+  static Color get lightDark3 => const Color(0xFF808080);
+  static Color get lightBlue => const Color(0xFF3A6FBF);
+  static Color get lightWhite => const Color(0xFFF1F8FF);
+  static Color get gradientPurple => const Color(0xFF3D097F);
+
+
   static Color get black => Colors.black;
-  static Color get brandBlack => const Color.fromRGBO(57, 57, 57, 1);
   static Color get transparent => Colors.transparent;
   static Color get lightBlack => const Color.fromRGBO(142, 152, 168, 1);
   //static Color get lightBlack2 => const Color.fromRGBO(152, 152, 152, 1);
-  static Color get brandOrange => const Color.fromRGBO(220, 111, 25, 1);
+  static Color get brandrange => const Color.fromRGBO(220, 111, 25, 1);
   static Color get unselectedIndicatorColor => const Color.fromRGBO(244, 210, 184, 1);
   static Color get darkGreenBgColor => const Color.fromRGBO(22, 80, 73, 1);
   static Color get dimWhite => const Color.fromRGBO(233, 235, 248, 1);
@@ -24,4 +45,5 @@ class MealTripsColors{
   static Color get shadowColor => const Color.fromRGBO(0, 0, 0, 0.04);
   static Color get skyBlue => const Color.fromRGBO(228, 255, 252, 1);
   static Color get lightVendorColor => const Color(0xFF7B61FF);
+
 }

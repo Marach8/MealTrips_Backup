@@ -79,14 +79,14 @@ class MealTripsTextTheme{
     ),
     
     bodyMedium : TextStyle(
-      color: MealTripsColors.lightBlack,
+      color: MealTripsColors.lightBlack1,
       fontSize: MealTripsFontSizes.size16,
       fontWeight: MealTripsFontWeights.regular,
       overflow: TextOverflow.ellipsis,
     ), 
 
     bodySmall : TextStyle(
-      color: MealTripsColors.lightBlack,
+      color: MealTripsColors.textDark,
       fontSize: MealTripsFontSizes.size14,
       fontWeight: MealTripsFontWeights.regular,
       overflow: TextOverflow.ellipsis,
@@ -100,7 +100,7 @@ class MealTripsTextTheme{
     ),
     
     labelMedium: TextStyle(
-      color: MealTripsColors.brandBlack,
+      color: MealTripsColors.darkGrey,
       fontSize: MealTripsFontSizes.size10,
       fontWeight: MealTripsFontWeights.regular,
       overflow: TextOverflow.ellipsis,

@@ -24,11 +24,11 @@ class MealtripsBusinessHoursSelectionFieldWidget extends StatelessWidget {
         children: [
           Consumer(
             builder: (_, ref, __) {
-              final selectedState = ref.watch(globalStringProvider(providerIdentity));
-              final selectedStateIsEmpty = selectedState == MealTripsOtherStrings.EMPTY_STRING;
+              final selectedItem = ref.watch(globalStringProvider(providerIdentity));
+              final selectedItemIsEmpty = selectedItem == MealTripsOtherStrings.EMPTY_STRING;
               return Text(
-                selectedStateIsEmpty ? '00:00' : selectedState,
-                style: selectedStateIsEmpty 
+                selectedItemIsEmpty ? '00:00' : selectedItem,
+                style: selectedItemIsEmpty 
                 ? Theme.of(context).textTheme.bodySmall
                 : Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: MealTripsColors.brandBlack,

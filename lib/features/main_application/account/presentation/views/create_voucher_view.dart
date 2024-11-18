@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsCreateNewVoucherScreen extends HookConsumerWidget {
   const MealTripsCreateNewVoucherScreen({super.key});
@@ -252,17 +251,16 @@ class MealTripsCreateNewVoucherScreen extends HookConsumerWidget {
                       couponCode: autoCoupon ? null : couponCodeCntrl.text.trim()
                     );
                     
-                    if(context.mounted){
-                      await showSuccessOrFailureNotification(context: context, response: response);
-                      if(context.mounted && response.isSuccessful!){
-                        context.pushNamed(MealTripsRoutes.VOUCHER_SUCCESS);
-                      }
+                    if(context.mounted && response.isSuccessful!){
+                      context.pushNamed(MealTripsRoutes.VOUCHER_SUCCESS);
+                    }
+                    else{
+                      showSuccessOrFailureNotification(response: response);
                     }
                   }
 
                   else{
-                    await showSuccessOrFailureNotification(
-                      context: context,
+                    showSuccessOrFailureNotification(
                       response: GenericResponseModel(
                         isSuccessful: false,
                         responseMessage: MealTripsOtherStrings.MUST_CHOOSE_CATEGORY

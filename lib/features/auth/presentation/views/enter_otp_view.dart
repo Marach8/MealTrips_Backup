@@ -10,7 +10,7 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(context, ref) {
     final verifyEmailOTPState = ref.watch(emailVerificationProvider);
     final resendEmailVrfctnOTPState = ref.watch(resendEmailVrfcnOTPProvider);
     final verifyResetPasswordOTPState = ref.watch(forgotPasswordProvider);
@@ -44,13 +44,17 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
               children: [
                 Text(
                   MealTripsOtherStrings.ENTER_CODE,
-                  style: Theme.of(context).textTheme.headlineMedium,
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    fontWeight: MealTripsFontWeights.bold,
+                    color: MealTripsColors.darkGreen
+                  ),
                 ),
                 Text(
                   MealTripsOtherStrings.CHECK_UR_EMAIL_FOR_CODE,
-                  maxLines: 10,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium,
+                  maxLines: 10, textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: MealTripsColors.lightDark
+                  ),
                 ),
                 Gap(40.h),
 
@@ -78,7 +82,7 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
                     return Text(
                       formattedTime,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: MealTripsColors.brandOrange
+                        color: MealTripsColors.brandrange
                       ),
                     );
                   }
@@ -98,8 +102,8 @@ class MealTripsEnterOTPScreen extends ConsumerWidget {
                           final response = await ref.read(resendEmailVrfcnOTPProvider.notifier).resendVerificationCode(
                             email: userEmail,
                           );
-                          if(context.mounted){
-                            await showSuccessOrFailureNotification(context: context, response: response);
+                          if(!response.isSuccessful!){
+                            showSuccessOrFailureNotification(response: response);
                           }
                         },
                         child: Text(

@@ -99,8 +99,7 @@ class MealTripsReferralScreen extends StatelessWidget {
                                   onTap: () => Clipboard.setData(ClipboardData(text: program?.link ?? '')).then(
                                     (_) async{
                                       if(context.mounted){
-                                        await showSuccessOrFailureNotification(
-                                          context: context,
+                                        showSuccessOrFailureNotification(
                                           response: GenericResponseModel(
                                             isSuccessful: true,
                                             responseMessage: MealTripsOtherStrings.REFERRAL_LINK_COPIED

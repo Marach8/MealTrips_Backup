@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsEditToppingsScreen extends HookConsumerWidget {
   final ToppingModel toppingModel;
@@ -163,26 +162,23 @@ class MealTripsEditToppingsScreen extends HookConsumerWidget {
                       price: priceController.text.trim(),
                       imagePath: toppingModel.images?.first
                     );
-                    if(context.mounted){
-                      await showSuccessOrFailureNotification(context: context, response: response);
-                      if(response.isSuccessful! && context.mounted){
-                        productDescController.clear();
-                        productNameController.clear();
-                        priceController.clear();
-                        context.pop();
-                      }
+                    if(response.isSuccessful! && context.mounted){
+                      productDescController.clear();
+                      productNameController.clear();
+                      priceController.clear();
+                      context.pop();
+                    }
+                    else{
+                      showSuccessOrFailureNotification(response: response);
                     }
                   }
                   else{
-                    if(context.mounted){
-                      await showSuccessOrFailureNotification(
-                        context: context,
-                        response: GenericResponseModel(
-                          isSuccessful: false,
-                          responseMessage: MealTripsOtherStrings.CHOOSE_IF_FREE
-                        )
-                      );
-                    }
+                    showSuccessOrFailureNotification(
+                      response: GenericResponseModel(
+                        isSuccessful: false,
+                        responseMessage: MealTripsOtherStrings.CHOOSE_IF_FREE
+                      )
+                    );
                   }    
                 }
               },

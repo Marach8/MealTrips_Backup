@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final homeRepoProvider = Provider<HomeRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
@@ -27,6 +26,8 @@ class HomeRepoImpl implements HomeRepo {
     networkService.removeAuthorization();
   }
 
+
+
   @override
   Future<ApiResponse<AllOrdersResponseModel>> getAParticularOrder(
     {required String uid}) async{
@@ -49,7 +50,7 @@ class HomeRepoImpl implements HomeRepo {
 
   
   @override
-  Future<ApiResponse<AllOrdersResponseModel>> getAllOrders() async {
+  Future<ApiResponse<AllOrdersResponseModel>> fetchAllOrders() async {
     await addAuthorization();
     try {
       final response = await networkService.get(
@@ -59,12 +60,13 @@ class HomeRepoImpl implements HomeRepo {
       return Successful(
         data: AllOrdersResponseModel.fromJson(response.data),
       );
-    } catch (e) {
+    } catch (e) {;
       return Error(error: MealTripsException.getException(e));
     } finally{
       removeAuthorization();
     }
   }
+
 
 
   @override
@@ -88,6 +90,7 @@ class HomeRepoImpl implements HomeRepo {
   }
   
 
+
   @override
   Future<ApiResponse<AllOrdersResponseModel>> rejectOrder(
     {required String uid, required String reason})async{
@@ -110,6 +113,7 @@ class HomeRepoImpl implements HomeRepo {
   }
 
 
+
   @override
   Future<ApiResponse<TopMealsResponseModel>> getTopSales() async{
     await addAuthorization();
@@ -128,6 +132,7 @@ class HomeRepoImpl implements HomeRepo {
       removeAuthorization();
     }
   }
+
 
 
   @override

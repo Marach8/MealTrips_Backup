@@ -1,9 +1,9 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsLocationDropDown extends ConsumerWidget {
+class MealTripsBanksAndLocationDropDown extends ConsumerWidget {
   final List<dynamic> populatingData;
   final String providerIdentity;
-  const MealTripsLocationDropDown({
+  const MealTripsBanksAndLocationDropDown({
     super.key,
     required this.populatingData,
     required this.providerIdentity

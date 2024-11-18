@@ -20,7 +20,7 @@ class MealTripsMainMenuView extends StatelessWidget {
                 Text(
                   MealTripsOtherStrings.FOOD_MENU,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: MealTripsColors.brandBlack
+                    color: MealTripsColors.textDark
                   ),
                 ),
 
@@ -36,7 +36,7 @@ class MealTripsMainMenuView extends StatelessWidget {
           ),
 
           Padding(
-            padding: const EdgeInsets.all(15),
+            padding: EdgeInsets.all(15.r),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -47,16 +47,16 @@ class MealTripsMainMenuView extends StatelessWidget {
 
                     if(isLoading ?? false){
                       return MealTripsLoadingIndicatorWidget(
-                        color: MealTripsColors.vendorSideBgColor
+                        color: MealTripsColors.brandPurple
                       );
                     }
                 
                     if(vendorData == null){
                       return  MealTripsRefreshWidget(
                         onRefresh: () async{
-                          final response = await ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
-                          if(context.mounted && !response.isSuccessful!){
-                            await showSuccessOrFailureNotification(context: context, response: response);
+                          final response = await ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
+                          if(!response.isSuccessful!){
+                            showSuccessOrFailureNotification(response: response);
                           }
                         }
                       );
@@ -72,13 +72,16 @@ class MealTripsMainMenuView extends StatelessWidget {
                           bizName ?? '',
                           style: Theme.of(context).textTheme.displayLarge?.copyWith(
                             fontSize: MealTripsFontSizes.size24,
+                            color: MealTripsColors.lightDark2
                           ),
                         ),
                         Gap(5.h),
                     
                         Text(
                           address ?? '',
-                          style: Theme.of(context).textTheme.bodySmall
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: MealTripsColors.lightDark3
+                          )
                         ),
                         Gap(5.h),
                       ],
@@ -93,6 +96,7 @@ class MealTripsMainMenuView extends StatelessWidget {
                   MealTripsOtherStrings.SINGLE,
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                     fontSize: MealTripsFontSizes.size16,
+                    color: MealTripsColors.lightDark2
                   )
                 ),
                 Gap(20.h),
@@ -103,6 +107,7 @@ class MealTripsMainMenuView extends StatelessWidget {
                   MealTripsOtherStrings.COMBO,
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                     fontSize: MealTripsFontSizes.size16,
+                    color: MealTripsColors.lightDark2
                   )
                 ),
                 Gap(20.h),
@@ -113,6 +118,7 @@ class MealTripsMainMenuView extends StatelessWidget {
                   MealTripsOtherStrings.TOPPINGS,
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                     fontSize: MealTripsFontSizes.size16,
+                    color: MealTripsColors.lightDark2
                   )
                 ) : const SizedBox.shrink(),
                 Gap(20.h),

@@ -50,8 +50,8 @@ class MealTripsManageVoucherScreen extends ConsumerWidget {
                 final categoriesData = ref.read(businesDetailsProvider.notifier).getCategoriesData;
                 if(categoriesData == null){
                   final response = await ref.read(businesDetailsProvider.notifier).getProductCategories();
-                  if(context.mounted && !response.isSuccessful!){
-                    await showSuccessOrFailureNotification(context: context, response: response);
+                  if(!response.isSuccessful!){
+                    showSuccessOrFailureNotification(response: response);
                   }
                   else if(context.mounted){
                     context.pushNamed(MealTripsRoutes.CREATE_VOUCHER);

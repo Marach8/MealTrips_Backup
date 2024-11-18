@@ -34,6 +34,7 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
                   unselectedLabelStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: MealTripsColors.lightBlack
                   ),
+                  tabAlignment: TabAlignment.fill,
                   indicatorColor: MealTripsColors.darkGreenBgColor,
                   labelColor: MealTripsColors.darkGreenBgColor,
                   splashFactory: NoSplash.splashFactory,
@@ -44,7 +45,7 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
                   ].map(
                     (string){
                       return Tab(
-                        height: 25,
+                        height: 30.dg,
                         text: string,
                       );
                     }
@@ -87,7 +88,6 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
 
                           else{
                             await showSuccessOrFailureNotification(
-                              context: context,
                               response: GenericResponseModel(
                                 isSuccessful: false,
                                 responseMessage: MealTripsOtherStrings.ALL_FIELDS_MUST_BE_FILLED
@@ -112,7 +112,6 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
                               }
                               else{
                                 await showSuccessOrFailureNotification(
-                                  context: context,
                                   response: GenericResponseModel(
                                     isSuccessful: false,
                                     responseMessage: MealTripsOtherStrings.ENSURE_FIELDS_NOT_EQUAL
@@ -122,7 +121,6 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
                             }
                             else{
                               await showSuccessOrFailureNotification(
-                                context: context,
                                 response: GenericResponseModel(
                                   isSuccessful: false,
                                   responseMessage: MealTripsOtherStrings.MAKE_SELECTION_2_PROCEED
@@ -132,7 +130,6 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
                           }
                           else{
                             await showSuccessOrFailureNotification(
-                              context: context,
                               response: GenericResponseModel(
                                 isSuccessful: false,
                                 responseMessage: MealTripsOtherStrings.FILL_REQUIRED_INFO
@@ -142,12 +139,10 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
                         }                      
                       }
 
-                      if(context.mounted && response != null){
-                        await showSuccessOrFailureNotification(context: context, response: response);
-                        if(response.isSuccessful! && context.mounted){
-                          MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
-                          await Future.delayed(const Duration(milliseconds: 200));
-                          if(context.mounted){context.pop();}
+                      if(response != null){
+                        if(context.mounted && response.isSuccessful!){context.pop();}
+                        else{
+                          showSuccessOrFailureNotification(response: response);
                         }
                       }
                     },

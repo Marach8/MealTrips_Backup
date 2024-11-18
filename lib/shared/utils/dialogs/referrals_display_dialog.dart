@@ -20,8 +20,8 @@ Future<bool?> showReferralsDisplayDialog({
           ),
         ),
         Gap(100.h),
-        const MealTripsImageLoaderWidget(
-          height: 100, width: 100,
+        MealTripsImageLoaderWidget(
+          height: 100.h, width: 100.w,
           imagePath: MealTripsImageStrings.SUCCESS_INFO
         ),
         Gap(30.h),

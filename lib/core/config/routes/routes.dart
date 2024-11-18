@@ -39,7 +39,6 @@ final GoRouter goRouter = GoRouter(
     }
   },
   
-  //initialLocation: MealTripsRoutes.VERIFY_LOCATION.addStartingSlash,
   routes: [
     //ONBOARDING
     GoRoute(
@@ -152,11 +151,6 @@ final GoRouter goRouter = GoRouter(
           name: MealTripsRoutes.ACCT_DETAILS,
           path: MealTripsRoutes.ACCT_DETAILS,
           builder: (_, __) => const MealTripsBusinessAcctDetailsScreen()
-        ),
-        GoRoute(
-          name: MealTripsRoutes.UPLOAD_1ST_PRODUCT,
-          path: MealTripsRoutes.UPLOAD_1ST_PRODUCT,
-          builder: (_, __) => const MealTripsUploadFirstProductScreen()
         ),
         GoRoute(
           name: MealTripsRoutes.UPLOAD_PRODUCT,

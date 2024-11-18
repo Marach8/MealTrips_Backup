@@ -156,7 +156,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
 
 
-  Future<GenericResponseModel> getLGAs({int? id}) async {
+  Future<GenericResponseModel> fetchLGAs({int? id}) async {
     //Incase the vendor decides to select a different state after selecting a state,
     //then they should select new lga and street address entirely.
     ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.LGA));

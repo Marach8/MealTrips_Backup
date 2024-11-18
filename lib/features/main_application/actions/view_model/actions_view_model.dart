@@ -23,7 +23,7 @@ class ActionsNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
     final vendorProfile = ref.read(homeDetailsProvider.notifier).getVendorProfile;
     if(vendorProfile == null){
-      final response1 = await ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
+      final response1 = await ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
 
       if(!response1.isSuccessful!){
         ref.invalidate(globalBooleanProvider(actionsProduct));

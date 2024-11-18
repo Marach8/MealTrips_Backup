@@ -30,9 +30,9 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
       true
     );
     
-    ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
+    ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
     ref.read(homeDetailsProvider.notifier).getVendorBalance();
-    ref.read(homeDetailsProvider.notifier).getAllOrders();
+    ref.read(homeDetailsProvider.notifier).fetchAllOrders();
     ref.read(menuProvider.notifier).getVendorOpeningHours();
     ref.read(menuProvider.notifier).getToppings();
     ref.read(menuProvider.notifier).getAllProducts();
@@ -44,9 +44,9 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
   @override
   Widget build(context) {    
     return MealTripsAnnotatedRegionWidget(
-      bgColor: MealTripsColors.uploadProductBgColor,
+      bgColor: MealTripsColors.almostWhite,
       child: Scaffold(
-        backgroundColor: MealTripsColors.uploadProductBgColor,
+        backgroundColor: MealTripsColors.almostWhite,
         body: SafeArea(
           child: Consumer(
             builder: (_, ref, __) {

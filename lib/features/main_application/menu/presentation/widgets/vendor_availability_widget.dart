@@ -1,10 +1,7 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
-  const MealTripsVendorAvailabilityWidget({
-    super.key,
-  });
+  const MealTripsVendorAvailabilityWidget({super.key});
 
   @override
   Widget build(context, ref) {
@@ -24,8 +21,8 @@ class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
       return  MealTripsRefreshWidget(
         onRefresh: () async{
           final response = await ref.read(menuProvider.notifier).getVendorOpeningHours();
-          if(context.mounted && !response.isSuccessful!){
-            await showSuccessOrFailureNotification(context: context, response: response);
+          if(!response.isSuccessful!){
+            showSuccessOrFailureNotification(response: response);
           }
         }
       );
@@ -54,7 +51,9 @@ class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
               Gap(5.w),
               Text(
                 currentDay.dayOfWeek?.capitalize ?? '',
-                style: Theme.of(context).textTheme.bodySmall
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: MealTripsColors.textDark
+                )
               ),
             ],
           );
@@ -66,7 +65,7 @@ class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
       MealTripsOtherStrings.UNAVAILABLE.toUpperCase(),
       style: Theme.of(context).textTheme.displayLarge?.copyWith(
         fontSize: MealTripsFontSizes.size14,
-        color: MealTripsColors.brandOrange
+        color: MealTripsColors.brandrange
       )
     );
   }

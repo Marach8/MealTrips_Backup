@@ -64,16 +64,13 @@ class MealTripsVoucherCreatedSuccessScreen extends StatelessWidget {
                 child: MealTripsElevatedButtonWidget(
                   onPressed: ()async{
                     await Clipboard.setData(ClipboardData(text: voucher));
-                    if(context.mounted){
-                      await showSuccessOrFailureNotification(
-                        context: context,
-                        response: GenericResponseModel(
-                          isSuccessful: true,
-                          responseMessage: MealTripsOtherStrings.COUPON_COPIED
-                        )
-                      );
-                      if(context.mounted){context.goNamed(MealTripsRoutes.HOME);}
-                    }
+                    showSuccessOrFailureNotification(
+                      response: GenericResponseModel(
+                        isSuccessful: true,
+                        responseMessage: MealTripsOtherStrings.COUPON_COPIED
+                      )
+                    );
+                    if(context.mounted){context.goNamed(MealTripsRoutes.HOME);}
                   },
                   buttonBgColor: MealTripsColors.white,
                   buttonFgColor: MealTripsColors.lightVendorColor,

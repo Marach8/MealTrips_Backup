@@ -9,6 +9,7 @@ void main() async {
     key: MealTripsOtherStrings.SHOULD_REDIRECT,
     value: MealTripsOtherStrings.TRUE,
   );
+  await ScreenUtil.ensureScreenSize();
   runApp(const ProviderScope(child: MealTripsApp()));
 }
 
@@ -21,7 +22,11 @@ class MealTripsApp extends StatelessWidget {
       designSize: const Size(393, 852),
       minTextAdapt: true,
       splitScreenMode: true,
+      enableScaleText: () => true,
+      enableScaleWH: () => true,
+      ensureScreenSize: true,
       builder: (_, __) => MaterialApp.router(
+        scaffoldMessengerKey: scaffoldMessengerKey,
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.light,
         theme: MealTripsThemeData.lightTheme,

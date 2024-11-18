@@ -171,42 +171,25 @@ class MealTripsEditProductScreen extends HookConsumerWidget {
                         productId: productModel.id ?? '',
                         imagePath: productModel.images?.first ?? ''
                       );
-          
-                      if(context.mounted){
-                        await showSuccessOrFailureNotification(context: context, response: response);
-                        if(response.isSuccessful! && context.mounted){
-                          productDescController.clear();
-                          productNameController.clear();
-                          priceController.clear();
-                          context.pop();
-                        }
+                      if(!response.isSuccessful!){
+                        showSuccessOrFailureNotification(response: response);
+                      }
+                      else if(context.mounted){
+                        productDescController.clear();
+                        productNameController.clear();
+                        priceController.clear();
+                        context.pop();
                       }
                     } 
                     else{
-                      if(context.mounted){
-                        await showSuccessOrFailureNotification(
-                          context: context,
-                          response: GenericResponseModel(
-                            isSuccessful: false,
-                            responseMessage: MealTripsOtherStrings.CHOOSE_TYPE_ND_CATEGORY
-                          )
-                        );
-                      }
-                    }                    
-                  // }
-                  
-                  // else{
-                  //   if(context.mounted){
-                  //     await showSuccessOrFailureNotification(
-                  //       context: context,
-                  //       response: GenericResponseModel(
-                  //         isSuccessful: false,
-                  //         responseMessage: MealTripsOtherStrings.CHOOSE_IMAGE_2_UPLOAD
-                  //       )
-                  //     );
-                  //   }
-                  // }
-                }
+                      showSuccessOrFailureNotification(
+                        response: GenericResponseModel(
+                          isSuccessful: false,
+                          responseMessage: MealTripsOtherStrings.CHOOSE_TYPE_ND_CATEGORY
+                        )
+                      );
+                    }
+                  }
               },
               showLoading: isLoading,
               buttonTitle: '${MealTripsOtherStrings.EDIT} product'

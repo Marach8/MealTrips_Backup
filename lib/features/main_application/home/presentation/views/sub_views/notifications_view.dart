@@ -23,16 +23,16 @@ class MealTripsNotificationsScreen extends ConsumerWidget {
           ref.invalidate(globalStringProvider(MealTripsOtherStrings.NOTIFICATIONS));
           if(dropDownResult ?? false){
             final response = await ref.read(homeDetailsProvider.notifier).deleteAllNotificationMsgs();
-            if(context.mounted){
-              await showSuccessOrFailureNotification(context: context, response: response);
+            if(!response.isSuccessful!){
+              showSuccessOrFailureNotification(response: response);
             }
           }
         }
 
         else if(next == MealTripsOtherStrings.MARK_ALL_AS_READ){
           final response = await ref.read(homeDetailsProvider.notifier).markAllNotificationMsgsAsRead();
-          if(context.mounted){
-            await showSuccessOrFailureNotification(context: context, response: response);
+          if(!response.isSuccessful!){
+            showSuccessOrFailureNotification(response: response);
           }
         }
       }

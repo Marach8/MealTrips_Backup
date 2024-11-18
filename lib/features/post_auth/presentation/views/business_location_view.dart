@@ -16,13 +16,13 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
                 context: context,
                 function: () async{
                   final response = await ref.read(businesDetailsProvider.notifier).getStates();
-                  if(context.mounted && !response.isSuccessful!){
-                    await showSuccessOrFailureNotification(context: context, response: response);
+                  if(!response.isSuccessful!){
+                    showSuccessOrFailureNotification(response: response);
                   }
                   else{
-                    final response2 = await ref.read(businesDetailsProvider.notifier).getLGAs(id: 7);
-                    if(context.mounted && !response.isSuccessful!){
-                      await showSuccessOrFailureNotification(context: context, response: response2);
+                    final response2 = await ref.read(businesDetailsProvider.notifier).fetchLGAs(id: 7);
+                    if(!response.isSuccessful!){
+                      showSuccessOrFailureNotification(response: response2);
                     }
                   }
                 }
@@ -72,7 +72,7 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
 
                     Gap(40.h),
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.COUNTRY,),
-                    MealtripsSelectionFieldWidget(
+                    MealtripsBanksAndLocationSelectionFieldWidget(
                       dropDownPopulatingData: countryData,
                       providerIdentity: MealTripsOtherStrings.SELECT_COUNTRY,
                     ),
@@ -90,7 +90,7 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.STATE),
-                              MealtripsSelectionFieldWidget(
+                              MealtripsBanksAndLocationSelectionFieldWidget(
                                 dropDownPopulatingData: statesData,
                                 providerIdentity: MealTripsOtherStrings.SELECT_STATE,
                               ),
@@ -114,7 +114,7 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.LGA),
-                              MealtripsSelectionFieldWidget(
+                              MealtripsBanksAndLocationSelectionFieldWidget(
                                 dropDownPopulatingData: lGAsData,
                                 providerIdentity: MealTripsOtherStrings.SELECT_LGA,
                               ),
@@ -175,16 +175,15 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
                 if(MealTripsHelperFunctions.formIsValidated(formKey)){
                   if(constraintsMet){
                     final response = await ref.read(businesDetailsProvider.notifier).completeVendorProfile(stage: 1);
-                    if(context.mounted && !response.isSuccessful!){
-                      await showSuccessOrFailureNotification(context: context, response: response);
-                    }
                     if(context.mounted && response.isSuccessful!){
                       context.pushNamed(MealTripsRoutes.BIZ_HOURS);
                     }
+                    else{
+                      showSuccessOrFailureNotification(response: response);
+                    }
                   }
                   else{
-                    await showSuccessOrFailureNotification(
-                      context: context,
+                    showSuccessOrFailureNotification(
                       response: GenericResponseModel(
                         isSuccessful: false,
                         responseMessage: MealTripsOtherStrings.FILL_REQUIRED_INFO

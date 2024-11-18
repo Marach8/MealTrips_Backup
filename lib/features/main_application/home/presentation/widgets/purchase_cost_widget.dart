@@ -39,7 +39,7 @@ class MealTripsPurchaseCostWidget extends StatelessWidget {
                 child: Text(
                   paymentMade ? MealTripsOtherStrings.PAYMENT_CONFIRMED : MealTripsOtherStrings.PAYMENT_PENDING,
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: paymentMade ?  MealTripsColors.greenColor : MealTripsColors.brandOrange
+                    color: paymentMade ?  MealTripsColors.greenColor : MealTripsColors.brandrange
                   ),
                 ),
               )

@@ -2,7 +2,7 @@ export 'business_details_appbar.dart';
 export 'row_of_business_hours_model.dart';
 export 'business_days_header.dart';
 export 'row_of_check_box_and_text.dart';
-export 'location_selection_field_widget.dart';
+export 'bank_and_location_selection_field_widget.dart';
 export 'location_drop_down_widget.dart';
 export 'business_hours_drop_down_widget.dart';
 export 'business_hours_selection_field_widget.dart';

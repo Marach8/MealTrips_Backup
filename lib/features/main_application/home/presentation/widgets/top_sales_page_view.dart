@@ -17,13 +17,19 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
     }
 
     if((topMeals?.meals ?? []).isEmpty){
-      return MealTripsRefreshWidget(
-        onRefresh: () async{
-          final response = await ref.read(homeDetailsProvider.notifier).getAllTopSales();
-          if(context.mounted && !response.isSuccessful!){
-            await showSuccessOrFailureNotification(context: context, response: response);
+      return Padding(
+        padding: const EdgeInsets.all(15),
+        child: MealTripsEmptyStateWidget(
+          title: MealTripsOtherStrings.NO_TOP_SALES,
+          imagePath: MealTripsImageStrings.EMPTY_ORDERS_ICON,
+          subtitle: MealTripsOtherStrings.TOP_SALES_WILL_APPEAR,
+          onTap: () async{
+            final response = await ref.read(homeDetailsProvider.notifier).getAllTopSales();
+            if(!response.isSuccessful!){
+              showSuccessOrFailureNotification(response: response);
+            }
           }
-        }
+        ),
       );
     }
 
@@ -31,9 +37,20 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         MealTripsCustomContainer(
+          padding: const EdgeInsets.only(left: 15),
+          alignment: Alignment.centerLeft,
+          child: Text(
+            MealTripsOtherStrings.TOP_SALES,
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              color: MealTripsColors.darkerGrey
+            )
+          ),
+        ),
+        Gap(10.h),
+        MealTripsCustomContainer(
           padding: const EdgeInsets.all(15),
           color: MealTripsColors.white.withOpacity(0.5),
-          height: 320,
+          height: 320.h,
           boxShadow: [
             BoxShadow(
               offset: const Offset(0, 6),
@@ -69,14 +86,14 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
                                 ),
                                 const Spacer(),
                                 MealTripsCustomContainer(
-                                  color: MealTripsColors.brandOrange.withOpacity(0.1),
+                                  color: MealTripsColors.brandrange.withOpacity(0.1),
                                   radius: 2,
                                   padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
                                   child: Text(
                                     MealTripsOtherStrings.N + (item.price ?? '').toString(),
                                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                                       fontSize: MealTripsFontSizes.size14,
-                                      color: MealTripsColors.brandOrange
+                                      color: MealTripsColors.brandrange
                                     ),
                                   ),
                                 )
@@ -134,7 +151,7 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
               count: topMeals?.meals?.length ?? 0,
               effect: ExpandingDotsEffect(
                 dotColor: MealTripsColors.unselectedIndicatorColor,
-                activeDotColor: MealTripsColors.brandOrange,
+                activeDotColor: MealTripsColors.brandrange,
                  dotHeight: 8,
                  spacing: 4,
                  expansionFactor: 5,

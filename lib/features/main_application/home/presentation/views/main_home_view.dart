@@ -12,7 +12,7 @@ class MealTripsHomeViewWidget extends StatelessWidget {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(15, kToolbarHeight*0.3, 15, 20),
+            padding: EdgeInsets.fromLTRB(15.w, kToolbarHeight*0.3, 15.w, 20.h),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,31 +31,32 @@ class MealTripsHomeViewWidget extends StatelessWidget {
                     if(vendorData == null){
                       return  MealTripsRefreshWidget(
                         onRefresh: () async{
-                          final response = await ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
-                          if(context.mounted && !response.isSuccessful!){
-                            await showSuccessOrFailureNotification(context: context, response: response);
+                          final response = await ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
+                          if(!response.isSuccessful!){
+                            showSuccessOrFailureNotification(response: response);
                           }
                         }
                       );
                     }
 
-                    final fullName = vendorData.data?.fullname;
                     final bizName = vendorData.data?.profile?.businessName;
-                
                     return Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${MealTripsOtherStrings.WELCOME} ${fullName ?? MealTripsOtherStrings.NEW_USER}',
-                            style: Theme.of(context).textTheme.titleSmall,
-                          ),
-                          Text(
-                            bizName ?? '',
+                            MealTripsOtherStrings.WELCOME,
                             style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              fontWeight: MealTripsFontWeights.black
+                              color: MealTripsColors.brandGreen
                             ),
                           ),
+                          Text(
+                            bizName ?? bizName ?? MealTripsOtherStrings.NEW_USER,
+                              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                              color: MealTripsColors.brandGreen,
+                              fontWeight: MealTripsFontWeights.black
+                            ),
+                          )
                         ],
                       ),
                     );
@@ -72,7 +73,7 @@ class MealTripsHomeViewWidget extends StatelessWidget {
             child: MealTripsContainerWithVendorBalance(),
           ),
     
-          Gap(20.h),
+          Gap(40.h),
     
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -84,11 +85,19 @@ class MealTripsHomeViewWidget extends StatelessWidget {
                 final pendingOrders = listOfOrders?.where(
                   (order) => order.status == MealTripsOtherStrings.PENDING.toLowerCase()
                 ).toList();
-            
+                
                 if(isLoading){
                   return Padding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
-                    child: MealTripsLoadingIndicatorWidget(color: MealTripsColors.vendorSideBgColor),
+                    child: MealTripsLoadingIndicatorWidget(color: MealTripsColors.brandPurple),
+                  );
+                }
+
+                if((pendingOrders ?? []).isEmpty){
+                  return const MealTripsEmptyStateWidget(
+                    title: MealTripsOtherStrings.NO_ORDERS,
+                    subtitle: MealTripsOtherStrings.ORDERS_WILL_APPEAR,
+                    imagePath: MealTripsImageStrings.EMPTY_ORDERS_ICON,
                   );
                 }
             
@@ -99,12 +108,14 @@ class MealTripsHomeViewWidget extends StatelessWidget {
                       children: [
                         Text(
                           MealTripsOtherStrings.PENDING_ORDERS,
-                          style: Theme.of(context).textTheme.headlineSmall
+                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                            color: MealTripsColors.darkerGrey
+                          )
                         ),
                         const Gap(15),
                 
                         MealTripsCustomContainer(
-                          color: MealTripsColors.brandOrange.withOpacity(0.1),
+                          color: MealTripsColors.brandrange.withOpacity(0.1),
                           height: 20, width: 20,
                           boxShape: BoxShape.circle,
                           alignment: Alignment.center,
@@ -155,14 +166,8 @@ class MealTripsHomeViewWidget extends StatelessWidget {
 
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 15),
-                      child: (pendingOrders == null || pendingOrders.isEmpty) ? MealTripsRefreshWidget(
-                        onRefresh: () async{
-                          final response = await ref.read(homeDetailsProvider.notifier).getAllOrders();
-                          if(context.mounted && !response.isSuccessful!){
-                            await showSuccessOrFailureNotification(context: context, response: response);
-                          }
-                        }
-                      ) : GestureDetector(
+                      child: ((pendingOrders ?? []).isEmpty) ? const SizedBox.shrink()
+                        : GestureDetector(
                         onTap: () => MealTripsHelperFunctions.setAProvider(
                           provider: globalIntProvider(MealTripsOtherStrings.BOTTOM_NAV_BAR),
                           value: 1,
@@ -172,7 +177,7 @@ class MealTripsHomeViewWidget extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'See all ${pendingOrders.length} orders',
+                              'See all ${pendingOrders?.length} orders',
                               style: Theme.of(context).textTheme.displaySmall?.copyWith(
                                 fontSize: MealTripsFontSizes.size16,
                                 color: MealTripsColors.darkGreenBgColor
@@ -192,24 +197,9 @@ class MealTripsHomeViewWidget extends StatelessWidget {
               },
             ),
           ),
-          Gap(20.h),
 
-          MealTripsCustomContainer(
-            padding: const EdgeInsets.only(left: 15),
-            alignment: Alignment.centerLeft,
-            child: Text(
-              MealTripsOtherStrings.TOP_SALES,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-          ),
-          const Gap(10),
-    
-          const MealTripsTopSalesPageViewWidget(),
-    
-          const Padding(
-            padding: EdgeInsets.fromLTRB(15, 30, 15, 50),
-            child: MealTripsFinishSettingUpProfileWidget(),
-          )
+          Gap(40.h),    
+          const MealTripsTopSalesPageViewWidget(),  
         ],
       ),
     );

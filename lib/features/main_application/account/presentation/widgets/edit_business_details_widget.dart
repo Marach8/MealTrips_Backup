@@ -6,12 +6,16 @@ class MealTripsBusinessDetailsTabView extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ref = MealTripsHelperFunctions.getRef(context);
+    final vendorProfile = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+    final data = vendorProfile?.data;
+
     const bizDetails = MealTripsOtherStrings.BIZ_DETAILS;
     final validator = Validator();
 
-    final bizNameCntrlr = useTextEditingController();
-    final adrssCntrlr = useTextEditingController();
-    final prepTimeCntrlr = useTextEditingController();
+    final bizNameCntrlr = useTextEditingController(text: data?.profile?.businessName);
+    final adrssCntrlr = useTextEditingController(text: data?.address);
+    final prepTimeCntrlr = useTextEditingController(text: data?.profile?.prepTime.toString());
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
@@ -120,7 +124,7 @@ class MealTripsBusinessDetailsTabView extends HookWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.STATE),
-                      MealtripsSelectionFieldWidget(
+                      MealtripsBanksAndLocationSelectionFieldWidget(
                         dropDownPopulatingData: statesData,
                         providerIdentity: MealTripsOtherStrings.SELECT_STATE,
                       ),
@@ -144,7 +148,7 @@ class MealTripsBusinessDetailsTabView extends HookWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.LGA),
-                      MealtripsSelectionFieldWidget(
+                      MealtripsBanksAndLocationSelectionFieldWidget(
                         dropDownPopulatingData: lGAsData,
                         providerIdentity: MealTripsOtherStrings.SELECT_LGA,
                       ),

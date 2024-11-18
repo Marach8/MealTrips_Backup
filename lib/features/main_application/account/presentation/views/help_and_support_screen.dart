@@ -24,7 +24,7 @@ class MealTripsHelpAndSupportScreen extends ConsumerWidget {
                     (response)async{
                       await Future.delayed(const Duration(seconds:1));
                       if(context.mounted && !response.isSuccessful!){
-                        await showSuccessOrFailureNotification(context: context, response: response);
+                        showSuccessOrFailureNotification(response: response);
                       }
                       else{
                         await ref.read(accountProvider.notifier).callSupport(response.responseMessage ?? '');
@@ -57,7 +57,7 @@ class MealTripsHelpAndSupportScreen extends ConsumerWidget {
                     (response)async{
                       await Future.delayed(const Duration(milliseconds: 700));
                       if(context.mounted && !response.isSuccessful!){
-                        await showSuccessOrFailureNotification(context: context, response: response);
+                        showSuccessOrFailureNotification(response: response);
                       }
                       else{
                         await ref.read(accountProvider.notifier).chatWithSupport(response.responseMessage ?? '');

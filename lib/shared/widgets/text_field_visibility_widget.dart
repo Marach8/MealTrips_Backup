@@ -28,9 +28,12 @@ class MealTripsTextFieldVisibilityWidget extends ConsumerWidget {
           condition: obscureText ?? true,
           secondChild: Icon(
             Icons.visibility_off, size: 18,
-            color: MealTripsColors.lightBlack
+            color: MealTripsColors.veryLightWhite
           ),
-          firstChild: const Icon(Icons.visibility, size: 18,),
+          firstChild: Icon(
+            Icons.visibility, size: 18,
+            color: MealTripsColors.veryLightWhite
+          ),
         ),
       ),
     );

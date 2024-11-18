@@ -29,19 +29,18 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
                     orderUid: pendingOrder.id.toString(),
                     reason: rejectionReason
                   );
-                  if(context.mounted){
-                    await showSuccessOrFailureNotification(context: context, response: response);
-                    if(context.mounted && response.isSuccessful!){
-                      final orders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
-                      orders!.removeWhere((order) => order.id == pendingOrder.id);
-                      ref.read(homeDetailsProvider.notifier).setOrders = orders;
-                    }
+                  if(!response.isSuccessful!){
+                    showSuccessOrFailureNotification(response: response);
+                  }
+                  else{
+                    final orders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
+                    orders!.removeWhere((order) => order.id == pendingOrder.id);
+                    ref.read(homeDetailsProvider.notifier).setOrders = orders;
                   }
                 }
               }
               else{
-                await showSuccessOrFailureNotification(
-                  context: context,
+                showSuccessOrFailureNotification(
                   response: GenericResponseModel(
                     isSuccessful: false,
                     responseMessage: MealTripsOtherStrings.ORDER_EXPIRED
@@ -78,17 +77,17 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
                 if(vendorChoice == MealTripsOtherStrings.ACCEPT_ORDER && context.mounted){
                   final response = await ref.read(homeDetailsProvider.notifier).acceptAnOrder(pendingOrder.id.toString());
 
-                  if(context.mounted && !response.isSuccessful!){
-                    await showSuccessOrFailureNotification(context: context, response: response);                    
-                  }
-                  else if(context.mounted){
+                  if(context.mounted && response.isSuccessful!){
                     context.pushNamed(MealTripsRoutes.ORDER_ACCEPTED, extra: pendingOrder);
+                   
+                  }
+                  else{
+                    showSuccessOrFailureNotification(response: response); 
                   }
                 }
               }
               else{
-                await showSuccessOrFailureNotification(
-                  context: context,
+                showSuccessOrFailureNotification(
                   response: GenericResponseModel(
                     isSuccessful: false,
                     responseMessage: MealTripsOtherStrings.ORDER_EXPIRED

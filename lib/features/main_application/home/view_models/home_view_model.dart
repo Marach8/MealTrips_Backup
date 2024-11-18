@@ -40,10 +40,10 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
 
 
-  Future<GenericResponseModel> getAllOrders() async {
+  Future<GenericResponseModel> fetchAllOrders() async {
     state = const AsyncLoading();
     try{
-      final response = await homeRepo.getAllOrders();
+      final response = await homeRepo.fetchAllOrders();
 
       final result = await response.when(
         successful: (result) async{
@@ -501,7 +501,7 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
 
 
-  Future<GenericResponseModel> getLoggedInVendorProfile() async {
+  Future<GenericResponseModel> fetchVendorProfile() async {
     //This controls the loading indicator
     MealTripsHelperFunctions.setAProvider(
       provider: globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER),
@@ -537,34 +537,5 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       );
     }
     finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER));}
-  }
-
-
-  
-  Future<GenericResponseModel> gotToUpdateProfileScreen() async {
-    const homeUpdate = MealTripsOtherStrings.HOME + MealTripsOtherStrings.UPDATE_PROFILE;
-    MealTripsHelperFunctions.setAProvider(
-      provider: globalBooleanProvider(homeUpdate),
-      value: true, ref: ref
-    );
-
-    final response1 = await ref.read(businesDetailsProvider.notifier).getStates();
-    if(!response1.isSuccessful!){
-      ref.invalidate(globalBooleanProvider(homeUpdate));
-      return response1;
-    }
-    
-    final response2 = await ref.read(businesDetailsProvider.notifier).getBanks(isInPostAuth: false);
-    if(!response2.isSuccessful!){
-      ref.invalidate(globalBooleanProvider(homeUpdate));
-      return response2;
-    }
-    
-    ref.invalidate(globalBooleanProvider(homeUpdate));
-    return GenericResponseModel(
-      isSuccessful: true,
-      responseMessage: MealTripsOtherStrings.SUCCESSFUL
-    );
-  }
-  
+  }  
 }

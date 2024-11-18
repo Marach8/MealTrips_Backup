@@ -49,7 +49,7 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                     Consumer(
                       builder: (_, ref, __) {
                         final banksData = ref.read(businesDetailsProvider.notifier).getBanksData ?? [];
-                        return MealtripsSelectionFieldWidget(
+                        return MealtripsBanksAndLocationSelectionFieldWidget(
                           dropDownPopulatingData: banksData,
                           providerIdentity: MealTripsOtherStrings.SELECT_BANK,
                         );
@@ -98,7 +98,7 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                       stage: 3
                     );
                     if(context.mounted){
-                      await showSuccessOrFailureNotification(context: context, response: response);
+                      await showSuccessOrFailureNotification(response: response);
                       if(response.isSuccessful! && context.mounted){
                         await showAccountUnderReviewDialog(context);
 
@@ -118,7 +118,6 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                   else{
                     if(context.mounted){
                       await showSuccessOrFailureNotification(
-                        context: context,
                         response: GenericResponseModel(
                           isSuccessful: false,
                           responseMessage: MealTripsOtherStrings.FILL_REQUIRED_INFO

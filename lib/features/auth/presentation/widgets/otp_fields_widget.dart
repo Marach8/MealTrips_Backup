@@ -18,27 +18,25 @@ class MealTripsOTPFieldsWidget extends StatelessWidget {
       onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
       animationDuration: const Duration(milliseconds: 200),
       pinAnimationType: PinAnimationType.slide,
-      // validator: (pin){},
-      //errorText: errorText,
       onCompleted: (inputPin) async{
         if(isVerifyingNewUser){
           final response = await ref.read(emailVerificationProvider.notifier).verifyUserEmail(
             email: userEmail,
             code: inputPin,
           );
-          if(context.mounted){
-            await showSuccessOrFailureNotification(context: context, response: response);
-            if(context.mounted && response.isSuccessful!){
-              context.goNamed(
-                MealTripsRoutes.VENDOR_SUCCESS,
-                extra: [
-                  MealTripsOtherStrings.ACCT_CREATED,
-                  MealTripsOtherStrings.BIZ_ACCT_CREATED,
-                  MealTripsOtherStrings.UPDATE_BIZ_DETAILS,
-                  MealTripsRoutes.BIZ_NAME
-                ]
-              );
-            }
+          if(!response.isSuccessful!){
+            showSuccessOrFailureNotification(response: response);
+          }
+          else if(context.mounted && response.isSuccessful!){
+            context.goNamed(
+              MealTripsRoutes.VENDOR_SUCCESS,
+              extra: [
+                MealTripsOtherStrings.ACCT_CREATED,
+                MealTripsOtherStrings.BIZ_ACCT_CREATED,
+                MealTripsOtherStrings.UPDATE_BIZ_DETAILS,
+                MealTripsRoutes.BIZ_NAME
+              ]
+            );
           }
         }
 
@@ -47,20 +45,20 @@ class MealTripsOTPFieldsWidget extends StatelessWidget {
             email: userEmail,
             code: inputPin,
           );
-          if(context.mounted){
-            await showSuccessOrFailureNotification(context: context, response: response);
-            if(context.mounted && response.isSuccessful!){
-              context.pushNamed(
-                MealTripsRoutes.CHANGE_PSWRD,
-                extra: [userEmail, inputPin]
-              );
-            }
+          if(context.mounted && response.isSuccessful!){
+            context.pushNamed(
+              MealTripsRoutes.CHANGE_PSWRD,
+              extra: [userEmail, inputPin]
+            );
+          }
+          else{
+            await showSuccessOrFailureNotification(response: response);
           }
         }
       },
       errorTextStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
         fontWeight: MealTripsFontWeights.bold,
-        color: MealTripsColors.brandOrange
+        color: MealTripsColors.brandrange
       ),
       errorText: MealTripsOtherStrings.INCORRECT_CODE,
       errorBuilder: (errorText, pin) => Center(

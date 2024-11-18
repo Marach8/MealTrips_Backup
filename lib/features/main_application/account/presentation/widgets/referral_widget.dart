@@ -95,8 +95,8 @@ class MealTripsReferralWidget extends StatelessWidget {
                                   noOfReferrals: data?.length ?? 0
                                 );
                               }
-                              else if(context.mounted){
-                                await showSuccessOrFailureNotification(context: context, response: response);
+                              else {
+                                showSuccessOrFailureNotification(response: response);
                               }
                             },
                             buttonTitle: MealTripsOtherStrings.VIEW_PERFOMANCE,

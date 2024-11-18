@@ -1,9 +1,4 @@
-import 'package:flutter/material.dart';
-import '../../constants/colors.dart';
-import '../../constants/fontsizes.dart';
-import '../../constants/fontweights.dart';
-import '../../constants/strings/other_strings.dart';
-
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsElevatedButtonTheme{
   const MealTripsElevatedButtonTheme._();
@@ -12,8 +7,8 @@ class MealTripsElevatedButtonTheme{
     style: ElevatedButton.styleFrom(
       elevation: 0,
       foregroundColor: MealTripsColors.white,
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      backgroundColor: MealTripsColors.darkGreenBgColor,
+      padding: EdgeInsets.symmetric(vertical: 10.h),
+      backgroundColor: MealTripsColors.brandGreen,
       textStyle: TextStyle(
         fontFamily: MealTripsOtherStrings.AILERON,
         fontSize: MealTripsFontSizes.size16,

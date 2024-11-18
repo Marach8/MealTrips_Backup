@@ -70,8 +70,8 @@ class MealTripsVoucherWidget extends StatelessWidget {
                           voucherId: couponData.id ?? 0,
                           uuid: couponData.uuid ?? ''
                         );
-                      if(context.mounted && !response.isSuccessful!){
-                        await showSuccessOrFailureNotification(context: context, response: response);
+                      if(!response.isSuccessful!){
+                        showSuccessOrFailureNotification(response: response);
                       }
                     },
                   ),
@@ -169,7 +169,7 @@ class MealTripsVoucherWidget extends StatelessWidget {
                             loadingIndicatorColor: MealTripsColors.vendorSideBgColor,
                             onPressed: () async{                              
                               MealTripsHelperFunctions.initializeVoucherEditFields(
-                                context: context, couponData: couponData
+                                ref: ref, couponData: couponData
                               );
                               context.pushNamed(
                                 MealTripsRoutes.EDIT_VOUCHER,
@@ -204,8 +204,8 @@ class MealTripsVoucherWidget extends StatelessWidget {
                                   voucherId: couponData.id ?? 0, uuid: couponData.uuid ?? ''
                                 );
 
-                                if(context.mounted && !response.isSuccessful!){
-                                  await showSuccessOrFailureNotification(context: context, response: response);
+                                if(!response.isSuccessful!){
+                                  showSuccessOrFailureNotification(response: response);
                                 }
                               }
                             },

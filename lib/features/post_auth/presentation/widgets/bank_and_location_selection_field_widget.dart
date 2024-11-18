@@ -1,9 +1,9 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealtripsSelectionFieldWidget extends StatelessWidget {
+class MealtripsBanksAndLocationSelectionFieldWidget extends StatelessWidget {
   final List<dynamic> dropDownPopulatingData;
   final String providerIdentity;
-  const MealtripsSelectionFieldWidget({
+  const MealtripsBanksAndLocationSelectionFieldWidget({
     super.key,
     required this.dropDownPopulatingData,
     required this.providerIdentity
@@ -38,7 +38,7 @@ class MealtripsSelectionFieldWidget extends StatelessWidget {
               );
             }
           ),
-          MealTripsLocationDropDown(
+          MealTripsBanksAndLocationDropDown(
             populatingData: dropDownPopulatingData,
             providerIdentity: providerIdentity,
           ),

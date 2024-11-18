@@ -16,7 +16,7 @@ class MealTripsComboAndSingleItemsWidget extends ConsumerWidget {
     if(isLoading ?? false){
       return Center(
         child: MealTripsLoadingIndicatorWidget(
-          color: MealTripsColors.vendorSideBgColor,
+          color: MealTripsColors.brandPurple,
         ),
       );
     }
@@ -26,8 +26,8 @@ class MealTripsComboAndSingleItemsWidget extends ConsumerWidget {
       return  MealTripsRefreshWidget(
         onRefresh: () async{
           final response = await ref.read(menuProvider.notifier).getAllProducts();
-          if(context.mounted && !response.isSuccessful!){
-            await showSuccessOrFailureNotification(context: context, response: response);
+          if(!response.isSuccessful!){
+            showSuccessOrFailureNotification(response: response);
           }
         }
       );
@@ -64,38 +64,41 @@ class MealTripsComboAndSingleItemsWidget extends ConsumerWidget {
                 );
               }
 
-              return Dismissible(
-                key: ValueKey(product.id),
-                background: MealTripsCustomContainer(
-                  radius: 5.r,
-                  color: MealTripsColors.redColor,
-                  padding: const EdgeInsets.symmetric(horizontal: 30),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Icon(Iconsax.trash, color: MealTripsColors.white),
-                      Icon(Iconsax.trash, color: MealTripsColors.white),
-                    ],
+              return Padding(
+                padding: EdgeInsets.only(bottom: 20.h),
+                child: Dismissible(
+                  key: ValueKey(product.id),
+                  background: MealTripsCustomContainer(
+                    radius: 5.r,
+                    color: MealTripsColors.redColor,
+                    padding: const EdgeInsets.symmetric(horizontal: 30),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Icon(Iconsax.trash, color: MealTripsColors.white),
+                        Icon(Iconsax.trash, color: MealTripsColors.white),
+                      ],
+                    ),
                   ),
-                ),
-                onDismissed: (_)async{
-                  final response = await ref.read(menuProvider.notifier).deleteAProduct(product.id ?? '');
-                  if(context.mounted){
-                    await showSuccessOrFailureNotification(context: context, response: response);
-                  }
-                },
-                confirmDismiss: (_) async => await showConfirmDeletionDialog(
-                  context: context,
-                  itemToDelete: product.name ?? ''
-                ),
-                child: MealTripsMenuItemWidget(
-                  id: product.id ?? '',
-                  name: product.name ?? '',
-                  price: (product.price ?? 0).toString(),
-                  desc: product.description ?? '',
-                  imagePath: product.images?.first ?? '',
-                  productType: product.type,
-                  category: product.category
+                  onDismissed: (_)async{
+                    final response = await ref.read(menuProvider.notifier).deleteAProduct(product.id ?? '');
+                    if(!response.isSuccessful!){
+                      showSuccessOrFailureNotification(response: response);
+                    }
+                  },
+                  confirmDismiss: (_) async => await showConfirmDeletionDialog(
+                    context: context,
+                    itemToDelete: product.name ?? ''
+                  ),
+                  child: MealTripsMenuItemWidget(
+                    id: product.id ?? '',
+                    name: product.name ?? '',
+                    price: (product.price ?? 0).toString(),
+                    desc: product.description ?? '',
+                    imagePath: product.images?.first ?? '',
+                    productType: product.type,
+                    category: product.category
+                  ),
                 ),
               );
             }

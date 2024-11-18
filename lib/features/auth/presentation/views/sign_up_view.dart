@@ -1,54 +1,16 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsSignUpScreen extends StatefulHookConsumerWidget {
+class MealTripsSignUpScreen extends HookConsumerWidget{
   const MealTripsSignUpScreen({super.key});
 
   @override
-  ConsumerState<MealTripsSignUpScreen> createState() => _MealTripsSignUpScreenState();
-}
-
-class _MealTripsSignUpScreenState extends ConsumerState<MealTripsSignUpScreen> {
-  // @override
-  // void didChangeDependencies() {
-  //   super.didChangeDependencies();
-  //   showInitialNotification();
-  // }
-
-  // void showInitialNotification() {
-  //   final labelSmallStyle = Theme.of(context).textTheme.labelSmall!.copyWith(
-  //         fontSize: MealTripsFontSizes.size14,
-  //       );
-  //   final headlineMediumStyle = Theme.of(context).textTheme.headlineMedium!.copyWith(
-  //         fontSize: MealTripsFontSizes.size14,
-  //       );
-
-  //   Future.delayed(const Duration(seconds: 2)).then(
-  //     (_) {
-  //       if (mounted) {
-  //         showMaterialBannerNotification(
-  //           duration: 1000,
-  //           context: context,
-  //           child: MealTripsMultipleTextsRichText(
-  //             items: {
-  //               MealTripsOtherStrings.PLS_USE_UR: labelSmallStyle,
-  //               MealTripsOtherStrings.LEGAL_NAME: headlineMediumStyle,
-  //               MealTripsOtherStrings.OR_NAME_ON_BANK: labelSmallStyle,
-  //             },
-  //           ),
-  //         );
-  //       }
-  //     }
-  //   );
-  // }
-
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(context, ref) {
     final firstNameController = useTextEditingController();
     final lastNameController = useTextEditingController();
     final emailController = useTextEditingController();
     final passwrdController = useTextEditingController();
     final confirmPassController = useTextEditingController();
+    final referalCodeController = useTextEditingController();
 
     final formKey = GlobalKey<FormState>();
     final validator = Validator();
@@ -82,12 +44,15 @@ class _MealTripsSignUpScreenState extends ConsumerState<MealTripsSignUpScreen> {
                       Text(
                         MealTripsOtherStrings.MEALTRIPS.toUpperCase(),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: MealTripsColors.brandOrange,
+                          color: MealTripsColors.lightOrange,
                         ),
                       ),
                       Text(
                         MealTripsOtherStrings.CREATE_ACCT,
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          fontWeight: MealTripsFontWeights.bold,
+                          color: MealTripsColors.darkGreen
+                        ),
                       ),
                       MealTripsTwoTextRichTextWidget(
                         text1: MealTripsOtherStrings.ALREADY_HAVE_AN_ACCT,
@@ -96,49 +61,32 @@ class _MealTripsSignUpScreenState extends ConsumerState<MealTripsSignUpScreen> {
                           MealTripsHelperFunctions.hideAnyMountedMaterialBanner(context);
                           context.goNamed(MealTripsRoutes.SIGN_IN);
                         },
-                        textStyle1: Theme.of(context).textTheme.bodyMedium,
+                        textStyle1: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: MealTripsColors.lightDark
+                        ),
                         textStyle2: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: MealTripsColors.vendorSideBgColor,
+                          color: MealTripsColors.brandPurple,
                           decoration: TextDecoration.underline,
                           fontWeight: MealTripsFontWeights.black
                         ),
                       ),
                 
                       Gap(40.h),
-                
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.FIRST_NAME),
-                                MealTripsTextFieldWidget(
-                                  validator: (value) => validator.validateField(textString: value),
-                                  controller: firstNameController,
-                                  hintText: MealTripsOtherStrings.SAMPLE_FIRST_NAME
-                                ),
-                              ],
-                            ),
-                          ),
-                          Gap(20.w),
-                          Expanded(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.LAST_NAME),
-                                MealTripsTextFieldWidget(
-                                  controller: lastNameController,
-                                  validator: (value) => validator.validateField(textString: value),
-                                  hintText: MealTripsOtherStrings.SAMPLE_LAST_NAME
-                                ),
-                              ],
-                            ),
-                          )
-                        ],
+                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.FIRST_NAME),
+                      MealTripsTextFieldWidget(
+                        validator: (value) => validator.validateField(textString: value),
+                        controller: firstNameController,
+                        hintText: MealTripsOtherStrings.SAMPLE_FIRST_NAME
                       ),
+
+                      Gap(20.h),
+                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.LAST_NAME),
+                      MealTripsTextFieldWidget(
+                        controller: lastNameController,
+                        validator: (value) => validator.validateField(textString: value),
+                        hintText: MealTripsOtherStrings.SAMPLE_LAST_NAME
+                      ),
+
                       Gap(20.h),
                       const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EMAIL),
                       MealTripsTextFieldWidget(
@@ -169,6 +117,7 @@ class _MealTripsSignUpScreenState extends ConsumerState<MealTripsSignUpScreen> {
                           );
                         }
                       ),
+
                       Gap(20.h),
                 
                       const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.CONFIRM_PSWRD),
@@ -192,6 +141,13 @@ class _MealTripsSignUpScreenState extends ConsumerState<MealTripsSignUpScreen> {
                         MealTripsOtherStrings.AT_LEAST_8_CHAR,
                         style: Theme.of(context).textTheme.labelMedium
                       ),
+
+                      Gap(20.h),
+                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.REFERRAL_CODE),
+                      MealTripsTextFieldWidget(
+                        controller: referalCodeController,
+                        hintText: MealTripsOtherStrings.CODE,
+                      ),
                       Gap(60.h),
                       MealTripsElevatedButtonWidget(
                         showLoading: isLoading,
@@ -209,19 +165,19 @@ class _MealTripsSignUpScreenState extends ConsumerState<MealTripsSignUpScreen> {
                                 password: passwrdController.text.trim(),
                                 confirmPassword: confirmPassController.text.trim(),
                               );
-                              if(context.mounted){
-                                await showSuccessOrFailureNotification(context: context, response: response);
-                                if(context.mounted && response.isSuccessful!){
-                                  context.pushNamed(
-                                    MealTripsRoutes.ENTER_OTP, 
-                                    extra: [true, emailController.text.trim()]
-                                  );
-                                }
+                              if(!response.isSuccessful!){
+                                showSuccessOrFailureNotification(response: response);
+                              }
+                              else if(context.mounted){
+                                context.pushNamed(
+                                  MealTripsRoutes.ENTER_OTP, 
+                                  extra: [true, emailController.text.trim()]
+                                );
                               }
                             }
+
                             else{
                               await showSuccessOrFailureNotification(
-                                context: context,
                                 response: GenericResponseModel(
                                   isSuccessful: false,
                                   responseMessage: MealTripsOtherStrings.UNMATCHED_PSWRDS
@@ -242,19 +198,19 @@ class _MealTripsSignUpScreenState extends ConsumerState<MealTripsSignUpScreen> {
                           final response = await ref.read(googleAuthProvider.notifier).continueWithGoogle(
                             isSigningUp: true
                           );
-                          if(context.mounted){
-                            await showSuccessOrFailureNotification(context: context, response: response);
-                            if(context.mounted && response.isSuccessful!){
-                              context.goNamed(
-                                MealTripsRoutes.VENDOR_SUCCESS,
-                                extra: [
-                                  MealTripsOtherStrings.ACCT_CREATED,
-                                  MealTripsOtherStrings.BIZ_ACCT_CREATED,
-                                  MealTripsOtherStrings.UPDATE_BIZ_DETAILS,
-                                  MealTripsRoutes.BIZ_NAME
-                                ]
-                              );
-                            }
+                          if(!response.isSuccessful!){
+                            showSuccessOrFailureNotification(response: response);
+                          }
+                          else if(context.mounted){
+                            context.goNamed(
+                              MealTripsRoutes.VENDOR_SUCCESS,
+                              extra: [
+                                MealTripsOtherStrings.ACCT_CREATED,
+                                MealTripsOtherStrings.BIZ_ACCT_CREATED,
+                                MealTripsOtherStrings.UPDATE_BIZ_DETAILS,
+                                MealTripsRoutes.BIZ_NAME
+                              ]
+                            );
                           }
                         },
                         child: const Row(
@@ -276,9 +232,12 @@ class _MealTripsSignUpScreenState extends ConsumerState<MealTripsSignUpScreen> {
                           text1: MealTripsOtherStrings.BY_SIGNING_UP,
                           text2: MealTripsOtherStrings.TERMS_AND_CONDITIONS,
                           text2OnTap: (){},
-                          textStyle1: Theme.of(context).textTheme.bodySmall,
+                          textStyle1: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: MealTripsColors.darkGrey
+                          ),
                           textStyle2: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            decoration: TextDecoration.underline
+                            decoration: TextDecoration.underline,
+                            color: MealTripsColors.darkGrey
                           ),
                         ),
                       ),

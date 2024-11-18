@@ -91,11 +91,11 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                                     MealTripsCustomContainer(
                                       padding: const EdgeInsets.fromLTRB(6, 3, 6, 3),
                                       radius: 25,
-                                      color: MealTripsColors.brandOrange.withOpacity(0.1),
+                                      color: MealTripsColors.brandrange.withOpacity(0.1),
                                       child: Text(
                                         MealTripsOtherStrings.N + item.total.toString(),
                                         style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                          color: MealTripsColors.brandOrange,
+                                          color: MealTripsColors.brandrange,
                                           fontSize: MealTripsFontSizes.size14
                                         ),
                                       )
@@ -136,11 +136,11 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                   onPressed: ()async{
                     final response = await ref.read(orderDetailProvider.notifier).requestDispatcher(pendingOrder.id ?? '');
                     
-                    if(context.mounted && !response.isSuccessful!){
-                      await showSuccessOrFailureNotification(context: context, response: response);
-                    }
-                    else if(context.mounted){
+                    if(context.mounted && response.isSuccessful!){
                       context.pushNamed(MealTripsRoutes.CHOOSE_LOCATION);
+                    }
+                    else{
+                      showSuccessOrFailureNotification(response: response);
                     }
                   },
                   buttonTitle: MealTripsOtherStrings.PROCEED_2_REQUEST_DISPATCHER,

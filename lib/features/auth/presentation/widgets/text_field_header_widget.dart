@@ -8,9 +8,7 @@ class MealTripsTextFieldHeaderText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-        color: MealTripsColors.brandBlack,
-      ),
+      style: Theme.of(context).textTheme.bodySmall
     );
   }
 }

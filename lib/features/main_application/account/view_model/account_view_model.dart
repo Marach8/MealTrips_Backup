@@ -135,7 +135,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
       final result = response.when(
         successful: (result) {
-          ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
+          ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
           ref.invalidate(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK));
 
           return GenericResponseModel(
@@ -245,7 +245,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
       final result = response.when(
         successful: (result) {          
-          ref.read(homeDetailsProvider.notifier).getLoggedInVendorProfile();
+          ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
           MealTripsHelperFunctions.resetProvidersUsedInCompleteProfile(ref: ref);
 
           return GenericResponseModel(
@@ -272,25 +272,29 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
 
 
-  Future<List<GenericResponseModel?>> getVouchersAndCategories() async{
+  Future<GenericResponseModel> getVouchersAndCategories() async{
     MealTripsHelperFunctions.setAProvider(
       provider: globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER),
       value: true, ref: ref
     );
-    GenericResponseModel? response;
-    final getVoucherResponse = await getVendorVouchers();
-    if(getVoucherResponse.isSuccessful!){
+    final response1 = await getVendorVouchers();
+    if(response1.isSuccessful!){
       final data = ref.read(businesDetailsProvider.notifier).getCategoriesData;
       if((data ?? []).isEmpty){
-        response = await ref.read(businesDetailsProvider.notifier).getProductCategories();
+        final response2 = await ref.read(businesDetailsProvider.notifier).getProductCategories();
+        ref.invalidate(globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER));
+        return response2;
       }
       else{
-        response = GenericResponseModel(isSuccessful: true,);
+        ref.invalidate(globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER));
+        return GenericResponseModel(isSuccessful: true);
       }
     }
 
-    ref.invalidate(globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER));
-    return [getVoucherResponse, response];
+    else{
+      ref.invalidate(globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER));
+      return response1;
+    }
   }
 
 
@@ -890,7 +894,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
   
   Future<GenericResponseModel> callSupport(String phoneNumber) async{
-    final Uri url = Uri(scheme: 'tel', path: '+2347012387934');
+    final Uri url = Uri(scheme: 'tel', path: phoneNumber);
     try{
       if (await canLaunchUrl(url)) {
         await launchUrl(url);
@@ -909,5 +913,54 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         responseMessage: e.toString()
       );
     }
+  }
+
+
+
+  Future<GenericResponseModel> gotToUpdateProfileScreen() async {
+    const homeUpdate = MealTripsOtherStrings.HOME + MealTripsOtherStrings.UPDATE_PROFILE;
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(homeUpdate),
+      value: true, ref: ref
+    );
+
+    final response1 = await ref.read(businesDetailsProvider.notifier).getStates();
+    if(!response1.isSuccessful!){
+      ref.invalidate(globalBooleanProvider(homeUpdate));
+      return response1;
+    }
+    
+    final response2 = await ref.read(businesDetailsProvider.notifier).getBanks(isInPostAuth: false);
+    if(!response2.isSuccessful!){
+      ref.invalidate(globalBooleanProvider(homeUpdate));
+      return response2;
+    }
+
+    final vendorProfile = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+    if(vendorProfile == null){
+      final response3 = await ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
+      if(!response3.isSuccessful!){
+        ref.invalidate(globalBooleanProvider(homeUpdate));
+        return response3;
+      }      
+    }
+    
+    final data = vendorProfile?.data;
+    MealTripsHelperFunctions.initializeBankDetails(ref: ref, bankName: data?.bank?.bankName ?? '');
+    MealTripsHelperFunctions.initializeStateDetails(ref: ref, stateName: data?.state?.name ?? '');
+    MealTripsHelperFunctions.initializeOrResetAvailablePeriods(ref: ref);
+
+    final response4 = await ref.read(businesDetailsProvider.notifier).fetchLGAs();
+    if(!response4.isSuccessful!){
+      ref.invalidate(globalBooleanProvider(homeUpdate));
+      return response4;
+    }
+    MealTripsHelperFunctions.initializeLGADetails(ref: ref, lgaName: data?.lga?.name ?? '');
+    
+    ref.invalidate(globalBooleanProvider(homeUpdate));
+    return GenericResponseModel(
+      isSuccessful: true,
+      responseMessage: MealTripsOtherStrings.SUCCESSFUL
+    );
   }
 }

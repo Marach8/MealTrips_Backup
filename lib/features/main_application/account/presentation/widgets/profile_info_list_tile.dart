@@ -16,25 +16,27 @@ class MealTripsProfileInfoListTileWidget extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 5),
       child: ListTile(
         contentPadding: EdgeInsets.zero,
         onTap: onTap,
-        tileColor: MealTripsColors.skyBlue.withOpacity(0.1),
+        tileColor: MealTripsColors.lightWhite,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(6),
-          side: BorderSide(color: MealTripsColors.dimWhite)
         ),
         title: Text(
           title,
-          style: Theme.of(context).textTheme.headlineSmall
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            color: MealTripsColors.textDark
+          )
         ),
         subtitle: Text(
-          maxLines: 2,
-          subtitle,
-          style: Theme.of(context).textTheme.bodySmall
+          maxLines: 2, subtitle,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: MealTripsColors.lightDark2
+          )
         ),
         leading: Icon(leadingIcon),
         trailing: MealTripsFadingAnimatedSwitcherWidget(

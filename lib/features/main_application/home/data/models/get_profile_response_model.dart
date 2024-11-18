@@ -20,7 +20,7 @@ class VendorProfileResponseModel {
 
 class FullProfileData {
   final int? id;
-  final String? email;
+  final String? email, username;
   final String? firstname;
   final String? lastname;
   final String? fullname;
@@ -47,6 +47,7 @@ class FullProfileData {
     this.firstname,
     this.lastname,
     this.fullname,
+    this.username,
     this.emailVerificationStatus,
     this.role,
     this.dob,
@@ -69,6 +70,7 @@ class FullProfileData {
     return FullProfileData(
       id: json['id'] as int?,
       email: json['email'] as String?,
+      username: json['username'] as String?,
       firstname: json['firstname'] as String?,
       lastname: json['lastname'] as String?,
       fullname: json['fullname'] as String?,

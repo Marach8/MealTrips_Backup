@@ -120,17 +120,16 @@ class MealTripsBusinessDaysAndHoursScreen extends ConsumerWidget {
                 if(MealTripsHelperFunctions.openingAndClosingFieldAreNotTheSame(context)){
                   final response = await ref.read(businesDetailsProvider.notifier).getBanks();
           
-                  if(context.mounted && !response.isSuccessful!){
-                    await showSuccessOrFailureNotification(context: context, response: response);
-                  }
-                  else if(context.mounted && response.isSuccessful!){
+                  if(context.mounted && response.isSuccessful!){
                     context.pushNamed(MealTripsRoutes.ACCT_DETAILS);
+                  }
+                  else {
+                    showSuccessOrFailureNotification(response: response);
                   }
                 }
           
                 else{
-                  await showSuccessOrFailureNotification(
-                    context: context,
+                  showSuccessOrFailureNotification(
                     response: GenericResponseModel(
                       isSuccessful: false,
                       responseMessage: MealTripsOtherStrings.ENSURE_FIELDS_NOT_EQUAL
@@ -139,8 +138,7 @@ class MealTripsBusinessDaysAndHoursScreen extends ConsumerWidget {
                 }
               }
               else{
-                await showSuccessOrFailureNotification(
-                  context: context,
+                showSuccessOrFailureNotification(
                   response: GenericResponseModel(
                     isSuccessful: false,
                     responseMessage: MealTripsOtherStrings.MAKE_SELECTION_2_PROCEED

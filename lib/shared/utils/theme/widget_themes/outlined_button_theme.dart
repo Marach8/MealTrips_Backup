@@ -1,9 +1,4 @@
-
-import 'package:flutter/material.dart';
-import '../../constants/colors.dart';
-import '../../constants/fontsizes.dart';
-import '../../constants/fontweights.dart';
-import '../../constants/strings/other_strings.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsOutlinedButtonTheme{
   const MealTripsOutlinedButtonTheme._();

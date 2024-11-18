@@ -61,7 +61,7 @@ class MealTripsCheckYourEmailScreen extends ConsumerWidget {
                         return Text(
                           formattedTime,
                           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: MealTripsColors.brandOrange
+                            color: MealTripsColors.brandrange
                           ),
                         );
                       }
@@ -79,8 +79,8 @@ class MealTripsCheckYourEmailScreen extends ConsumerWidget {
                               ref.invalidate(otpExpirationTimerProvider);
                               final response = await ref.read(resendEmailVrfcnOTPProvider.notifier)
                                 .resendVerificationCode(email: userEmail);
-                              if(context.mounted){
-                                await showSuccessOrFailureNotification(context: context, response: response);
+                              if(!response.isSuccessful!){
+                                showSuccessOrFailureNotification(response: response);
                               }
                             },
                             child: Text(

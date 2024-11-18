@@ -214,7 +214,6 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                             final toppings = ref.read(menuProvider.notifier).getVendorToppings;
                             if(toppings == null || (toppings.data?.toppings ?? []).isEmpty){
                               await showSuccessOrFailureNotification(
-                                context: context,
                                 response: GenericResponseModel(
                                   isSuccessful: false,
                                   responseMessage: MealTripsOtherStrings.NO_AVAILABLE_TOPPINGS
@@ -251,16 +250,6 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                     }
                   ),
                   const Gap(150)
-                  // Consumer(
-                  //   builder: (_, ref, __){
-                  //     final listOfItems = ref.watch(globalObjectProvider(MealTripsOtherStrings.TOPPINGS)) as List?;
-                  //     final removeGap = listOfItems == null || listOfItems.isEmpty;
-                  //     return MealTripsCustomContainer(
-                  //       height: removeGap ? 150 : 300,
-                  //       child: const SizedBox.shrink(),
-                  //     );
-                  //   },
-                  // )
                 ],
               ),
             ),
@@ -288,19 +277,19 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                           isFree: isFree,
                           price: priceController.text.trim(),
                         );
-                        if(context.mounted){
-                          await showSuccessOrFailureNotification(context: context, response: response);
-                          if(response.isSuccessful! && context.mounted){
-                            productDescController.clear();
-                            productNameController.clear();
-                            priceController.clear();
-                          }
+                        if(context.mounted && response.isSuccessful!){
+                          productDescController.clear();
+                          productNameController.clear();
+                          priceController.clear();
+                        }
+                        else{
+                          showSuccessOrFailureNotification(response: response);
                         }
                       }
+
                       else{
                         if(context.mounted){
-                          await showSuccessOrFailureNotification(
-                            context: context,
+                          showSuccessOrFailureNotification(
                             response: GenericResponseModel(
                               isSuccessful: false,
                               responseMessage: MealTripsOtherStrings.CHOOSE_IF_FREE
@@ -320,19 +309,18 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                           productName: productNameController.text.trim(),
                         );
             
-                        if(context.mounted){
-                          await showSuccessOrFailureNotification(context: context, response: response);
-                          if(response.isSuccessful! && context.mounted){
-                            productDescController.clear();
-                            productNameController.clear();
-                            priceController.clear();
-                          }
+                        if(context.mounted && !response.isSuccessful!){
+                          showSuccessOrFailureNotification(response: response);
+                        }
+                        else{
+                          productDescController.clear();
+                          productNameController.clear();
+                          priceController.clear();
                         }
                       } 
                       else{
                         if(context.mounted){
-                          await showSuccessOrFailureNotification(
-                            context: context,
+                          showSuccessOrFailureNotification(
                             response: GenericResponseModel(
                               isSuccessful: false,
                               responseMessage: MealTripsOtherStrings.CHOOSE_TYPE_ND_CATEGORY
@@ -345,8 +333,7 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                   
                   else{
                     if(context.mounted){
-                      await showSuccessOrFailureNotification(
-                        context: context,
+                      showSuccessOrFailureNotification(
                         response: GenericResponseModel(
                           isSuccessful: false,
                           responseMessage: MealTripsOtherStrings.CHOOSE_IMAGE_2_UPLOAD

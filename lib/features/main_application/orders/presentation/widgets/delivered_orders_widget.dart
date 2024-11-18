@@ -12,7 +12,7 @@ class MealTripsDeliveredOrdersTabView extends ConsumerWidget{
     if(deliveredOrders == null || deliveredOrders!.isEmpty){
       return MealTripsEmptyStateWidget(
         subtitle: 'You currently have no delivered orders',
-        onTap: () => ref.read(homeDetailsProvider.notifier).getAllOrders()
+        onTap: () => ref.read(homeDetailsProvider.notifier).fetchAllOrders()
       );
     }
     return SingleChildScrollView(
