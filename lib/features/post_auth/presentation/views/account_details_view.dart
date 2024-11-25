@@ -1,4 +1,3 @@
-
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
@@ -97,20 +96,19 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                       accountNumber: acctNoController.text.trim(),
                       stage: 3
                     );
-                    if(context.mounted){
-                      await showSuccessOrFailureNotification(response: response);
-                      if(response.isSuccessful! && context.mounted){
-                        await showAccountUnderReviewDialog(context);
-
-                        final businessType = await ref.read(robinStorageProvider).get(
-                          MealTripsOtherStrings.BIZ_TYPE,
-                        ) as String?;
-                        if(context.mounted){
-                          context.goNamed(
-                            MealTripsRoutes.HOME,
-                            extra: businessType
-                          );
-                        }
+                    if(!response.isSuccessful!){
+                      showSuccessOrFailureNotification(response: response);
+                    }
+                    else if(context.mounted){
+                      await showAccountUnderReviewDialog(context);
+                      final businessType = await ref.read(robinStorageProvider).get(
+                        MealTripsOtherStrings.BIZ_TYPE,
+                      ) as String?;
+                      if(context.mounted){
+                        context.goNamed(
+                          MealTripsRoutes.HOME,
+                          extra: businessType
+                        );
                       }
                     }
                   }

@@ -22,7 +22,7 @@ class MealTripsComboAndSingleItemsWidget extends ConsumerWidget {
     }
 
     final productsData = ref.read(menuProvider.notifier).getVendorProducts;
-    if(productsData == null || (productsData.data?.data ?? []).isEmpty){
+    if(productsData == null){
       return  MealTripsRefreshWidget(
         onRefresh: () async{
           final response = await ref.read(menuProvider.notifier).getAllProducts();
@@ -43,6 +43,12 @@ class MealTripsComboAndSingleItemsWidget extends ConsumerWidget {
         }
       }
     ).toList();
+
+    if((productsToShow ?? []).isEmpty){
+      return MealTripsProductsEmptyStateWidget(
+        item: showCombos ? MealTripsOtherStrings.COMBO : MealTripsOtherStrings.SINGLE
+      );
+    }
 
     return Column(
       children: (productsToShow ?? []).map(

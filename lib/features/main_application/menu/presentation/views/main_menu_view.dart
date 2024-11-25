@@ -1,7 +1,7 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsMainMenuView extends StatelessWidget {
-  const MealTripsMainMenuView({super.key});
+class MealTripsMainMenuViewWidget extends StatelessWidget {
+  const MealTripsMainMenuViewWidget({super.key});
 
   @override
   Widget build(context) {
@@ -18,14 +18,14 @@ class MealTripsMainMenuView extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  MealTripsOtherStrings.FOOD_MENU,
+                  MealTripsOtherStrings.PRODUCT_MENU,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: MealTripsColors.textDark
                   ),
                 ),
 
                 const Spacer(),
-                const MealTripsCloseOrOpenShopWidget()
+                MealTripsCloseOrOpenShopWidget(bizType: businessType?.capitalize ?? '')
               ],
             ),
           ),
@@ -93,7 +93,7 @@ class MealTripsMainMenuView extends StatelessWidget {
                 Gap(30.h),
 
                 Text(
-                  MealTripsOtherStrings.SINGLE,
+                  '${MealTripsOtherStrings.SINGLE}s',
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                     fontSize: MealTripsFontSizes.size16,
                     color: MealTripsColors.lightDark2
@@ -122,7 +122,7 @@ class MealTripsMainMenuView extends StatelessWidget {
                   )
                 ) : const SizedBox.shrink(),
                 Gap(20.h),
-                isRestaurant ? const MealTripsToppingItemsWidget() : const SizedBox.shrink()
+                isRestaurant ? const MealTripsToppingItemsWidget() : const SizedBox.shrink(),
               ],
             ),
           )

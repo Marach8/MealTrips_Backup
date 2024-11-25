@@ -16,8 +16,7 @@ class MealtripsCustomStringsSelectionFieldWidget extends StatelessWidget {
     return MealTripsCustomContainer(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       color: MealTripsColors.dimWhite.withOpacity(0.3),
-      height: 45,
-      radius: 6.r,
+      height: 45.h, radius: 6.r,
       border: Border.all(
         color: MealTripsColors.lightBlack,
         width: 0.2
@@ -33,7 +32,9 @@ class MealtripsCustomStringsSelectionFieldWidget extends StatelessWidget {
               return Text(
                 selectedStateIsEmpty ? providerIdentity : selectedState,
                 style: selectedStateIsEmpty 
-                ? Theme.of(context).textTheme.bodySmall
+                ? Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: MealTripsColors.veryLightWhite,
+                )
                 : Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: MealTripsColors.brandBlack,
                 )

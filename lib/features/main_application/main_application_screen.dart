@@ -42,7 +42,17 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
   
   
   @override
-  Widget build(context) {    
+  Widget build(context) {
+    ref.listen(
+      globalBooleanProvider(MealTripsOtherStrings.PROCEED_2_REQUEST_DISPATCHER),
+      (prev, next){
+        if(next ?? false){
+          
+        }
+      }
+    );
+
+
     return MealTripsAnnotatedRegionWidget(
       bgColor: MealTripsColors.almostWhite,
       child: Scaffold(
@@ -59,7 +69,7 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
                     MealTripsHomeViewWidget(),
                     MealTripsOrdersViewWidget(),
                     MealTripsQuickActionsViewWidget(),
-                    MealTripsMainMenuView(),
+                    MealTripsMainMenuViewWidget(),
                     MealTripsMainAccountViewWidget()
                   ],
                 ),

@@ -17,13 +17,26 @@ class OrderDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>
   Future<GenericResponseModel> requestDispatcher(String orderUid) async {
     state = const AsyncLoading();
     try{
-      final response = await orderRepo.requestDispatcher(orderUid: orderUid);
+      final userData = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+      final model = RequestDispatcherModel(
+        address: userData?.data?.address ?? '',
+        longitude: '7.7777',
+        latitude: '8.888',
+        contactPhoneNumber: userData?.data?.phone ?? '',
+        contactName: userData?.data?.profile?.businessName ?? '',
+        orderUid: orderUid
+      );
+
+      final response = await orderRepo.requestDispatcher(data: model);
 
       final result = response.when(
-        successful: (result) => GenericResponseModel(
-          isSuccessful: true,
-          responseMessage: MealTripsOtherStrings.SUCCESSFUL
-        ),
+        successful: (result){
+          ref.read(homeDetailsProvider.notifier).fetchAllOrders();
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
 
         error: (error) => GenericResponseModel(
           isSuccessful: false,
@@ -40,6 +53,5 @@ class OrderDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>
       );
     }
     finally{state = const AsyncData(null);}
-    
   }
 }

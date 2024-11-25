@@ -28,7 +28,7 @@ class MealTripsOutlinedButtonWidget extends StatelessWidget {
       style: OutlinedButton.styleFrom(
         backgroundColor: buttonBgColor,
         foregroundColor: buttonFgColor,
-        fixedSize: Size(MealTripsHelperFunctions.getScreenWidth(context), 40.dg)
+        fixedSize: Size(MealTripsHelperFunctions.getScreenWidth(context), 45.r)
       ),
       onPressed: onPressed,
       child: MealTripsTwoWidgetsScalingAnimatedSwitcher(

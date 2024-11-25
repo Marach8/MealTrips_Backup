@@ -188,7 +188,7 @@ class MealTripsHelperFunctions{
   }
 
 
-  static String formatTime(int? seconds) {
+  static String formatCountDownTime(int? seconds) {
     if(seconds != null){
       final int hours = seconds ~/ 3600;
       final int minutes = (seconds % 3600) ~/ 60;
@@ -441,18 +441,20 @@ class MealTripsHelperFunctions{
 
 
 
-  static Future<void> pickImage(BuildContext context) async{
+  static Future<File?> pickImage(BuildContext context) async{
     final imagePicker = ImagePicker();
-    await imagePicker.pickImage(
+    return await imagePicker.pickImage(
       source: ImageSource.gallery
     ).then(
       (imageFile){
         if(context.mounted && imageFile != null){
-          final ref = MealTripsHelperFunctions.getRef(context);
-          ref.read(
-            globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE).notifier
-          ).state = File(imageFile.path);
+          setAProvider(
+            provider: globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE),
+            value: File(imageFile.path), context: context
+          );
+          return File(imageFile.path);
         }
+        return null;
       }
     );
   }
@@ -532,6 +534,8 @@ class MealTripsHelperFunctions{
       globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL)
     ];
 
+    ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.ALL));
+    
     final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
     for(CategoryData i in data){
       ref.invalidate(globalBooleanProvider(i.categoryName));

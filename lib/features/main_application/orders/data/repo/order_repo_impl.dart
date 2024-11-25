@@ -14,12 +14,13 @@ class OrderRepoImpl implements OrderRepo {
   
   @override
   Future<ApiResponse<GenericResponseModel>> requestDispatcher({
-    required String orderUid
+    required RequestDispatcherModel data
   }) async{
     await addAuthorization();
     try {
-      final response = await networkService.get(
-        MealTripsRequestUrlStrings.REQUEST_DISPATCHER + orderUid
+      final response = await networkService.post(
+        MealTripsRequestUrlStrings.REQUEST_DISPATCHER + data.orderUid,
+        data: data.toJson()
       );
       
       return Successful(

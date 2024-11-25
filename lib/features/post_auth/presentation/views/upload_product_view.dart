@@ -277,13 +277,11 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                           isFree: isFree,
                           price: priceController.text.trim(),
                         );
-                        if(context.mounted && response.isSuccessful!){
+                        showSuccessOrFailureNotification(response: response);
+                        if(response.isSuccessful!){
                           productDescController.clear();
                           productNameController.clear();
                           priceController.clear();
-                        }
-                        else{
-                          showSuccessOrFailureNotification(response: response);
                         }
                       }
 
@@ -308,11 +306,8 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                           productDesc: productDescController.text.trim(),
                           productName: productNameController.text.trim(),
                         );
-            
-                        if(context.mounted && !response.isSuccessful!){
-                          showSuccessOrFailureNotification(response: response);
-                        }
-                        else{
+                        showSuccessOrFailureNotification(response: response);
+                        if(response.isSuccessful!){
                           productDescController.clear();
                           productNameController.clear();
                           priceController.clear();

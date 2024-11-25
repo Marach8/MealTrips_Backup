@@ -56,14 +56,17 @@ class MealTripsWalletScreen extends StatelessWidget {
                             mapEntry.key,
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
-                          ...mapEntry.value.map(
-                            (txn) => MealTripsTxnHistoryListTileWidget(
-                              leadingIcon: Icons.u_turn_right_outlined,
-                              onTap: () {},
-                              subtitle: '10:51 AM, Bank Transfer',
-                              title: 'Order received',
-                              trailingPrice: '+N10,400',
-                            ),
+                          ...mapEntry.value.cast<Txn>().map(
+                            (txn){
+                              return  MealTripsTxnHistoryListTileWidget(
+                                leadingIcon: Icons.u_turn_right_outlined,
+                                onTap: () {},
+                                type: txn.type ?? '',
+                                subtitle: MealTripsHelperFunctions.formatSendingTime(txn.createdAt.toString()),
+                                title: txn.service ?? '',
+                                trailingPrice: txn.totalBalance.toString()
+                              );
+                            }
                           ),
                         ],
                       ),

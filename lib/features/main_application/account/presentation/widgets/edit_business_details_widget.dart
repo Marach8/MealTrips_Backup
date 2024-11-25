@@ -30,38 +30,38 @@ class MealTripsBusinessDetailsTabView extends HookWidget {
             ),
             Gap(15.h),
             
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Text(
-                  MealTripsOtherStrings.REMOVE,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: MealTripsColors.brandBlack,
-                  ),
-                ),
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.end,
+            //   children: [
+            //     Text(
+            //       MealTripsOtherStrings.REMOVE,
+            //       style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            //         color: MealTripsColors.brandBlack,
+            //       ),
+            //     ),
             
-                Gap(20.w),
+            //     Gap(20.w),
             
-                MealTripsCustomContainer(
-                  padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
-                  color: MealTripsColors.vendorSideBgColor.withOpacity(0.1),
-                  radius: 5,
-                  child: Row(
-                    children: [
-                      const Icon(Icons.add_photo_alternate_outlined, size: 15,),
-                      Gap(5.h),
-                      Text(
-                        MealTripsOtherStrings.UPDATE,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: MealTripsColors.vendorSideBgColor,
-                          fontWeight: MealTripsFontWeights.bold
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+            //     MealTripsCustomContainer(
+            //       padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
+            //       color: MealTripsColors.vendorSideBgColor.withOpacity(0.1),
+            //       radius: 5,
+            //       child: Row(
+            //         children: [
+            //           const Icon(Icons.add_photo_alternate_outlined, size: 15,),
+            //           Gap(5.h),
+            //           Text(
+            //             MealTripsOtherStrings.UPDATE,
+            //             style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            //               color: MealTripsColors.vendorSideBgColor,
+            //               fontWeight: MealTripsFontWeights.bold
+            //             ),
+            //           ),
+            //         ],
+            //       ),
+            //     ),
+            //   ],
+            // ),
             
             Gap(20.h),
             const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.BIZ_NAME),

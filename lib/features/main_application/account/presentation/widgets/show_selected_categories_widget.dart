@@ -15,8 +15,7 @@ class MealTripsShowSelectedCategoriesWidget extends StatelessWidget {
       alignment: Alignment.centerLeft,
       padding: const EdgeInsets.symmetric(horizontal: 10),
       color: MealTripsColors.dimWhite.withOpacity(0.3),
-      height: 45,
-      radius: 6.r,
+      height: 45.h, radius: 6.r,
       border: Border.all(
         color: MealTripsColors.lightBlack,
         width: 0.2
@@ -33,7 +32,9 @@ class MealTripsShowSelectedCategoriesWidget extends StatelessWidget {
             isEmpty ? MealTripsOtherStrings.SELECT_CATEGORIES_4_VOUCHER
               : listOfSelectedCats.join(', '),
             style: isEmpty 
-            ? Theme.of(context).textTheme.bodySmall
+            ? Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: MealTripsColors.veryLightWhite
+            )
             : Theme.of(context).textTheme.bodySmall?.copyWith(
               color: MealTripsColors.brandBlack,
             )

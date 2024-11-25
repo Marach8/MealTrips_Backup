@@ -6,13 +6,16 @@ class MealTripsNotificationDropDownWidget extends StatelessWidget {
   @override
   Widget build(context) {
     final ref = MealTripsHelperFunctions.getRef(context);
-    final selectedValue = ref.read(globalStringProvider(MealTripsOtherStrings.NOTIFICATIONS));
 
     return PopupMenuButton<String>(      
       enabled: true, elevation: 0,
-      color: MealTripsColors.darkGreenBgColor,
+      color: MealTripsColors.white,
       offset: const Offset(-15, 45),
       padding: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: MealTripsColors.lightestWhite),
+        borderRadius: BorderRadius.circular(6)
+      ),
       onSelected: (item) async{
         MealTripsHelperFunctions.setAProvider(
           context: context, value: item,
@@ -44,15 +47,12 @@ class MealTripsNotificationDropDownWidget extends StatelessWidget {
                 Text(
                   item,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: MealTripsColors.white,
                     fontWeight: MealTripsFontWeights.bold
                   ),
                 ),
                 const Gap(10),
-                item == MealTripsOtherStrings.SELECT_MSGS && isSelected ? Icon(
-                  Icons.check_rounded,
-                  color: MealTripsColors.white
-                ) : const SizedBox.shrink()
+                item == MealTripsOtherStrings.SELECT_MSGS && isSelected 
+                ? const Icon(Icons.check_rounded) : const SizedBox.shrink()
               ],
             )
           );

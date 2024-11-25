@@ -94,7 +94,8 @@ class MealTripsHomeViewWidget extends StatelessWidget {
                 }
 
                 if((pendingOrders ?? []).isEmpty){
-                  return const MealTripsEmptyStateWidget(
+                  return MealTripsEmptyStateWidget(
+                    height: 110.dg,
                     title: MealTripsOtherStrings.NO_ORDERS,
                     subtitle: MealTripsOtherStrings.ORDERS_WILL_APPEAR,
                     imagePath: MealTripsImageStrings.EMPTY_ORDERS_ICON,

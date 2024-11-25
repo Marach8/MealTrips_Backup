@@ -60,7 +60,7 @@ class HomeRepoImpl implements HomeRepo {
       return Successful(
         data: AllOrdersResponseModel.fromJson(response.data),
       );
-    } catch (e) {;
+    } catch (e) {
       return Error(error: MealTripsException.getException(e));
     } finally{
       removeAuthorization();
@@ -156,7 +156,7 @@ class HomeRepoImpl implements HomeRepo {
 
 
   @override
-  Future<ApiResponse<VendorProfileResponseModel>> getVendorProfile() async{
+  Future<ApiResponse<VendorProfileResponseModel>> fetchVendorProfile() async{
     await addAuthorization();
     try {
       final response = await networkService.get(

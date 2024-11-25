@@ -46,9 +46,32 @@ class MealTripsProcessingOrdersTabView extends ConsumerWidget{
                   fontSize: MealTripsFontSizes.size14
                 ),
               ),
-              subtitle: Text(
-                MealTripsHelperFunctions.formatSendingTime(orderTime),
-                style: Theme.of(context).textTheme.bodySmall
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    MealTripsHelperFunctions.formatSendingTime(orderTime),
+                    style: Theme.of(context).textTheme.bodySmall
+                  ),
+                  Gap(5.h),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      MealTripsImageLoaderWidget(
+                        imagePath: MealTripsImageStrings.NAIRA_ICON2,
+                        color: MealTripsColors.brandOrange,
+                      ),
+                      Text(
+                        processingOrder.total.toString(),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: MealTripsColors.brandOrange,
+                          fontWeight: MealTripsFontWeights.black
+                        )
+                      ),
+                    ],
+                  ),
+                ],
               ),
               trailing: MealTripsCircleAvatar(
                 diameter: 40, 

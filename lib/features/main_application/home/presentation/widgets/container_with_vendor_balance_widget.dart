@@ -65,6 +65,22 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
                     }
                   );
                 }
+
+                Future.delayed(
+                  const Duration(milliseconds: 500),
+                  (){
+                    if(walletBalance.data != 0 || walletBalance.data != 0){
+                      MealTripsHelperFunctions.setAProvider(
+                        provider: globalBooleanProvider(MealTripsOtherStrings.WITHDRAW),
+                        widgetRef: ref, value: true
+                      );
+                    }
+                    else{
+                      ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.WITHDRAW));
+                    }
+                  }
+                );
+                
                 return Text(
                   '${MealTripsOtherStrings.N} ${walletBalance.data.toString()}',
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
@@ -77,15 +93,25 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
             
             Gap(25.h),
             
-            noDeliveredOrders ? const SizedBox.shrink() : MealTripsCustomContainer(
-              margin: EdgeInsets.fromLTRB(40.w, 0, 40.w, 0),
-              width: double.infinity,
-              child: MealTripsElevatedButtonWidget(
-                onPressed: (){},
-                buttonTitle: MealTripsOtherStrings.CONTINUE,
-                buttonBgColor: MealTripsColors.white,
-                buttonFgColor: MealTripsColors.textDark,
-              ),
+            Consumer(
+              builder: (_, ref, __) {
+                final shouldHide = ref.watch(globalBooleanProvider(MealTripsOtherStrings.WITHDRAW));
+
+                return MealTripsAnimatedCrossFadeWidget(
+                  condition: shouldHide ?? false,
+                  secondChild: const SizedBox.shrink(),
+                  firstChild: MealTripsCustomContainer(
+                    margin: EdgeInsets.fromLTRB(40.w, 0, 40.w, 0),
+                    width: double.infinity,
+                    child: MealTripsElevatedButtonWidget(
+                      onPressed: (){},
+                      buttonTitle: MealTripsOtherStrings.CONTINUE,
+                      buttonBgColor: MealTripsColors.white,
+                      buttonFgColor: MealTripsColors.textDark,
+                    ),
+                  ),
+                );
+              }
             ),
           ],
         ),

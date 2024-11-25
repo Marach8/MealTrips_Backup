@@ -21,7 +21,7 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
       shouldAbsorb: isLoading,
       child: Scaffold(
         body: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(15.w, kToolbarHeight, 15.w, 20.h),
+          padding: EdgeInsets.fromLTRB(0, kToolbarHeight, 0, 20.h),
           physics: const BouncingScrollPhysics(),
           child: Column(
             children: [
@@ -225,46 +225,49 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
               ),
               
               Gap(20.h),
-              GestureDetector(
-                onTap: () async {
-                  showLogoutDialog(context).then(
-                    (result) async{
-                      if(result ?? false){
-                        final response = await ref.read(accountProvider.notifier).logout();
-                        if(context.mounted && response.isSuccessful!){
-                          context.goNamed(MealTripsRoutes.SIGN_IN);
-                        }
-                        else{
-                          showSuccessOrFailureNotification(response: response);
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: GestureDetector(
+                  onTap: () async {
+                    showLogoutDialog(context).then(
+                      (result) async{
+                        if(result ?? false){
+                          final response = await ref.read(accountProvider.notifier).logout();
+                          if(context.mounted && response.isSuccessful!){
+                            context.goNamed(MealTripsRoutes.SIGN_IN);
+                          }
+                          else{
+                            showSuccessOrFailureNotification(response: response);
+                          }
                         }
                       }
-                    }
-                  );
-                },
-                
-                child: Row(
-                  children: [
-                    const Icon(Iconsax.logout),
-                    Gap(20.h),
-                    Text(
-                      MealTripsOtherStrings.LOGOUT,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: MealTripsColors.textDark
-                      )
-                    ),
-                    const Spacer(),
-                    MealTripsTwoWidgetsScalingAnimatedSwitcher(
-                      condition: logoutLoading,
-                      secondChild: MealTripsLoadingIndicatorWidget(
-                        size: 15.dg, color: MealTripsColors.brandGreen
+                    );
+                  },
+                  
+                  child: Row(
+                    children: [
+                      const Icon(Iconsax.logout),
+                      Gap(20.h),
+                      Text(
+                        MealTripsOtherStrings.LOGOUT,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: MealTripsColors.textDark
+                        )
                       ),
-                      firstChild: Icon(
-                        Icons.arrow_forward_ios_outlined,
-                        size: 13, color: MealTripsColors.lightBlack
-                      )
-                    ),
-                    const Gap(3)
-                  ],
+                      const Spacer(),
+                      MealTripsTwoWidgetsScalingAnimatedSwitcher(
+                        condition: logoutLoading,
+                        secondChild: MealTripsLoadingIndicatorWidget(
+                          size: 15.h, color: MealTripsColors.brandGreen
+                        ),
+                        firstChild: Icon(
+                          Icons.arrow_forward_ios_outlined,
+                          size: 13.h, color: MealTripsColors.lightBlack
+                        )
+                      ),
+                      const Gap(3)
+                    ],
+                  ),
                 ),
               )
             ],

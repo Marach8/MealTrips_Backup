@@ -2,7 +2,7 @@
 
 enum VendorTypeEnum {restaurant, pharmacy, supermarket}
 
-enum OrderStatusEnum {cancelled, completed, pending, pendingPayment}
+enum OrderStatusEnum {cancelled, completed, pending, pending_payment, rejected}
 
 enum CouponOptionsEnum {Automatic, Manual}
 

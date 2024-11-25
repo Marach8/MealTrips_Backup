@@ -24,8 +24,11 @@ class MealTripsColors{
   static Color get lightBlue => const Color(0xFF3A6FBF);
   static Color get lightWhite => const Color(0xFFF1F8FF);
   static Color get gradientPurple => const Color(0xFF3D097F);
-
-
+  static Color get veryLightPurple => const Color(0xFFF7F0FF);
+  static Color get lightestWhite => const Color(0xFFE8EAED);
+  static Color get mediumBlack => const Color(0xFF5C5C5C);
+  
+  
   static Color get black => Colors.black;
   static Color get transparent => Colors.transparent;
   static Color get lightBlack => const Color.fromRGBO(142, 152, 168, 1);

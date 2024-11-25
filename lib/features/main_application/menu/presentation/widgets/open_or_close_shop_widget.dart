@@ -2,13 +2,14 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 import 'dart:developer' as marach show log;
 
 class MealTripsCloseOrOpenShopWidget extends ConsumerWidget {
+  final String bizType;
   const MealTripsCloseOrOpenShopWidget({
-    super.key,
+    super.key, required this.bizType
   });
 
   @override
   Widget build(context, ref) {
-    final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.CLOSE_SHOP)) ?? false;
+    final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.CLOSE_MY)) ?? false;
     final vendorIsOpenOrClose = ref.read(menuProvider.notifier).getVendorIsOpenOrClosed;
     final isClosed = vendorIsOpenOrClose?.data?.isClosed ?? true;
     marach.log(vendorIsOpenOrClose?.data?.isClosed.toString() ?? 'nothing here');
@@ -18,13 +19,13 @@ class MealTripsCloseOrOpenShopWidget extends ConsumerWidget {
         MealTripsAnimatedCrossFadeWidget(
           condition: isClosed,
           firstChild: Text(
-            MealTripsOtherStrings.CLOSE_SHOP,
+            '${MealTripsOtherStrings.CLOSE_MY} $bizType',
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               color: MealTripsColors.textDark
             ),
           ),
           secondChild: Text(
-            MealTripsOtherStrings.OPEN_SHOP,
+            '${MealTripsOtherStrings.OPEN_MY} $bizType',
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               color: MealTripsColors.textDark
             ),

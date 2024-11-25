@@ -1,6 +1,6 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsManageVoucherScreen extends ConsumerWidget {
+class MealTripsManageVoucherScreen extends HookConsumerWidget {
   const MealTripsManageVoucherScreen({super.key});
 
   @override
@@ -8,17 +8,21 @@ class MealTripsManageVoucherScreen extends ConsumerWidget {
     final isLoading = ref.watch(businesDetailsProvider) is AsyncLoading;
     final vouchers = ref.read(accountProvider.notifier).getVendorCoupons;
 
+    ref.watch(globalBooleanProvider(MealTripsOtherStrings.NO_VOUCHERS));
+
     return MealTripsAnnotatedRegionWidget(
       child: MealTripsAbsorbPointerWidget(
         shouldAbsorb: isLoading,
         child: Scaffold(
           appBar: const MealTripsAppBarWithBackArrow(titleText: MealTripsOtherStrings.MANAGE_VOUCHER),
-          body: (vouchers?.data?.data ?? []).isEmpty ? Center(
-            child: Text(
-              MealTripsOtherStrings.VOUCHERS_WILL_APPEAR_HERE,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-          ) : SingleChildScrollView(
+          body: (vouchers?.data?.data ?? []).isEmpty ? 
+          const MealTripsEmptyStateWidget(
+            title: MealTripsOtherStrings.NO_VOUCHERS,
+            subtitle: MealTripsOtherStrings.VOUCHERS_WILL_APPEAR_HERE,
+            imagePath: MealTripsImageStrings.EMPTY_ORDERS_ICON,
+          ) :
+
+          SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(15, 0, 15, 2 * kBottomNavigationBarHeight),
             physics: const BouncingScrollPhysics(),
             child: Column(

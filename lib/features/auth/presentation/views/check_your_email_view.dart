@@ -57,7 +57,7 @@ class MealTripsCheckYourEmailScreen extends ConsumerWidget {
                       builder: (_, ref, __) {
                         final timeRemaining = ref.watch(otpExpirationTimerProvider);                      
                         final timerData = timeRemaining.asData?.value;
-                        final formattedTime = MealTripsHelperFunctions.formatTime(timerData);
+                        final formattedTime = MealTripsHelperFunctions.formatCountDownTime(timerData);
                         return Text(
                           formattedTime,
                           style: Theme.of(context).textTheme.bodyLarge?.copyWith(

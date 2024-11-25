@@ -6,15 +6,19 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
   @override
   Widget build(context, ref) {
     final allOrders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
-    final homeDetailsState = ref.watch(homeDetailsProvider);
-    final isLoading = homeDetailsState is AsyncLoading;
+    final isLoading = ref.watch(homeDetailsProvider) is AsyncLoading;
 
     final pendingOrders = allOrders?.where(
-      (order) => order.status == OrderStatusEnum.pending.name
+      (order) => order.status == OrderStatusEnum.pending.name || 
+        order.status == OrderStatusEnum.pending_payment.name
     ).toList();
 
     final processingOrders = allOrders?.where(
-      (order) => order.status == MealTripsOtherStrings.PENDING_PAYMENT
+      (order) => order.status != OrderStatusEnum.pending.name || 
+        order.status != OrderStatusEnum.pending_payment.name || 
+        order.status != OrderStatusEnum.completed.name || 
+        order.status != OrderStatusEnum.rejected.name || 
+        order.status != OrderStatusEnum.cancelled.name
     ).toList();
 
     final deliveredOrders = allOrders?.where(

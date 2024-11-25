@@ -35,7 +35,7 @@ class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
     if(currentDay != null){
       return Consumer(
         builder: (_, ref, __) {
-          ref.watch(globalBooleanProvider(MealTripsOtherStrings.CLOSE_SHOP)) ?? false;
+          ref.watch(globalBooleanProvider(MealTripsOtherStrings.CLOSE_MY)) ?? false;
           final vendorIsOpenOrClose = ref.read(menuProvider.notifier).getVendorIsOpenOrClosed;
           final isClosed = vendorIsOpenOrClose?.data?.isClosed ?? false;
 

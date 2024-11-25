@@ -374,11 +374,14 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
 
 
-  Future<String?> uploadToCloudinary(File pickedImage) async {
+  Future<String?> uploadToCloudinary({
+    required File pickedImage,
+    String? uploadPreset
+  }) async {
 
     final cloudinaryModel = CloudinaryRequestModel(
       imageFile: pickedImage,
-      uploadPreset: MealTripsOtherStrings.VENDOR_MEALS
+      uploadPreset: uploadPreset ?? MealTripsOtherStrings.VENDOR_MEALS
     );
 
     final response = await postAuthRepo.uploadToCloudinary(
@@ -391,6 +394,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
         return secureUrl;
       },
       error: (error) {
+        marach.log(error.error.message);
         return null;
       },
     );
@@ -419,7 +423,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
         (selectedTopping) => selectedTopping.id ?? ''
       ).toList();
 
-      final imageUrl = await uploadToCloudinary(pickedImage);
+      final imageUrl = await uploadToCloudinary(pickedImage: pickedImage);
 
       if(imageUrl != null){
         final requestModel = AddOrEditProductRequestModel(
@@ -485,7 +489,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
   }) async {
     state = const AsyncLoading();
     try{
-      final imageUrl = await uploadToCloudinary(pickedImage);
+      final imageUrl = await uploadToCloudinary(pickedImage: pickedImage);
 
       if(imageUrl != null){
         final requestModel = AddOrEditToppingRequestModel(

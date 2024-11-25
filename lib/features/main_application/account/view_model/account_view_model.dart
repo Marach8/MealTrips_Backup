@@ -80,10 +80,11 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
             MealTripsOtherStrings.USER_LOGGED_IN_STATUS,
             false
           );
+          await OneSignal.logout();
 
           return GenericResponseModel(
             isSuccessful: true,
-            responseMessage: responseMessage ?? MealTripsOtherStrings.PSWRD_RESET_SUCCESS
+            responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
           );
         },
 
@@ -120,6 +121,17 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       final bankId = bankData.id;
 
       final acctName = ref.read(globalStringProvider(personalDetails + MealTripsOtherStrings.ACCT_NAME));
+      final imageFile = ref.watch(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
+
+      String? imageUrl;
+      if(imageFile != null){
+        imageUrl = await ref.read(businesDetailsProvider.notifier).uploadToCloudinary(
+          pickedImage: imageFile,
+        );
+        if(imageUrl == null){
+          throw MealTripsOtherStrings.PICTURE_UPLOAD_FAILED;
+        }
+      }
 
       final updateDetailsModel = UpdatePersonalDetailsModel(
         firstname: firstName,
@@ -128,7 +140,8 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         phone: '+234$phoneNumber',
         accountName: acctName,
         accountNumber: acctNumber,
-        bankId: bankId
+        bankId: bankId,
+        imageUrl: imageUrl
       );
       
       final response = await accountRepo.updatePersonalDetails(data: updateDetailsModel);
@@ -137,6 +150,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         successful: (result) {
           ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
           ref.invalidate(globalObjectProvider(MealTripsOtherStrings.SELECT_BANK));
+          ref.invalidate(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
 
           return GenericResponseModel(
             isSuccessful: true,
@@ -424,6 +438,15 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
             (voucher) => voucher.id == voucherId
           );
 
+          //Alert the manage voucher screen to show an empty state
+          if((_vendorVouchers?.data?.data ?? []).isEmpty){
+            MealTripsHelperFunctions.setAProvider(
+              value: true, ref: ref,
+              provider: globalBooleanProvider(MealTripsOtherStrings.NO_VOUCHERS)
+            );
+          }
+
+          //Hide the deleted voucher (remove it from the UI)
           final identity = uuid + MealTripsOtherStrings.DELETE;
           MealTripsHelperFunctions.setAProvider(
             value: true, ref: ref,
@@ -490,7 +513,10 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       final selectedUsers = ref.read(globalStringProvider(MealTripsOtherStrings.CHOOSE_ELIGIBLE_USERS));
       final eligibleUsers = selectedUsers.toLowerCase().split(' ').join('-');
 
-      final amountType = ref.read(globalStringProvider(MealTripsOtherStrings.FIXED)).toLowerCase();
+      String amountType = ref.read(globalStringProvider(MealTripsOtherStrings.FIXED)).toLowerCase();
+      if(amountType.isEmpty){
+        amountType = MealTripsOtherStrings.FIXED.toLowerCase();
+      }
 
       final addedEmails = ref.read(globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL)) as List?;
       final usersEmail = List<String>.from(addedEmails ?? []);
@@ -515,7 +541,6 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         successful: (result){
           final responseMessage = result.data?.message; 
           MealTripsHelperFunctions.resetProvidersUsedInCreatingVoucher(ref); 
-          getVendorVouchers();
 
           MealTripsHelperFunctions.setAProvider(
             ref: ref, 

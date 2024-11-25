@@ -20,6 +20,7 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
       return Padding(
         padding: const EdgeInsets.all(15),
         child: MealTripsEmptyStateWidget(
+          height: 110.dg,
           title: MealTripsOtherStrings.NO_TOP_SALES,
           imagePath: MealTripsImageStrings.EMPTY_ORDERS_ICON,
           subtitle: MealTripsOtherStrings.TOP_SALES_WILL_APPEAR,

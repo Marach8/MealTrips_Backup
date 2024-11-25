@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final accountRepoProvider = Provider<AccountRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
@@ -129,7 +128,6 @@ class AccountRepoImpl implements AccountRepo {
         data: GetVendorVouchersResponseModel.fromJson(response.data)
       );
     } catch (e) {
-      marach.log(e.toString());
       return Error(
         error: MealTripsException.getException(e),
       );
@@ -198,7 +196,6 @@ class AccountRepoImpl implements AccountRepo {
         data: CreateVoucherResponseModel.fromJson(response.data)
       );
     } catch (e) {
-      marach.log(e.toString());
       return Error(
         error: MealTripsException.getException(e),
       );
@@ -376,7 +373,6 @@ class AccountRepoImpl implements AccountRepo {
         data: GenericResponseModel.fromJson(response.data)
       );
     } catch (e) {
-      marach.log(e.toString());
       return Error(
         error: MealTripsException.getException(e),
       );

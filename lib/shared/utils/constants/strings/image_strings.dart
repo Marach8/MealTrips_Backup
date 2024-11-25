@@ -39,4 +39,5 @@ class MealTripsImageStrings{
   static const BLUE_RECEIPT = '$_generalSvgImagePath/Receipt (1).svg';
   static const WARNING_INFO = '$_generalSvgImagePath/information.svg';
   static const REFERRAL_ICON = '$_generalSvgImagePath/material-symbols-light_social-leaderboard.svg';
+  static const NAIRA_ICON2 = '$_generalSvgImagePath/mdi_naira.svg';
 }

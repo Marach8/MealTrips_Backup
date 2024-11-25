@@ -33,20 +33,52 @@ class MealTripsPersonalDetailsTabVIew extends HookWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.VENDOR_ELIPSE),
-                Gap(10.w),
-                Text(
-                  MealTripsOtherStrings.REMOVE,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: MealTripsColors.brandBlack,
-                  ),
+                Consumer(
+                  builder: (_, ref, __) {
+                    final imageFile = ref.watch(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
+                    return MealTripsCustomContainer(
+                      radius: 50.r,
+                      clipBehavior: Clip.hardEdge,
+                      width: 60.h, height: 60.h,
+                      color: MealTripsColors.uploadProductBgColor,
+                      child: imageFile == null ? MealTripsImageLoaderWidget(
+                        imagePath: data?.photo ?? '',
+                        boxFit: BoxFit.cover,
+                      )
+                        : FittedBox(fit: BoxFit.cover, child: Image.file(imageFile))
+                    );
+                  }
                 ),
+                // Gap(10.w),
+                // GestureDetector(
+                //   child: Text(
+                //     MealTripsOtherStrings.REMOVE,
+                //     style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                //       color: MealTripsColors.brandBlack,
+                //     ),
+                //   ),
+                // ),
                 Gap(10.w),
-                Text(
-                  MealTripsOtherStrings.UPDATE,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: MealTripsColors.vendorSideBgColor,
-                    fontWeight: MealTripsFontWeights.bold
+                MealTripsCustomContainer(
+                  onTap: () async{
+                    ref.invalidate(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
+                    await MealTripsHelperFunctions.pickImage(context);
+                  },
+                  padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
+                  color: MealTripsColors.vendorSideBgColor.withOpacity(0.1),
+                  radius: 5,
+                  child: Row(
+                    children: [
+                      const Icon(Icons.add_photo_alternate_outlined, size: 15,),
+                      Gap(5.h),
+                      Text(
+                        MealTripsOtherStrings.UPDATE,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: MealTripsColors.vendorSideBgColor,
+                          fontWeight: MealTripsFontWeights.bold
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

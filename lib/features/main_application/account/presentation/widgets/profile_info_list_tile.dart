@@ -20,8 +20,8 @@ class MealTripsProfileInfoListTileWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 5),
       child: ListTile(
-        contentPadding: EdgeInsets.zero,
         onTap: onTap,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 15),
         tileColor: MealTripsColors.lightWhite,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(6),

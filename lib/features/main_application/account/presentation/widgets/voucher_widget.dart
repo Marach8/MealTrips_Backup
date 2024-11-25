@@ -57,9 +57,9 @@ class MealTripsVoucherWidget extends StatelessWidget {
                 return MealTripsTwoWidgetsScalingAnimatedSwitcher(
                   condition: isLoading, duration: 500,
                   secondChild: Padding(
-                    padding: const EdgeInsets.all(10),
+                    padding: EdgeInsets.all(10.r),
                     child: MealTripsLoadingIndicatorWidget(
-                      size: 20, color: MealTripsColors.vendorSideBgColor,
+                      size: 20.r, color: MealTripsColors.vendorSideBgColor,
                     ),
                   ),
                   firstChild: MealTripsCustomSwitchWidget(
@@ -88,7 +88,7 @@ class MealTripsVoucherWidget extends StatelessWidget {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.all(15),
+                padding: EdgeInsets.all(15.r),
                 child: Row(
                   children: [
                     Expanded(
@@ -119,7 +119,7 @@ class MealTripsVoucherWidget extends StatelessWidget {
         
               MealTripsCustomContainer(
                 radius: 6.r,
-                padding: const EdgeInsets.all(15),
+                padding: EdgeInsets.all(15.r),
                 color: MealTripsColors.lightVendorColor,
                 child: Row(
                   children: [

@@ -3,6 +3,7 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 class MealTripsEmptyStateWidget extends StatelessWidget {
   final String subtitle;
   final String? title, imagePath;
+  final double? height, width;
   final VoidCallback? onTap;
 
   const MealTripsEmptyStateWidget({
@@ -10,7 +11,9 @@ class MealTripsEmptyStateWidget extends StatelessWidget {
     required this.subtitle,
     this.onTap,
     this.title, 
-    this.imagePath
+    this.imagePath,
+    this.height,
+    this.width
   });
 
   @override
@@ -22,7 +25,11 @@ class MealTripsEmptyStateWidget extends StatelessWidget {
           onTap: onTap,
           child: Column(
             children: [
-              MealTripsImageLoaderWidget(imagePath: imagePath ?? MealTripsImageStrings.EMPTY_STATE_ICON),
+              MealTripsImageLoaderWidget(
+                imagePath: imagePath ?? MealTripsImageStrings.EMPTY_STATE_ICON,
+                height: height, width: width,
+                boxFit: BoxFit.scaleDown,
+              ),
               Gap(20.h),
               Text(
                 title ?? MealTripsOtherStrings.NOTHING_HERE,

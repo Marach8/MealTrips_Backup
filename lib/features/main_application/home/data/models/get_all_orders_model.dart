@@ -30,12 +30,12 @@ class AllOrdersResponseModel {
 
 class Order {
   final String? id;
-  final int? deliveryFee;
-  final int? total;
+  final num? deliveryFee;
+  final num? total;
   final String? status;
   final String? paymentMethod;
   final String? orderNumber;
-  final int? mealCount;
+  final num? mealCount;
   final User? user;
   final String? vendor;
   final List<Item>? items;
@@ -52,8 +52,8 @@ class Order {
   final DateTime? cancelledAt;
   final DateTime? arrivedAt;
   final DateTime? riderAssignedAt;
-  final double? distance;
-  final int? estimatedDuration;
+  final num? distance;
+  final num? estimatedDuration;
   final DateTime? completedAt;
 
   Order({
@@ -140,7 +140,7 @@ class Order {
 }
 
 class OrderUser {
-  final int? id;
+  final num? id;
   final String? email;
   final String? firstname;
   final String? lastname;
@@ -169,8 +169,8 @@ class Item {
   final String? id;
   final Meal? meal;
   final Product? product;
-  final int? itemsCount;
-  final int? total;
+  final num? itemsCount;
+  final num? total;
   final String? date;
 
   Item({
@@ -198,12 +198,12 @@ class Meal {
   final String? id;
   final String? name;
   final String? description;
-  final int? price;
+  final num? price;
   final List<String>? images;
   final String? type;
-  final int? categoryId;
-  final int? vendorId;
-  final int? isActive;
+  final num? categoryId;
+  final num? vendorId;
+  final num? isActive;
 
   Meal({
     this.id,
@@ -237,12 +237,12 @@ class Product {
   final String? id;
   final String? name;
   final String? description;
-  final int? price;
+  final num? price;
   final List<String>? images;
   final String? type;
-  final int? categoryId;
-  final int? vendorId;
-  final int? isActive;
+  final num? categoryId;
+  final num? vendorId;
+  final num? isActive;
 
   Product({
     this.id,
@@ -272,7 +272,7 @@ class Product {
 }
 
 class DeliveryInfo {
-  final int? id;
+  final num? id;
   final String? name;
   final String? address;
   final String? phone;

@@ -443,7 +443,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
       String? imageUrl;
       if(pickedImage != null){
-        imageUrl = await ref.read(businesDetailsProvider.notifier).uploadToCloudinary(pickedImage);
+        imageUrl = await ref.read(businesDetailsProvider.notifier).uploadToCloudinary(pickedImage: pickedImage);
         if(imageUrl == null){
           throw MealTripsOtherStrings.PICTURE_UPLOAD_FAILED;
         }
@@ -513,7 +513,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       
       String? imageUrl;
       if(pickedImage != null){
-        imageUrl = await ref.read(businesDetailsProvider.notifier).uploadToCloudinary(pickedImage);
+        imageUrl = await ref.read(businesDetailsProvider.notifier).uploadToCloudinary(pickedImage:  pickedImage);
         if(imageUrl == null){
           throw MealTripsOtherStrings.PICTURE_UPLOAD_FAILED;
         }
@@ -570,7 +570,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
   Future<GenericResponseModel> openOrCloseVendorShop() async {
     //For loading indication of the switch
     MealTripsHelperFunctions.setAProvider(
-      provider: globalBooleanProvider(MealTripsOtherStrings.CLOSE_SHOP),
+      provider: globalBooleanProvider(MealTripsOtherStrings.CLOSE_MY),
       value: true, ref: ref
     );
     try{
@@ -601,6 +601,6 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
-    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.CLOSE_SHOP));}
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.CLOSE_MY));}
   }
 }

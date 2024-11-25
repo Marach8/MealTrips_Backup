@@ -13,24 +13,41 @@ void main() async {
   runApp(const ProviderScope(child: MealTripsApp()));
 }
 
-class MealTripsApp extends StatelessWidget {
+class MealTripsApp extends StatefulWidget {
   const MealTripsApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  State<MealTripsApp> createState() => _MealTripsAppState();
+}
+
+class _MealTripsAppState extends State<MealTripsApp> {
+  @override 
+  void initState(){ 
+    super.initState();
+    OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
+    OneSignal.initialize('112be8b0-5296-4d11-9ec5-47f9d99775f1');
+    OneSignal.Notifications.requestPermission(true);
+  }
+
+  @override
+  Widget build(context) {
     return ScreenUtilInit(
       designSize: const Size(393, 852),
       minTextAdapt: true,
+      useInheritedMediaQuery: true,
       splitScreenMode: true,
       enableScaleText: () => true,
       enableScaleWH: () => true,
       ensureScreenSize: true,
-      builder: (_, __) => MaterialApp.router(
-        scaffoldMessengerKey: scaffoldMessengerKey,
-        debugShowCheckedModeBanner: false,
-        themeMode: ThemeMode.light,
-        theme: MealTripsThemeData.lightTheme,
-        routerConfig: goRouter,
+      builder: (_, __) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(0.85)),
+        child: MaterialApp.router(
+          scaffoldMessengerKey: scaffoldMessengerKey,
+          debugShowCheckedModeBanner: false,
+          themeMode: ThemeMode.light,
+          theme: MealTripsThemeData.lightTheme,
+          routerConfig: goRouter,
+        ),
       ),
     );
   }

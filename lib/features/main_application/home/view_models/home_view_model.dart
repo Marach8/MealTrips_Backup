@@ -199,16 +199,22 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
 
 
-  Future<GenericResponseModel> deleteSelectedNotifs(List<String> notifMsgs) async {
+  Future<GenericResponseModel> deleteSelectedNotifs() async {
     state = const AsyncLoading();
     try{
-      final response = await homeRepo.deleteSelectedNotifMsgs(selectedNotifs: notifMsgs);
+      final listOfSelectedIds = ref.read(globalObjectProvider(MealTripsOtherStrings.SELECT_MSGS)) as List?;
+      final response = await homeRepo.deleteSelectedNotifMsgs(selectedNotifs: List<String>.from(listOfSelectedIds ?? []));
 
       final result = response.when(
-        successful: (result) => GenericResponseModel(
-          isSuccessful: true,
-          responseMessage: MealTripsOtherStrings.SUCCESSFUL
-        ),
+        successful: (result){
+          _notifications?.data?.notifications?.removeWhere(
+            (notif) => listOfSelectedIds?.contains(notif.id) ?? false
+          );
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
 
         error: (error) => GenericResponseModel(
           isSuccessful: false,
@@ -508,24 +514,23 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       value: true, ref: ref
     );
     try{
-      final response = await homeRepo.getVendorProfile();
+      final response = await homeRepo.fetchVendorProfile();
 
       final result = await response.when(
         successful: (result) async{
           _vendorProfile = result.data;
+          marach.log(result.data?.data?.id.toString() ?? '');
+          await OneSignal.login(result.data?.data?.id.toString() ?? '');
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
           );
         },
 
-        error: (error) async {
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER));
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: error.error.message
-          );
-        },
+        error: (error) async => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
       );
 
       return result; 

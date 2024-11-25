@@ -207,7 +207,9 @@ class MealTripsOtherStrings{
   static const CUSTOMERS_R_WAITING = 'Your customers are waiting';
   static const FINISH_SETTING_UP = 'Finish setting up your profile!';
   static const UPDATE_PROFILE = 'Update my profile';
+  static const PROFILE_PICTURE = 'Profile picture';
   static const JUST_PLACED_AN_ORDER = ' just placed an order';
+  static const UPLOAD = 'Upload';
   static const INCORRECT_DATE = 'Must be in the form of yyyy-mm-dd hh:mm:ss';
   static const MY_REFERRAL_LINK = 'This is my referral link...';
 
@@ -217,6 +219,7 @@ class MealTripsOtherStrings{
   static const ACTIONS = 'Actions';
   static const MENU = 'Menu';
   static const ACCT = 'Account';
+  static const CREDIT = 'credit';
   static const PLATE = 'Plate ';
 
   static const ORDER_REQUEST = 'Order request';
@@ -286,6 +289,7 @@ class MealTripsOtherStrings{
   static const DELIVERED = 'Delivered';
   static const NO_ORDERS = 'No orders yet';
   static const NOTHING_HERE = 'Nothing here! Tap to refresh';
+  static const NO_VOUCHERS = 'No Vouchers';
   static const ORDERS_WILL_APPEAR = 'Orders will appear here when your users place them';
   static const NO_PENDING_ORDERS = 'You have no pending orders';
   static const NO_PROCESSING_ORDERS = 'You have no processing orders';
@@ -313,6 +317,7 @@ class MealTripsOtherStrings{
   static const ACTIVE_PROGRAM = 'Active program';
   static const EARN_REWARD = 'Earn reward';
   static const VIEW_PERFOMANCE = 'View performance';
+  static const YOU_HAVE_NO_ITEM = 'You currently have no available ';
   static const COPY_CODE = 'Copy code';
   static const WALLET_DESC = 'View your wallet';
   static const REFERRAL_DESC = 'Check your referrals';
@@ -356,21 +361,22 @@ class MealTripsOtherStrings{
   static const USAGE = 'Usage';
   static const INDIVIDUAL_EMAIL = 'Email of individual';
   static const DELETE = 'Delete';
+  static const CONFIRM_DELETE = 'Are you sure you want to delete the selected items? This action cannot be undone!';
   static const NEW_USER = 'New user';
   static const CREATE_NEW_VOUCHER = 'Create new voucher';
   static const SAMPLE_VOUCHER_NAME = 'Eg. Free Delivery or N500 off';
   static const SAMPLE_VALUE = 'Eg. N500';
   static const SAMPLE_USAGE = 'Eg 1';
 
-  static const FOOD_MENU = 'Food Menu';
+  static const PRODUCT_MENU = 'Product Menu';
   static const SINGLE = 'Single';
   static const COMBO = 'Combo';
   static const TOPPINGS = 'Toppings';
   static const NOTIFICATIONS = 'Notifications';
   static const OPENED = 'Open';
   static const CLOSED = 'Closed';
-  static const CLOSE_SHOP = 'Close my shop';
-  static const OPEN_SHOP = 'Open my shop';
+  static const CLOSE_MY = 'Close my';
+  static const OPEN_MY = 'Open my';
   static const SAMPLE_FULL_NAME = 'Ajah Emmanuel Nnanna';
   static const VENDOR_ACCOUNT_UNDER_REVIEW = "Dear vendor, your account is currently under review. You will be able to upload products and perform other important actions once the review process is completed, within few hours.";
   static const ACCT_UNDER_REVIEW = 'Account under review';

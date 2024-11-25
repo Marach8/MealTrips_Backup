@@ -20,7 +20,7 @@ class MealTripsToppingItemsWidget extends ConsumerWidget {
     }
 
     final toppingData = ref.read(menuProvider.notifier).getVendorToppings;
-    if(toppingData == null || (toppingData.data?.toppings ?? []).isEmpty){
+    if(toppingData?.data == null){
       return MealTripsRefreshWidget(
         onRefresh: () async{
           final response = await ref.read(menuProvider.notifier).getToppings();
@@ -30,9 +30,13 @@ class MealTripsToppingItemsWidget extends ConsumerWidget {
         }
       );
     }
+
+    if((toppingData?.data?.toppings ?? []).isEmpty){
+      return const MealTripsProductsEmptyStateWidget(item: MealTripsOtherStrings.TOPPINGS);
+    }
     
     return Column(
-      children: (toppingData.data?.toppings ?? []).map(
+      children: (toppingData?.data?.toppings ?? []).map(
         (topping) {
           return Consumer(
             builder: (_, ref, __) {

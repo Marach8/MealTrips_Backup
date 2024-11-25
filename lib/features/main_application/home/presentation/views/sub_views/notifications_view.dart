@@ -77,7 +77,26 @@ class MealTripsNotificationsScreen extends ConsumerWidget {
                   return MealTripsTwoWidgetsScalingAnimatedSwitcher(
                     condition: (listOfSelectedIds ?? []).isNotEmpty,
                     firstChild: const SizedBox.shrink(),
-                    secondChild: Icon(Iconsax.trash, color: MealTripsColors.redColor,)
+                    secondChild: GestureDetector(
+                      onTap: () async{
+                        final dropDownResult = await showCustomDialog(
+                          context: context,
+                          title: MealTripsOtherStrings.DELETE,
+                          subtitle: MealTripsOtherStrings.CONFIRM_DELETE
+                        );
+                        ref.invalidate(globalStringProvider(MealTripsOtherStrings.NOTIFICATIONS));
+                        if(dropDownResult ?? false){
+                          final response = await ref.read(homeDetailsProvider.notifier).deleteSelectedNotifs();
+                          if(!response.isSuccessful!){
+                            showSuccessOrFailureNotification(response: response);
+                          }
+                          else{
+                            ref.invalidate(globalObjectProvider(MealTripsOtherStrings.SELECT_MSGS));
+                          }
+                        }
+                      },
+                      child: Icon(Iconsax.trash, color: MealTripsColors.redColor)
+                    )
                   );
                 },
               ),

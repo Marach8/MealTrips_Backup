@@ -17,7 +17,7 @@ class ProductsResponseModel {
 }
 
 class ProductDataModel {
-  final List<ProductModel>? data;
+  List<ProductModel>? data;
   final ProductLinksModel? links;
   final ProductMetaModel? meta;
 
