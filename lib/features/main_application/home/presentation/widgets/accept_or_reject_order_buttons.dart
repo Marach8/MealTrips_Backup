@@ -69,7 +69,7 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
         Expanded(
           child: MealTripsElevatedButtonWidget(
             showLoading: acceptBtnLoading,
-            onPressed: () async{
+            onPressed: () async{  
               final ref = MealTripsHelperFunctions.getRef(context);
               final orderIsValid = pendingOrder.status == OrderStatusEnum.pending.name;
               if(orderIsValid){
@@ -78,8 +78,7 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
                   final response = await ref.read(homeDetailsProvider.notifier).acceptAnOrder(pendingOrder.id.toString());
 
                   if(context.mounted && response.isSuccessful!){
-                    context.pushNamed(MealTripsRoutes.ORDER_ACCEPTED, extra: pendingOrder);
-                   
+                    context.pushNamed(MealTripsRoutes.ORDER_ACCEPTED, extra: pendingOrder);                   
                   }
                   else{
                     showSuccessOrFailureNotification(response: response); 

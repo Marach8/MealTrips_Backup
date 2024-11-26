@@ -6,7 +6,7 @@ abstract class HomeRepo {
 
   Future<ApiResponse<TopMealsResponseModel>> getTopSales();
 
-    Future<ApiResponse<NotificationResponseModel>> getNotifications();
+  Future<ApiResponse<NotificationResponseModel>> getNotifications();
 
   Future<ApiResponse<GenericResponseModel>> deleteAllNotifMessages();
 

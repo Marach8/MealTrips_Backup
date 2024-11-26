@@ -81,12 +81,21 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
                   }
                 );
                 
-                return Text(
-                  '${MealTripsOtherStrings.N} ${walletBalance.data.toString()}',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: MealTripsColors.white,
-                    fontSize: MealTripsFontSizes.size24
-                  ),
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const MealTripsImageLoaderWidget(
+                      imagePath: MealTripsImageStrings.WHITE_NAIRA_ICON,
+                      height: 22,
+                    ),
+                    Text(
+                      walletBalance.data.toString(),
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                        color: MealTripsColors.white,
+                        fontSize: MealTripsFontSizes.size24
+                      ),
+                    ),
+                  ],
                 );
               }
             ),

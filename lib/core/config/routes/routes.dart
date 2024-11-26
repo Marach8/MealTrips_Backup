@@ -292,15 +292,13 @@ final GoRouter goRouter = GoRouter(
           name: MealTripsRoutes.ORDER_DELIVERED,
           path: MealTripsRoutes.ORDER_DELIVERED,
           builder: (_, state){
-            return const MealTripsOrderDeliveredSuccessScreen(
-              orderAmount: '5000',
-            );
+            return MealTripsOrderDeliveredSuccessScreen(orderAmount: state.extra as String);
           }
         ),
         GoRoute(
           name: MealTripsRoutes.ORDER_ENROUTE,
           path: MealTripsRoutes.ORDER_ENROUTE,
-          builder: (_, __) => const MealTripsOrderEnroute(orderAmount: '',)
+          builder: (_, state) => MealTripsOrderEnrouteScreen(priceOfOrder: state.extra as String)
         ),
       ]
     ),

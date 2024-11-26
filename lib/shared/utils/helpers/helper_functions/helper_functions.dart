@@ -1,6 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
-
 
 abstract class HasCreatedAt {DateTime? get createdAt;}
 
@@ -16,6 +14,25 @@ class MealTripsHelperFunctions{
 
   static ProviderContainer getRef(BuildContext context) 
     => ProviderScope.containerOf(context, listen: false);
+
+
+  static Timer? _debounce;
+  static void callDebouncer(int duration, Function func, [List<dynamic>? args]) {
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+
+    _debounce = Timer(
+      Duration(seconds: duration),
+      () {
+        if (args != null) {Function.apply(func, args);}
+        else {func();}
+      }
+    );
+  }
+
+  void disposeDebouncer() {
+    _debounce?.cancel();
+  }    
+
 
   
   static setAProvider({

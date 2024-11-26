@@ -8,7 +8,7 @@ class MealTripsProcessingOrdersTabView extends ConsumerWidget{
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(context, ref) {
     if(processingOrders == null || processingOrders!.isEmpty){
       return MealTripsEmptyStateWidget(
         subtitle: MealTripsOtherStrings.NO_PROCESSING_ORDERS,
@@ -58,9 +58,9 @@ class MealTripsProcessingOrdersTabView extends ConsumerWidget{
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      MealTripsImageLoaderWidget(
-                        imagePath: MealTripsImageStrings.NAIRA_ICON2,
-                        color: MealTripsColors.brandOrange,
+                      const MealTripsImageLoaderWidget(
+                        imagePath: MealTripsImageStrings.NAIRA_ICON3,
+                        height: 15,
                       ),
                       Text(
                         processingOrder.total.toString(),
@@ -73,10 +73,68 @@ class MealTripsProcessingOrdersTabView extends ConsumerWidget{
                   ),
                 ],
               ),
-              trailing: MealTripsCircleAvatar(
-                diameter: 40, 
-                color: MealTripsColors.darkGreenBgColor.withOpacity(0.1),
-                child: const Icon(Icons.arrow_right_alt_outlined),
+              trailing: Consumer(
+                builder: (_, ref, __) {
+                  final identity = '${processingOrder.id}${MealTripsOtherStrings.PROCESSING}';
+                  final isLoading = ref.watch(globalBooleanProvider(identity)) ?? false;
+
+                  return MealTripsTwoWidgetsScalingAnimatedSwitcher(
+                    duration: 500,
+                    condition: !isLoading,
+                    firstChild: Padding(
+                      padding: const EdgeInsets.fromLTRB(0, 5, 28, 5),
+                      child: MealTripsLoadingIndicatorWidget(
+                        size: 20,
+                        color: MealTripsColors.brandGreen,
+                      ),
+                    ),
+                    secondChild: GestureDetector(
+                      onTap: () async{
+                        final response = await ref.read(orderDetailProvider.notifier).getRiderStatusForAnOrder(processingOrder.id ?? '');
+                        await Future.delayed(const Duration(milliseconds: 500));
+                        if(context.mounted && response.isSuccessful!){
+                          final riderStatus = ref.read(orderDetailProvider.notifier).riderStatusResponse;
+                          
+                          if(riderStatus?.data?.status == RiderStatusEnum.rider_picked_up_order.name){
+                            context.pushNamed(
+                              MealTripsRoutes.ORDER_ENROUTE,
+                              extra: riderStatus?.data?.order?.subTotal.toString()
+                            );
+                          }
+                          else if(riderStatus?.data?.status == RiderStatusEnum.order_delivered.name){
+                            context.pushNamed(
+                              MealTripsRoutes.ORDER_DELIVERED,
+                              extra: riderStatus?.data?.order?.subTotal.toString()
+                            );
+                          }
+                          else {
+                            await showDispatcherComingDialog(
+                              context: context,
+                              status: riderStatus!
+                            );
+                          }
+                        }
+                        else if(!response.isSuccessful!){
+                          showSuccessOrFailureNotification(response: response);
+                        }
+                      },
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            MealTripsOtherStrings.TRACK,
+                            style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                              fontSize: MealTripsFontSizes.size14,
+                              color: MealTripsColors.brandGreen
+                            )
+                          ),
+                          Gap(5.w),
+                          const Icon(Icons.arrow_right_alt_outlined),
+                        ],
+                      ),
+                    ),
+                  );
+                }
               ),
             );
           }

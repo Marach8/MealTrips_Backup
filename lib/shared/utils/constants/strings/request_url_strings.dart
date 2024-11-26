@@ -11,6 +11,11 @@ class MealTripsRequestUrlStrings{
   //////////////////////////////////
 
   static const CLOUDINARY_URL = 'https://api.cloudinary.com/v1_1/mealtrips/upload';
+
+  static String getPlaces(String text) =>
+      "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=$text&key=AIzaSyDTbU6Le1L7omof-cWnwQHWBkaclufihaw&components=country:ng&location=7.7336%2C8.5396&radius=9000&strictbounds=false";
+  static String getAPlaceDetails(String text) =>
+      "https://maps.googleapis.com/maps/api/place/details/json?placeid=$text&key=AIzaSyDTbU6Le1L7omof-cWnwQHWBkaclufihaw";
   
   static const REGISTER = '/register';
   static const LOGIN = '/login';
@@ -38,7 +43,9 @@ class MealTripsRequestUrlStrings{
   static const GET_A_SINGLE_ORDER = '/account/orders/vendor/';
   static const ACCEPT_ORDER = '/account/order/accept/';
   static const REJECT_ORDER = '/account/order/reject/';
+  static const GET_RIDER_STATUS_FOR_ORDER = '/account/vendor/request-dispatch/get-status/';
   static const GET_WALLET_BALANCE = '/account/wallet';
+
   static const GET_VENDOR_TXNS = '/account/transactions';
   static const GET_OPENING_HOURS = '/account/opening-hours';
   static const GET_TOP_SALES = '/account/vendors/top-sale';

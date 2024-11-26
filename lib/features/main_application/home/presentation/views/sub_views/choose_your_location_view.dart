@@ -57,10 +57,7 @@ class _MealTripsChooseLocationScreenState extends State<MealTripsChooseLocationS
                 controller: _textEditingController1,
                 headerText: MealTripsOtherStrings.DELIVERY_DEST,
                 buttonOnpressed: () async{
-                  showDispatcherComingDialog(
-                    context: context,
-                    pageController: _pageController
-                  );
+                  //showDispatcherComingDialog(context);
                   await Future.delayed(const Duration(seconds: 5)).then(
                     (_){
                       if(context.mounted){

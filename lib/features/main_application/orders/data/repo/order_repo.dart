@@ -7,6 +7,18 @@ abstract class OrderRepo {
     required RequestDispatcherModel data
   });
 
+  Future<ApiResponse<GooglePlacesResponseModel>> fetchGooglePlaces({
+    required String text
+  });
+
+  Future<ApiResponse<PlaceDetailsResponseModel>> fetchDetailsOfAPlace({
+    required String text
+  });
+
+  Future<ApiResponse<RiderStatusResponseModel>> getRiderStatusForAnOrder({
+    required String orderUid
+  });
+
   Future<void> addAuthorization();
 
   void removeAuthorization();

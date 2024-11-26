@@ -126,6 +126,8 @@ class MealTripsOtherStrings{
   static const SUPERMARKET = 'Supermarket';
   static const PHARMACY = 'Pharmacy';
   static const DONE = 'Done';
+  static const TRACK = 'Track';
+  static const VIEW = 'View';
   static const PICTURE_UPLOAD_FAILED = 'Failed to upload image to cloud!';
   static const SELECT_CATEGORIES_4_VOUCHER = 'Select categories for your voucher';
 
@@ -194,6 +196,8 @@ class MealTripsOtherStrings{
   static const UPLOAD_MEAL_AS_TOPPING = 'Upload meal as a topping?';
   static const UPLOAD_AS_TOPPING = 'Upload as topping';
   static const CANNOT_PLACE_CALL = 'Cannot place this call!';
+  static const NO_RESULTS = 'No results found!';
+  static const ENTER_SEARCH_KEYWORD = 'Enter search keyword...';
   
   static const PLS_USE_UR = 'Please, use your ';
   static const LEGAL_NAME = 'legal name ';
@@ -411,4 +415,9 @@ class MealTripsOtherStrings{
   static const MARK_ALL_AS_READ = 'Mark all as read';
   static const SELECT_MSGS = 'Select Messages';
   static const CLEAR_MSGS = 'Clear all messages';
+
+  static const FINDING_DISPATCHER = 'Finding the nearest dispatcher for you...';
+  static const RIDER_ACCEPT_ORDER = 'Found a rider for you';
+  static const ORDER_ARRIVED = 'Your order has arrived its destination';
+  static const PLEASE_WAIT = 'Please wait';
 }

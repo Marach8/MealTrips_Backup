@@ -8,10 +8,10 @@ class MealTripsPendingOrdersTabView extends ConsumerWidget{
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(context, ref) {
     if(pendingOrders == null || pendingOrders!.isEmpty){
       return MealTripsEmptyStateWidget(
-        subtitle: 'You currently have no pending orders',
+        subtitle: MealTripsOtherStrings.NO_PENDING_ORDERS,
         onTap: () => ref.read(homeDetailsProvider.notifier).fetchAllOrders()
       );
     }

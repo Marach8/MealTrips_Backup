@@ -25,7 +25,6 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
   VendorProfileResponseModel? get getVendorProfile => _vendorProfile;
   NotificationResponseModel? get getNotifications => _notifications;
 
-
   set setWalletBalance(WalletBalanceModel? value) {
     _walletBalance = value;
   }
@@ -142,6 +141,13 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       final result = response.when(
         successful: (result){
           _notifications = result.data;
+          final noOfUnreadMsgs = (result.data?.data?.notifications ?? []).where(
+            (notif) => notif.readAt == null
+          ).length;
+          MealTripsHelperFunctions.setAProvider(
+            provider: globalIntProvider(MealTripsOtherStrings.NOTIFICATIONS),
+            value: noOfUnreadMsgs, ref: ref
+          );
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: result.data?.message ?? MealTripsOtherStrings.SUCCESSFUL
@@ -235,8 +241,14 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
 
 
-  Future<GenericResponseModel> markSelectedNotifsAsRead(List<String> notifMsgsIds) async {
-    state = const AsyncLoading();
+  Future<GenericResponseModel> markSelectedNotifsAsRead({
+    required List<String> notifMsgsIds,
+    required String identity
+  }) async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(identity),
+      value: true, ref: ref
+    );
     try{
       final response = await homeRepo.markSelectedNotifMsgs(selectedNotifs: notifMsgsIds);
 
@@ -249,6 +261,12 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
           if(indexOfNotif != null && indexOfNotif != -1) {
             _notifications?.data?.notifications?[indexOfNotif].readAt = DateTime.now();
           }
+
+          final noOfNotifs = ref.read(globalIntProvider(MealTripsOtherStrings.NOTIFICATIONS));
+          MealTripsHelperFunctions.setAProvider(
+            provider: globalIntProvider(MealTripsOtherStrings.NOTIFICATIONS),
+            ref: ref, value: noOfNotifs - 1
+          );
 
           return GenericResponseModel(
             isSuccessful: true,
@@ -270,7 +288,7 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
-    finally{state = const AsyncData(null);}
+    finally{ref.invalidate(globalBooleanProvider(identity));}
   }
 
 

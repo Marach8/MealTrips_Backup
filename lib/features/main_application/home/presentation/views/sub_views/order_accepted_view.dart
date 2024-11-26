@@ -134,13 +134,23 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                 MealTripsElevatedButtonWidget(
                   showLoading: isLoading,
                   onPressed: ()async{
-                    final response = await ref.read(orderDetailProvider.notifier).requestDispatcher(pendingOrder.id ?? '');
-                    
-                    if(context.mounted && response.isSuccessful!){
-                      context.pushNamed(MealTripsRoutes.CHOOSE_LOCATION);
-                    }
-                    else{
-                      showSuccessOrFailureNotification(response: response);
+                    ref.read(orderDetailProvider.notifier).googlePlaces = null;
+
+                    final locationId = await showGetVendorLocationDialog(context);
+                    if(locationId != null){
+                      final response = await ref.read(orderDetailProvider.notifier).requestDispatcher(
+                        orderUid: pendingOrder.id ?? '',
+                        locationId: locationId
+                      );
+                      
+                      ref.read(homeDetailsProvider.notifier).fetchAllOrders();
+
+                      if(context.mounted && response.isSuccessful!){
+                        context.goNamed(MealTripsRoutes.HOME);
+                      }
+                      else{
+                        showSuccessOrFailureNotification(response: response);
+                      }
                     }
                   },
                   buttonTitle: MealTripsOtherStrings.PROCEED_2_REQUEST_DISPATCHER,

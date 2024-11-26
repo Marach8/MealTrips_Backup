@@ -38,6 +38,7 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
     ref.read(menuProvider.notifier).getAllProducts();
     ref.read(homeDetailsProvider.notifier).getAllTopSales();
     ref.read(businesDetailsProvider.notifier).getProductCategories();
+    ref.read(homeDetailsProvider.notifier).fetchNotifications();
   }
   
   

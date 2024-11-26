@@ -2,8 +2,31 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 Future<String?> showDispatcherComingDialog({
   required BuildContext context,
-  required PageController pageController,
+  required RiderStatusResponseModel status
 }) async {
+  String riderStatus = '';
+  int intStatus = 0;
+
+  if(status.data?.status == RiderStatusEnum.pending.name){
+    riderStatus = MealTripsOtherStrings.FINDING_DISPATCHER;
+  }
+  else if(status.data?.status == RiderStatusEnum.rider_accepted_order.name){
+    riderStatus = MealTripsOtherStrings.RIDER_ACCEPT_ORDER;
+    intStatus = 1;
+  }
+  else if(status.data?.status == RiderStatusEnum.rider_at_pickup.name){
+    intStatus = 2;
+  }
+  else if(status.data?.status == RiderStatusEnum.rider_picked_up_order.name){
+    intStatus = 3;
+  }
+  else if(status.data?.status == RiderStatusEnum.order_arrived.name){
+    riderStatus = MealTripsOtherStrings.ORDER_ARRIVED;
+    intStatus = 4;
+  }
+  else if(status.data?.status == RiderStatusEnum.order_delivered.name){
+    intStatus = 5;
+  }
 
   return await showModalBottomSheet<String?>(
     context: context,
@@ -16,114 +39,67 @@ Future<String?> showDispatcherComingDialog({
     ),
     isScrollControlled: true,
     builder: (_) {
-      return Consumer(
-        builder: (_, ref, __) {
-          final dispatcherHasArrived = ref.watch(globalBooleanProvider
-          (MealTripsOtherStrings.DISPATCHER_ARRIVED)) ?? false;
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              MealTripsCustomContainer(
-                color: MealTripsColors.uploadProductBgColor,
-                radius: 10, width: 60.w, height: 6.h,
-                child: const SizedBox.shrink(),
+      return SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Gap(40.h),
+            Text(
+              intStatus == 0 ? '' 
+              : intStatus == 1 ? '${status.data?.order?.estimatedDuration ?? 0}${MealTripsOtherStrings.MIN_AWAY}'
+              : intStatus == 2 ? MealTripsOtherStrings.DISPATCHER_ARRIVED
+              : intStatus == 4 ? MealTripsOtherStrings.ORDER_ARRIVED : '',
+              style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                fontSize: MealTripsFontSizes.size20,
               ),
-              Gap(40.h),
-              MealTripsTwoWidgetsScalingAnimatedSwitcher(
-                condition: dispatcherHasArrived,
-                firstChild: Text(
-                  key: UniqueKey(),
-                  '9 ${MealTripsOtherStrings.MIN_AWAY}',
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    fontSize: MealTripsFontSizes.size20,
+            ),
+            Gap(10.h),
+            Text(
+              intStatus == 0 ? '' 
+              : intStatus == 1 ? '${status.data?.order?.distance}km'
+              : intStatus == 2 ? '${MealTripsOtherStrings.HAND_OVER_ORDER} to ${status.data?.driverName}'
+              : '',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            Gap(20.h),
+            MealTripsCustomContainer(
+              color: MealTripsColors.uploadProductBgColor,
+              padding: const EdgeInsets.fromLTRB(10, 15, 10, 15).r,
+              child: Row(
+                children: [
+                  (intStatus == 4) ? 
+                  MealTripsCircleAvatar(
+                    diameter: 60.r,
+                    child: const MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.ONBOARD_IMG_C),
+                  ):
+                  const MealTripsScalingAnimationWidget(
+                    begin: 20, end: 80,
+                    child: MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.ONBOARD_IMG_C),
                   ),
-                ),
-                secondChild: Text(
-                  key: UniqueKey(),
-                  MealTripsOtherStrings.DISPATCHER_ARRIVED,
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    fontSize: MealTripsFontSizes.size20,
-                  ),
-                ),
-
-              ),
-              Gap(10.h),
-              MealTripsTwoWidgetsScalingAnimatedSwitcher(
-                condition: dispatcherHasArrived,
-                firstChild: Text(
-                  '5min 3km',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                secondChild: Text(
-                  MealTripsOtherStrings.HAND_OVER_ORDER,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
-              Gap(20.h),
-              MealTripsCustomContainer(
-                color: MealTripsColors.uploadProductBgColor,
-                padding: const EdgeInsets.fromLTRB(10, 15, 10, 15).r,
-                child: Row(
-                  children: [
-                    MealTripsCircleAvatar(
-                      diameter: 60.r,
-                      child: const MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.ONBOARD_IMG_C),
-                    ),
-                    const Gap(5),
-                    GestureDetector(
-                      onTap: (){
-                        context.pushNamed(MealTripsRoutes.ORDER_DELIVERED);
-                      },
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Ajah Emmanuel',
-                            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                              fontSize: MealTripsFontSizes.size18
-                            ),
+                  const Gap(5),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          status.data?.driverName != null ? status.data?.driverName ?? '' : MealTripsOtherStrings.PLEASE_WAIT,
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            fontSize: MealTripsFontSizes.size18
                           ),
-                          Text(
-                            '200 Deliveries',
-                            style: Theme.of(context).textTheme.bodySmall
-                          ),
-                        ],
-                      ),
+                        ),
+                        Text(
+                          riderStatus,
+                          style: Theme.of(context).textTheme.bodySmall
+                        ),
+                      ],
                     ),
-                    const Spacer(),
-                    GestureDetector(
-                      onTap: (){
-                        context.pushNamed(MealTripsRoutes.ORDER_ENROUTE);
-                      },
-                      child: MealTripsCircleAvatar(
-                        diameter: 44.r,
-                        color: MealTripsColors.darkGreenBgColor,
-                        child: Icon(Icons.phone, color: MealTripsColors.white)
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Gap(40.h),
-              MealTripsTwoWidgetsScalingAnimatedSwitcher(
-                condition: dispatcherHasArrived,
-                secondChild: SizedBox.shrink(key: UniqueKey()),
-                firstChild: GestureDetector(
-                  key: UniqueKey(),
-                  onTap: (){},
-                  child: Text(
-                    MealTripsOtherStrings.CANCEL_REQUEST,
-                    style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                      fontSize: MealTripsFontSizes.size14,
-                      color: MealTripsColors.brandrange
-                    )
                   ),
-                ),
+                ],
               ),
-              Gap(40.h),
-            ],
-          );
-        }
+            ),
+            Gap(40.h),
+          ],
+        ),
       );
     },
   );

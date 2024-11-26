@@ -13,15 +13,28 @@ class OrderDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>
   final Ref ref;
   final OrderRepo orderRepo;
 
+  GooglePlacesResponseModel? googlePlaces;
+  PlaceDetailsResponseModel? _particularPlace;
+  RiderStatusResponseModel? riderStatusResponse;
 
-  Future<GenericResponseModel> requestDispatcher(String orderUid) async {
+  Future<GenericResponseModel> requestDispatcher({
+    required String orderUid,
+    required String locationId
+  }) async {
     state = const AsyncLoading();
     try{
+
+      final response1 = await fetchDetailsOfAPlace(locationId);
+      if(!response1.isSuccessful!){
+        throw response1.responseMessage ?? MealTripsOtherStrings.ERR_OCCURED;
+      }
+
       final userData = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+
       final model = RequestDispatcherModel(
         address: userData?.data?.address ?? '',
-        longitude: '7.7777',
-        latitude: '8.888',
+        longitude: _particularPlace?.result?.geometry?.location?.lng.toString() ?? '',
+        latitude: _particularPlace?.result?.geometry?.location?.lat.toString() ?? '',
         contactPhoneNumber: userData?.data?.phone ?? '',
         contactName: userData?.data?.profile?.businessName ?? '',
         orderUid: orderUid
@@ -46,6 +59,39 @@ class OrderDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>
 
       return result;
     }
+    catch (e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: e.toString()
+      );
+    }
+    finally{state = const AsyncData(null);}
+  }
+
+
+
+  Future<GenericResponseModel> fetchGooglePlaces(String text) async {
+    state = const AsyncLoading();
+    try{
+      final response = await orderRepo.fetchGooglePlaces(text: text);
+
+      final result = response.when(
+        successful: (result){
+          googlePlaces = result.data;
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
     catch (_){
       return GenericResponseModel(
         isSuccessful: false,
@@ -53,5 +99,75 @@ class OrderDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>
       );
     }
     finally{state = const AsyncData(null);}
+  }
+
+
+
+  Future<GenericResponseModel> fetchDetailsOfAPlace(String locationId) async {
+    state = const AsyncLoading();
+    try{
+      final response = await orderRepo.fetchDetailsOfAPlace(text: locationId);
+
+      final result = response.when(
+        successful: (result){
+          _particularPlace = result.data;
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
+  }
+
+
+
+  Future<GenericResponseModel> getRiderStatusForAnOrder(String orderUid) async {
+    final identity = '$orderUid${MealTripsOtherStrings.PROCESSING}';
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(identity),
+      value: true, ref: ref
+    );
+    try{
+      final response = await orderRepo.getRiderStatusForAnOrder(orderUid: orderUid);
+
+      final result = response.when(
+        successful: (result){
+          riderStatusResponse = result.data;
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{ref.invalidate(globalBooleanProvider(identity));}
   }
 }

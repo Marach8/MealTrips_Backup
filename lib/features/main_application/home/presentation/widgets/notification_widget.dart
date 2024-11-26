@@ -20,18 +20,34 @@ class MealTripsNotificationWidget extends ConsumerWidget {
             context.pushNamed(MealTripsRoutes.NOTIFICATIONS);
           }
         },
-        child: const Stack(
-          children: [
-            const Icon(Iconsax.notification),
-            // Positioned(
-            //   top: 0,
-            //   right: 0,
-            //   child: CircleAvatar(
-            //     radius: 6,
-            //     backgroundColor: MealTripsColors.redColor,
-            //   ),
-            // )
-          ],
+        child: Consumer(
+          builder: (_, ref, __) {
+            final noOfUnreadMsgs = ref.watch(globalIntProvider(MealTripsOtherStrings.NOTIFICATIONS));
+            return Stack(
+              children: [
+                const Icon(Iconsax.notification),
+                noOfUnreadMsgs != 0 ? Positioned(
+                  top: 0,
+                  right: 0,
+                  child: MealTripsCustomContainer(
+                    alignment: Alignment.center,
+                    radius: 10, height: 12, width: 12,
+                    color: MealTripsColors.redColor,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        noOfUnreadMsgs.toString(),
+                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          color: MealTripsColors.white,
+                          fontWeight: MealTripsFontWeights.black
+                        ),
+                      ),
+                    ),
+                  ),
+                ): const SizedBox.shrink()
+              ],
+            );
+          }
         ),
       ),
     );

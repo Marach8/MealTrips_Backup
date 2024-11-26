@@ -66,12 +66,21 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                       color: MealTripsColors.brandOrange
                     )
                   ),
-                ) : Text(
-                  MealTripsOtherStrings.N + price,
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    fontSize: MealTripsFontSizes.size14,
-                    color: MealTripsColors.brandrange
-                  )
+                ) : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const MealTripsImageLoaderWidget(
+                      imagePath: MealTripsImageStrings.NAIRA_ICON3,
+                      height: 14,
+                    ),
+                    Text(
+                      price,
+                      style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                        fontSize: MealTripsFontSizes.size14,
+                        color: MealTripsColors.brandrange
+                      )
+                    ),
+                  ],
                 ),
               ],
             ),

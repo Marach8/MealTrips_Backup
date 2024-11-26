@@ -11,6 +11,7 @@ class MealTripsNotificationsScreen extends ConsumerWidget {
 
     final sortedNotifs = MealTripsHelperFunctions.sortItemsAccording2Date(notif?.data?.notifications);
 
+    //Listen to know the choice of the vendor via the popup and executes accordingly
     ref.listen(
       globalStringProvider(MealTripsOtherStrings.NOTIFICATIONS),
       (_, next) async{
@@ -39,6 +40,8 @@ class MealTripsNotificationsScreen extends ConsumerWidget {
     );
 
 
+    //Listens and deactivates selected messages when "select messages" is 
+    //unchecked on the popup. Also resets the list holding selected messages IDs
     ref.listen(
       globalBooleanProvider(MealTripsOtherStrings.SELECT_MSGS),
       (_, next){
@@ -129,7 +132,9 @@ class MealTripsNotificationsScreen extends ConsumerWidget {
                             final time = MealTripsHelperFunctions.formatSendingTime(item.createdAt.toString());
                             final isRead = item.readAt != null;
                             final newText = '${entry.value.indexOf(item)} ${item.id}';
-            
+
+                            //Listens and adds or removes selected messages IDs to the list when a message is selected
+                            //or unselected respectively
                             ref.listen(
                               globalBooleanProvider(item.id ?? ''),
                               (_, next){
@@ -151,6 +156,8 @@ class MealTripsNotificationsScreen extends ConsumerWidget {
             
                             return MealTripsCustomContainer(
                               onTap: () async{
+                                //When we tap on the listtile,
+                                //We check if we are in selection mode
                                 final selectMsgs = ref.read(globalBooleanProvider(MealTripsOtherStrings.SELECT_MSGS));
                                 if(selectMsgs ?? false){
                                   MealTripsHelperFunctions.toggleABooleanProvider(
@@ -158,7 +165,8 @@ class MealTripsNotificationsScreen extends ConsumerWidget {
                                     widgetRef: ref,
                                   );
                                 }
-            
+
+                                //if we are not in selection mode, We check if the message is already read, we view fully
                                 else{
                                   if(item.readAt != null){
                                     context.pushNamed(
@@ -166,16 +174,14 @@ class MealTripsNotificationsScreen extends ConsumerWidget {
                                       extra: item
                                     );
                                   }
+                                  // if the message is unread, we signal the backend to mark it as read before viewing
                                   else{
-                                    MealTripsHelperFunctions.setAProvider(
-                                      provider: globalBooleanProvider(newText),
-                                      value: true, widgetRef: ref
+                                    final response = await ref.read(homeDetailsProvider.notifier).markSelectedNotifsAsRead(
+                                      notifMsgsIds: [item.id ?? ''],
+                                      identity: newText
                                     );
-            
-                                    final response = await ref.read(homeDetailsProvider.notifier).markSelectedNotifsAsRead([item.id ?? '']);
-            
-                                    ref.invalidate(globalBooleanProvider(newText));
                                     await Future.delayed(const Duration(milliseconds: 800));
+                                    
                                     if(context.mounted && response.isSuccessful!){
                                       context.pushNamed(
                                         MealTripsRoutes.FULL_NOTIFICATION,

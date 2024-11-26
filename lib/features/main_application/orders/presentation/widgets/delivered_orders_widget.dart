@@ -49,10 +49,22 @@ class MealTripsDeliveredOrdersTabView extends ConsumerWidget{
                 MealTripsHelperFunctions.formatSendingTime(orderTime),
                 style: Theme.of(context).textTheme.bodySmall
               ),
-              trailing: MealTripsCircleAvatar(
-                diameter: 40, 
-                color: MealTripsColors.darkGreenBgColor.withOpacity(0.1),
-                child: const Icon(Icons.arrow_right_alt_outlined),
+              trailing: GestureDetector(
+                onTap: (){},
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      MealTripsOtherStrings.VIEW,
+                      style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                        fontSize: MealTripsFontSizes.size14,
+                        color: MealTripsColors.brandGreen
+                      )
+                    ),
+                    Gap(5.w),
+                    const Icon(Icons.arrow_right_alt_outlined),
+                  ],
+                ),
               ),
             );
           }

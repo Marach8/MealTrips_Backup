@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final orderRepoProvider = Provider<OrderRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
@@ -11,6 +10,23 @@ class OrderRepoImpl implements OrderRepo {
 
   final NetworkService networkService;
   final Ref ref;
+
+
+  @override
+  Future<void> addAuthorization() async {
+    final accessToken = await ref.read(robinStorageProvider).get(
+      MealTripsOtherStrings.ACCESS_TOKEN
+    );
+    networkService.addAuthorization(accessToken);
+  }
+  
+
+  @override
+  void removeAuthorization() {
+    networkService.removeAuthorization();
+  }
+
+
   
   @override
   Future<ApiResponse<GenericResponseModel>> requestDispatcher({
@@ -33,18 +49,65 @@ class OrderRepoImpl implements OrderRepo {
     }
   }
 
-  
+
+
   @override
-  Future<void> addAuthorization() async {
-    final accessToken = await ref.read(robinStorageProvider).get(
-      MealTripsOtherStrings.ACCESS_TOKEN
-    );
-    networkService.addAuthorization(accessToken);
+  Future<ApiResponse<GooglePlacesResponseModel>> fetchGooglePlaces(
+    {required String text}) async{
+    try {
+      final response = await Dio().get(  
+        MealTripsRequestUrlStrings.getPlaces(text),
+        options: Options(   
+          headers: {'Content-Type': 'application/json',}, 
+        ), 
+      );
+
+      return Successful(
+        data: GooglePlacesResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }
   }
   
 
+
   @override
-  void removeAuthorization() {
-    networkService.removeAuthorization();
+  Future<ApiResponse<PlaceDetailsResponseModel>> fetchDetailsOfAPlace(
+    {required String text}) async{
+    try {
+      final response = await Dio().get(  
+        MealTripsRequestUrlStrings.getAPlaceDetails(text),
+        options: Options(   
+          headers: {'Content-Type': 'application/json',}, 
+        ), 
+      );
+
+      return Successful(
+        data: PlaceDetailsResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }
+  }
+
+
+  
+  @override
+  Future<ApiResponse<RiderStatusResponseModel>> getRiderStatusForAnOrder({required String orderUid}) async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_RIDER_STATUS_FOR_ORDER + orderUid,
+      );
+      
+      return Successful(
+        data: RiderStatusResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    } finally{
+      removeAuthorization();
+    }
   }
 }

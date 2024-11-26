@@ -9,3 +9,4 @@ export 'logout_dialog.dart';
 export 'confirm_exiting_verify_email_screen_dialog.dart';
 export 'referrals_display_dialog.dart';
 export 'custom_use_dialog.dart';
+export 'get_vendor_location_dialog.dart';
