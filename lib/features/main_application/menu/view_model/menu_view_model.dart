@@ -19,7 +19,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
   ProductsResponseModel? get getVendorProducts => _vendorProducts;
   ToppingsResponseModel? get getVendorToppings => _vendorToppings;  
-  WorkingPeriodsResponseModel? get getOpeningHours => _openingHours;
+  WorkingPeriodsResponseModel? get getOpeningPeriods => _openingHours;
   OpenOrClosedResponseModel? get getVendorIsOpenOrClosed => _vendorIsOpenOrClosed;
 
 

@@ -424,7 +424,7 @@ class MealTripsHelperFunctions{
     Future.delayed(
       Duration(milliseconds: shouldReset ?? false ? 0 : 500),
       (){
-        final vendorAvailability = ref.read(menuProvider.notifier).getOpeningHours;
+        final vendorAvailability = ref.read(menuProvider.notifier).getOpeningPeriods;
         for(WorkingPeriodData i in (vendorAvailability?.data ?? [])){
           final openingHourIdentity = (i.dayOfWeek?.capitalize ?? '') + MealTripsOtherStrings.OPENS;
           final closingHourIdentity = (i.dayOfWeek?.capitalize ?? '') + MealTripsOtherStrings.CLOSES;
@@ -512,7 +512,7 @@ class MealTripsHelperFunctions{
 
 
 
-  static WorkingPeriodData? getCurrentDayOfVendor({
+  static WorkingPeriodData? getCurrentDay({
     required WorkingPeriodsResponseModel? workingPeriods
   }){
     final today = DateFormat('EEEE').format(DateTime.now()).toLowerCase();

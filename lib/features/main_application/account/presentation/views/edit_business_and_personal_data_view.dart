@@ -31,7 +31,7 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
                     ref.read(businesDetailsProvider.notifier).getStatesData,
                     ref.read(businesDetailsProvider.notifier).getLocalGovtsData,
                     ref.read(homeDetailsProvider.notifier).getVendorProfile,
-                    ref.read(menuProvider.notifier).getOpeningHours
+                    ref.read(menuProvider.notifier).getOpeningPeriods
                   ].every((item) => item != null);
               
                   if(isLoading){index = 1;}

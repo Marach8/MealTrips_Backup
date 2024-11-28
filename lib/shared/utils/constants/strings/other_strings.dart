@@ -167,7 +167,7 @@ class MealTripsOtherStrings{
   static const UPLOAD_UR_1ST_PRODUCT = 'Upload your first product';
   static const HIT_D_GROUND_RUNNING = 'Hit the ground running and put out your first meal on Mealtrips';
   static const DO_LATER = "I'll do this later";
-  static const NO_TOP_SALES = 'No top-sales yet, tap to referesh';
+  static const NO_TOP_SALES = 'No top-sales yet, tap to refresh';
   static const TOP_SALES_WILL_APPEAR = 'Your top sales will appear here when you make successful deliveries';
 
   static const UPLOAD_MEAL = 'Upload meal';

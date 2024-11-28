@@ -15,7 +15,7 @@ class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
       );
     }
     
-    final workingPeriodsModel = ref.read(menuProvider.notifier).getOpeningHours;
+    final workingPeriodsModel = ref.read(menuProvider.notifier).getOpeningPeriods;
     
     if(workingPeriodsModel == null){
       return  MealTripsRefreshWidget(
@@ -28,11 +28,11 @@ class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
       );
     }
 
-    final currentDay = MealTripsHelperFunctions.getCurrentDayOfVendor(
+    final today = MealTripsHelperFunctions.getCurrentDay(
       workingPeriods: workingPeriodsModel
     );
     
-    if(currentDay != null){
+    if(today != null){
       return Consumer(
         builder: (_, ref, __) {
           ref.watch(globalBooleanProvider(MealTripsOtherStrings.CLOSE_MY)) ?? false;
@@ -50,7 +50,7 @@ class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
               ),
               Gap(5.w),
               Text(
-                currentDay.dayOfWeek?.capitalize ?? '',
+                today.dayOfWeek?.capitalize ?? '',
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: MealTripsColors.textDark
                 )
@@ -65,7 +65,7 @@ class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
       MealTripsOtherStrings.UNAVAILABLE.toUpperCase(),
       style: Theme.of(context).textTheme.displayLarge?.copyWith(
         fontSize: MealTripsFontSizes.size14,
-        color: MealTripsColors.brandrange
+        color: MealTripsColors.brandOrange
       )
     );
   }

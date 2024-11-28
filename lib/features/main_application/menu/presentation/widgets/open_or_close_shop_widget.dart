@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsCloseOrOpenShopWidget extends ConsumerWidget {
   final String bizType;
@@ -11,8 +10,13 @@ class MealTripsCloseOrOpenShopWidget extends ConsumerWidget {
   Widget build(context, ref) {
     final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.CLOSE_MY)) ?? false;
     final vendorIsOpenOrClose = ref.read(menuProvider.notifier).getVendorIsOpenOrClosed;
-    final isClosed = vendorIsOpenOrClose?.data?.isClosed ?? true;
-    marach.log(vendorIsOpenOrClose?.data?.isClosed.toString() ?? 'nothing here');
+
+    final workingPeriodsModel = ref.read(menuProvider.notifier).getOpeningPeriods;
+    final today = MealTripsHelperFunctions.getCurrentDay(
+      workingPeriods: workingPeriodsModel
+    );
+
+    final isClosed = vendorIsOpenOrClose?.data?.isClosed  ??  today?.isClosed == 1;
     
     return Row(
       children: [
@@ -33,11 +37,11 @@ class MealTripsCloseOrOpenShopWidget extends ConsumerWidget {
         ),
         const Gap(5),
         MealTripsTwoWidgetsScalingAnimatedSwitcher(
-          condition: isLoading, duration: 500,
+          condition: isLoading, duration: 300,
           secondChild: Padding(
             padding: const EdgeInsets.all(10),
             child: MealTripsLoadingIndicatorWidget(
-              size: 20, color: MealTripsColors.vendorSideBgColor,
+              size: 17, color: MealTripsColors.vendorSideBgColor,
             ),
           ),
           firstChild: MealTripsCustomSwitchWidget(
