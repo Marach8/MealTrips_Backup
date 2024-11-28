@@ -13,8 +13,6 @@ class MealTripsEditProductScreen extends HookConsumerWidget {
     final productDescController = useTextEditingController(text: productModel.description);
     final priceController = useTextEditingController(text: productModel.price.toString());
 
-    final categoriesData = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
-
     final isLoading = ref.watch(menuProvider) is AsyncLoading;
 
     final validator = Validator();
@@ -97,11 +95,7 @@ class MealTripsEditProductScreen extends HookConsumerWidget {
                     ),
                       
                     Gap(40.h),
-                    const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PRODUCT_CATEGORY),
-                    MealtripsCategoriesSelectionFieldWidget(
-                      populatingData: categoriesData,
-                      providerIdentity: MealTripsOtherStrings.SELECT_PRODUCT_CAT,
-                    ),
+                    const MealtripsProductCategoriesWidget1(),
                     Gap(40.h),
                       
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PRODUCT_TYPE),
@@ -200,3 +194,4 @@ class MealTripsEditProductScreen extends HookConsumerWidget {
     );
   }
 }
+

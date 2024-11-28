@@ -4,7 +4,7 @@ abstract class HomeRepo {
   
   Future<ApiResponse<AllOrdersResponseModel>> fetchAllOrders();
 
-  Future<ApiResponse<TopMealsResponseModel>> getTopSales();
+  Future<ApiResponse<TopSalesResponseModel>> getTopSales();
 
   Future<ApiResponse<NotificationResponseModel>> getNotifications();
 

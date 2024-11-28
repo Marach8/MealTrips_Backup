@@ -31,7 +31,9 @@ class MealtripsCategoriesSelectionFieldWidget extends StatelessWidget {
               return Text(
                 selectedStateIsEmpty ? providerIdentity : selectedState,
                 style: selectedStateIsEmpty 
-                ? Theme.of(context).textTheme.bodySmall
+                ? Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: MealTripsColors.veryLightWhite,
+                )
                 : Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: MealTripsColors.brandBlack,
                 )

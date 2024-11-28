@@ -20,7 +20,7 @@ class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
     if(workingPeriodsModel == null){
       return  MealTripsRefreshWidget(
         onRefresh: () async{
-          final response = await ref.read(menuProvider.notifier).getVendorOpeningHours();
+          final response = await ref.read(menuProvider.notifier).fetchVendorOpeningHours();
           if(!response.isSuccessful!){
             showSuccessOrFailureNotification(response: response);
           }

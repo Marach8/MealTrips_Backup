@@ -113,6 +113,8 @@ class MealTripsOtherStrings{
   static const ERR_OCCURED = 'Oops! An error occured!';
   static const SELECT_TYPE = 'Select Type';
   static const INCORRECT_CODE = 'Incorrect code';
+  static const DATA_NOT_AVAILABLE = 'Data not available...';
+  static const TXNS_WILL_APPEAR_HERE = 'Your transactions will appear here...';
 
   static const USER_LOGGED_IN_STATUS = 'user login-status';
   static const SHOULD_REDIRECT = 'Should redirect user';
@@ -293,11 +295,12 @@ class MealTripsOtherStrings{
   static const DELIVERED = 'Delivered';
   static const NO_ORDERS = 'No orders yet';
   static const NOTHING_HERE = 'Nothing here! Tap to refresh';
-  static const NO_VOUCHERS = 'No Vouchers';
+  static const NO_VOUCHERS = 'No Vouchers! Tap to refresh';
   static const ORDERS_WILL_APPEAR = 'Orders will appear here when your users place them';
   static const NO_PENDING_ORDERS = 'You have no pending orders';
   static const NO_PROCESSING_ORDERS = 'You have no processing orders';
   static const NO_DELIVERED_ORDERS = 'You have no delivered orders';
+  static const NO_CANCELLED_ORDERS = 'You have no cancelled orders';
   static const A_NEW_USER = 'A new user';
   static const CLEAR_ALL = 'Clear all';
   static const CLEAR_ALL_DESC = 'Are you sure you want to clear all your notifications? This action cannot be undone!';
@@ -375,6 +378,7 @@ class MealTripsOtherStrings{
   static const PRODUCT_MENU = 'Product Menu';
   static const SINGLE = 'Single';
   static const COMBO = 'Combo';
+  static const FETCH_CATS = 'Fetch Categories';
   static const TOPPINGS = 'Toppings';
   static const NOTIFICATIONS = 'Notifications';
   static const OPENED = 'Open';

@@ -14,7 +14,7 @@ class ActionsNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
   final HomeRepo homeRepo;
   
 
-  Future<List<dynamic>> gotoUploadProductScreen() async {
+  Future<List<dynamic>> ensureVendorIsApproved() async {
     const actionsProduct = MealTripsOtherStrings.ACTIONS + MealTripsOtherStrings.UPLOAD_PRODUCT;
     MealTripsHelperFunctions.setAProvider(
       provider: globalBooleanProvider(actionsProduct),
@@ -22,6 +22,7 @@ class ActionsNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
     );
 
     final vendorProfile = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+    
     if(vendorProfile == null){
       final response1 = await ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
 
@@ -37,21 +38,12 @@ class ActionsNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
           String? businessType = vendorData?.data?.profile?.type;
           businessType ??= await ref.read(robinStorageProvider).get(
             MealTripsOtherStrings.BIZ_TYPE,
-          );
-          
-          final categories = ref.read(businesDetailsProvider.notifier).getCategoriesData;
-          if((categories ?? []).isEmpty){
-            final response2 = await ref.read(businesDetailsProvider.notifier).getProductCategories();
-            ref.invalidate(globalBooleanProvider(actionsProduct));
-            return [response2, businessType];
-          }
-          else{
-            ref.invalidate(globalBooleanProvider(actionsProduct));
-            return [GenericResponseModel(
-              isSuccessful: true,
-              responseMessage: MealTripsOtherStrings.SUCCESSFUL
-            ), businessType];
-          }
+          );     
+          ref.invalidate(globalBooleanProvider(actionsProduct));     
+          return [GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: MealTripsOtherStrings.SUCCESSFUL
+          ), businessType];
         }
 
         else{
@@ -71,21 +63,13 @@ class ActionsNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         String? businessType = vendorProfile.data?.profile?.type;
         businessType ??= await ref.read(robinStorageProvider).get(
           MealTripsOtherStrings.BIZ_TYPE,
-        );       
+        ); 
+        ref.invalidate(globalBooleanProvider(actionsProduct));
 
-        final categories = ref.read(businesDetailsProvider.notifier).getCategoriesData;
-        if((categories ?? []).isEmpty){
-          final response2 = await ref.read(businesDetailsProvider.notifier).getProductCategories();
-          ref.invalidate(globalBooleanProvider(actionsProduct));
-          return [response2, businessType];
-        }
-        else{
-          ref.invalidate(globalBooleanProvider(actionsProduct));
-          return [GenericResponseModel(
-            isSuccessful: true,
-            responseMessage: MealTripsOtherStrings.SUCCESSFUL
-          ), businessType];
-        }
+        return [GenericResponseModel(
+          isSuccessful: true,
+          responseMessage: MealTripsOtherStrings.SUCCESSFUL
+        ), businessType];
       }
       else{
         ref.invalidate(globalBooleanProvider(actionsProduct));
@@ -95,6 +79,5 @@ class ActionsNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         ), ''];
       }
     }
-  }
-  
+  }  
 }

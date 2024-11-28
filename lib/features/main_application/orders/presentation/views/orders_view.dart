@@ -5,8 +5,8 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
 
   @override
   Widget build(context, ref) {
-    final allOrders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
     final isLoading = ref.watch(homeDetailsProvider) is AsyncLoading;
+    final allOrders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
 
     final pendingOrders = allOrders?.where(
       (order) => order.status == OrderStatusEnum.pending.name || 
@@ -14,10 +14,10 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
     ).toList();
 
     final processingOrders = allOrders?.where(
-      (order) => order.status != OrderStatusEnum.pending.name || 
-        order.status != OrderStatusEnum.pending_payment.name || 
-        order.status != OrderStatusEnum.completed.name || 
-        order.status != OrderStatusEnum.rejected.name || 
+      (order) => order.status != OrderStatusEnum.pending.name && 
+        order.status != OrderStatusEnum.pending_payment.name && 
+        order.status != OrderStatusEnum.completed.name &&
+        order.status != OrderStatusEnum.rejected.name &&
         order.status != OrderStatusEnum.cancelled.name
     ).toList();
 
@@ -25,11 +25,15 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
       (order) => order.status == OrderStatusEnum.completed.name
     ).toList();
 
+    final cancelledOrders = allOrders?.where(
+      (order) => order.status == OrderStatusEnum.cancelled.name
+    ).toList();
+
     return MealTripsAbsorbPointerWidget(
       shouldAbsorb: isLoading,
       child: SafeArea(
         child: DefaultTabController(
-          length: 3,
+          length: 4,
           child: Column(
             children: [
               const Gap(30),
@@ -59,7 +63,8 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
                   tabs: [
                     MealTripsOtherStrings.PENDING,
                     MealTripsOtherStrings.PROCESSING,
-                    MealTripsOtherStrings.DELIVERED
+                    MealTripsOtherStrings.DELIVERED,
+                    OrderStatusEnum.cancelled.name.capitalize
                   ].map(
                     (string){
                       return Tab(
@@ -77,7 +82,8 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
                   children: [
                     MealTripsPendingOrdersTabView(pendingOrders: pendingOrders),
                     MealTripsProcessingOrdersTabView(processingOrders: processingOrders),
-                    MealTripsDeliveredOrdersTabView(deliveredOrders: deliveredOrders)
+                    MealTripsDeliveredOrdersTabView(deliveredOrders: deliveredOrders),
+                    MealTripsCancelledOrdersTabView(cancelledOrders: cancelledOrders)
                   ],
                 ),
               )

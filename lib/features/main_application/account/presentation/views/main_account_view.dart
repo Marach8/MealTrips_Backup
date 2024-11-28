@@ -5,20 +5,10 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
 
   @override
   Widget build(context, ref) {
-    const homeUpdate = MealTripsOtherStrings.HOME + MealTripsOtherStrings.UPDATE_PROFILE;
-    const text = MealTripsOtherStrings.REFERAL_PROGRAM + MealTripsOtherStrings.MY_EARNINGS;
-
-    final acctDetailsLoading = ref.watch(accountProvider) is AsyncLoading;
-    final updateProfileLoading = ref.watch(globalBooleanProvider(homeUpdate)) ?? false;
     final logoutLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.LOGOUT)) ?? false;
-    final voucherAndCategoriesLoading = ref.watch(globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER)) ?? false;
-    final referralLoading = ref.watch(globalBooleanProvider(text)) ?? false;
-
-    final isLoading = acctDetailsLoading || updateProfileLoading ||
-      logoutLoading || voucherAndCategoriesLoading || referralLoading;
 
     return MealTripsAbsorbPointerWidget(
-      shouldAbsorb: isLoading,
+      shouldAbsorb: logoutLoading,
       child: Scaffold(
         body: SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(0, kToolbarHeight, 0, 20.h),
@@ -27,17 +17,26 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
             children: [
               Align(
                 alignment: Alignment.center,
-                child: MealTripsCustomContainer(
-                  clipBehavior: Clip.hardEdge, radius: 5,
-                  height: 80.dg, width: 80.dg,
-                  child: const FittedBox(
-                    fit: BoxFit.cover,
-                    child: MealTripsImageLoaderWidget(
-                      imagePath: MealTripsImageStrings.ONBOARDING_RECT
-                    )
-                  ),
+                child: Consumer(
+                  builder: (_, ref, __) {
+                    final vendorProfile = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+                    final data = vendorProfile?.data;
+                    final imageFile = ref.watch(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
+                                
+                    return MealTripsCustomContainer(
+                      radius: 5.r, height: 80.dg, width: 80.dg,
+                      clipBehavior: Clip.hardEdge,
+                      color: MealTripsColors.uploadProductBgColor,
+                      child: imageFile == null ? MealTripsImageLoaderWidget(
+                        imagePath: data?.photo ?? '',
+                        boxFit: BoxFit.cover,
+                      )
+                        : FittedBox(fit: BoxFit.cover, child: Image.file(imageFile))
+                    );
+                  }
                 ),
               ),
+              
               Gap(10.h),
               Consumer(
                 builder: (_, ref, __) {
@@ -47,7 +46,7 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                   if(isLoading ?? false){
                     return MealTripsLoadingIndicatorWidget(
                       color: MealTripsColors.vendorSideBgColor,
-                      size: 15.dg,
+                      size: 15.h,
                     );
                   }
               
@@ -96,7 +95,7 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      MealTripsOtherStrings.WALLET_BALANCE,
+                      '${MealTripsOtherStrings.WALLET_BALANCE}:',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: MealTripsColors.white,
                         fontSize: MealTripsFontSizes.size12
@@ -104,17 +103,26 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                     ),
                     Consumer(
                       builder: (_, ref, __) {
-                        final walletBalance = ref.read(homeDetailsProvider.notifier).getWalletBalance;
-                        return Text(
-                          MealTripsOtherStrings.COLON + MealTripsOtherStrings.N + (walletBalance?.data.toString() ?? ''),
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: MealTripsColors.white,
-                            fontSize: MealTripsFontSizes.size12
-                          )
+                        final walletBalance = ref.watch(homeDetailsProvider.notifier).getWalletBalance;
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            MealTripsImageLoaderWidget(
+                              imagePath: MealTripsImageStrings.WHITE_NAIRA_ICON,
+                              height: 10.h,
+                            ),
+                            Text(
+                              walletBalance?.data.toString() ?? 0.toString(),
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: MealTripsColors.white,
+                                fontSize: MealTripsFontSizes.size12
+                              ),
+                            ),
+                          ],
                         );
                       }
                     ),
-                    Gap(5.w),
+                    Gap(2.w),
                     Icon(Icons.arrow_forward_ios_outlined, color: MealTripsColors.white, size: 10,)
                   ],
                 ),
@@ -127,18 +135,9 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                 title: MealTripsOtherStrings.BIZ_INFO,
                 subtitle: MealTripsOtherStrings.BIZ_INFO_DESC,
                 addTrailingEdit: true,
-                showLoading: updateProfileLoading,
                 onTap: ()async{
-                  ref.read(accountProvider.notifier).gotToUpdateProfileScreen().then(
-                    (response) async{
-                      if(context.mounted && response.isSuccessful!){
-                        context.pushNamed(MealTripsRoutes.EDIT_PROFILE);
-                      }
-                      else{
-                        showSuccessOrFailureNotification(response: response);
-                      }
-                    }
-                  );
+                  ref.read(accountProvider.notifier).gotToUpdateProfileScreen();
+                  context.pushNamed(MealTripsRoutes.EDIT_PROFILE);
                 }
               ),
             
@@ -169,32 +168,22 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                 leadingIcon: Icons.wallet_giftcard_rounded,
                 title: MealTripsOtherStrings.WALLET,
                 subtitle: MealTripsOtherStrings.WALLET_DESC,
-                showLoading: acctDetailsLoading,
                 onTap: ()async{
-                  final response = await ref.read(accountProvider.notifier).getAllVendorTxns();
-                  if(context.mounted && response.isSuccessful!){
-                    context.pushNamed(MealTripsRoutes.WALLET);
+                  final txns = ref.read(accountProvider.notifier).getVendorTxns;
+                  if(txns == null){
+                    ref.read(accountProvider.notifier).fetchVendorTxns();                    
                   }
-                  else{
-                    showSuccessOrFailureNotification(response: response);
-                  }
+                  context.pushNamed(MealTripsRoutes.WALLET);
                 }
               ),
             
               MealTripsProfileInfoListTileWidget(
                 leadingIcon: Icons.wallet_membership_sharp,
                 title: MealTripsOtherStrings.VOUCHER,
-                showLoading: voucherAndCategoriesLoading,
                 subtitle: MealTripsOtherStrings.MANAGE_VOUCHER,
                 onTap: ()async{                      
-                  final response = await ref.read(accountProvider.notifier).getVouchersAndCategories();
-
-                  if(context.mounted && response.isSuccessful!){
-                    context.pushNamed(MealTripsRoutes.MANAGE_VOUCHER);
-                  }
-                  else{
-                    showSuccessOrFailureNotification(response: response);
-                  }
+                  ref.read(accountProvider.notifier).fetchVendorVouchers();
+                  context.pushNamed(MealTripsRoutes.MANAGE_VOUCHER);
                 }
               ),
             
@@ -202,25 +191,16 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                 leadingIcon: Icons.headphones,
                 title: MealTripsOtherStrings.HELP_SUPPORT,
                 subtitle: MealTripsOtherStrings.HELP_ND_SUPPORT,
-                onTap: (){
-                  context.pushNamed(MealTripsRoutes.HELP_SUPPORT);
-                },
+                onTap: () => context.pushNamed(MealTripsRoutes.HELP_SUPPORT),
               ),
               
               MealTripsProfileInfoListTileWidget(
                 leadingIcon: Icons.share,
                 title: MealTripsOtherStrings.REFERAL_PROGRAM,
                 subtitle: MealTripsOtherStrings.REFERRAL_DESC,
-                showLoading: referralLoading,
-                onTap: ()async{
-                  final response = await ref.read(accountProvider.notifier).getMyProgramsAndMyEarnings();
-                  if(context.mounted && response.isSuccessful!){
-                    ref.invalidate(globalIntProvider(MealTripsOtherStrings.REFERAL_PROGRAM));
-                    context.pushNamed(MealTripsRoutes.REFERRAL_SCREEN);
-                  }
-                  else{
-                    showSuccessOrFailureNotification(response: response);
-                  }
+                onTap: (){
+                  ref.read(accountProvider.notifier).getMyProgramsAndMyEarnings();
+                  context.pushNamed(MealTripsRoutes.REFERRAL_SCREEN);
                 }
               ),
               

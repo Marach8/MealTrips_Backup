@@ -87,7 +87,7 @@ class MealTripsReferralWidget extends StatelessWidget {
                             showLoading: isLoading,
                             onPressed: ()async{
                               final response = await function!();
-                              await Future.delayed(const Duration(seconds:1));
+                              await Future.delayed(const Duration(milliseconds: 500));
                               if(context.mounted && response.isSuccessful!){
                                 final data = response.data as List<Referral>?;
                                 await showReferralsDisplayDialog(

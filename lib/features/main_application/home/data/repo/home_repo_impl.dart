@@ -115,7 +115,7 @@ class HomeRepoImpl implements HomeRepo {
 
 
   @override
-  Future<ApiResponse<TopMealsResponseModel>> getTopSales() async{
+  Future<ApiResponse<TopSalesResponseModel>> getTopSales() async{
     await addAuthorization();
 
     try {
@@ -124,7 +124,7 @@ class HomeRepoImpl implements HomeRepo {
       );
       
       return Successful(
-        data: TopMealsResponseModel.fromJson(response.data),
+        data: TopSalesResponseModel.fromJson(response.data),
       );
     } catch (e) {
       return Error(error: MealTripsException.getException(e));

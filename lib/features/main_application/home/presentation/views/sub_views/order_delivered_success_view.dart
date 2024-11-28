@@ -59,11 +59,7 @@ class MealTripsOrderDeliveredSuccessScreen extends StatelessWidget {
         bottomNavigationBar: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           child: MealTripsElevatedButtonWidget(
-            onPressed: (){
-              final ref = MealTripsHelperFunctions.getRef(context);
-              ref.read(homeDetailsProvider.notifier).fetchAllOrders();
-              context.pushNamed(MealTripsRoutes.HOME);
-            },
+            onPressed: () => context.pushNamed(MealTripsRoutes.HOME),
             buttonBgColor: MealTripsColors.white,
             buttonFgColor: MealTripsColors.vendorSideBgColor,
             buttonTitle: MealTripsOtherStrings.GO_BACK_HOME

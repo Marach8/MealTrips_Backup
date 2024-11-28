@@ -53,7 +53,7 @@ class MealTripsProductsEmptyStateWidget extends StatelessWidget {
 
               return MealTripsCustomContainer(
                 onTap: () async{
-                  final response = await ref.read(actionsProvider.notifier).gotoUploadProductScreen();
+                  final response = await ref.read(actionsProvider.notifier).ensureVendorIsApproved();
                   final response1 = response.first as GenericResponseModel;
                   final response2 = response.last as String?;
                   

@@ -49,15 +49,6 @@ class MealTripsPersonalDetailsTabVIew extends HookWidget {
                     );
                   }
                 ),
-                // Gap(10.w),
-                // GestureDetector(
-                //   child: Text(
-                //     MealTripsOtherStrings.REMOVE,
-                //     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                //       color: MealTripsColors.brandBlack,
-                //     ),
-                //   ),
-                // ),
                 Gap(10.w),
                 MealTripsCustomContainer(
                   onTap: () async{

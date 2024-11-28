@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final homeDetailsProvider = StateNotifierProvider<HomeDetailsNotifier,
     AsyncValue<LoginResponseModel?>>((ref) {
@@ -15,13 +14,13 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
   final HomeRepo homeRepo;
   List<Order>? _listOfOrders;
   WalletBalanceModel? _walletBalance;
-  TopMealsResponseModel? _topMeals;
+  TopSalesResponseModel? _topMeals;
   VendorProfileResponseModel? _vendorProfile;
   NotificationResponseModel? _notifications;
 
   List<Order>? get getListOfOrders => _listOfOrders;
   WalletBalanceModel? get getWalletBalance => _walletBalance;
-  TopMealsResponseModel? get getTopMeals => _topMeals;
+  TopSalesResponseModel? get getTopMeals => _topMeals;
   VendorProfileResponseModel? get getVendorProfile => _vendorProfile;
   NotificationResponseModel? get getNotifications => _notifications;
 
@@ -37,6 +36,20 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
     _vendorProfile = value;
   }
 
+
+  void setOrderStatus({
+    required String status,
+    required String orderId
+  }){
+    final indexOfOrder = _listOfOrders?.indexWhere(
+      (order) => order.id == orderId
+    );
+    if(indexOfOrder != null && indexOfOrder != -1){
+      _listOfOrders?[indexOfOrder].status = status;
+      fetchAllOrders();
+    }
+  }
+  
 
 
   Future<GenericResponseModel> fetchAllOrders() async {
@@ -95,7 +108,7 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       final result = response.when(
         successful: (result) {
           _topMeals = result.data;  
-          if((result.data?.meals ?? []).isEmpty){
+          if((result.data?.data ?? []).isEmpty){
             throw MealTripsOtherStrings.NO_TOP_SALES;
           }
           return GenericResponseModel(
@@ -130,6 +143,8 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
 
   Future<GenericResponseModel> fetchNotifications() async {
+    _notifications = null;
+    ref.invalidate(globalIntProvider(MealTripsOtherStrings.NOTIFICATIONS));
     MealTripsHelperFunctions.setAProvider(
       provider: globalBooleanProvider(MealTripsOtherStrings.NOTIFICATIONS),
       value: true, ref: ref
@@ -180,6 +195,12 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       final result = response.when(
         successful: (result){
           _notifications = null;
+          ref.invalidate(globalIntProvider(MealTripsOtherStrings.NOTIFICATIONS));
+          const refereshNotifId = ' ${MealTripsOtherStrings.NOTIFICATIONS} ';
+          MealTripsHelperFunctions.toggleABooleanProvider(
+            provider: globalBooleanProvider(refereshNotifId),
+            ref: ref
+          );
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: result.data?.responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
@@ -216,6 +237,19 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
           _notifications?.data?.notifications?.removeWhere(
             (notif) => listOfSelectedIds?.contains(notif.id) ?? false
           );
+          
+          final noOfNotifMsgs = ref.read(globalIntProvider(MealTripsOtherStrings.NOTIFICATIONS));
+          MealTripsHelperFunctions.setAProvider(
+            provider: globalIntProvider(MealTripsOtherStrings.NOTIFICATIONS),
+            ref: ref, value: noOfNotifMsgs - (listOfSelectedIds ?? []).length
+          );
+
+          const refereshNotifId = ' ${MealTripsOtherStrings.NOTIFICATIONS} ';
+          MealTripsHelperFunctions.toggleABooleanProvider(
+            provider: globalBooleanProvider(refereshNotifId),
+            ref: ref
+          );
+
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: MealTripsOtherStrings.SUCCESSFUL
@@ -241,31 +275,16 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
 
 
-  Future<GenericResponseModel> markSelectedNotifsAsRead({
-    required List<String> notifMsgsIds,
-    required String identity
-  }) async {
-    MealTripsHelperFunctions.setAProvider(
-      provider: globalBooleanProvider(identity),
-      value: true, ref: ref
-    );
+  Future<GenericResponseModel> markSelectedNotifsAsRead(List<String> notifMsgsIds) async {
     try{
       final response = await homeRepo.markSelectedNotifMsgs(selectedNotifs: notifMsgsIds);
 
       final result = response.when(
         successful: (result){
-          final indexOfNotif = _notifications?.data?.notifications?.indexWhere(
-            (notif) => notif.id == notifMsgsIds.first
-          );
-
-          if(indexOfNotif != null && indexOfNotif != -1) {
-            _notifications?.data?.notifications?[indexOfNotif].readAt = DateTime.now();
-          }
-
           final noOfNotifs = ref.read(globalIntProvider(MealTripsOtherStrings.NOTIFICATIONS));
           MealTripsHelperFunctions.setAProvider(
             provider: globalIntProvider(MealTripsOtherStrings.NOTIFICATIONS),
-            ref: ref, value: noOfNotifs - 1
+            ref: ref, value: noOfNotifs - notifMsgsIds.length
           );
 
           return GenericResponseModel(
@@ -288,7 +307,6 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
-    finally{ref.invalidate(globalBooleanProvider(identity));}
   }
 
 
@@ -303,6 +321,14 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
           for(NotificationItem item in (_notifications?.data?.notifications ?? [])){
             item.readAt ??= DateTime.now();
           }
+          
+          ref.invalidate(globalIntProvider(MealTripsOtherStrings.NOTIFICATIONS));
+
+          const refereshNotifId = ' ${MealTripsOtherStrings.NOTIFICATIONS} ';
+          MealTripsHelperFunctions.toggleABooleanProvider(
+            provider: globalBooleanProvider(refereshNotifId),
+            ref: ref
+          );
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: result.data?.responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
@@ -453,9 +479,16 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
     try{
       final response = await homeRepo.acceptOrder(uid: uid);
 
-      final result = await response.when(
-        successful: (result) async{
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.ACCEPT_ORDER));
+      final result = response.when(
+        successful: (result){
+          final indexOfAcceptedOrder = _listOfOrders?.indexWhere(
+            (order) => order.id == uid
+          );
+
+          if(indexOfAcceptedOrder != null && indexOfAcceptedOrder != -1){
+            _listOfOrders?[indexOfAcceptedOrder].status = OrderStatusEnum.accepted.name;
+          }
+          fetchAllOrders();
 
           return GenericResponseModel(
             isSuccessful: true,
@@ -463,26 +496,23 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
           );
         },
 
-        error: (error) async {
-          ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.ACCEPT_ORDER));
-          final responseMessage = error.error.message;
-
+        error: (error) {
           return GenericResponseModel(
             isSuccessful: false,
-            responseMessage: responseMessage
+            responseMessage: error.error.message
           );
         },
       );
 
       return result;
     }
-    catch(_){
-      ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.ACCEPT_ORDER));
+    catch(_){      
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.ACCEPT_ORDER));}
   }
 
 
@@ -537,7 +567,6 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
       final result = await response.when(
         successful: (result) async{
           _vendorProfile = result.data;
-          marach.log(result.data?.data?.id.toString() ?? '');
           await OneSignal.login(result.data?.data?.id.toString() ?? '');
           return GenericResponseModel(
             isSuccessful: true,

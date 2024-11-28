@@ -36,12 +36,17 @@ class _MealTripsAppState extends State<MealTripsApp> {
       minTextAdapt: true,
       useInheritedMediaQuery: true,
       splitScreenMode: true,
-      enableScaleText: () => true,
       enableScaleWH: () => true,
       ensureScreenSize: true,
       builder: (_, __) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(0.85)),
+        data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(0.83)),
         child: MaterialApp.router(
+          scrollBehavior: const MaterialScrollBehavior().copyWith(
+            dragDevices: {
+              PointerDeviceKind.mouse,
+              PointerDeviceKind.touch,
+            },
+          ),
           scaffoldMessengerKey: scaffoldMessengerKey,
           debugShowCheckedModeBanner: false,
           themeMode: ThemeMode.light,

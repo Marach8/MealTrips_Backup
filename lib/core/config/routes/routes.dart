@@ -193,11 +193,22 @@ final GoRouter goRouter = GoRouter(
         ),
 
         GoRoute(
+          name: MealTripsRoutes.ORDER_DELIVERED,
+          path: MealTripsRoutes.ORDER_DELIVERED,
+          builder: (_, state) => MealTripsOrderDeliveredSuccessScreen(orderAmount: state.extra as String)
+        ),
+        GoRoute(
+          name: MealTripsRoutes.ORDER_ENROUTE,
+          path: MealTripsRoutes.ORDER_ENROUTE,
+          builder: (_, state) => MealTripsOrderEnrouteScreen(priceOfOrder: state.extra as String)
+        ),
+
+        GoRoute(
           name: MealTripsRoutes.ORDER_ACCEPTED,
           path: MealTripsRoutes.ORDER_ACCEPTED,
           builder: (_, state){
-            final pendingOrder = state.extra as Order;
-            return MealTripsOrderAcceptedScreen(pendingOrder: pendingOrder);
+            final order = state.extra as Order;
+            return MealTripsOrderAcceptedScreen(order: order);
           } 
         ),
 
@@ -286,19 +297,6 @@ final GoRouter goRouter = GoRouter(
           name: MealTripsRoutes.VOUCHER_SUCCESS,
           path: MealTripsRoutes.VOUCHER_SUCCESS,
           builder: (_, __) => const MealTripsVoucherCreatedSuccessScreen()
-        ),
-        
-        GoRoute(
-          name: MealTripsRoutes.ORDER_DELIVERED,
-          path: MealTripsRoutes.ORDER_DELIVERED,
-          builder: (_, state){
-            return MealTripsOrderDeliveredSuccessScreen(orderAmount: state.extra as String);
-          }
-        ),
-        GoRoute(
-          name: MealTripsRoutes.ORDER_ENROUTE,
-          path: MealTripsRoutes.ORDER_ENROUTE,
-          builder: (_, state) => MealTripsOrderEnrouteScreen(priceOfOrder: state.extra as String)
         ),
       ]
     ),

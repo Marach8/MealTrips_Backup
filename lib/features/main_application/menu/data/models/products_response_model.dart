@@ -94,8 +94,7 @@ class VendorModel {
   final String? fullname;
   final String? businessName;
   final int? prepTime;
-  final dynamic longitude;
-  final dynamic latitude;
+  final String? longitude, latitude;
   final String? address;
   final dynamic rating;
 
@@ -122,10 +121,10 @@ class VendorModel {
       fullname: json['fullname'],
       businessName: json['business_name'],
       prepTime: json['prep_time'],
-      longitude: json['longitude']?.toDouble(),
-      latitude: json['latitude']?.toDouble(),
+      longitude: json['longitude'],
+      latitude: json['latitude'],
       address: json['address'],
-      rating: json['rating']?.toDouble(),
+      rating: json['rating'],
     );
   }
 }

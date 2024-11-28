@@ -76,7 +76,7 @@ class MealTripsEditVoucherScreen extends HookConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    MealTripsOtherStrings.CREATE_VOUCHER,
+                    '${MealTripsOtherStrings.EDIT} ${MealTripsOtherStrings.VOUCHER}',
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       fontWeight: MealTripsFontWeights.bold
                     ),
@@ -99,8 +99,7 @@ class MealTripsEditVoucherScreen extends HookConsumerWidget {
                   ),
               
                   Gap(20.h),
-                  const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PRODUCT_CATEGORY),
-                  const MealTripsShowSelectedCategoriesWidget(),
+                  const MealTripsProductCategoriesWidget2(),
                   const Align(
                     alignment: Alignment.centerRight,
                     child: MealTripsSelectCategoriesWidget(),

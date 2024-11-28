@@ -4,10 +4,10 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
   const MealTripsTopSalesPageViewWidget({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(context, ref) {
     final pageController = ref.watch(globalPageControllerProvider(MealTripsOtherStrings.TOP_SALES));
     final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.TOP_SALES));
-    final topMeals = ref.read(homeDetailsProvider.notifier).getTopMeals;
+    final topSales = ref.read(homeDetailsProvider.notifier).getTopMeals;
 
     if(isLoading ?? false){
       return Padding(
@@ -16,7 +16,7 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
       );
     }
 
-    if((topMeals?.meals ?? []).isEmpty){
+    if((topSales?.data ?? []).isEmpty){
       return Padding(
         padding: const EdgeInsets.all(15),
         child: MealTripsEmptyStateWidget(
@@ -66,43 +66,55 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
               Expanded(
                 child: PageView(
                   controller: pageController,
-                  children: (topMeals?.meals ?? []).map(
+                  children: (topSales?.data ?? []).map(
                     (item){
+                      final total = int.tryParse(item.totalSales ?? '');
+                      final isASale = (total ?? 0) == 1;
                       return  SingleChildScrollView(
                         physics: const BouncingScrollPhysics(),
                         child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ClipRRect(
                               borderRadius: BorderRadius.circular(10),
                               child: MealTripsImageLoaderWidget(
-                                imagePath: item.images?.first ?? MealTripsImageStrings.ONBOARDING_RECT,
+                                imagePath: item.product?.images?.first ?? MealTripsImageStrings.ONBOARDING_RECT,
                               ),
                             ),
                             const Gap(10),
                             Row(
                               children: [
                                 Text(
-                                  item.name ?? '',
+                                  item.product?.name ?? '',
                                   style: Theme.of(context).textTheme.headlineSmall
                                 ),
                                 const Spacer(),
                                 MealTripsCustomContainer(
-                                  color: MealTripsColors.brandrange.withOpacity(0.1),
+                                  color: MealTripsColors.brandOrange.withOpacity(0.1),
                                   radius: 2,
                                   padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
-                                  child: Text(
-                                    MealTripsOtherStrings.N + (item.price ?? '').toString(),
-                                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                      fontSize: MealTripsFontSizes.size14,
-                                      color: MealTripsColors.brandrange
-                                    ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const MealTripsImageLoaderWidget(
+                                        imagePath: MealTripsImageStrings.NAIRA_ICON3,
+                                        height: 15,
+                                      ),
+                                      Text(
+                                        (item.product?.price ?? 0).toString(),
+                                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                          fontSize: MealTripsFontSizes.size14,
+                                          color: MealTripsColors.brandrange
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 )
                               ],
                             ),
                             const Gap(10),
                             Text(
-                              item.description ?? '',
+                              item.product?.description ?? '',
                               maxLines: 10,
                               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                 color: MealTripsColors.brandBlack
@@ -115,7 +127,7 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
                                   imagePath: MealTripsImageStrings.BLACK_RECEIPT_ICON,
                                 ),
                                 Text(
-                                  '12 ORDERS',
+                                  isASale ? '${item.totalSales} ORDER' : '${item.totalSales} ORDERS',
                                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                                     color: MealTripsColors.darkGreenBgColor,
                                   ),
@@ -126,7 +138,7 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
                         
                                 const Gap(10),
                                 Text(
-                                  '10 DAYS AGO',
+                                  (item.lastOrdered ?? '').formatDateTime(),
                                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                                     color: MealTripsColors.darkGreenBgColor,
                                     fontWeight: MealTripsFontWeights.regular
@@ -146,20 +158,17 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
         ),
         const Gap(20),
         Align(
-            alignment: Alignment.center,
-            child: SmoothPageIndicator(
-              controller: pageController,
-              count: topMeals?.meals?.length ?? 0,
-              effect: ExpandingDotsEffect(
-                dotColor: MealTripsColors.unselectedIndicatorColor,
-                activeDotColor: MealTripsColors.brandrange,
-                 dotHeight: 8,
-                 spacing: 4,
-                 expansionFactor: 5,
-                 dotWidth: 8
-              ),
+          alignment: Alignment.center,
+          child: SmoothPageIndicator(
+            controller: pageController,
+            count: topSales?.data?.length ?? 0,
+            effect: ExpandingDotsEffect(
+              dotColor: MealTripsColors.unselectedIndicatorColor,
+              activeDotColor: MealTripsColors.brandrange,
+              dotHeight: 8, spacing: 4, expansionFactor: 5, dotWidth: 8
             ),
-          )
+          ),
+        )
       ],
     );
   }

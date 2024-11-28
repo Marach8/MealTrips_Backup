@@ -15,8 +15,6 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
 
     final includeToppings = businessType == MealTripsOtherStrings.RESTAURANT.toLowerCase();
 
-    final categoriesData = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
-
     final isLoading = ref.watch(businesDetailsProvider) is AsyncLoading;
 
     final validator = Validator();
@@ -85,32 +83,23 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                     ),
                   ),
                     
-                  Gap(30.h),
+                  Gap(40.h),
                   const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PRODUCT_NAME),
                   MealTripsTextFieldWidget(
                     controller: productNameController,
                     hintText: MealTripsOtherStrings.SAMPLE_PRODUCT_NAME,
                     validator: (text) => validator.validateField(textString: text,),
                   ),
-                    
+                   
                   Consumer(
-                    builder: (_, ref, __) {
-                      final uploadAsTopping = ref.watch(globalBooleanProvider(MealTripsOtherStrings.UPLOAD_AS_TOPPING));
-          
+                    builder: (_, ref1, __) {
+                      final uploadAsTopping = ref1.watch(globalBooleanProvider(MealTripsOtherStrings.UPLOAD_AS_TOPPING)) ?? false;
                       return MealTripsAnimatedCrossFadeWidget(
-                        condition:  uploadAsTopping ?? false,
+                        condition: uploadAsTopping,
                         firstChild: const SizedBox.shrink(),
-                        secondChild: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Gap(40.h),
-                            const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PRODUCT_CATEGORY),
-                            MealtripsCategoriesSelectionFieldWidget(
-                              populatingData: categoriesData,
-                              providerIdentity: MealTripsOtherStrings.SELECT_PRODUCT_CAT,
-                            ),
-                          ],
+                        secondChild: Padding(
+                          padding: EdgeInsets.only(top: 40.h),
+                          child: const MealtripsProductCategoriesWidget1(),
                         ),
                       );
                     }
@@ -347,59 +336,3 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
     );
   }
 }
-
-
-
-// class MealTripsShowSelectedToppingsWidget extends ConsumerWidget {
-//   const MealTripsShowSelectedToppingsWidget({super.key});
-
-//   @override
-//   Widget build(context, ref) {
-//     final listOfItems = ref.watch(globalObjectProvider(MealTripsOtherStrings.TOPPINGS)) as List?;
-//     List<ToppingModel> selectedToppings = [...(listOfItems ?? [])];
-
-//     return SingleChildScrollView(
-//       physics: const BouncingScrollPhysics(),
-//       scrollDirection: Axis.horizontal,
-//       child: Row(
-//         children: selectedToppings.map(
-//           (topping){
-//             return Consumer(
-//               builder: (_, ref, __) {
-//                 final isDeselected = ref.watch(globalBooleanProvider(topping.name ?? '')) ?? false;
-//                 return MealTripsAnimatedCrossFadeWidget(
-//                   condition: isDeselected,
-//                   firstChild: const SizedBox.shrink(),
-//                   secondChild: Column(
-//                     mainAxisSize: MainAxisSize.min,
-//                     children: [
-//                       GestureDetector(
-//                         onTap: (){
-//                           MealTripsHelperFunctions.setAProvider(
-//                             provider: globalBooleanProvider(topping.name ?? ''),
-//                             value: true, widgetRef: ref
-//                           );
-//                           ref.invalidate(globalBooleanProvider(topping.image ?? ''));
-//                         },
-//                         child: Icon(Icons.cancel_outlined, color: MealTripsColors.redColor),
-//                       ),
-//                       MealTripsCustomContainer(
-//                         height: 200.h, width: 100.w,
-//                         child: Image.network(
-//                           topping.image ?? '',
-//                           loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
-//                             return Center(child: child);
-//                           },
-//                         )
-//                       )
-//                     ],
-//                   ),
-//                 );
-//               }
-//             );
-//           }
-//         ).toList()
-//       ),
-//     );
-//   }
-// }

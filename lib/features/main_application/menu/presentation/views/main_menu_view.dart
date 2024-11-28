@@ -30,9 +30,24 @@ class MealTripsMainMenuViewWidget extends StatelessWidget {
             ),
           ),
 
-          SizedBox(
-            width: MealTripsHelperFunctions.getScreenWidth(context),
-            child: const MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.ONBOARDING_RECT)
+          Consumer(
+            builder: (_, ref, __) {
+              final vendorProfile = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+              final data = vendorProfile?.data;
+              final imageFile = ref.watch(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
+
+              return MealTripsCustomContainer(
+                radius: 10.r, height: 200.h,
+                clipBehavior: Clip.hardEdge,
+                width: MealTripsHelperFunctions.getScreenWidth(context),
+                color: MealTripsColors.uploadProductBgColor,
+                child: imageFile == null ? MealTripsImageLoaderWidget(
+                  imagePath: data?.photo ?? '',
+                  boxFit: BoxFit.cover,
+                )
+                  : FittedBox(fit: BoxFit.cover, child: Image.file(imageFile))
+              );
+            }
           ),
 
           Padding(

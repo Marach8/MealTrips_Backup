@@ -26,6 +26,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
   List<BankData>? get getBanksData => _listOfBankData;
   List<CategoryData>? get getCategoriesData => _listOfCategoryData;
 
+
   Future<GenericResponseModel> getCountries() async {
     state = const AsyncLoading();
     try{
@@ -451,7 +452,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
             return GenericResponseModel(
               isSuccessful: true,
-              responseMessage: MealTripsOtherStrings.SUCCESSFUL
+              responseMessage: result.data?.responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
             );
           },
           error: (error) => GenericResponseModel(
@@ -510,7 +511,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
             return GenericResponseModel(
               isSuccessful: true,
-              responseMessage: MealTripsOtherStrings.SUCCESSFUL
+              responseMessage: result.data?.responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
             );
           },
           error: (error) => GenericResponseModel(
@@ -537,8 +538,11 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
 
 
 
-  Future<GenericResponseModel> getProductCategories() async {
-    state = const AsyncLoading();
+  Future<GenericResponseModel> fetchProductCategories() async {
+    MealTripsHelperFunctions.setAProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.FETCH_CATS),
+      value: true, ref: ref
+    );
     try{
       final response = await postAuthRepo.getProductCategories();
 
@@ -564,6 +568,6 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
-    finally{state = const AsyncData(null);}
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.FETCH_CATS));}
   }
 }

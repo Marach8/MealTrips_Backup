@@ -24,11 +24,15 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
   
               MealTripsListTileWithWhiteTileColor(
                 onTap: () async{
-                  final response = await ref.read(actionsProvider.notifier).gotoUploadProductScreen();
+                  final response = await ref.read(actionsProvider.notifier).ensureVendorIsApproved();
                   final response1 = response.first as GenericResponseModel;
                   final response2 = response.last as String?;
                   
                   if(context.mounted && response1.isSuccessful!){
+                    final categories = ref.read(businesDetailsProvider.notifier).getCategoriesData;
+                    if((categories ?? []).isEmpty){
+                      ref.read(businesDetailsProvider.notifier).fetchProductCategories();
+                    }
                     context.pushNamed(MealTripsRoutes.UPLOAD_PRODUCT, extra: response2 ?? '');
                   }
                   else{
@@ -43,19 +47,10 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
               MealTripsListTileWithWhiteTileColor(
                 onTap: ()async{
                   final txns = ref.read(accountProvider.notifier).getVendorTxns;
-                  if(txns != null){
-                    context.pushNamed(MealTripsRoutes.WALLET);
+                  if(txns == null){
+                    ref.read(accountProvider.notifier).fetchVendorTxns();                    
                   }
-                  else{
-                    final response = await ref.read(accountProvider.notifier).getAllVendorTxns();
-                    await Future.delayed(const Duration(milliseconds: 700));
-                    if(context.mounted && response.isSuccessful!){
-                      context.pushNamed(MealTripsRoutes.WALLET);
-                    }
-                    else {
-                      await showSuccessOrFailureNotification(response: response);
-                    }
-                  }
+                  context.pushNamed(MealTripsRoutes.WALLET);
                 },
                 leadingImagePath: MealTripsImageStrings.EYE_IN_BOX_ICON,
                 subtitle: MealTripsOtherStrings.MY_EARNINGS_DESC,

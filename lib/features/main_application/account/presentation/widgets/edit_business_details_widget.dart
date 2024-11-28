@@ -24,46 +24,24 @@ class MealTripsBusinessDetailsTabView extends HookWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(
-              width: double.infinity,
-              child: MealTripsImageLoaderWidget(imagePath: MealTripsImageStrings.ONBOARDING_RECT)
+            Consumer(
+              builder: (_, ref, __) {
+                final imageFile = ref.watch(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
+                return MealTripsCustomContainer(
+                  radius: 10.r, height: 200.h,
+                  clipBehavior: Clip.hardEdge,
+                  width: MealTripsHelperFunctions.getScreenWidth(context),
+                  color: MealTripsColors.uploadProductBgColor,
+                  child: imageFile == null ? MealTripsImageLoaderWidget(
+                    imagePath: data?.photo ?? '',
+                    boxFit: BoxFit.cover,
+                  )
+                    : FittedBox(fit: BoxFit.cover, child: Image.file(imageFile))
+                );
+              }
             ),
-            Gap(15.h),
             
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.end,
-            //   children: [
-            //     Text(
-            //       MealTripsOtherStrings.REMOVE,
-            //       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            //         color: MealTripsColors.brandBlack,
-            //       ),
-            //     ),
-            
-            //     Gap(20.w),
-            
-            //     MealTripsCustomContainer(
-            //       padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
-            //       color: MealTripsColors.vendorSideBgColor.withOpacity(0.1),
-            //       radius: 5,
-            //       child: Row(
-            //         children: [
-            //           const Icon(Icons.add_photo_alternate_outlined, size: 15,),
-            //           Gap(5.h),
-            //           Text(
-            //             MealTripsOtherStrings.UPDATE,
-            //             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            //               color: MealTripsColors.vendorSideBgColor,
-            //               fontWeight: MealTripsFontWeights.bold
-            //             ),
-            //           ),
-            //         ],
-            //       ),
-            //     ),
-            //   ],
-            // ),
-            
-            Gap(20.h),
+            Gap(30.h),
             const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.BIZ_NAME),
             MealTripsTextFieldWidget(
               controller: bizNameCntrlr,

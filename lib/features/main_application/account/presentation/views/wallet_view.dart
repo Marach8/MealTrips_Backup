@@ -40,8 +40,8 @@ class MealTripsWalletScreen extends StatelessWidget {
 
                   if((vendorTxns?.data?.data ?? []).isEmpty ){
                     return MealTripsEmptyStateWidget(
-                      subtitle: 'Your transactions will appear here...',
-                      onTap: () => ref.read(accountProvider.notifier).getAllVendorTxns()
+                      subtitle: MealTripsOtherStrings.TXNS_WILL_APPEAR_HERE,
+                      onTap: () => ref.read(accountProvider.notifier).fetchVendorTxns()
                     );
                   }
                   
@@ -63,8 +63,8 @@ class MealTripsWalletScreen extends StatelessWidget {
                                 onTap: () {},
                                 type: txn.type ?? '',
                                 subtitle: MealTripsHelperFunctions.formatSendingTime(txn.createdAt.toString()),
-                                title: txn.service ?? '',
-                                trailingPrice: txn.totalBalance.toString()
+                                title: (txn.service ?? '').formatTxnStatus(),
+                                trailingPrice: txn.amount.toString()
                               );
                             }
                           ),

@@ -1,10 +1,10 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsOrderAcceptedScreen extends ConsumerWidget {
-  final Order pendingOrder;
+  final Order order;
   const MealTripsOrderAcceptedScreen({
     super.key,
-    required this.pendingOrder
+    required this.order
   });
 
   @override
@@ -45,9 +45,9 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
               
                     const MealTripsRowOfOrderSummaryWidget(), 
               
-                    ...(pendingOrder.items ?? []).map(
+                    ...(order.items ?? []).map(
                       (item){
-                        final plateNumber = (pendingOrder.items?.indexOf(item) ?? 0) + 1;
+                        final plateNumber = (order.items?.indexOf(item) ?? 0) + 1;
 
                         return Padding(
                           padding: EdgeInsets.only(top: 20.h),
@@ -111,14 +111,14 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                     Gap(30.h),
             
                     Text(
-                      MealTripsOtherStrings.N + (pendingOrder.total.toString()),
+                      MealTripsOtherStrings.N + (order.total.toString()),
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
                         fontSize: MealTripsFontSizes.size24
                       )
                     ),
                     Gap(15.h),
                     MealTripsRowOfNameOfCustomer(
-                      customerName: MealTripsOtherStrings.ORDER_BY + pendingOrder.user!.firstname!,
+                      customerName: MealTripsOtherStrings.ORDER_BY + order.user!.firstname!,
                     )
                   ],
                 ),
@@ -139,7 +139,7 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                     final locationId = await showGetVendorLocationDialog(context);
                     if(locationId != null){
                       final response = await ref.read(orderDetailProvider.notifier).requestDispatcher(
-                        orderUid: pendingOrder.id ?? '',
+                        orderUid: order.id ?? '',
                         locationId: locationId
                       );
                       

@@ -22,7 +22,7 @@ class MealTripsHelpAndSupportScreen extends ConsumerWidget {
                 ListTile(
                   onTap: ()async => ref.read(accountProvider.notifier).getPhoneCallNumber().then(
                     (response)async{
-                      await Future.delayed(const Duration(seconds:1));
+                      await Future.delayed(const Duration(milliseconds: 300));
                       if(context.mounted && !response.isSuccessful!){
                         showSuccessOrFailureNotification(response: response);
                       }
@@ -55,7 +55,7 @@ class MealTripsHelpAndSupportScreen extends ConsumerWidget {
                 ListTile(
                   onTap: ()async => ref.read(accountProvider.notifier).getWhatsAppChatNumber().then(
                     (response)async{
-                      await Future.delayed(const Duration(milliseconds: 700));
+                      await Future.delayed(const Duration(milliseconds: 300));
                       if(context.mounted && !response.isSuccessful!){
                         showSuccessOrFailureNotification(response: response);
                       }

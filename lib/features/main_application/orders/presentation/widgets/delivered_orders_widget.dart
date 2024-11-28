@@ -11,7 +11,7 @@ class MealTripsDeliveredOrdersTabView extends ConsumerWidget{
   Widget build(BuildContext context, WidgetRef ref) {
     if(deliveredOrders == null || deliveredOrders!.isEmpty){
       return MealTripsEmptyStateWidget(
-        subtitle: 'You currently have no delivered orders',
+        subtitle: MealTripsOtherStrings.NO_DELIVERED_ORDERS,
         onTap: () => ref.read(homeDetailsProvider.notifier).fetchAllOrders()
       );
     }
@@ -40,17 +40,20 @@ class MealTripsDeliveredOrdersTabView extends ConsumerWidget{
                 ),
               ),
               title: Text(
-                MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
+                (deliveredOrder.user?.firstname ?? MealTripsOtherStrings.NEW_USER) + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   fontSize: MealTripsFontSizes.size14
                 ),
               ),
               subtitle: Text(
-                MealTripsHelperFunctions.formatSendingTime(orderTime),
+                (orderTime ?? '').formatDateTime(showDetailed: true),
                 style: Theme.of(context).textTheme.bodySmall
               ),
               trailing: GestureDetector(
-                onTap: (){},
+                onTap: () => context.pushNamed(
+                  MealTripsRoutes.ORDER_DELIVERED,
+                  extra: deliveredOrder.total.toString()
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

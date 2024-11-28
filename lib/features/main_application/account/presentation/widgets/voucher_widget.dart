@@ -18,18 +18,18 @@ class MealTripsVoucherWidget extends StatelessWidget {
             Consumer(
               builder: (_, ref, __) {
                 final newText = MealTripsOtherStrings.ENABLE_VOUCHER + (couponData.uuid ?? '');
-                final enable = ref.watch(globalBooleanProvider(newText));
+                final enable = ref.watch(globalBooleanProvider(newText)) ?? false;
 
                 return MealTripsTwoWidgetsScalingAnimatedSwitcher(
-                  condition: enable ?? false,
-                  secondChild: Text(
+                  condition: enable,
+                  firstChild: Text(
                     key: UniqueKey(),
                     MealTripsOtherStrings.ENABLE_VOUCHER,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontSize: MealTripsFontSizes.size16,
                     ),                    
                   ),
-                  firstChild: Text(
+                  secondChild: Text(
                     key: UniqueKey(),
                     MealTripsOtherStrings.REVOKE_VOUCHER,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
@@ -171,6 +171,10 @@ class MealTripsVoucherWidget extends StatelessWidget {
                               MealTripsHelperFunctions.initializeVoucherEditFields(
                                 ref: ref, couponData: couponData
                               );
+                              final cats = ref.read(businesDetailsProvider.notifier).getCategoriesData;
+                              if((cats ?? []).isEmpty){
+                                ref.read(businesDetailsProvider.notifier).fetchProductCategories();
+                              }
                               context.pushNamed(
                                 MealTripsRoutes.EDIT_VOUCHER,
                                 extra: couponData

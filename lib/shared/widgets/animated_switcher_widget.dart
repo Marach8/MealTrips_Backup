@@ -10,12 +10,12 @@ class MealTripsMultipleWidgetsAnimatedSwitcher extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     return AnimatedSwitcher(
-      duration: Duration(seconds: duration ?? 2),
-      reverseDuration: Duration(seconds: duration ?? 2),
+      duration: Duration(milliseconds: duration ?? 500),
+      reverseDuration: Duration(milliseconds: duration ?? 500),
       switchInCurve: Curves.easeIn,
-      switchOutCurve: Curves.easeIn,
+      switchOutCurve: Curves.easeOut,
       transitionBuilder: (child, animation) {
         return ScaleTransition(
           scale: animation,
@@ -45,8 +45,8 @@ class MealTripsTwoWidgetsScalingAnimatedSwitcher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
-      duration: Duration(milliseconds: duration ?? 1000),
-      reverseDuration: Duration(milliseconds: duration ?? 1000),
+      duration: Duration(milliseconds: duration ?? 500),
+      reverseDuration: Duration(milliseconds: duration ?? 500),
       switchInCurve: Curves.easeIn,
       switchOutCurve: Curves.easeIn,
       transitionBuilder: (child, animation) {

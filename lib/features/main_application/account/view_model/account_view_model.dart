@@ -26,7 +26,8 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
   GetEarningsResponseModel? get getMyEarnings => _myEarnings;
   TxnResponseModel? get getVendorTxns => _vendorTxns;
 
-  Future<GenericResponseModel> getAllVendorTxns() async {
+
+  Future<GenericResponseModel> fetchVendorTxns() async {
     state = const AsyncLoading();
     try{
       final response = await accountRepo.getVendorTxns();
@@ -260,6 +261,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       final result = response.when(
         successful: (result) {          
           ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
+          ref.read(menuProvider.notifier).fetchVendorOpeningHours();
           MealTripsHelperFunctions.resetProvidersUsedInCompleteProfile(ref: ref);
 
           return GenericResponseModel(
@@ -291,11 +293,11 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       provider: globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER),
       value: true, ref: ref
     );
-    final response1 = await getVendorVouchers();
+    final response1 = await fetchVendorVouchers();
     if(response1.isSuccessful!){
       final data = ref.read(businesDetailsProvider.notifier).getCategoriesData;
       if((data ?? []).isEmpty){
-        final response2 = await ref.read(businesDetailsProvider.notifier).getProductCategories();
+        final response2 = await ref.read(businesDetailsProvider.notifier).fetchProductCategories();
         ref.invalidate(globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER));
         return response2;
       }
@@ -313,7 +315,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
 
 
-  Future<GenericResponseModel> getVendorVouchers() async {
+  Future<GenericResponseModel> fetchVendorVouchers() async {
     MealTripsHelperFunctions.setAProvider(
       provider: globalBooleanProvider(MealTripsOtherStrings.VOUCHER),
       value: true, ref: ref
@@ -775,6 +777,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
   
   Future<GenericResponseModel> getMyProgramsAndMyEarnings() async {
+    _activePrograms = null; _myEarnings = null;
     const text = MealTripsOtherStrings.REFERAL_PROGRAM + MealTripsOtherStrings.MY_EARNINGS;
     MealTripsHelperFunctions.setAProvider(
       provider: globalBooleanProvider(text),

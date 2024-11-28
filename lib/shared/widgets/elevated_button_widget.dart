@@ -25,7 +25,7 @@ class MealTripsElevatedButtonWidget extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: buttonBgColor,
         foregroundColor: buttonFgColor,
-        fixedSize: Size(MealTripsHelperFunctions.getScreenWidth(context), 45.r)
+        fixedSize: Size(MealTripsHelperFunctions.getScreenWidth(context), 50.r)
       ),
       onPressed: onPressed,
       child: MealTripsTwoWidgetsScalingAnimatedSwitcher(

@@ -11,13 +11,8 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
     final pendingOrders = allOrders?.where(
       (order) => order.status == OrderStatusEnum.pending.name
     ).toList();
-
-    final deliveredOrders = allOrders?.where(
-      (order) => order.status == OrderStatusEnum.completed.name
-    ).toList();
-
+    
     final noPendingOrders = (pendingOrders ?? []).isEmpty;
-    final noDeliveredOrders = (deliveredOrders ?? []).isEmpty;
 
     return MealTripsCustomContainer(
       radius: 8.r,

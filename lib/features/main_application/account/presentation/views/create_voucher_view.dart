@@ -127,8 +127,8 @@ class MealTripsCreateNewVoucherScreen extends HookConsumerWidget {
                   ),
               
                   Gap(20.h),
-                  const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PRODUCT_CATEGORY),
-                  const MealTripsShowSelectedCategoriesWidget(),
+                  Gap(20.h),
+                  const MealTripsProductCategoriesWidget2(),
                   const Align(
                     alignment: Alignment.centerRight,
                     child: MealTripsSelectCategoriesWidget(),

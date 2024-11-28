@@ -126,6 +126,11 @@ class MealTripsHelperFunctions{
       value: couponData.amountType?.capitalize, widgetRef: ref
     );
 
+    setAProvider(
+      provider: globalStringProvider(MealTripsOtherStrings.CHOOSE_ELIGIBLE_USERS),
+      value: couponData.eligibleUsers?.capitalize, widgetRef: ref
+    );
+
     if((couponData.categories ?? []).isEmpty){
       final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
       listOfCatNames = (data).map(

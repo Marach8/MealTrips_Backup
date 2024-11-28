@@ -32,7 +32,7 @@ class Order {
   final String? id;
   final num? deliveryFee;
   final num? total;
-  final String? status;
+  String? status;
   final String? paymentMethod;
   final String? orderNumber;
   final num? mealCount;

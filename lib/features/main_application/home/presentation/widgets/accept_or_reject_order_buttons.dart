@@ -36,6 +36,8 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
                     final orders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
                     orders!.removeWhere((order) => order.id == pendingOrder.id);
                     ref.read(homeDetailsProvider.notifier).setOrders = orders;
+                    await Future.delayed(const Duration(milliseconds: 500));
+                    if(context.mounted){context.pop();}
                   }
                 }
               }

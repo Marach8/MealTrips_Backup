@@ -6,7 +6,7 @@ class MealTripsPurchaseCostWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final paymentMade = order.paymentMethod == null;
+    final paymentMade = order.paymentMethod != null;
 
     return MealTripsCustomContainer(
       padding: const EdgeInsets.fromLTRB(15, 20, 15, 20),

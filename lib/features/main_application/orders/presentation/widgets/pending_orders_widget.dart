@@ -44,13 +44,13 @@ class MealTripsPendingOrdersTabView extends ConsumerWidget{
                 ),
               ),
               title: Text(
-                pendingOrder.user!.firstname! + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
+                (pendingOrder.user?.firstname ?? MealTripsOtherStrings.NEW_USER) + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   fontSize: MealTripsFontSizes.size14
                 ),
               ),
               subtitle: Text(
-                MealTripsHelperFunctions.formatSendingTime(orderTime),
+                (orderTime ?? '').formatDateTime(showDetailed: true),
                 style: Theme.of(context).textTheme.bodySmall
               ),
               trailing: MealTripsCircleAvatar(

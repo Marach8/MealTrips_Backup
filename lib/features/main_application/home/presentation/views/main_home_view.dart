@@ -83,7 +83,8 @@ class MealTripsHomeViewWidget extends StatelessWidget {
                 final listOfOrders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
 
                 final pendingOrders = listOfOrders?.where(
-                  (order) => order.status == MealTripsOtherStrings.PENDING.toLowerCase()
+                  (order) => order.status == OrderStatusEnum.pending.name || 
+                    order.status == OrderStatusEnum.pending_payment.name
                 ).toList();
                 
                 if(isLoading){
@@ -155,9 +156,24 @@ class MealTripsHomeViewWidget extends StatelessWidget {
                                 fontSize: MealTripsFontSizes.size14
                               ),
                             ),
-                            subtitle: Text(
-                              formattedTime,
-                              style: Theme.of(context).textTheme.bodySmall
+                            subtitle: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  (orderTime ?? '').formatDateTime(showDetailed: true),
+                                  style: Theme.of(context).textTheme.bodySmall
+                                ),
+                                Gap(20.w),
+                                Expanded(
+                                  child: Text(
+                                    maxLines: 2,
+                                    orderTime ?? '',
+                                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: MealTripsColors.brandOrange
+                                    )
+                                  ),
+                                ),
+                              ],
                             ),
                             trailing: const Icon(Icons.keyboard_arrow_right_sharp),
                           ),

@@ -9,6 +9,7 @@ class MealTripsProcessingOrdersTabView extends ConsumerWidget{
 
   @override
   Widget build(context, ref) {
+    
     if(processingOrders == null || processingOrders!.isEmpty){
       return MealTripsEmptyStateWidget(
         subtitle: MealTripsOtherStrings.NO_PROCESSING_ORDERS,
@@ -41,7 +42,7 @@ class MealTripsProcessingOrdersTabView extends ConsumerWidget{
                 ),
               ),
               title: Text(
-                processingOrder.user!.firstname! + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
+                (processingOrder.user?.firstname ?? MealTripsOtherStrings.NEW_USER) + MealTripsOtherStrings.JUST_PLACED_AN_ORDER,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   fontSize: MealTripsFontSizes.size14
                 ),
@@ -51,7 +52,7 @@ class MealTripsProcessingOrdersTabView extends ConsumerWidget{
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    MealTripsHelperFunctions.formatSendingTime(orderTime),
+                    (orderTime ?? '').formatDateTime(showDetailed: true),
                     style: Theme.of(context).textTheme.bodySmall
                   ),
                   Gap(5.h),
@@ -90,33 +91,48 @@ class MealTripsProcessingOrdersTabView extends ConsumerWidget{
                     ),
                     secondChild: GestureDetector(
                       onTap: () async{
-                        final response = await ref.read(orderDetailProvider.notifier).getRiderStatusForAnOrder(processingOrder.id ?? '');
-                        await Future.delayed(const Duration(milliseconds: 500));
-                        if(context.mounted && response.isSuccessful!){
-                          final riderStatus = ref.read(orderDetailProvider.notifier).riderStatusResponse;
-                          
-                          if(riderStatus?.data?.status == RiderStatusEnum.rider_picked_up_order.name){
-                            context.pushNamed(
-                              MealTripsRoutes.ORDER_ENROUTE,
-                              extra: riderStatus?.data?.order?.subTotal.toString()
-                            );
+                        final orderStatus = processingOrder.status;
+                        if(orderStatus == OrderStatusEnum.accepted.name){
+                          context.pushNamed(
+                            MealTripsRoutes.ORDER_ACCEPTED,
+                            extra: processingOrder
+                          );
+                        }
+
+                        else{
+                          final response = await ref.read(orderDetailProvider.notifier).getRiderStatusForAnOrder(processingOrder.id ?? '');
+                          await Future.delayed(const Duration(milliseconds: 500));
+                          if(context.mounted && response.isSuccessful!){
+                            final riderStatus = ref.read(orderDetailProvider.notifier).riderStatusResponse;
+                            
+                            if(riderStatus?.data?.status == RiderStatusEnum.rider_picked_up_order.name){
+                              context.pushNamed(
+                                MealTripsRoutes.ORDER_ENROUTE,
+                                extra: riderStatus?.data?.order?.subTotal.toString()
+                              );
+                            }
+                            else if(riderStatus?.data?.status == RiderStatusEnum.order_delivered.name){
+                              ref.read(homeDetailsProvider.notifier).setOrderStatus(
+                                status: OrderStatusEnum.completed.name, 
+                                orderId: processingOrder.id ?? ''
+                              );
+                              context.pushNamed(
+                                MealTripsRoutes.ORDER_DELIVERED,
+                                extra: riderStatus?.data?.order?.subTotal.toString()
+                              );
+                            }
+                            else {
+                              await showDispatcherComingDialog(
+                                context: context,
+                                status: riderStatus!
+                              );
+                            }
                           }
-                          else if(riderStatus?.data?.status == RiderStatusEnum.order_delivered.name){
-                            context.pushNamed(
-                              MealTripsRoutes.ORDER_DELIVERED,
-                              extra: riderStatus?.data?.order?.subTotal.toString()
-                            );
-                          }
-                          else {
-                            await showDispatcherComingDialog(
-                              context: context,
-                              status: riderStatus!
-                            );
+                          else if(!response.isSuccessful!){
+                            showSuccessOrFailureNotification(response: response);
                           }
                         }
-                        else if(!response.isSuccessful!){
-                          showSuccessOrFailureNotification(response: response);
-                        }
+                        
                       },
                       child: Row(
                         mainAxisSize: MainAxisSize.min,

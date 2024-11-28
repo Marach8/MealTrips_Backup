@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final menuProvider = StateNotifierProvider<MenuNotifier,
     AsyncValue<GenericResponseModel?>>((ref) {
@@ -24,43 +23,37 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
   OpenOrClosedResponseModel? get getVendorIsOpenOrClosed => _vendorIsOpenOrClosed;
 
 
-  Future<GenericResponseModel> getVendorOpeningHours() async {
+  Future<GenericResponseModel> fetchVendorOpeningHours() async {
     state = const AsyncLoading();
     try{
       final response = await menuRepo.getOpeningHours();
 
-      final result = await response.when(
-        successful: (result) async{
+      final result = response.when(
+        successful: (result) {
           final responseMessage = result.data?.message;
           _openingHours = result.data;
-          state = const AsyncData(null);
-          
+
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: responseMessage ?? MealTripsOtherStrings.PSWRD_RESET_SUCCESS
           );
         },
 
-        error: (error) async {
-          state = AsyncError(error, StackTrace.current);
-          final responseMessage = error.error.message;      
-
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: responseMessage
-          );
-        },
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
       );
 
       return result;
     }
     catch (e){
-      state = const AsyncData(null);
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
-    }    
+    }
+    finally{state = const AsyncData(null);} 
   }
 
 
