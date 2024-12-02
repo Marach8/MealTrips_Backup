@@ -1,9 +1,6 @@
 export 'container_with_vendor_balance_widget.dart';
-export 'finish_setting_up_profile_widget.dart';
 export 'notification_widget.dart';
 export 'top_sales_page_view.dart';
-export 'purchase_cost_widget.dart';
-export 'accept_or_reject_order_buttons.dart';
-export 'row_of_order_summary.dart';
-export 'row_of_customer_name.dart';
-export 'request_dispatch_location_bottom_sheet_content.dart';
+export 'home_widgets_export.dart';
+export 'notification_drop_down.dart';
+export 'pending_orders_in_home.dart';

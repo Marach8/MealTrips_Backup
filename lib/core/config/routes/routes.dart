@@ -211,13 +211,7 @@ final GoRouter goRouter = GoRouter(
             return MealTripsOrderAcceptedScreen(order: order);
           } 
         ),
-
-        GoRoute(
-          name: MealTripsRoutes.CHOOSE_LOCATION,
-          path: MealTripsRoutes.CHOOSE_LOCATION,
-          builder: (_, __) => const MealTripsChooseLocationScreen()
-        ),
-
+        
         GoRoute(
           name: MealTripsRoutes.NOTIFICATIONS,
           path: MealTripsRoutes.NOTIFICATIONS,

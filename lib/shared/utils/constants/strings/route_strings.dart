@@ -26,7 +26,6 @@ class MealTripsRoutes{
 
   static const FULL_ORDER_REQUEST = 'full_order_request';
   static const ORDER_ACCEPTED = 'order_accepted';
-  static const CHOOSE_LOCATION = 'choose_location';
   static const EDIT_PRODUCT = 'edit_product';
   static const EDIT_TOPPINGS = 'edit_toppings';
   static const ORDER_DELIVERED = 'order_delivered';

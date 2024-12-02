@@ -8,10 +8,8 @@ class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
     final isLoading = ref.watch(menuProvider) is AsyncLoading;
 
     if(isLoading){
-      return Center(
-        child: MealTripsLoadingIndicatorWidget(
-          color: MealTripsColors.vendorSideBgColor,
-        ),
+      return MealTripsLoadingIndicatorWidget(
+        color: MealTripsColors.vendorSideBgColor,
       );
     }
     

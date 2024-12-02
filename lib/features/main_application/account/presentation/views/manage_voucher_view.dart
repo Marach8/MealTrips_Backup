@@ -37,30 +37,30 @@ class MealTripsManageVoucherScreen extends StatelessWidget {
                     showSuccessOrFailureNotification(response: response);
                   }
                 },
-              ) : SingleChildScrollView(
-                key: const ValueKey(3),
+              ) : ListView.builder(
                 padding: const EdgeInsets.fromLTRB(15, 0, 15, 2 * kBottomNavigationBarHeight),
                 physics: const BouncingScrollPhysics(),
-                child: Column(
-                  children: (vouchers?.data?.data ?? []).map(
-                    (couponData) => Consumer(
-                      builder: (_, ref, __) {
-                        final identity = (couponData.uuid ?? '') + MealTripsOtherStrings.DELETE;
-                        final shouldDelete = ref.watch(globalBooleanProvider(identity)) ?? false;
-              
-                        return MealTripsAnimatedCrossFadeWidget(
-                          condition: shouldDelete,
-                          firstChild: const SizedBox.shrink(),
-                          secondChild: Visibility(
-                            visible: !shouldDelete,
-                            child: MealTripsVoucherWidget(couponData: couponData)
-                          ),
-                        );
-                      }
-                    )
-                  ).toList(),
-                ),
-              ),
+                key: const ValueKey(3),
+                itemCount: vouchers?.data?.data?.length,
+                itemBuilder: (_, listIndex){
+                  final couponData = vouchers?.data?.data?.elementAt(listIndex);
+                  return Consumer(
+                    builder: (_, ref, __) {
+                      final identity = (couponData?.uuid ?? '') + MealTripsOtherStrings.DELETE;
+                      final shouldDelete = ref.watch(globalBooleanProvider(identity)) ?? false;
+            
+                      return MealTripsAnimatedCrossFadeWidget(
+                        condition: shouldDelete,
+                        firstChild: const SizedBox.shrink(),
+                        secondChild: Visibility(
+                          visible: !shouldDelete,
+                          child: MealTripsVoucherWidget(couponData: couponData ?? CouponData())
+                        ),
+                      );
+                    }
+                  );
+                },
+              )
             );
           }
         ),

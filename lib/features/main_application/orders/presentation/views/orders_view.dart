@@ -5,6 +5,8 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
 
   @override
   Widget build(context, ref) {
+    ref.watch(globalBooleanProvider(MealTripsOtherStrings.REFRESH_ORDERS));
+    
     final isLoading = ref.watch(homeDetailsProvider) is AsyncLoading;
     final allOrders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
 
@@ -37,12 +39,33 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
           child: Column(
             children: [
               const Gap(30),
-              isLoading ? MealTripsLoadingIndicatorWidget(
-                color: MealTripsColors.brandPurple, 
-                size: 25.dg, strokeWidth: 2,
-              ) : const SizedBox.shrink(),
-              isLoading ? const Gap(30) : const SizedBox.shrink(),
-      
+              isLoading ? Padding(
+                padding: EdgeInsets.only(bottom: 30.h),
+                child: MealTripsLoadingIndicatorWidget(
+                  color: MealTripsColors.brandPurple, 
+                  size: 25.h, strokeWidth: 2,
+                ),
+              ) : Consumer(
+                builder: (_, ref1, __) {
+                  final shouldShow = ref1.watch(globalBooleanProvider(MealTripsOtherStrings.CHECKOUT_NEW_ORDERS)) ?? false;
+                  return MealTripsAnimatedCrossFadeWidget(
+                    condition: shouldShow,
+                    secondChild: const SizedBox.shrink(),
+                    firstChild: MealTripsCustomContainer(
+                      onTap: () => ref.read(homeDetailsProvider.notifier).fetchAllOrders(),
+                      alignment: Alignment.centerLeft,
+                      padding: EdgeInsets.only(left: 20.w),
+                      child: Text(
+                        MealTripsOtherStrings.CHECKOUT_NEW_ORDERS,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: MealTripsColors.brandGreen
+                        )
+                      ),
+                    ),
+                  );
+                }
+              ),
+                
               MealTripsCustomContainer(
                 width: MealTripsHelperFunctions.getScreenWidth(context),
                 child: TabBar(

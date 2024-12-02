@@ -38,9 +38,9 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
                   else if(!allParametersPresent){index = 2;}
 
                   Future.delayed(
-                    const Duration(milliseconds: 200),
+                    const Duration(milliseconds: 1000),
                     (){
-                      if(allParametersPresent){
+                      if(allParametersPresent && index != 1){
                         MealTripsHelperFunctions.setAProvider(
                           provider: globalBooleanProvider(MealTripsOtherStrings.SAVE_CHANGES),
                           value: true, widgetRef: ref
@@ -121,7 +121,7 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
                 final shouldHide = ref.watch(globalBooleanProvider(MealTripsOtherStrings.SAVE_CHANGES)) ?? false;
 
                 return MealTripsTwoWidgetsScalingAnimatedSwitcher(
-                  condition: shouldHide,
+                  condition: shouldHide, duration: 200,
                   firstChild: const SizedBox.shrink(),
                   secondChild: Padding(
                     padding: const EdgeInsets.fromLTRB(15, 0, 15, 10),

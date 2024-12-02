@@ -1,6 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-
 class MealTripsRequestDispatcherWidget extends StatelessWidget {
   final TextEditingController controller;
   final VoidCallback buttonOnpressed;
@@ -13,7 +12,7 @@ class MealTripsRequestDispatcherWidget extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,

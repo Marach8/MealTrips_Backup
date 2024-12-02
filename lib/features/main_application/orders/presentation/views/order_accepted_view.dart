@@ -82,7 +82,7 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                                     ),
                                     Gap(5.h),
                                     Text(
-                                      item.meal.toString(),
+                                      item.meal?.name.toString() ?? '',
                                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
                                         fontSize: MealTripsFontSizes.size14,
                                       ),
@@ -92,12 +92,20 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                                       padding: const EdgeInsets.fromLTRB(6, 3, 6, 3),
                                       radius: 25,
                                       color: MealTripsColors.brandrange.withOpacity(0.1),
-                                      child: Text(
-                                        MealTripsOtherStrings.N + item.total.toString(),
-                                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                          color: MealTripsColors.brandrange,
-                                          fontSize: MealTripsFontSizes.size14
-                                        ),
+                                      child: Row(
+                                        children: [
+                                          const MealTripsImageLoaderWidget(
+                                            imagePath: MealTripsImageStrings.NAIRA_ICON_ORANGE,
+                                            height: 12,
+                                          ),
+                                          Text(
+                                            item.total.toString().formatPrice(),
+                                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                              color: MealTripsColors.brandrange,
+                                              fontSize: MealTripsFontSizes.size14
+                                            ),
+                                          ),
+                                        ],
                                       )
                                     )
                                   ],
@@ -110,11 +118,19 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                     ),                
                     Gap(30.h),
             
-                    Text(
-                      MealTripsOtherStrings.N + (order.total.toString()),
-                      style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                        fontSize: MealTripsFontSizes.size24
-                      )
+                    Row(
+                      children: [
+                        const MealTripsImageLoaderWidget(
+                          imagePath: MealTripsImageStrings.NAIRA_ICON6,
+                          height: 20
+                        ),
+                        Text(
+                          (order.total.toString()).formatPrice(),
+                          style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                            fontSize: MealTripsFontSizes.size24
+                          )
+                        ),
+                      ],
                     ),
                     Gap(15.h),
                     MealTripsRowOfNameOfCustomer(

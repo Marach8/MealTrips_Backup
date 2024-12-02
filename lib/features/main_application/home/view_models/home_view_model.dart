@@ -63,6 +63,30 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
           if((result.data?.data ?? []).isEmpty){
             throw MealTripsOtherStrings.NO_ORDERS;
           }
+          
+          Future.delayed(
+            const Duration(minutes: 10),
+            (){
+              final pendingOrders = (_listOfOrders ?? []).where(
+                (order) => order.status == OrderStatusEnum.pending.name || 
+                  order.status == OrderStatusEnum.pending_payment.name
+              ).toList();
+
+              for(Order pendingOrder in pendingOrders){
+                if(MealTripsHelperFunctions.orderIsExpired(pendingOrder.orderDate ?? '')){
+                  final expiredOrderId = pendingOrder.id;
+                  _listOfOrders?.removeWhere(
+                    (order) => order.id == expiredOrderId
+                  );
+                }
+              }
+
+              MealTripsHelperFunctions.toggleABooleanProvider(
+                provider: globalBooleanProvider(MealTripsOtherStrings.REFRESH_ORDERS),
+                ref: ref
+              );
+            }
+          );
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: MealTripsOtherStrings.SUCCESSFUL

@@ -1,2 +1,2 @@
 export 'views/views_exports.dart';
-export 'widgets/widgets_export.dart';
+export 'widgets/home_widgets_export.dart';

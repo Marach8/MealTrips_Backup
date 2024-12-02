@@ -70,7 +70,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const MealTripsImageLoaderWidget(
-                      imagePath: MealTripsImageStrings.NAIRA_ICON3,
+                      imagePath: MealTripsImageStrings.NAIRA_ICON_ORANGE,
                       height: 14,
                     ),
                     Text(

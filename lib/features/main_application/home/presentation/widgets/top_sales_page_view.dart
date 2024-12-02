@@ -20,7 +20,7 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
       return Padding(
         padding: const EdgeInsets.all(15),
         child: MealTripsEmptyStateWidget(
-          height: 110.dg,
+          height: 110.h,
           title: MealTripsOtherStrings.NO_TOP_SALES,
           imagePath: MealTripsImageStrings.EMPTY_ORDERS_ICON,
           subtitle: MealTripsOtherStrings.TOP_SALES_WILL_APPEAR,
@@ -65,6 +65,7 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
             children: [
               Expanded(
                 child: PageView(
+                  physics: const BouncingScrollPhysics(),
                   controller: pageController,
                   children: (topSales?.data ?? []).map(
                     (item){
@@ -97,11 +98,11 @@ class MealTripsTopSalesPageViewWidget extends ConsumerWidget {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       const MealTripsImageLoaderWidget(
-                                        imagePath: MealTripsImageStrings.NAIRA_ICON3,
+                                        imagePath: MealTripsImageStrings.NAIRA_ICON_ORANGE,
                                         height: 15,
                                       ),
                                       Text(
-                                        (item.product?.price ?? 0).toString(),
+                                        (item.product?.price ?? 0).toString().formatPrice(),
                                         style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                                           fontSize: MealTripsFontSizes.size14,
                                           color: MealTripsColors.brandrange

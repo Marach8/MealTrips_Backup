@@ -13,9 +13,9 @@
     </queries>
     
     <application
-        android:label="mealtrips_vendor_v2"
+        android:label="Mealtrips Vendor"
         android:name="${applicationName}"
-        android:icon="@mipmap/launcher_icon">
+        android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"

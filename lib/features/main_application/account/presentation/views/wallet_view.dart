@@ -9,9 +9,8 @@ class MealTripsWalletScreen extends StatelessWidget {
       child: Scaffold(
         appBar: const MealTripsAppBarWithBackArrow(titleText: MealTripsOtherStrings.WALLET),
 
-        body: SingleChildScrollView(
+        body: Padding(
           padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
-          physics: const BouncingScrollPhysics(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -47,30 +46,36 @@ class MealTripsWalletScreen extends StatelessWidget {
                   
                   final sortedTxns = MealTripsHelperFunctions.sortItemsAccording2Date(vendorTxns?.data?.data);
 
-                  return Column(
-                    children: sortedTxns.entries.map(
-                      (mapEntry) => Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            mapEntry.key,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                          ...mapEntry.value.cast<Txn>().map(
-                            (txn){
-                              return  MealTripsTxnHistoryListTileWidget(
-                                leadingIcon: Icons.u_turn_right_outlined,
-                                onTap: () {},
-                                type: txn.type ?? '',
-                                subtitle: MealTripsHelperFunctions.formatSendingTime(txn.createdAt.toString()),
-                                title: (txn.service ?? '').formatTxnStatus(),
-                                trailingPrice: txn.amount.toString()
-                              );
-                            }
-                          ),
-                        ],
-                      ),
-                    ).toList(),
+                  return Expanded(
+                    child: ListView.builder(
+                      padding: EdgeInsets.zero,
+                      itemCount: sortedTxns.entries.length,
+                      itemBuilder: (_, listIndex){
+                        final mapEntry = sortedTxns.entries.elementAt(listIndex);
+
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              mapEntry.key,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                            ...mapEntry.value.cast<Txn>().map(
+                              (txn){
+                                return  MealTripsTxnHistoryListTileWidget(
+                                  leadingIcon: Icons.u_turn_right_outlined,
+                                  onTap: () {},
+                                  type: txn.type ?? '',
+                                  subtitle: MealTripsHelperFunctions.formatSendingTime(txn.createdAt.toString()),
+                                  title: (txn.service ?? '').formatTxnStatus(),
+                                  trailingPrice: txn.amount.toString()
+                                );
+                              }
+                            ),
+                          ],
+                        );
+                      },
+                    ),
                   );
                 }
               )

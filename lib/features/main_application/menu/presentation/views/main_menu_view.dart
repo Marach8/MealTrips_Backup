@@ -32,20 +32,33 @@ class MealTripsMainMenuViewWidget extends StatelessWidget {
 
           Consumer(
             builder: (_, ref, __) {
+              final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER)) ?? false;
               final vendorProfile = ref.read(homeDetailsProvider.notifier).getVendorProfile;
               final data = vendorProfile?.data;
               final imageFile = ref.watch(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
 
-              return MealTripsCustomContainer(
-                radius: 10.r, height: 200.h,
-                clipBehavior: Clip.hardEdge,
-                width: MealTripsHelperFunctions.getScreenWidth(context),
-                color: MealTripsColors.uploadProductBgColor,
-                child: imageFile == null ? MealTripsImageLoaderWidget(
-                  imagePath: data?.photo ?? '',
-                  boxFit: BoxFit.cover,
-                )
-                  : FittedBox(fit: BoxFit.cover, child: Image.file(imageFile))
+              return MealTripsTwoWidgetsScalingAnimatedSwitcher(
+                condition: !isLoading,
+                firstChild: Align(
+                  alignment: Alignment.center,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 50, bottom: 50),
+                    child: MealTripsLoadingIndicatorWidget(
+                      color: MealTripsColors.brandGreen,
+                    ),
+                  ),
+                ),
+                secondChild: MealTripsCustomContainer(
+                  radius: 10.r, height: 200.h,
+                  clipBehavior: Clip.hardEdge,
+                  width: MealTripsHelperFunctions.getScreenWidth(context),
+                  color: MealTripsColors.uploadProductBgColor,
+                  child: imageFile == null ? MealTripsImageLoaderWidget(
+                    imagePath: data?.photo ?? '',
+                    boxFit: BoxFit.cover,
+                  )
+                    : FittedBox(fit: BoxFit.cover, child: Image.file(imageFile))
+                ),
               );
             }
           ),
@@ -61,8 +74,11 @@ class MealTripsMainMenuViewWidget extends StatelessWidget {
                     final vendorData = ref.read(homeDetailsProvider.notifier).getVendorProfile;
 
                     if(isLoading ?? false){
-                      return MealTripsLoadingIndicatorWidget(
-                        color: MealTripsColors.brandPurple
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 20),
+                        child: MealTripsLoadingIndicatorWidget(
+                          color: MealTripsColors.brandPurple
+                        ),
                       );
                     }
                 

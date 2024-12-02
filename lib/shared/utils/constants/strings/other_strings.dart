@@ -23,6 +23,7 @@ class MealTripsOtherStrings{
   static const COLON = ':';
   static const CONTINUE = 'Continue';
   static const REFRESH = 'Tap to refresh';
+  static const REFRESH_ORDERS = 'Refresh pending orders';
   static const SKIP = 'Skip';
   static const ADD = 'Add';
   static const BECOME_A_VERIFIED = 'Become a verified ';
@@ -216,6 +217,7 @@ class MealTripsOtherStrings{
   static const PROFILE_PICTURE = 'Profile picture';
   static const JUST_PLACED_AN_ORDER = ' just placed an order';
   static const UPLOAD = 'Upload';
+  static const CHECKOUT_NEW_ORDERS = 'Checkout new orders';
   static const INCORRECT_DATE = 'Must be in the form of yyyy-mm-dd hh:mm:ss';
   static const MY_REFERRAL_LINK = 'This is my referral link...';
 

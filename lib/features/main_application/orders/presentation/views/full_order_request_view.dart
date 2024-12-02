@@ -83,14 +83,23 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
                                 MealTripsCustomContainer(
                                   padding: const EdgeInsets.fromLTRB(6, 3, 6, 3),
                                   radius: 25,
-                                  color: MealTripsColors.brandrange.withOpacity(0.1),
-                                  child: Text(
-                                    MealTripsOtherStrings.N + item.total.toString() ,
-                                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                      color: MealTripsColors.brandrange,
-                                      fontSize: MealTripsFontSizes.size14
-                                    ),
-                                  )
+                                  color: MealTripsColors.brandOrange.withOpacity(0.1),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const MealTripsImageLoaderWidget(
+                                        imagePath: MealTripsImageStrings.NAIRA_ICON_ORANGE,
+                                        height: 15,
+                                      ),
+                                      Text(
+                                        item.total.toString().formatPrice(),
+                                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                          color: MealTripsColors.brandrange,
+                                          fontSize: MealTripsFontSizes.size14
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 )
                               ],
                             ),

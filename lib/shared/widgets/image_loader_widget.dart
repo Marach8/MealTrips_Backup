@@ -18,16 +18,34 @@ class MealTripsImageLoaderWidget extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     final imageExtension = imagePath.split(MealTripsOtherStrings.DOT).last;
 
     if (imagePath.startsWith('https://') || imagePath.startsWith('http://')){
       return Image.network(
         imagePath,
         fit: boxFit,
-        errorBuilder: (_, __, ___) => Text(
-          MealTripsOtherStrings.COULD_NT_LOAD_IMAGE,
-          style: Theme.of(context).textTheme.bodyMedium,
+        loadingBuilder: (_, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return Center(
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              strokeCap: StrokeCap.round,
+              backgroundColor: MealTripsColors.transparent,
+              color: MealTripsColors.brandGreen,
+              value: loadingProgress.expectedTotalBytes != null
+                ? loadingProgress.cumulativeBytesLoaded / (loadingProgress.expectedTotalBytes ?? 1)
+                : null,
+            ),
+          );
+        },
+        errorBuilder: (_, __, ___) => Center(
+          child: Text(
+            MealTripsOtherStrings.COULD_NT_LOAD_IMAGE,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              color: MealTripsColors.brandBlack
+            ),
+          ),
         ),
         height: height?.h,
         width: width?.w,

@@ -271,6 +271,20 @@ class MealTripsHelperFunctions{
 
 
 
+  static bool orderIsExpired(String timeStamp) {
+    try {
+      final orderTime = DateTime.parse(timeStamp);
+      final now = DateTime.now();
+
+      return now.difference(orderTime).inMinutes >= 10;
+    } catch (e) {
+      return true;
+    }
+  }
+
+
+
+
   static void unselectOtherCategories(WidgetRef ref){
     final categoriesData = ref.read(businesDetailsProvider.notifier).getCategoriesData;
 
@@ -614,26 +628,7 @@ class MealTripsHelperFunctions{
       reference.invalidate(globalStringProvider(closingIdentity));
     }
   }
-
-
-
-  static List<dynamic> checkOrderStatus(String? orderStatus){
-    if(orderStatus == OrderStatusEnum.cancelled.name){
-      return [MealTripsOtherStrings.EXPIRED, MealTripsColors.redColor];
-    }
-    else if(orderStatus == OrderStatusEnum.completed.name){
-      return [MealTripsOtherStrings.DELIVERED, MealTripsColors.darkGreenBgColor];
-    }
-    else if(orderStatus == OrderStatusEnum.pending.name){
-      return [MealTripsOtherStrings.PENDING, MealTripsColors.brandrange];
-    }
-    else if(orderStatus == MealTripsOtherStrings.PENDING_PAYMENT){
-      return [MealTripsOtherStrings.PROCESSING, MealTripsColors.brandrange];
-    }
-    else{
-      return [MealTripsOtherStrings.EMPTY_STRING, MealTripsColors.transparent];
-    }
-  }
+  
 
 
   static Map<String, List<dynamic>> sortItemsAccording2Date<T extends HasCreatedAt>(List<dynamic>? items) {

@@ -15,16 +15,26 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
           physics: const BouncingScrollPhysics(),
           child: Column(
             children: [
-              Align(
-                alignment: Alignment.center,
-                child: Consumer(
-                  builder: (_, ref, __) {
-                    final vendorProfile = ref.read(homeDetailsProvider.notifier).getVendorProfile;
-                    final data = vendorProfile?.data;
-                    final imageFile = ref.watch(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
-                                
-                    return MealTripsCustomContainer(
-                      radius: 5.r, height: 80.dg, width: 80.dg,
+              Consumer(
+                builder: (_, ref, __) {
+                  final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.A_NEW_USER)) ?? false;
+                  final vendorProfile = ref.read(homeDetailsProvider.notifier).getVendorProfile;
+                  final data = vendorProfile?.data;
+                  final imageFile = ref.watch(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
+
+                  return MealTripsTwoWidgetsScalingAnimatedSwitcher(
+                    condition: !isLoading,
+                    firstChild: Align(
+                      alignment: Alignment.center,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 50, bottom: 50),
+                        child: MealTripsLoadingIndicatorWidget(
+                          color: MealTripsColors.brandGreen,
+                        ),
+                      ),
+                    ),
+                    secondChild: MealTripsCustomContainer(
+                      radius: 5.r, height: 80.h, width: 80.h,
                       clipBehavior: Clip.hardEdge,
                       color: MealTripsColors.uploadProductBgColor,
                       child: imageFile == null ? MealTripsImageLoaderWidget(
@@ -32,9 +42,9 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                         boxFit: BoxFit.cover,
                       )
                         : FittedBox(fit: BoxFit.cover, child: Image.file(imageFile))
-                    );
-                  }
-                ),
+                    )
+                  );
+                }
               ),
               
               Gap(10.h),
@@ -136,6 +146,7 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                 subtitle: MealTripsOtherStrings.BIZ_INFO_DESC,
                 addTrailingEdit: true,
                 onTap: ()async{
+                  ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.SAVE_CHANGES));
                   ref.read(accountProvider.notifier).gotToUpdateProfileScreen();
                   context.pushNamed(MealTripsRoutes.EDIT_PROFILE);
                 }

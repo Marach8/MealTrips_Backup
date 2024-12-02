@@ -16,15 +16,16 @@ extension StringExtensions on String{
 
     final difference = now.difference(inputDate).abs();
 
-    if (showDetailed) {
+    if(showDetailed) {
       if (difference.inSeconds < 60) {
-        return "${difference.inSeconds} seconds ago";
+        return "${difference.inSeconds} ${difference.inSeconds == 1 ? 'second' : 'seconds'} ago";
       } else if (difference.inMinutes < 60) {
-        return "${difference.inMinutes} minutes ago";
+        return "${difference.inMinutes} ${difference.inMinutes == 1 ? 'minute' : 'minutes'} ago";
       } else if (difference.inHours < 24) {
-        return "${difference.inHours} hours ago";
+        return "${difference.inHours} ${difference.inHours == 1 ? 'hour' : 'hours'} ago";
       }
     } 
+
     else {
       final differenceInDays = difference.inDays;
 
@@ -52,5 +53,13 @@ extension StringExtensions on String{
     return words.map(
       (word) => word[0].toUpperCase() + word.substring(1).toLowerCase()
     ).join(' ');
+  }
+
+
+
+  String formatPrice(){
+    final number = int.tryParse(this) ?? 0000;
+    final formatter = NumberFormat('#,###');
+    return formatter.format(number);
   }
 }
