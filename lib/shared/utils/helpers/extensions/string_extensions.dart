@@ -19,9 +19,11 @@ extension StringExtensions on String{
     if(showDetailed) {
       if (difference.inSeconds < 60) {
         return "${difference.inSeconds} ${difference.inSeconds == 1 ? 'second' : 'seconds'} ago";
-      } else if (difference.inMinutes < 60) {
+      } 
+      else if (difference.inMinutes < 60) {
         return "${difference.inMinutes} ${difference.inMinutes == 1 ? 'minute' : 'minutes'} ago";
-      } else if (difference.inHours < 24) {
+      } 
+      else if (difference.inHours < 24) {
         return "${difference.inHours} ${difference.inHours == 1 ? 'hour' : 'hours'} ago";
       }
     } 

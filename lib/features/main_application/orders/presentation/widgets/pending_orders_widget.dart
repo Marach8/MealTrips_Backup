@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 class MealTripsPendingOrdersTabView extends ConsumerWidget{
   final List<Order>? pendingOrders;
@@ -7,13 +6,6 @@ class MealTripsPendingOrdersTabView extends ConsumerWidget{
 
   @override
   Widget build(context, ref) {
-    if((pendingOrders ?? []).isEmpty){
-      return MealTripsEmptyStateWidget(
-        subtitle: MealTripsOtherStrings.NO_PENDING_ORDERS,
-        onTap: () => ref.read(homeDetailsProvider.notifier).fetchAllOrders()
-      );
-    }
-
     Future.delayed(
       const Duration(milliseconds: 200),
       () {
@@ -28,6 +20,13 @@ class MealTripsPendingOrdersTabView extends ConsumerWidget{
         }
       }
     );
+    
+    if((pendingOrders ?? []).isEmpty){
+      return MealTripsEmptyStateWidget(
+        subtitle: MealTripsOtherStrings.NO_PENDING_ORDERS,
+        onTap: () => ref.read(homeDetailsProvider.notifier).fetchAllOrders()
+      );
+    }
 
     return ListView.builder(
       physics: const BouncingScrollPhysics(),
@@ -40,11 +39,14 @@ class MealTripsPendingOrdersTabView extends ConsumerWidget{
         final image = pendingOrder?.items?.first.product?.images?.first;
         final time = (orderTime ?? '').formatDateTime(showDetailed: true);
 
+        final typeOfPick = pendingOrder?.items?.length == 1 ? MealTripsOtherStrings.SINGLE_PICK
+          : MealTripsOtherStrings.MULTIPLE_PICK;
+
         Future.delayed(
           const Duration(milliseconds: 200),
           () => MealTripsHelperFunctions.setAProvider(
             provider: globalStringProvider(pendingOrder?.id ?? ''),
-            value: time, widgetRef: ref
+            value: '$typeOfPick  $time', widgetRef: ref
           )
         );
 
@@ -73,7 +75,7 @@ class MealTripsPendingOrdersTabView extends ConsumerWidget{
             ),
           ),
           subtitle: Text(
-            time,
+            '$typeOfPick  $time',
             style: Theme.of(context).textTheme.bodySmall
           ),
           trailing: MealTripsCircleAvatar(

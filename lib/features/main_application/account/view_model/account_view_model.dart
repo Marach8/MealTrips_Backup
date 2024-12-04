@@ -261,7 +261,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       final result = response.when(
         successful: (result) {          
           ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
-          ref.read(menuProvider.notifier).fetchVendorOpeningHours();
+          ref.read(menuProvider.notifier).fetchOpeningHours();
           MealTripsHelperFunctions.resetProvidersUsedInCompleteProfile(ref: ref);
 
           return GenericResponseModel(
@@ -952,6 +952,8 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       value: true, ref: ref
     );
 
+    ref.invalidate(globalImageFileProvider(MealTripsOtherStrings.UPLOAD_IMAGE));
+    
     final response1 = await ref.read(businesDetailsProvider.notifier).getStates();
     if(!response1.isSuccessful!){
       ref.invalidate(globalBooleanProvider(homeUpdate));

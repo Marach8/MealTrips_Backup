@@ -57,8 +57,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                 ),
                 (isTopping && (isFree == 1)) ? MealTripsCustomContainer(
                   border: Border.all(color: MealTripsColors.brandrange),
-                  radius: 2,
-                  padding: const EdgeInsets.all(0.5),
+                  radius: 2, padding: const EdgeInsets.all(0.5),
                   child: Text(
                     MealTripsOtherStrings.FREE,
                     style: Theme.of(context).textTheme.displayLarge?.copyWith(
@@ -74,7 +73,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                       height: 14,
                     ),
                     Text(
-                      price,
+                      price.formatPrice(),
                       style: Theme.of(context).textTheme.displayLarge?.copyWith(
                         fontSize: MealTripsFontSizes.size14,
                         color: MealTripsColors.brandrange

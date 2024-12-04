@@ -30,6 +30,10 @@ class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>>
 
   set setOrders(List<Order>? value) {
     _listOfOrders = value;
+    MealTripsHelperFunctions.toggleABooleanProvider(
+      provider: globalBooleanProvider(MealTripsOtherStrings.REFRESH_ORDERS),
+      ref: ref
+    );
   }
 
   set setVendorProfile(VendorProfileResponseModel? value) {

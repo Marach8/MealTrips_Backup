@@ -48,6 +48,7 @@ class MealTripsRequestUrlStrings{
 
   static const GET_VENDOR_TXNS = '/account/transactions';
   static const GET_OPENING_HOURS = '/account/opening-hours';
+  static const GET_TODAY_AVAILABILITY = '/account/vendors/my-opening-hour-today';
   static const GET_TOP_SALES = '/account/vendors/top-sale';
   static const REQUEST_DISPATCHER = '/account/vendor/request-dispatch/';
   static const ACTIVATE_PRODUCT = '/account/products/activate/';

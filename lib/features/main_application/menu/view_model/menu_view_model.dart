@@ -16,17 +16,19 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
   ToppingsResponseModel? _vendorToppings;
   ProductsResponseModel? _vendorProducts;
   OpenOrClosedResponseModel? _vendorIsOpenOrClosed;
+  TodayAvailabilityResponseModel? _todayAvailability;
 
   ProductsResponseModel? get getVendorProducts => _vendorProducts;
   ToppingsResponseModel? get getVendorToppings => _vendorToppings;  
   WorkingPeriodsResponseModel? get getOpeningPeriods => _openingHours;
   OpenOrClosedResponseModel? get getVendorIsOpenOrClosed => _vendorIsOpenOrClosed;
+  TodayAvailabilityResponseModel? get getTodayAvailability => _todayAvailability;
 
 
-  Future<GenericResponseModel> fetchVendorOpeningHours() async {
+  Future<GenericResponseModel> fetchOpeningHours() async {
     state = const AsyncLoading();
     try{
-      final response = await menuRepo.getOpeningHours();
+      final response = await menuRepo.fetchOpeningHours();
 
       final result = response.when(
         successful: (result) {
@@ -168,8 +170,8 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
     try{
       final response = await menuRepo.activateAProduct(uid: productId);
 
-      final result = await response.when(
-        successful: (result) async{
+      final result = response.when(
+        successful: (result) {
 
           final indexOfProduct = _vendorProducts?.data?.data?.indexWhere(
             (product) => product.id == productId
@@ -188,26 +190,21 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
           );
         },
 
-        error: (error) async {
-          final responseMessage = error.error.message;
-          ref.invalidate(globalBooleanProvider(productId));
-
-          return GenericResponseModel(
-            isSuccessful: false,
-            responseMessage: responseMessage
-          );
-        },
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
       );
 
       return result;
     }
     catch (_){
-      ref.invalidate(globalBooleanProvider(productId));
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
+    finally{ref.invalidate(globalBooleanProvider(productId));}
   }
 
 
@@ -563,7 +560,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
   Future<GenericResponseModel> openOrCloseVendorShop() async {
     //For loading indication of the switch
     MealTripsHelperFunctions.setAProvider(
-      provider: globalBooleanProvider(MealTripsOtherStrings.CLOSE_MY),
+      provider: globalBooleanProvider(MealTripsOtherStrings.OPEN_MY),
       value: true, ref: ref
     );
     try{
@@ -573,6 +570,12 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         successful: (result) {
           final responseMessage = result.data?.message;
           _vendorIsOpenOrClosed = result.data;
+
+          //Rebuild closed or open ontop of "Singles" Text on the menu view
+          MealTripsHelperFunctions.setAProvider(
+            provider: globalBooleanProvider(MealTripsOtherStrings.CLOSE_MY),
+            value: result.data?.data?.isClosed, ref: ref
+          );
           
           return GenericResponseModel(
             isSuccessful: true,
@@ -594,6 +597,41 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
-    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.CLOSE_MY));}
+    finally{ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.OPEN_MY));}
+  }
+
+
+
+  Future<GenericResponseModel> fetchTodayAvailability() async {
+    state = const AsyncLoading();
+    try{
+      final response = await menuRepo.fetchTodayAvailability();
+
+      final result = response.when(
+        successful: (result) {
+          final responseMessage = result.data?.message;
+          _todayAvailability = result.data;
+          
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        ),
+      );
+
+      return result;
+    }
+    catch(e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
   }
 }

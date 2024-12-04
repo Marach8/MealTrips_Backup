@@ -35,6 +35,9 @@ class MealTripsException implements Exception {
             case 502:
               return InternalServerException(
                   statusCode: err.response?.statusCode);
+            case 503:
+              return OtherExceptions(
+                  kAppUnderMaintenance, err.response?.statusCode);
             case 400:
               return OtherExceptions(
                   err.response?.data['message'], err.response?.statusCode);
@@ -158,5 +161,6 @@ const kUnAuthorizedError = 'Invalid Credentials or user needs to be verified!';
 const kDefaultError = 'Oops something went wrong!';
 const kBadRequestError = 'Invalid Authentication Credential(s)!';
 const kFileTooLarge = 'File too large.';
+const kAppUnderMaintenance = 'This application is currently under maintenance. Please try again after some time.';
 const kNotFoundError = 'An error occured, please try again.';
 const kRequestCancelledError = 'Request to server was cancelled.';

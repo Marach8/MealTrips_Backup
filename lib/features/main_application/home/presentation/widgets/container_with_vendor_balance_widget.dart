@@ -64,7 +64,7 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
                 Future.delayed(
                   const Duration(milliseconds: 500),
                   (){
-                    if(walletBalance.data != 0 || walletBalance.data != 0){
+                    if(walletBalance.data != 0){
                       MealTripsHelperFunctions.setAProvider(
                         provider: globalBooleanProvider(MealTripsOtherStrings.WITHDRAW),
                         widgetRef: ref, value: true
@@ -84,7 +84,7 @@ class MealTripsContainerWithVendorBalance extends StatelessWidget {
                       height: 22,
                     ),
                     Text(
-                      walletBalance.data.toString(),
+                      walletBalance.data.toString().formatPrice(),
                       style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                         color: MealTripsColors.white,
                         fontSize: MealTripsFontSizes.size24

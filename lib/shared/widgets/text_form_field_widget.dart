@@ -10,6 +10,7 @@ class MealTripsTextFieldWidget extends StatelessWidget {
   final EdgeInsetsGeometry? contentPadding;
   final String? Function(String?)? validator;
   final TextInputType? keyBoardType;
+  final Iterable<String>? autofillHints;
   final void Function(String?)? onSaved, onChanged;
 
   
@@ -31,7 +32,8 @@ class MealTripsTextFieldWidget extends StatelessWidget {
     this.onChanged,
     this.onSaved,
     this.contentPadding,
-    this.keyBoardType
+    this.keyBoardType,
+    this.autofillHints
   });
 
   @override
@@ -47,6 +49,7 @@ class MealTripsTextFieldWidget extends StatelessWidget {
       keyboardType: keyBoardType,
       onSaved: onSaved,
       onChanged: onChanged,
+      autofillHints: autofillHints,
       obscuringCharacter: MealTripsOtherStrings.STAR,
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
         color: MealTripsColors.brandBlack,

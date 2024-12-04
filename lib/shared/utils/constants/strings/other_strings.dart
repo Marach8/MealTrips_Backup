@@ -43,6 +43,7 @@ class MealTripsOtherStrings{
   static const ALREADY_HAVE_AN_ACCT = 'Already have an account? '; 
   static const LOGIN = 'Login';
   static const NEW_MEAL = 'New meal';
+  static const SEE_THIS_ORDER = 'See this order';
   static const FIRST_NAME = 'First name';
   static const BIZ_NAME = 'Business name';
   static const SAMPLE_BIZ_NAME = "E.g. Joy's Restaurant and Bar";
@@ -54,6 +55,7 @@ class MealTripsOtherStrings{
   static const SAMPLE_LGA  = 'Markurdi';
   static const SAMPLE_STATE = 'Benue';
   static const EMAIL = 'Email';
+  static const SHOP_NOT_OPEN_TODAY = 'Your Shop is not Open Today';
   static const PAYMENT_PENDING = 'Payment is pending';
   static const SAMPLE_EMAIL = 'youremail@example.com';
   static const PHONE = 'Phone number';
@@ -264,8 +266,8 @@ class MealTripsOtherStrings{
   static const PAYMENT_LOW = 'Payment too low';
   static const COUPON_COPIED = 'Voucher code copied successfully!';
   static const RESTAURANT_CLOSED = 'Restaurant closed';
-  static const CONFIRM_ACCEPT_ORDER = 'Confirm accept order';
-  static const ACCEPT_ORDER_DESC = 'Are you sure you want to accep this order? Do check if you have all requested items in stock before proceeding';
+  static const CONFIRM_ACCEPT_ORDER = 'Confirm order acceptance';
+  static const ACCEPT_ORDER_DESC = 'Are you sure you want to accept this order? Do check if you have all requested items in stock before proceeding';
   static const TAKE_ME_BACK = 'Take me back';
   static const NTHG_HERE = 'Nothing here!';
   static const NO_NTFCTNS = 'You have no notifications yet';
@@ -379,6 +381,8 @@ class MealTripsOtherStrings{
 
   static const PRODUCT_MENU = 'Product Menu';
   static const SINGLE = 'Single';
+  static const SINGLE_PICK = 'Single pick';
+  static const MULTIPLE_PICK = 'Multiple picks';
   static const COMBO = 'Combo';
   static const FETCH_CATS = 'Fetch Categories';
   static const TOPPINGS = 'Toppings';

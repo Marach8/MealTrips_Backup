@@ -252,9 +252,9 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
                           size: 15.h, color: MealTripsColors.brandGreen
                         ),
                         firstChild: Icon(
-                          Icons.arrow_forward_ios_outlined,
-                          size: 13.h, color: MealTripsColors.lightBlack
-                        )
+                          Icons.arrow_forward_ios_rounded,
+                          size: 17, color: MealTripsColors.brandPurple
+                        ),
                       ),
                       const Gap(3)
                     ],

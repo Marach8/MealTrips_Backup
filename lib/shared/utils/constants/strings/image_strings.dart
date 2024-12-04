@@ -41,7 +41,7 @@ class MealTripsImageStrings{
   static const REFERRAL_ICON = '$_generalSvgImagePath/material-symbols-light_social-leaderboard.svg';
   static const NAIRA_ICON2 = '$_generalSvgImagePath/mdi_naira.svg';
   static const NAIRA_ICON_ORANGE = '$_generalSvgImagePath/mdi_naira-1.svg';
-  static const NAIRA_ICON4 = '$_generalSvgImagePath/mdi_naira-2.svg';
+  static const NAIRA_ICON_BRAND_GREEN = '$_generalSvgImagePath/mdi_naira-2.svg';
   static const WHITE_NAIRA_ICON = '$_generalSvgImagePath/mdi_naira-3.svg';
-  static const NAIRA_ICON6 = '$_generalSvgImagePath/mdi_naira-a.svg';
+  static const BLACK_NAIRA_ICON = '$_generalSvgImagePath/mdi_naira-a.svg';
 }

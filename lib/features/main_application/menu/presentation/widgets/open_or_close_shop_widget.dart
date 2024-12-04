@@ -8,27 +8,29 @@ class MealTripsCloseOrOpenShopWidget extends ConsumerWidget {
 
   @override
   Widget build(context, ref) {
-    final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.CLOSE_MY)) ?? false;
-    final vendorIsOpenOrClose = ref.read(menuProvider.notifier).getVendorIsOpenOrClosed;
+    //For the loading state of the switch
+    final isLoading = ref.watch(globalBooleanProvider(MealTripsOtherStrings.OPEN_MY)) ?? false;
+    //For the initial state of the switch and the text nearby
+    final initialIsClosedState = ref.watch(globalIntProvider(MealTripsOtherStrings.CLOSE_MY));
 
-    final workingPeriodsModel = ref.read(menuProvider.notifier).getOpeningPeriods;
-    final today = MealTripsHelperFunctions.getCurrentDay(
-      workingPeriods: workingPeriodsModel
-    );
+    final isOpenOrClosed = ref.read(menuProvider.notifier).getVendorIsOpenOrClosed;
+    final isClosed = isOpenOrClosed?.data?.isClosed ?? initialIsClosedState == 1;
 
-    final isClosed = vendorIsOpenOrClose?.data?.isClosed  ??  today?.isClosed == 1;
+    if(initialIsClosedState == 10){
+      return const SizedBox.shrink();
+    }
     
     return Row(
       children: [
         MealTripsAnimatedCrossFadeWidget(
           condition: isClosed,
-          firstChild: Text(
+          secondChild: Text(
             '${MealTripsOtherStrings.CLOSE_MY} $bizType',
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               color: MealTripsColors.textDark
             ),
           ),
-          secondChild: Text(
+          firstChild: Text(
             '${MealTripsOtherStrings.OPEN_MY} $bizType',
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               color: MealTripsColors.textDark
@@ -45,7 +47,7 @@ class MealTripsCloseOrOpenShopWidget extends ConsumerWidget {
             ),
           ),
           firstChild: MealTripsCustomSwitchWidget(
-            value: isClosed,
+            value: !isClosed,
             onChanged: (_) async{
               final response = await ref.read(menuProvider.notifier).openOrCloseVendorShop();
               if(!response.isSuccessful!){

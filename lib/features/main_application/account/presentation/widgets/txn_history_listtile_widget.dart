@@ -2,13 +2,11 @@ import '../../../../../global_export.dart';
 
 class MealTripsTxnHistoryListTileWidget extends StatelessWidget {
   final VoidCallback onTap;
-  final IconData leadingIcon;
   final String title, subtitle,
   trailingPrice, type;
   const MealTripsTxnHistoryListTileWidget({
     super.key,
     required this.onTap,
-    required this.leadingIcon,
     required this.subtitle,
     required this.title,
     required this.trailingPrice,
@@ -36,13 +34,33 @@ class MealTripsTxnHistoryListTileWidget extends StatelessWidget {
           subtitle,
           style: Theme.of(context).textTheme.bodySmall
         ),
-        leading: Icon(leadingIcon, color: MealTripsColors.mediumBlack),
-        trailing: Text(
-          isCredit ? '+ $trailingPrice' : '- $trailingPrice',
-          style: Theme.of(context).textTheme.displayLarge?.copyWith(
-            color: isCredit ? MealTripsColors.brandGreen : MealTripsColors.brandOrange,
-            fontSize: MealTripsFontSizes.size14
-          )
+        leading: Icon(
+          isCredit ? Icons.u_turn_right_outlined : Iconsax.arrow_swap,
+          color: MealTripsColors.mediumBlack
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              isCredit ? '+' : '-',
+              style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                color: isCredit ? MealTripsColors.brandGreen : MealTripsColors.brandOrange,
+                fontSize: MealTripsFontSizes.size14
+              )
+            ),
+            MealTripsImageLoaderWidget(
+              height: 15.h,
+              imagePath: isCredit ? MealTripsImageStrings.NAIRA_ICON_BRAND_GREEN
+              : MealTripsImageStrings.NAIRA_ICON_ORANGE,
+            ),
+            Text(
+              trailingPrice,
+              style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                color: isCredit ? MealTripsColors.brandGreen : MealTripsColors.brandOrange,
+                fontSize: MealTripsFontSizes.size14
+              )
+            ),
+          ],
         ),
       ),
     );

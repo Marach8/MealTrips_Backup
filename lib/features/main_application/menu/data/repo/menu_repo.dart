@@ -1,7 +1,7 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 abstract class MenuRepo {
-  Future<ApiResponse<WorkingPeriodsResponseModel>> getOpeningHours();
+  Future<ApiResponse<WorkingPeriodsResponseModel>> fetchOpeningHours();
 
   Future<ApiResponse<ToppingsResponseModel>> getToppings();
 
@@ -20,6 +20,8 @@ abstract class MenuRepo {
   Future<ApiResponse<GenericResponseModel>> activateOrDeactivateTopping({required String uid});
 
   Future<ApiResponse<OpenOrClosedResponseModel>> openOrCloseVendorShop();
+
+  Future<ApiResponse<TodayAvailabilityResponseModel>> fetchTodayAvailability();
 
   Future<ApiResponse<dynamic>> deleteATopping({required String uid});
 

@@ -121,7 +121,7 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                     Row(
                       children: [
                         const MealTripsImageLoaderWidget(
-                          imagePath: MealTripsImageStrings.NAIRA_ICON6,
+                          imagePath: MealTripsImageStrings.BLACK_NAIRA_ICON,
                           height: 20
                         ),
                         Text(

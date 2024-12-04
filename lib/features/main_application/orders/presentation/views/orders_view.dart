@@ -11,8 +11,7 @@ class MealTripsOrdersViewWidget extends ConsumerWidget {
     final allOrders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
 
     final pendingOrders = allOrders?.where(
-      (order) => order.status == OrderStatusEnum.pending.name || 
-        order.status == OrderStatusEnum.pending_payment.name
+      (order) => order.status == OrderStatusEnum.pending.name
     ).toList();
 
     final processingOrders = allOrders?.where(

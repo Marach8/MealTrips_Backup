@@ -24,11 +24,20 @@ class MealTripsPurchaseCostWidget extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                MealTripsOtherStrings.N + order.total.toString(),
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontSize: MealTripsFontSizes.size20
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  MealTripsImageLoaderWidget(
+                    imagePath: MealTripsImageStrings.BLACK_NAIRA_ICON,
+                    height: 18.h,
+                  ),
+                  Text(
+                    order.total.toString().formatPrice(),
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontSize: MealTripsFontSizes.size20
+                    ),
+                  ),
+                ],
               ),
               Gap(10.h),
               MealTripsCustomContainer(

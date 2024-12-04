@@ -20,6 +20,7 @@ class MealTripsProfileInfoListTileWidget extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 5),
       child: ListTile(
         onTap: onTap,
+        minTileHeight: 80.h,
         contentPadding: const EdgeInsets.symmetric(horizontal: 15),
         tileColor: MealTripsColors.lightWhite,
         shape: RoundedRectangleBorder(
@@ -40,8 +41,8 @@ class MealTripsProfileInfoListTileWidget extends StatelessWidget {
         leading: Icon(leadingIcon),
         trailing: (addTrailingEdit ?? false) ? MealTripsCustomContainer(
           radius: 20,
-          padding: const EdgeInsets.fromLTRB(7, 2, 7, 2),
-          border: Border.all(color: MealTripsColors.vendorSideBgColor),
+          padding: const EdgeInsets.fromLTRB(7, 4, 7, 4),
+          border: Border.all(color: MealTripsColors.brandPurple),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -51,10 +52,10 @@ class MealTripsProfileInfoListTileWidget extends StatelessWidget {
                   color: MealTripsColors.vendorSideBgColor
                 )
               ),
-              const Icon(Icons.arrow_forward_ios_outlined, size: 10)
+              Icon(Icons.arrow_forward_ios_rounded, size: 13, color: MealTripsColors.brandPurple)
             ],
           ),
-        ) : Icon(Icons.arrow_forward_ios_outlined, size: 13, color: MealTripsColors.lightBlack),
+        ) : Icon(Icons.arrow_forward_ios_rounded, size: 17, color: MealTripsColors.brandPurple),
       ),
     );
   }

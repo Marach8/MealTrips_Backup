@@ -15,8 +15,7 @@ class MealTripsPendingOrdersInTheHomeViewWidget extends StatelessWidget {
         final listOfOrders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
     
         final pendingOrders = listOfOrders?.where(
-          (order) => order.status == OrderStatusEnum.pending.name || 
-            order.status == OrderStatusEnum.pending_payment.name
+          (order) => order.status == OrderStatusEnum.pending.name
         ).toList();
         
         if(isLoading){
@@ -114,7 +113,8 @@ class MealTripsPendingOrdersInTheHomeViewWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'See all ${pendingOrders?.length} orders',
+                      pendingOrders?.length == 1 ? MealTripsOtherStrings.SEE_THIS_ORDER
+                       : 'See all ${pendingOrders?.length} orders',
                       style: Theme.of(context).textTheme.displaySmall?.copyWith(
                         fontSize: MealTripsFontSizes.size16,
                         color: MealTripsColors.darkGreenBgColor

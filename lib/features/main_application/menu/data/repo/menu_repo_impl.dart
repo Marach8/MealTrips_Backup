@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final menuRepoProvider = Provider<MenuRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
@@ -29,7 +28,7 @@ class MenuRepoImpl implements MenuRepo {
 
 
   @override
-  Future<ApiResponse<WorkingPeriodsResponseModel>> getOpeningHours() async{
+  Future<ApiResponse<WorkingPeriodsResponseModel>> fetchOpeningHours() async{
     await addAuthorization();
     try {
       final response = await networkService.get(
@@ -40,7 +39,6 @@ class MenuRepoImpl implements MenuRepo {
         data: WorkingPeriodsResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     } finally{
       removeAuthorization();
@@ -61,7 +59,6 @@ class MenuRepoImpl implements MenuRepo {
         data: ToppingsResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     }finally{
       removeAuthorization();
@@ -82,7 +79,6 @@ class MenuRepoImpl implements MenuRepo {
         data: ProductsResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     }finally{
       removeAuthorization();
@@ -249,6 +245,26 @@ class MenuRepoImpl implements MenuRepo {
 
       return Successful(
         data: OpenOrClosedResponseModel.fromJson(response.data),
+      );
+    } catch (e) {
+      return Error(error: MealTripsException.getException(e));
+    }finally{
+      removeAuthorization();
+    }
+  }
+  
+
+
+  @override
+  Future<ApiResponse<TodayAvailabilityResponseModel>> fetchTodayAvailability() async{
+    await addAuthorization();
+    try {
+      final response = await networkService.get(
+        MealTripsRequestUrlStrings.GET_TODAY_AVAILABILITY
+      );
+
+      return Successful(
+        data: TodayAvailabilityResponseModel.fromJson(response.data),
       );
     } catch (e) {
       return Error(error: MealTripsException.getException(e));

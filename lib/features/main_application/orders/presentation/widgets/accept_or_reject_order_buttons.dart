@@ -20,8 +20,7 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
             showLoading: rejectBtnLoading,
             onPressed: ()async{
               final ref = MealTripsHelperFunctions.getRef(context);
-              final orderIsValid = pendingOrder.status == OrderStatusEnum.pending.name
-              || pendingOrder.status == OrderStatusEnum.pending_payment.name;
+              final orderIsValid = pendingOrder.status == OrderStatusEnum.pending.name;
               
               if(orderIsValid){
                 final rejectionReason = await showReasonForRejection(context);
@@ -37,7 +36,6 @@ class MealTripsRowOfRejectOrAcceptOrderButtons extends StatelessWidget {
                     final orders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
                     orders!.removeWhere((order) => order.id == pendingOrder.id);
                     ref.read(homeDetailsProvider.notifier).setOrders = orders;
-                    await Future.delayed(const Duration(milliseconds: 200));
                     if(context.mounted){context.pop();}
                   }
                 }
