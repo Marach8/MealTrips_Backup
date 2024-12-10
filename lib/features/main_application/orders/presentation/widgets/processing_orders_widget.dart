@@ -102,7 +102,7 @@ class MealTripsProcessingOrdersTabView extends StatelessWidget{
 
                     else{
                       final response = await ref.read(orderDetailProvider.notifier).getRiderStatusForAnOrder(processingOrder?.id ?? '');
-                      await Future.delayed(const Duration(milliseconds: 500));
+                      await Future.delayed(const Duration(milliseconds: 200));
                       if(context.mounted && response.isSuccessful!){
                         final riderStatus = ref.read(orderDetailProvider.notifier).riderStatusResponse;
                         

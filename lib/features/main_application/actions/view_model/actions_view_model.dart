@@ -7,11 +7,11 @@ final actionsProvider = StateNotifierProvider<ActionsNotifier,
 
 class ActionsNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
   ActionsNotifier(this.ref)
-    : homeRepo = ref.read(homeRepoProvider),
+    : actionsRepo = ref.read(actionsRepoProvider),
       super(const AsyncData(null));
 
   final Ref ref;
-  final HomeRepo homeRepo;
+  final ActionsRepo actionsRepo;
   
 
   Future<List<dynamic>> ensureVendorIsApproved() async {
@@ -79,5 +79,101 @@ class ActionsNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         ), ''];
       }
     }
-  }  
+  } 
+
+
+
+
+  Future<GenericResponseModel> addNewCategory({
+    required String name,
+    required String desc,
+    required String discount,
+    required bool? isActive
+  }) async {
+    state = const AsyncLoading();
+    try{
+      final catModel = CategoryData(
+        categoryName: name,
+        categoryDescription: desc,
+        discount: double.tryParse(discount),
+        isActive: isActive
+      );
+
+      final response = await actionsRepo.addNewCategory(data: catModel);
+
+      final result = await response.when(
+        successful: (result) async{
+          final msg = result.data?.responseMessage;
+          ref.read(businesDetailsProvider.notifier).fetchProductCategories();
+          ref.invalidate(globalStringProvider(MealTripsOtherStrings.IS_ACTIVE_DESC));
+
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: msg ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) async => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
+  }
+
+
+
+  Future<GenericResponseModel> editACategory({
+    required String name,
+    required String desc,
+    required String discount,
+    required String catUid
+  }) async {
+    state = const AsyncLoading();
+    try{
+      final catModel = CategoryData(
+        categoryName: name,
+        categoryDescription: desc,
+        discount: double.tryParse(discount),
+        uuid: catUid
+      );
+
+      final response = await actionsRepo.editACategory(data: catModel);
+
+      final result = await response.when(
+        successful: (result) async{
+          final msg = result.data?.responseMessage;
+          ref.read(businesDetailsProvider.notifier).fetchProductCategories();
+
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: msg ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
+
+        error: (error) async => GenericResponseModel(
+          isSuccessful: false,
+          responseMessage: error.error.message
+        )
+      );
+
+      return result;
+    }
+    catch (e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
+  }
 }

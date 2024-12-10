@@ -4,8 +4,9 @@ final GoRouter goRouter = GoRouter(
   redirectLimit: 1,
   redirect: (context, _) async{
     final ref = MealTripsHelperFunctions.getRef(context);
-    final bool? isLoggedIn = await ref.read(robinStorageProvider)
-      .getObject(MealTripsOtherStrings.USER_LOGGED_IN_STATUS);
+    
+    final String? vendorAppStatus = await ref.read(robinStorageProvider)
+      .get(MealTripsOtherStrings.VENDOR_APP_STATUS);
 
     final bool? shouldRedirect = await ref.read(robinStorageProvider)
       .getObject(MealTripsOtherStrings.SHOULD_REDIRECT);
@@ -14,10 +15,41 @@ final GoRouter goRouter = GoRouter(
       await ref.read(robinStorageProvider).saveObject(
         MealTripsOtherStrings.SHOULD_REDIRECT, false
       );
-      if(isLoggedIn == null){
+
+      if(vendorAppStatus == null){
         return MealTripsRoutes.VERIFY_LOCATION.addStartingSlash;
       }
-      else if(isLoggedIn){
+
+      else if(vendorAppStatus == 1.toString()){
+        String? vendorEmail = await ref.read(robinStorageProvider).get(
+          MealTripsOtherStrings.VENDOR_EMAIL,
+        );
+
+        final bool? isNewVendor = await ref.read(robinStorageProvider)
+        .getObject(MealTripsOtherStrings.IS_NEW_VENDOR);
+
+        if(context.mounted){
+          MealTripsHelperFunctions.setAProvider(
+            provider: globalStringProvider(MealTripsOtherStrings.VENDOR_EMAIL),
+            value: vendorEmail, context: context
+          );
+
+          MealTripsHelperFunctions.setAProvider(
+            provider: globalBooleanProvider(MealTripsOtherStrings.IS_NEW_VENDOR),
+            value: isNewVendor, context: context
+          );
+        }
+        
+        ref.read(globalBooleanProvider(MealTripsOtherStrings.RESEND_CODE).notifier).state = true;
+
+        return MealTripsRoutes.ENTER_OTP.addStartingSlash;
+      }
+
+      if(vendorAppStatus == 2.toString()){
+        return MealTripsRoutes.BIZ_NAME.addStartingSlash;
+      }
+
+      else if(vendorAppStatus == 3.toString()){
         final businessType = await ref.read(robinStorageProvider).get(
           MealTripsOtherStrings.BIZ_TYPE,
         ) as String?;
@@ -52,6 +84,30 @@ final GoRouter goRouter = GoRouter(
           builder: (_, __) => const MealTripsOnboardingScreen()
         ),
       ]
+    ),
+
+    //OTP
+    GoRoute(
+      name: MealTripsRoutes.ENTER_OTP,
+      path: MealTripsRoutes.ENTER_OTP.addStartingSlash,
+      builder: (context, state) {
+        final ref = MealTripsHelperFunctions.getRef(context);
+
+        final vendorEmail = ref.read(globalStringProvider(MealTripsOtherStrings.VENDOR_EMAIL));
+        final isNewVendor = ref.read(globalBooleanProvider(MealTripsOtherStrings.IS_NEW_VENDOR));
+
+        final params = state.extra as List?;
+        bool? isVerifyingNewVendor = params?.first as bool?;
+        String? email = params?.last as String?;
+
+        email ??= vendorEmail;
+        isVerifyingNewVendor ??= isNewVendor ?? false;
+
+        return MealTripsEnterOTPScreen(
+          isVerifyingNewVendor: isVerifyingNewVendor,
+          vendorEmail: email
+        );
+      }
     ),
 
     //AUTHENTICATION
@@ -94,19 +150,6 @@ final GoRouter goRouter = GoRouter(
           builder: (_, state){
             final userEmail = state.extra as String;
             return MealTripsCheckYourEmailScreen(userEmail: userEmail,);
-          }
-        ),
-        GoRoute(
-          name: MealTripsRoutes.ENTER_OTP,
-          path: MealTripsRoutes.ENTER_OTP,
-          builder: (_, state) {
-            final params = state.extra as List;
-            final isVerifyingNewUser = params.first as bool;
-            final userEmail = params.last as String;
-            return MealTripsEnterOTPScreen(
-              isVerifyingNewUser: isVerifyingNewUser,
-              userEmail: userEmail
-            );
           }
         ),
         GoRoute(
@@ -260,6 +303,21 @@ final GoRouter goRouter = GoRouter(
           builder: (_, state){
             final product = state.extra as ProductModel;
             return MealTripsEditProductScreen(productModel: product);
+          }
+        ),
+
+        GoRoute(
+          name: MealTripsRoutes.MANAGE_CATS,
+          path: MealTripsRoutes.MANAGE_CATS,
+          builder: (_, __) => const MealTripsManageCategoriesView()
+        ),
+
+        GoRoute(
+          name: MealTripsRoutes.ADD_OR_EDIT_CATS,
+          path: MealTripsRoutes.ADD_OR_EDIT_CATS,
+          builder: (_, state){
+            final catData = state.extra as CategoryData?;
+            return MealTripsAddOrEditCategoryView(catData: catData);
           }
         ),
 

@@ -24,7 +24,13 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
   List<StateData>?  get getStatesData => _listOfStateData;
   List<LgaData>? get getLocalGovtsData => _listOfLGAData;
   List<BankData>? get getBanksData => _listOfBankData;
-  List<CategoryData>? get getCategoriesData => _listOfCategoryData;
+  List<CategoryData>? get getCategories => _listOfCategoryData;
+  List<CategoryData>? get getActiveCategories => _listOfCategoryData?.where(
+    (cat) => cat.isActive ?? false
+  ).toList();
+
+
+  set setCategoriesData(List<CategoryData>? data) => _listOfCategoryData = data;
 
 
   Future<GenericResponseModel> getCountries() async {
@@ -431,7 +437,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
           name: productName,
           description: productDesc,
           type: productType.toLowerCase(),
-          categoryId: categoryId,
+          categoryId: categoryId?.toInt() ?? 0,
           price: price,
           images: [imageUrl],
           toppings: toppings as List<String>?
@@ -544,11 +550,11 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       value: true, ref: ref
     );
     try{
-      final response = await postAuthRepo.getProductCategories();
+      final response = await postAuthRepo.fetchProductCategories();
 
       final result = response.when(
         successful: (result){
-          _listOfCategoryData = result.data?.data.data.whereType<CategoryData>().toList();
+          _listOfCategoryData = result.data?.data?.data?.whereType<CategoryData>().toList();
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: MealTripsOtherStrings.SUCCESSFUL,

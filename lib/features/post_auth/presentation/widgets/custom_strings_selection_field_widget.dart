@@ -1,18 +1,11 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealtripsCustomStringsSelectionFieldWidget extends StatelessWidget {
-  final String providerIdentity;
-  final List<String> populatingData;
-  final Offset? offset;
-  const MealtripsCustomStringsSelectionFieldWidget({
-    super.key,
-    required this.providerIdentity,
-    required this.populatingData,
-    this.offset
-  });
+  const MealtripsCustomStringsSelectionFieldWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
+    final providerIdentity = StringIdentityProvider.of(context)?.providerIdentity ?? '';
     return MealTripsCustomContainer(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       color: MealTripsColors.dimWhite.withOpacity(0.3),
@@ -41,11 +34,18 @@ class MealtripsCustomStringsSelectionFieldWidget extends StatelessWidget {
               );
             }
           ),
-          MealTripsCustomStringsDropDownWidget(
-            providerIdentity: providerIdentity,
-            populatingList: populatingData,
-            offset: offset,
-          ),
+
+          Consumer(
+            builder: (_, ref, __){
+              final dropDownOpened = ref.watch(globalBooleanProvider(providerIdentity)) ?? true;
+
+              return MealTripsAnimatedCrossFadeWidget(
+                condition: dropDownOpened,
+                firstChild: const Icon(Icons.keyboard_arrow_down_outlined, size: 25),
+                secondChild: const Icon(Icons.keyboard_arrow_up_outlined, size: 25),
+              );
+            },
+          )
         ],
       ),
     );

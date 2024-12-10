@@ -14,32 +14,40 @@ class ResendEmailVrfcnOTPNotifier extends StateNotifier<AsyncValue<ResendCodeMod
   final AuthRepo authRepository;
 
   Future<GenericResponseModel> resendVerificationCode({required String email}) async {
-    final resendCodeModel = ResendCodeModel(email: email);
+    state = const AsyncLoading();
+    try{
+      final resendCodeModel = ResendCodeModel(email: email);
 
-    final response = await authRepository.resendEmailVerificationCode(data: resendCodeModel);
+      final response = await authRepository.resendEmailVerificationCode(data: resendCodeModel);
 
-    final result = await response.when(
-      successful: (result) async {
-        final responseMessage = result.data?.responseMessage;
-        state = const AsyncData(null);
+      final result = await response.when(
+        successful: (result) async {
+          final responseMessage = result.data?.responseMessage;
+          
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
+          );
+        },
         
-        return GenericResponseModel(
-          isSuccessful: true,
-          responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
-        );
-      },
-      
-      error: (error) async{
-        final responseMessage = error.error.message;
-        state = AsyncError(error, StackTrace.current);
+        error: (error) async{
+          final responseMessage = error.error.message;
 
-        return GenericResponseModel(
-          isSuccessful: false,
-          responseMessage: responseMessage
-        );
-      },
-    );
+          return GenericResponseModel(
+            isSuccessful: false,
+            responseMessage: responseMessage
+          );
+        },
+      );
 
-    return result;
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
   }
 }

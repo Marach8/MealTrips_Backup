@@ -13,7 +13,7 @@ class AuthRepoImpl implements AuthRepo {
   final Ref ref;
 
   @override
-  Future<ApiResponse<GenericResponseModel>> register(
+  Future<ApiResponse<AuthResponseModel>> register(
     {required RegistrationModel data}) async {
     try {
       final response = await networkService.post(
@@ -22,7 +22,7 @@ class AuthRepoImpl implements AuthRepo {
       );
 
       return Successful(
-        data: GenericResponseModel.fromJson(response.data),
+        data: AuthResponseModel.fromJson(response.data),
       );
     } catch (e) {
       return Error(error: MealTripsException.getException(e));
@@ -31,7 +31,7 @@ class AuthRepoImpl implements AuthRepo {
 
 
   @override
-  Future<ApiResponse<LoginResponseModel>> login(
+  Future<ApiResponse<AuthResponseModel>> login(
     {required LoginModel data}) async {
     try {
       final response = await networkService.post(
@@ -39,7 +39,7 @@ class AuthRepoImpl implements AuthRepo {
         data: data.toJson(),
       );
 
-      final loginResponse = LoginResponseModel.fromJson(response.data);
+      final loginResponse = AuthResponseModel.fromJson(response.data);
 
       return Successful(data: loginResponse);
     } catch (e) {
@@ -51,7 +51,7 @@ class AuthRepoImpl implements AuthRepo {
   
 
   @override
-  Future<ApiResponse<LoginResponseModel>> verifyUserEmail(
+  Future<ApiResponse<AuthResponseModel>> verifyUserEmail(
     {required CodeVerificationModel data}) async{
     try {
       final response = await networkService.post(
@@ -60,9 +60,10 @@ class AuthRepoImpl implements AuthRepo {
       );
 
       return Successful(
-        data: LoginResponseModel.fromJson(response.data),
+        data: AuthResponseModel.fromJson(response.data),
       );
     } catch (e) {
+      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     }
   }
@@ -140,7 +141,7 @@ class AuthRepoImpl implements AuthRepo {
   
   
   @override
-  Future<ApiResponse<LoginResponseModel>> continueWithGoogle() async{
+  Future<ApiResponse<AuthResponseModel>> continueWithGoogle() async{
     GoogleSignIn googleSignIn = GoogleSignIn();
 
     try {
@@ -157,7 +158,7 @@ class AuthRepoImpl implements AuthRepo {
       );
       
       return Successful(
-        data: LoginResponseModel.fromJson(response.data),
+        data: AuthResponseModel.fromJson(response.data),
       );
     } catch (e) {
       return Error(error: MealTripsException.getException(e));

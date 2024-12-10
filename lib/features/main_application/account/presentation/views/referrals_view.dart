@@ -72,7 +72,7 @@ class MealTripsReferralScreen extends StatelessWidget {
                           const text = MealTripsOtherStrings.REFERAL_PROGRAM + MealTripsOtherStrings.MY_EARNINGS;
                           final isLoading = ref.watch(globalBooleanProvider(text)) ?? false;
                           final activePrograms = ref.read(accountProvider.notifier).getActivePrograms;
-                          final program = activePrograms?.data?.data?.first;
+                          final program = activePrograms?.data?.data?.firstOrNull;
                           final date = DateFormat('MMMM dd, yyyy').format(DateTime.tryParse(program?.endDate ?? '') ?? DateTime.now());
 
                           if(isLoading){index = 1;}
@@ -85,15 +85,18 @@ class MealTripsReferralScreen extends StatelessWidget {
                               child: MealTripsLoadingIndicatorWidget(
                                 color: MealTripsColors.brandPurple,
                               ),
-                            ) : index == 2 ? MealTripsEmptyStateWidget(
-                              key: const ValueKey(2),
-                              subtitle: MealTripsOtherStrings.DATA_NOT_AVAILABLE,
-                              onTap: () async{
-                                final response = await ref.read(accountProvider.notifier).getMyProgramsAndMyEarnings();
-                                if(!response.isSuccessful!){
-                                  showSuccessOrFailureNotification(response: response);
+                            ) : index == 2 ? Padding(
+                              padding: const EdgeInsets.only(top: 100),
+                              child: MealTripsEmptyStateWidget(
+                                key: const ValueKey(2),
+                                subtitle: MealTripsOtherStrings.DATA_NOT_AVAILABLE,
+                                onTap: () async{
+                                  final response = await ref.read(accountProvider.notifier).getMyProgramsAndMyEarnings();
+                                  if(!response.isSuccessful!){
+                                    showSuccessOrFailureNotification(response: response);
+                                  }
                                 }
-                              }
+                              ),
                             ) : Column(
                               key: const ValueKey(3),
                               children: [
@@ -177,15 +180,18 @@ class MealTripsReferralScreen extends StatelessWidget {
                               child: MealTripsLoadingIndicatorWidget(
                                 color: MealTripsColors.brandPurple,
                               ),
-                            ) : index == 2 ? MealTripsEmptyStateWidget(
-                              key: const ValueKey(2),
-                              subtitle: MealTripsOtherStrings.DATA_NOT_AVAILABLE,
-                              onTap: () async{
-                                final response = await ref.read(accountProvider.notifier).getMyProgramsAndMyEarnings();
-                                if(!response.isSuccessful!){
-                                  showSuccessOrFailureNotification(response: response);
+                            ) : index == 2 ? Padding(
+                              padding: const EdgeInsets.only(top: 100),
+                              child: MealTripsEmptyStateWidget(
+                                key: const ValueKey(2),
+                                subtitle: MealTripsOtherStrings.DATA_NOT_AVAILABLE,
+                                onTap: () async{
+                                  final response = await ref.read(accountProvider.notifier).getMyProgramsAndMyEarnings();
+                                  if(!response.isSuccessful!){
+                                    showSuccessOrFailureNotification(response: response);
+                                  }
                                 }
-                              }
+                              ),
                             ) : MealTripsReferralWidget(
                               key: const ValueKey(3),
                               title: earnings?.data?.program?.name ?? '',

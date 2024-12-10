@@ -167,9 +167,10 @@ class MealTripsPersonalDetailsTabVIew extends HookWidget {
             Consumer(
               builder: (_, ref, __) {
                 final banksData = ref.read(businesDetailsProvider.notifier).getBanksData ?? [];
-                return MealtripsBanksAndLocationSelectionFieldWidget(
-                  dropDownPopulatingData: banksData,
+                return MealTripsBanksAndLocationDropDown(
+                  populatingData: banksData,
                   providerIdentity: MealTripsOtherStrings.SELECT_BANK,
+                  child: const MealtripsBanksAndLocationSelectionFieldWidget(),
                 );
               }
             ),

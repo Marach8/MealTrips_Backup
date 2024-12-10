@@ -118,9 +118,10 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.IS_TOPPING_FREE),
-                            MealtripsCustomStringsSelectionFieldWidget(
-                              populatingData: ['True', 'False'],
+                            MealTripsCustomStringsDropDownWidget(
                               providerIdentity: MealTripsOtherStrings.FREE_TOPPING,
+                              populatingList: ['True', 'False'],
+                              child: MealtripsCustomStringsSelectionFieldWidget()
                             ),
                           ],
                         ),
@@ -129,9 +130,10 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PRODUCT_TYPE),
-                            MealtripsCustomStringsSelectionFieldWidget(
-                              populatingData: ['Single', 'Combo'],
+                            MealTripsCustomStringsDropDownWidget(
                               providerIdentity: MealTripsOtherStrings.SELECT_PRODUCT_TYPE,
+                              populatingList: ['Single', 'Combo'],
+                              child: MealtripsCustomStringsSelectionFieldWidget()
                             ),
                           ],
                         ),

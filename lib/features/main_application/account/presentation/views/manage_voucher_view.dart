@@ -70,7 +70,7 @@ class MealTripsManageVoucherScreen extends StatelessWidget {
           child: MealTripsElevatedButtonWidget(
             onPressed: (){
               final ref = MealTripsHelperFunctions.getRef(context);
-              final categoriesData = ref.read(businesDetailsProvider.notifier).getCategoriesData;
+              final categoriesData = ref.read(businesDetailsProvider.notifier).getActiveCategories;
               if(categoriesData == null){
                 ref.read(businesDetailsProvider.notifier).fetchProductCategories();
               }

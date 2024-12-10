@@ -28,7 +28,10 @@ class MealTripsRowOfBusinessHoursModel extends ConsumerWidget {
               children: [
                 const Gap(5),
                 const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.OPENS),
-                MealtripsBusinessHoursSelectionFieldWidget(providerIdentity: openingHourIdentity)
+                MealTripsBusinessHoursDropDown(
+                  providerIdentity: openingHourIdentity,
+                  child: const MealtripsBusinessHoursSelectionFieldWidget()
+                ),
               ],
             ),
           ),
@@ -40,7 +43,10 @@ class MealTripsRowOfBusinessHoursModel extends ConsumerWidget {
               children: [
                 const Gap(5),
                 const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.CLOSES),
-                MealtripsBusinessHoursSelectionFieldWidget(providerIdentity: closingHourIdentity)
+                MealTripsBusinessHoursDropDown(
+                  providerIdentity: closingHourIdentity,
+                  child: const MealtripsBusinessHoursSelectionFieldWidget()
+                ),
               ],
             ),
           )

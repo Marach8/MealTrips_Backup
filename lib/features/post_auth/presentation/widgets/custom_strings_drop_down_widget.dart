@@ -4,17 +4,19 @@ class MealTripsCustomStringsDropDownWidget extends ConsumerWidget {
   final String providerIdentity;
   final List<String> populatingList;
   final Offset? offset;
+  final Widget child;
 
   const MealTripsCustomStringsDropDownWidget({
     super.key,
     required this.providerIdentity,
     required this.populatingList,
+    required this.child,
     this.offset
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dropDownOpened = ref.watch(globalBooleanProvider(providerIdentity)) ?? true;
+    final screenWidth = MealTripsHelperFunctions.getScreenWidth(context);
 
     return PopupMenuButton<String>(      
       enabled: true,
@@ -30,7 +32,7 @@ class MealTripsCustomStringsDropDownWidget extends ConsumerWidget {
         value: true,
         provider: globalBooleanProvider(providerIdentity)
       ),
-      offset: offset ?? const Offset(10, 45),
+      offset: offset ?? Offset(screenWidth * 0.001, 45),
       padding: EdgeInsets.zero,
       onSelected: (item) async{
         //For the dropdown icon
@@ -46,11 +48,7 @@ class MealTripsCustomStringsDropDownWidget extends ConsumerWidget {
           provider: globalStringProvider(providerIdentity)
         );
       },
-      icon: MealTripsAnimatedCrossFadeWidget(
-        condition: dropDownOpened,
-        firstChild: const Icon(Icons.keyboard_arrow_down_outlined, size: 25),
-        secondChild: const Icon(Icons.keyboard_arrow_up_outlined, size: 25),
-      ),
+      
       itemBuilder: (_) => populatingList.map(
         (item) => PopupMenuItem<String>(
           height: 40,
@@ -64,7 +62,12 @@ class MealTripsCustomStringsDropDownWidget extends ConsumerWidget {
             ),
           )
         )
-      ).toList()
+      ).toList(),
+
+      child: StringIdentityProvider(
+        providerIdentity: providerIdentity,
+        child: child
+      ),
     );
   }
 }

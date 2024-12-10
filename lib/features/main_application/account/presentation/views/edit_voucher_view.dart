@@ -21,7 +21,7 @@ class MealTripsEditVoucherScreen extends HookConsumerWidget {
     final amountCntrl = useTextEditingController(text: voucherToEdit?.amount.toString());
     final expiryDateCntrl = useTextEditingController(text: voucherToEdit?.expiryDate);
     
-    final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
+    final data = ref.read(businesDetailsProvider.notifier).getActiveCategories ?? [];
     final categoriesData = List<CategoryData>.from(data);
 
     if(categoriesData.length != 12){
@@ -62,7 +62,7 @@ class MealTripsEditVoucherScreen extends HookConsumerWidget {
               MealTripsHelperFunctions.resetProvidersUsedInCreatingVoucher(ref);
               ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.SELECT_CATEGORIES_4_VOUCHER));
               for(CategoryData i in categoriesData){
-                ref.invalidate(globalBooleanProvider(i.categoryName));
+                ref.invalidate(globalBooleanProvider(i.categoryName ?? ''));
               }
             }            
           ),
@@ -107,9 +107,10 @@ class MealTripsEditVoucherScreen extends HookConsumerWidget {
         
                   Gap(20.h),
                   const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.ELIGIBLE_USERS),
-                  MealtripsCustomStringsSelectionFieldWidget(
-                    populatingData: listOfEligibleUsers,
-                    providerIdentity: MealTripsOtherStrings.CHOOSE_ELIGIBLE_USERS
+                  MealTripsCustomStringsDropDownWidget(
+                    providerIdentity: MealTripsOtherStrings.CHOOSE_ELIGIBLE_USERS,
+                    populatingList: listOfEligibleUsers,
+                    child: const MealtripsCustomStringsSelectionFieldWidget()
                   ),
               
                   Consumer(
@@ -162,9 +163,10 @@ class MealTripsEditVoucherScreen extends HookConsumerWidget {
               
                   Gap(20.h),
                   const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.AMOUNT_TYPE),
-                  MealtripsCustomStringsSelectionFieldWidget(
-                    populatingData: listOfAmountType,
-                    providerIdentity: MealTripsOtherStrings.FIXED
+                  MealTripsCustomStringsDropDownWidget(
+                    providerIdentity: MealTripsOtherStrings.FIXED,
+                    populatingList: listOfAmountType,
+                    child: const MealtripsCustomStringsSelectionFieldWidget()
                   ),
               
                   Gap(20.h),
@@ -187,14 +189,26 @@ class MealTripsEditVoucherScreen extends HookConsumerWidget {
               
                   Gap(20.h),
                   const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EXPIRY_DATE),
-                  MealTripsTextFieldWidget(
-                    controller: expiryDateCntrl,
-                    validator: (value) => validator.validateExpiryDate(value ?? ''),
-                    hintText: 'E.g. 2024-10-12 23:59:50',
-                    prefixIcon: const Padding(
-                      padding: EdgeInsets.only(left: 10, right: 10),
-                      child: Icon(Iconsax.calendar),
-                    ),
+                  Consumer(
+                    builder: (_, ref, __) {
+                      final pickedDate = ref.watch(globalStringProvider(MealTripsOtherStrings.EXPIRY_DATE));
+                      if(pickedDate.isNotEmpty){
+                        expiryDateCntrl.text = pickedDate;
+                      }
+
+                      return MealTripsTextFieldWidget(
+                        controller: expiryDateCntrl,
+                        validator: (value) => validator.validateExpiryDate(value ?? ''),
+                        hintText: 'E.g. 2024-10-12 23:59:50',
+                        prefixIcon: GestureDetector(
+                          onTap: () => MealTripsHelperFunctions.selectDateTime(context),
+                          child: const Padding(
+                            padding: EdgeInsets.only(left: 10, right: 10),
+                            child: Icon(Iconsax.calendar),
+                          ),
+                        ),
+                      );
+                    }
                   ),
                   const Gap(100),
                 ],

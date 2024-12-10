@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 class MealTripsHelpAndSupportScreen extends ConsumerWidget {
   const MealTripsHelpAndSupportScreen({super.key});
@@ -22,7 +23,8 @@ class MealTripsHelpAndSupportScreen extends ConsumerWidget {
                 ListTile(
                   onTap: ()async => ref.read(accountProvider.notifier).getPhoneCallNumber().then(
                     (response)async{
-                      await Future.delayed(const Duration(milliseconds: 300));
+                      //await Future.delayed(const Duration(milliseconds: 300));
+                      marach.log(response.responseMessage ?? '');
                       if(context.mounted && !response.isSuccessful!){
                         showSuccessOrFailureNotification(response: response);
                       }
@@ -55,7 +57,7 @@ class MealTripsHelpAndSupportScreen extends ConsumerWidget {
                 ListTile(
                   onTap: ()async => ref.read(accountProvider.notifier).getWhatsAppChatNumber().then(
                     (response)async{
-                      await Future.delayed(const Duration(milliseconds: 300));
+                      // await Future.delayed(const Duration(milliseconds: 300));
                       if(context.mounted && !response.isSuccessful!){
                         showSuccessOrFailureNotification(response: response);
                       }

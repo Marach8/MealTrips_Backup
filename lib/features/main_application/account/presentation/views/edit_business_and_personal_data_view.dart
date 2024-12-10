@@ -5,9 +5,7 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
 
   @override
   Widget build(context, ref) {
-    final isLoading1 = ref.watch(accountProvider) is AsyncLoading;
-    final isLoading2 = ref.watch(businesDetailsProvider) is AsyncLoading;
-    final isLoading = isLoading1 || isLoading2;
+    final isLoading = ref.watch(accountProvider) is AsyncLoading;
 
     final prsnlDetailsKey = GlobalKey<FormState>();
     final bizDetailsKey = GlobalKey<FormState>();
@@ -31,7 +29,7 @@ class MealTripsEditProfileAndBusinessScreen extends HookConsumerWidget {
                     ref.read(businesDetailsProvider.notifier).getStatesData,
                     ref.read(businesDetailsProvider.notifier).getLocalGovtsData,
                     ref.read(homeDetailsProvider.notifier).getVendorProfile,
-                    ref.read(menuProvider.notifier).getTodayAvailability
+                    ref.read(menuProvider.notifier).getOpeningPeriods
                   ].every((item) => item != null);
               
                   if(isLoading){index = 1;}

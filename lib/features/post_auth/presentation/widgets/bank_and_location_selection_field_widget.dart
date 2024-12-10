@@ -1,25 +1,17 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealtripsBanksAndLocationSelectionFieldWidget extends StatelessWidget {
-  final List<dynamic> dropDownPopulatingData;
-  final String providerIdentity;
-  const MealtripsBanksAndLocationSelectionFieldWidget({
-    super.key,
-    required this.dropDownPopulatingData,
-    required this.providerIdentity
-  });
+  const MealtripsBanksAndLocationSelectionFieldWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
+    final providerIdentity = StringIdentityProvider.of(context)?.providerIdentity ?? '';
+
     return MealTripsCustomContainer(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       color: MealTripsColors.dimWhite.withOpacity(0.3),
-      height: 45,
-      radius: 6.r,
-      border: Border.all(
-        color: MealTripsColors.lightBlack,
-        width: 0.2
-      ),
+      height: 45, radius: 6.r,
+      border: Border.all(color: MealTripsColors.lightBlack, width: 0.2),
       width: MealTripsHelperFunctions.getScreenWidth(context),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -38,10 +30,18 @@ class MealtripsBanksAndLocationSelectionFieldWidget extends StatelessWidget {
               );
             }
           ),
-          MealTripsBanksAndLocationDropDown(
-            populatingData: dropDownPopulatingData,
-            providerIdentity: providerIdentity,
-          ),
+
+          Consumer(
+            builder: (_, ref, __){
+              final dropDownOpened = ref.watch(globalBooleanProvider(providerIdentity)) ?? true;
+              
+              return MealTripsAnimatedCrossFadeWidget(
+                condition: dropDownOpened,
+                firstChild: const Icon(Icons.keyboard_arrow_down_outlined, size: 25),
+                secondChild: const Icon(Icons.keyboard_arrow_up_outlined, size: 25),
+              );
+            },
+          )
         ],
       ),
     );

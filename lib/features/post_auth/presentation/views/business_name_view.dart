@@ -1,10 +1,22 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-class MealTripsBusinessNameScreen extends HookConsumerWidget {
+class MealTripsBusinessNameScreen extends StatefulHookConsumerWidget {
   const MealTripsBusinessNameScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MealTripsBusinessNameScreen> createState() => _MealTripsBusinessNameScreenState();
+}
+
+class _MealTripsBusinessNameScreenState extends ConsumerState<MealTripsBusinessNameScreen> {
+
+  @override 
+  void initState(){
+    super.initState();
+    FlutterNativeSplash.remove();
+  }
+
+  @override
+  Widget build(context) {
     final bizNameController = useTextEditingController();
     final prepTimeController = useTextEditingController();
 

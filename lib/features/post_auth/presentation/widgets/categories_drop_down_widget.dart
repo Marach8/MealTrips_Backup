@@ -4,21 +4,22 @@ class MealTripsCategoriesDropDownWidget extends ConsumerWidget {
   final String providerIdentity;
   final List<CategoryData> populatingList;
   final Offset? offset;
+  final Widget child;
 
   const MealTripsCategoriesDropDownWidget({
     super.key,
     required this.providerIdentity,
     required this.populatingList,
+    required this.child,
     this.offset
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dropDownOpened = ref.watch(globalBooleanProvider(providerIdentity)) ?? true;
+    final screenWidth = MealTripsHelperFunctions.getScreenWidth(context);
 
     return PopupMenuButton<CategoryData>(
-      enabled: true,
-      elevation: 0,
+      enabled: true, elevation: 0,
       color: MealTripsColors.darkGreenBgColor,
       onOpened: () => MealTripsHelperFunctions.setAProvider(
         context: context, value: false,
@@ -28,7 +29,7 @@ class MealTripsCategoriesDropDownWidget extends ConsumerWidget {
         context: context, value: true,
         provider: globalBooleanProvider(providerIdentity)
       ),
-      offset: offset ?? const Offset(10, 45),
+      offset: offset ?? Offset(screenWidth * 0.001, 45),
       padding: EdgeInsets.zero,
       onSelected: (item) async{
         //For the dropdown icon
@@ -47,25 +48,26 @@ class MealTripsCategoriesDropDownWidget extends ConsumerWidget {
           provider: globalStringProvider(providerIdentity)
         );
       },
-      icon: MealTripsAnimatedCrossFadeWidget(
-        condition: dropDownOpened,
-        firstChild: const Icon(Icons.keyboard_arrow_down_outlined, size: 25),
-        secondChild: const Icon(Icons.keyboard_arrow_up_outlined, size: 25),
-      ),
+      
       itemBuilder: (_) => populatingList.map(
         (item) => PopupMenuItem<CategoryData>(
           height: 40,
           padding: const EdgeInsets.only(left: 20),
           value: item,
           child: Text(
-            item.categoryName,
+            item.categoryName ?? '',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
               color: MealTripsColors.white,
               fontWeight: MealTripsFontWeights.bold
             ),
           )
         )
-      ).toList()
+      ).toList(),
+
+      child: StringIdentityProvider(
+        providerIdentity: providerIdentity,
+        child: child,
+      ),
     );
   }
 }

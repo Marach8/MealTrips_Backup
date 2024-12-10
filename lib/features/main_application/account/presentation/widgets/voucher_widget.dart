@@ -171,7 +171,7 @@ class MealTripsVoucherWidget extends StatelessWidget {
                               MealTripsHelperFunctions.initializeVoucherEditFields(
                                 ref: ref, couponData: couponData
                               );
-                              final cats = ref.read(businesDetailsProvider.notifier).getCategoriesData;
+                              final cats = ref.read(businesDetailsProvider.notifier).getActiveCategories;
                               if((cats ?? []).isEmpty){
                                 ref.read(businesDetailsProvider.notifier).fetchProductCategories();
                               }

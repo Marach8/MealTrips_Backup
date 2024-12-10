@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 abstract class HasCreatedAt {DateTime? get createdAt;}
 
@@ -132,9 +133,9 @@ class MealTripsHelperFunctions{
     );
 
     if((couponData.categories ?? []).isEmpty){
-      final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
+      final data = ref.read(businesDetailsProvider.notifier).getActiveCategories ?? [];
       listOfCatNames = (data).map(
-        (cat) => cat.categoryName
+        (cat) => cat.categoryName ?? ''
       ).toList();
 
       setAProvider(
@@ -286,10 +287,10 @@ class MealTripsHelperFunctions{
 
 
   static void unselectOtherCategories(WidgetRef ref){
-    final categoriesData = ref.read(businesDetailsProvider.notifier).getCategoriesData;
+    final categoriesData = ref.read(businesDetailsProvider.notifier).getActiveCategories;
 
     for(CategoryData i in categoriesData ?? []){
-      ref.invalidate(globalBooleanProvider(i.categoryName));
+      ref.invalidate(globalBooleanProvider(i.categoryName ?? ''));
     }
   }
 
@@ -567,14 +568,15 @@ class MealTripsHelperFunctions{
       globalObjectProvider(MealTripsOtherStrings.DISPLAY_CATS),
       globalStringProvider(MealTripsOtherStrings.CHOOSE_ELIGIBLE_USERS),
       globalStringProvider(MealTripsOtherStrings.FIXED),
-      globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL)
+      globalObjectProvider(MealTripsOtherStrings.USERS_EMAIL),
+      globalStringProvider(MealTripsOtherStrings.EXPIRY_DATE)
     ];
 
     ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.ALL));
     
     final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
     for(CategoryData i in data){
-      ref.invalidate(globalBooleanProvider(i.categoryName));
+      ref.invalidate(globalBooleanProvider(i.categoryName ?? ''));
     }
     
     for(var i in list){
@@ -665,5 +667,44 @@ class MealTripsHelperFunctions{
     }
 
     return groupedEntities;
+  }
+
+
+
+  static Future<void> selectDateTime(BuildContext context) async{
+    String date = '' ; String time = '';
+    await showDatePicker(
+      context: context, 
+      firstDate: DateTime(2024),
+      lastDate: DateTime(2050),
+    ).then(
+      (dateObject) async{
+        if(context.mounted){
+          await showTimePicker(
+            context: context, 
+            initialTime: TimeOfDay.now()
+          ).then(
+            (timeObject){
+              if(dateObject != null){
+                date = DateFormat('yyyy-MM-dd').format(dateObject);
+              }
+
+              if(timeObject != null){
+                final hour = timeObject.hour.toString().padLeft(2, '0');
+                final minute = timeObject.minute;
+                time = '$hour:$minute:00';            
+              }
+            }
+          );
+        }      
+      }
+    );
+
+    if(context.mounted){
+      setAProvider(
+        provider: globalStringProvider(MealTripsOtherStrings.EXPIRY_DATE),
+        value: '$date $time'.trim(), context: context
+      );
+    }
   }
 }

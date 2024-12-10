@@ -8,7 +8,7 @@ class MealTripsSelectCategoriesWidget extends ConsumerWidget {
     final showCategories = ref.watch(
       globalBooleanProvider(MealTripsOtherStrings.SELECT_CATEGORIES_4_VOUCHER));
 
-    final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
+    final data = ref.read(businesDetailsProvider.notifier).getActiveCategories ?? [];
     final categoriesData = List<CategoryData>.from(data);
     if(categoriesData.length != 11){
       categoriesData..insert(
@@ -41,14 +41,14 @@ class MealTripsSelectCategoriesWidget extends ConsumerWidget {
             (data) {
               
               ref.listen(
-                globalBooleanProvider(data.categoryName),
+                globalBooleanProvider(data.categoryName ?? ''),
                 (_, next){
                   final listOfSelectCat = ref.read(
                     globalObjectProvider(MealTripsOtherStrings.DISPLAY_CATS)) as List?;
     
                   if(next != null && next){   
                     if(data.categoryName == MealTripsOtherStrings.ALL){
-                      final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
+                      final data = ref.read(businesDetailsProvider.notifier).getActiveCategories ?? [];
                       MealTripsHelperFunctions.setAProvider(
                         provider: globalObjectProvider(MealTripsOtherStrings.DISPLAY_CATS),
                         value: List.generate(data.length, (index) => data.elementAt(index).categoryName),
@@ -58,7 +58,7 @@ class MealTripsSelectCategoriesWidget extends ConsumerWidget {
                     else{
                       MealTripsHelperFunctions.setAProvider(
                         provider: globalObjectProvider(MealTripsOtherStrings.DISPLAY_CATS), 
-                        value: List<String>.from(listOfSelectCat ?? [])..add(data.categoryName),
+                        value: List<String>.from(listOfSelectCat ?? [])..add(data.categoryName ?? ''),
                         widgetRef: ref
                       );
                     }
@@ -87,7 +87,7 @@ class MealTripsSelectCategoriesWidget extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
                   border: Border.all(color: MealTripsColors.white),
                   child: Text(
-                    data.categoryName,
+                    data.categoryName ?? '',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: MealTripsColors.white
                     ),
@@ -95,7 +95,7 @@ class MealTripsSelectCategoriesWidget extends ConsumerWidget {
                 );
               }
     
-              return MealTripsRowOfCategoryAndCheckBox(categoryName: data.categoryName);
+              return MealTripsRowOfCategoryAndCheckBox(categoryName: data.categoryName ?? '');
             }
           ).toList(),
         ),

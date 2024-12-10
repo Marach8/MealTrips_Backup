@@ -2,14 +2,15 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsBusinessHoursDropDown extends ConsumerWidget {
   final String providerIdentity;
+  final Widget child;
   const MealTripsBusinessHoursDropDown({
     super.key,
-    required this.providerIdentity
+    required this.providerIdentity,
+    required this.child
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final dropDownOpened = ref.watch(globalBooleanProvider(providerIdentity)) ?? true;
+  Widget build(context, ref) {    
     final listOfTime = List.generate(
       24,
       (index){
@@ -48,11 +49,7 @@ class MealTripsBusinessHoursDropDown extends ConsumerWidget {
           provider: globalStringProvider(providerIdentity)
         );
       },
-      icon: MealTripsAnimatedCrossFadeWidget(
-        condition: dropDownOpened,
-        firstChild: const Icon(Icons.keyboard_arrow_down_outlined, size: 25),
-        secondChild: const Icon(Icons.keyboard_arrow_up_outlined, size: 25),
-      ),
+      
       itemBuilder: (_) => listOfTime.map(
         (time) => PopupMenuItem<String>(
           height: 40,
@@ -66,7 +63,11 @@ class MealTripsBusinessHoursDropDown extends ConsumerWidget {
             ),
           )
         )
-      ).toList()
+      ).toList(),
+      child: StringIdentityProvider(
+        providerIdentity: providerIdentity,
+        child: child,
+      ),
     );
   }
 }

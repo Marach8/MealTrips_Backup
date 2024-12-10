@@ -1,11 +1,11 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final signInProvider = StateNotifierProvider<LoginNotifier,
-    AsyncValue<LoginResponseModel?>>((ref) {
+    AsyncValue<AuthResponseModel?>>((ref) {
   return LoginNotifier(ref);
 });
 
-class LoginNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>> {
+class LoginNotifier extends StateNotifier<AsyncValue<AuthResponseModel?>> {
   LoginNotifier(this.ref)
     : authRepository = ref.read(authRepoProvider),
       super(const AsyncData(null));

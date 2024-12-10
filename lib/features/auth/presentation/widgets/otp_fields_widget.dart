@@ -28,6 +28,12 @@ class MealTripsOTPFieldsWidget extends StatelessWidget {
             showSuccessOrFailureNotification(response: response);
           }
           else if(context.mounted && response.isSuccessful!){
+            //2 For redirecting to post Authentication screen
+            ref.read(robinStorageProvider).set(
+              MealTripsOtherStrings.VENDOR_APP_STATUS,
+              2.toString()
+            );
+
             context.goNamed(
               MealTripsRoutes.VENDOR_SUCCESS,
               extra: [

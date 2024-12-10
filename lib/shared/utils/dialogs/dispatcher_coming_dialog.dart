@@ -14,7 +14,8 @@ Future<String?> showDispatcherComingDialog({
     riderStatus = MealTripsOtherStrings.RIDER_ACCEPT_ORDER;
     intStatus = 1;
   }
-  else if(status.data?.status == RiderStatusEnum.rider_at_pickup.name){
+  else if(status.data?.status == RiderStatusEnum.rider_at_pick_up.name){
+    riderStatus = MealTripsOtherStrings.DISPATCHER_ARRIVED;
     intStatus = 2;
   }
   else if(status.data?.status == RiderStatusEnum.rider_picked_up_order.name){

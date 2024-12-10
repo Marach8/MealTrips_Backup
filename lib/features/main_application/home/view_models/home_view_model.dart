@@ -1,11 +1,11 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final homeDetailsProvider = StateNotifierProvider<HomeDetailsNotifier,
-    AsyncValue<LoginResponseModel?>>((ref) {
+    AsyncValue<AuthResponseModel?>>((ref) {
   return HomeDetailsNotifier(ref);
 });
 
-class HomeDetailsNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>> {
+class HomeDetailsNotifier extends StateNotifier<AsyncValue<AuthResponseModel?>> {
   HomeDetailsNotifier(this.ref)
     : homeRepo = ref.read(homeRepoProvider),
       super(const AsyncData(null));

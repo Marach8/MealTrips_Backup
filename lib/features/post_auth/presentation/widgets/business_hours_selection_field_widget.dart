@@ -1,14 +1,11 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealtripsBusinessHoursSelectionFieldWidget extends StatelessWidget {
-  final String providerIdentity;
-  const MealtripsBusinessHoursSelectionFieldWidget({
-    super.key,
-    required this.providerIdentity
-  });
+  const MealtripsBusinessHoursSelectionFieldWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
+    final providerIdentity = StringIdentityProvider.of(context)?.providerIdentity ?? '';
     return MealTripsCustomContainer(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       color: MealTripsColors.dimWhite.withOpacity(0.3),
@@ -36,7 +33,17 @@ class MealtripsBusinessHoursSelectionFieldWidget extends StatelessWidget {
               );
             }
           ),
-          MealTripsBusinessHoursDropDown(providerIdentity: providerIdentity),
+          Consumer(
+            builder: (_, ref, __) {
+              final dropDownOpened = ref.watch(globalBooleanProvider(providerIdentity)) ?? true;
+
+              return MealTripsAnimatedCrossFadeWidget(
+                condition: dropDownOpened,
+                firstChild: const Icon(Icons.keyboard_arrow_down_outlined, size: 25),
+                secondChild: const Icon(Icons.keyboard_arrow_up_outlined, size: 25),
+              );
+            }
+          ),
         ],
       ),
     );

@@ -72,9 +72,10 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
 
                     Gap(40.h),
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.COUNTRY,),
-                    MealtripsBanksAndLocationSelectionFieldWidget(
-                      dropDownPopulatingData: countryData,
+                    MealTripsBanksAndLocationDropDown(
+                      populatingData: countryData,
                       providerIdentity: MealTripsOtherStrings.SELECT_COUNTRY,
+                      child: const MealtripsBanksAndLocationSelectionFieldWidget(),
                     ),
                     
                     Gap(40.h),
@@ -90,9 +91,10 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.STATE),
-                              MealtripsBanksAndLocationSelectionFieldWidget(
-                                dropDownPopulatingData: statesData,
+                              MealTripsBanksAndLocationDropDown(
+                                populatingData: statesData,
                                 providerIdentity: MealTripsOtherStrings.SELECT_STATE,
+                                child: const MealtripsBanksAndLocationSelectionFieldWidget(),
                               ),
                             ],
                           ),
@@ -114,9 +116,10 @@ class MealTripsBusinessLocationScreen extends HookConsumerWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.LGA),
-                              MealtripsBanksAndLocationSelectionFieldWidget(
-                                dropDownPopulatingData: lGAsData,
+                              MealTripsBanksAndLocationDropDown(
+                                populatingData: lGAsData,
                                 providerIdentity: MealTripsOtherStrings.SELECT_LGA,
+                                child: const MealtripsBanksAndLocationSelectionFieldWidget(),
                               ),
                             ],
                           ),

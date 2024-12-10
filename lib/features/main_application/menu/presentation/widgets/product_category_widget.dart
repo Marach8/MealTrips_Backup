@@ -6,12 +6,12 @@ class MealtripsProductCategoriesWidget1 extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     return Consumer(
       builder: (_, ref2, __) {
         int index = 0;                            
         final isFetchingCats = ref2.watch(globalBooleanProvider(MealTripsOtherStrings.FETCH_CATS)) ?? false;
-        final categories = ref2.read(businesDetailsProvider.notifier).getCategoriesData;
+        final categories = ref2.read(businesDetailsProvider.notifier).getActiveCategories;
     
         if(isFetchingCats){index = 1;}
     
@@ -38,10 +38,15 @@ class MealtripsProductCategoriesWidget1 extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PRODUCT_CATEGORY),
-              MealtripsCategoriesSelectionFieldWidget(
-                populatingData: categories ?? [],
+              MealTripsCategoriesDropDownWidget(
                 providerIdentity: MealTripsOtherStrings.SELECT_PRODUCT_CAT,
+                populatingList: categories ?? [],
+                child: const MealtripsCategoriesSelectionFieldWidget(),
               ),
+              // MealtripsCategoriesSelectionFieldWidget(
+              //   populatingData: categories ?? [],
+              //   providerIdentity: MealTripsOtherStrings.SELECT_PRODUCT_CAT,
+              // ),
             ],
           )
         );
@@ -65,7 +70,7 @@ class MealTripsProductCategoriesWidget2 extends StatelessWidget {
       builder: (_, ref2, __) {
         int index = 0;                            
         final isFetchingCats = ref2.watch(globalBooleanProvider(MealTripsOtherStrings.FETCH_CATS)) ?? false;
-        final categories = ref2.read(businesDetailsProvider.notifier).getCategoriesData;
+        final categories = ref2.read(businesDetailsProvider.notifier).getActiveCategories;
     
         if(isFetchingCats){index = 1;}
     

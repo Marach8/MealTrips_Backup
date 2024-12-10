@@ -74,7 +74,7 @@ class _MealTripsSignInScreenState extends ConsumerState<MealTripsSignInScreen> {
                       ),
                                 
                       Gap(40.h),
-                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EMAIL),
+                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.VENDOR_EMAIL),
                       MealTripsTextFieldWidget(
                         controller: emailController,
                         autofillHints: const [AutofillHints.email],

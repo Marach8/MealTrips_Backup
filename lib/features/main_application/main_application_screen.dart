@@ -25,9 +25,9 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
         true
       );
     }
-    ref.read(robinStorageProvider).saveObject(
-      MealTripsOtherStrings.USER_LOGGED_IN_STATUS,
-      true
+    ref.read(robinStorageProvider).set(
+      MealTripsOtherStrings.VENDOR_APP_STATUS,
+      3.toString()
     );
     
     ref.read(homeDetailsProvider.notifier).fetchVendorProfile();

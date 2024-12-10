@@ -1,15 +1,15 @@
-class LoginResponseModel {
+class AuthResponseModel {
   final bool? success;
   final String? message;
   final Data? data;
 
-  LoginResponseModel({
+  AuthResponseModel({
     this.success,
     this.message,
     this.data,
   });
 
-  factory LoginResponseModel.fromJson(Map<String, dynamic> json) => LoginResponseModel(
+  factory AuthResponseModel.fromJson(Map<String, dynamic> json) => AuthResponseModel(
     success: json["success"],
     message: json["message"],
     data: json["data"] == null ? null : Data.fromJson(json["data"]),

@@ -35,7 +35,8 @@ class MealTripsRequestUrlStrings{
   static const COMPLETE_VENDOR_PROFILE = '/account/profile/vendor/complete';
 
   static const CREATE_MEAL = '/account/meal';
-  static const PRODUCT_CATEGORIES = '/account/categories/my-active-categories';
+  static const PRODUCT_CATEGORIES = '/account/categories/my-categories';
+  static const CATEGORIES = '/account/categories';
   static const PRODUCTS = '/account/products';
   static const GET_ALL_PRODUCTS = '/account/products/my-products';
   static const TOPPINGS = '/account/meal-toppings';

@@ -3,19 +3,22 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 class MealTripsBanksAndLocationDropDown extends ConsumerWidget {
   final List<dynamic> populatingData;
   final String providerIdentity;
+  final Widget child;
+  final Offset? offset;
   const MealTripsBanksAndLocationDropDown({
     super.key,
     required this.populatingData,
-    required this.providerIdentity
+    required this.providerIdentity,
+    required this.child,
+    this.offset
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final dropDownOpened = ref.watch(globalBooleanProvider(providerIdentity)) ?? true;    
+  Widget build(context, ref) {
+    final screenWidth = MealTripsHelperFunctions.getScreenWidth(context);
 
     return PopupMenuButton<dynamic>(
-      enabled: true,
-      elevation: 0,
+      enabled: true, elevation: 0,
       color: MealTripsColors.darkGreenBgColor,
       onOpened: () => MealTripsHelperFunctions.setAProvider(
         context: context, value: false,
@@ -25,7 +28,7 @@ class MealTripsBanksAndLocationDropDown extends ConsumerWidget {
         context: context, value: true,
         provider: globalBooleanProvider(providerIdentity)
       ),
-      offset: const Offset(0, 45),
+      offset: offset ?? Offset(screenWidth * 0.001, 45),
       padding: EdgeInsets.zero,
       onSelected: (dynamicItem) async{
         //For the dropdown icon
@@ -43,17 +46,17 @@ class MealTripsBanksAndLocationDropDown extends ConsumerWidget {
           context: context, value: dynamicItem.name ?? MealTripsOtherStrings.EMPTY_STRING,
           provider: globalStringProvider(providerIdentity)
         );
-
+    
         await MealTripsHelperFunctions.executeFnctnAccordingly(
           context: context,
           locationData: dynamicItem
         );
       },
-      icon: MealTripsAnimatedCrossFadeWidget(
-        condition: dropDownOpened,
-        firstChild: const Icon(Icons.keyboard_arrow_down_outlined, size: 25),
-        secondChild: const Icon(Icons.keyboard_arrow_up_outlined, size: 25),
+      child: StringIdentityProvider(
+        providerIdentity: providerIdentity,
+        child: child
       ),
+      
       itemBuilder: (_) => populatingData.map(
         (dynamicItem) => PopupMenuItem<dynamic>(
           height: 40,
@@ -70,4 +73,25 @@ class MealTripsBanksAndLocationDropDown extends ConsumerWidget {
       ).toList()
     );
   }
+}
+
+
+
+
+class StringIdentityProvider extends InheritedWidget{
+  final String providerIdentity;
+
+  const StringIdentityProvider({
+    super.key, 
+    required super.child,
+    required this.providerIdentity,
+  });
+
+  static StringIdentityProvider? of(BuildContext context)
+    => context.dependOnInheritedWidgetOfExactType<StringIdentityProvider>();
+
+  
+  @override
+  bool updateShouldNotify(covariant StringIdentityProvider oldWidget)
+    => oldWidget.providerIdentity != providerIdentity;
 }

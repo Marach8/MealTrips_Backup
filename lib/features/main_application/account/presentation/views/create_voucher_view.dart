@@ -15,7 +15,7 @@ class MealTripsCreateNewVoucherScreen extends HookConsumerWidget {
     final amountCntrl = useTextEditingController();
     final expiryDateCntrl = useTextEditingController();
     
-    final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
+    final data = ref.read(businesDetailsProvider.notifier).getActiveCategories ?? [];
     final categoriesData = List<CategoryData>.from(data);
     if(categoriesData.length != 12){
       categoriesData.insert(
@@ -55,7 +55,7 @@ class MealTripsCreateNewVoucherScreen extends HookConsumerWidget {
               MealTripsHelperFunctions.resetProvidersUsedInCreatingVoucher(ref);
               ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.SELECT_CATEGORIES_4_VOUCHER));
               for(CategoryData i in categoriesData){
-                ref.invalidate(globalBooleanProvider(i.categoryName));
+                ref.invalidate(globalBooleanProvider(i.categoryName ?? ''));
               }
             }            
           ),
@@ -93,9 +93,10 @@ class MealTripsCreateNewVoucherScreen extends HookConsumerWidget {
               
                   Gap(20.h),
                   const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.COUPON_OPTION),
-                  MealtripsCustomStringsSelectionFieldWidget(
-                    populatingData: listOfCouponOptions,
-                    providerIdentity: MealTripsOtherStrings.COUPON_OPTION
+                  MealTripsCustomStringsDropDownWidget(
+                    providerIdentity: MealTripsOtherStrings.COUPON_OPTION,
+                    populatingList: listOfCouponOptions,
+                    child: const MealtripsCustomStringsSelectionFieldWidget()
                   ),
               
                   Consumer(
@@ -136,9 +137,10 @@ class MealTripsCreateNewVoucherScreen extends HookConsumerWidget {
         
                   Gap(20.h),
                   const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.ELIGIBLE_USERS),
-                  MealtripsCustomStringsSelectionFieldWidget(
-                    populatingData: listOfEligibleUsers,
-                    providerIdentity: MealTripsOtherStrings.CHOOSE_ELIGIBLE_USERS
+                  MealTripsCustomStringsDropDownWidget(
+                    providerIdentity: MealTripsOtherStrings.CHOOSE_ELIGIBLE_USERS,
+                    populatingList: listOfEligibleUsers,
+                    child: const MealtripsCustomStringsSelectionFieldWidget()
                   ),
               
                   Consumer(
@@ -191,11 +193,12 @@ class MealTripsCreateNewVoucherScreen extends HookConsumerWidget {
               
                   Gap(20.h),
                   const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.AMOUNT_TYPE),
-                  MealtripsCustomStringsSelectionFieldWidget(
-                    populatingData: listOfAmountType,
-                    providerIdentity: MealTripsOtherStrings.FIXED
+                  MealTripsCustomStringsDropDownWidget(
+                    providerIdentity: MealTripsOtherStrings.FIXED,
+                    populatingList: listOfAmountType,
+                    child: const MealtripsCustomStringsSelectionFieldWidget()
                   ),
-              
+
                   Gap(20.h),
                   const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.AMOUNT),
                   Consumer(
@@ -216,14 +219,26 @@ class MealTripsCreateNewVoucherScreen extends HookConsumerWidget {
               
                   Gap(20.h),
                   const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EXPIRY_DATE),
-                  MealTripsTextFieldWidget(
-                    controller: expiryDateCntrl,
-                    validator: (value) => validator.validateExpiryDate(value ?? ''),
-                    hintText: 'E.g. 2024-10-12 23:59:50',
-                    prefixIcon: const Padding(
-                      padding: EdgeInsets.only(left: 10, right: 10),
-                      child: Icon(Iconsax.calendar),
-                    ),
+                  Consumer(
+                    builder: (_, ref, __) {
+                      final pickedDate = ref.watch(globalStringProvider(MealTripsOtherStrings.EXPIRY_DATE));
+                      if(pickedDate.isNotEmpty){
+                        expiryDateCntrl.text = pickedDate;
+                      }
+
+                      return MealTripsTextFieldWidget(
+                        controller: expiryDateCntrl,
+                        validator: (value) => validator.validateExpiryDate(value ?? ''),
+                        hintText: 'E.g. 2024-10-12 23:59:50',
+                        prefixIcon: GestureDetector(
+                          onTap: () => MealTripsHelperFunctions.selectDateTime(context),
+                          child: const Padding(
+                            padding: EdgeInsets.only(left: 10, right: 10),
+                            child: Icon(Iconsax.calendar),
+                          ),
+                        ),
+                      );
+                    }
                   ),
                   const Gap(100),
                 ],
@@ -239,6 +254,7 @@ class MealTripsCreateNewVoucherScreen extends HookConsumerWidget {
                 final selectedCategoryNames = ref.read(globalObjectProvider(MealTripsOtherStrings.DISPLAY_CATS)) as List?;
                 final selectedCouponOption = ref.read(globalStringProvider(MealTripsOtherStrings.COUPON_OPTION));
                 final autoCoupon = selectedCouponOption == MealTripsOtherStrings.AUTOMATIC;
+                final pickedDate = ref.read(globalStringProvider(MealTripsOtherStrings.EXPIRY_DATE));
                 
                 if(MealTripsHelperFunctions.formIsValidated(formKey)){
                   if((selectedCategoryNames ?? []).isNotEmpty){

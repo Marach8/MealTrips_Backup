@@ -55,8 +55,8 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
             
                   if(isLoading ?? false){
                     return MealTripsLoadingIndicatorWidget(
-                      color: MealTripsColors.vendorSideBgColor,
-                      size: 15.h,
+                      color: MealTripsColors.brandGreen,
+                      size: 20.h,
                     );
                   }
               
@@ -97,45 +97,64 @@ class MealTripsMainAccountViewWidget extends ConsumerWidget {
               
               Gap(5.h),
             
-              MealTripsCustomContainer(
-                radius: 50.dg,
-                padding: const EdgeInsets.fromLTRB(7, 2, 7, 2),
-                color: MealTripsColors.brandPurple,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      '${MealTripsOtherStrings.WALLET_BALANCE}:',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: MealTripsColors.white,
-                        fontSize: MealTripsFontSizes.size12
-                      )
-                    ),
-                    Consumer(
-                      builder: (_, ref, __) {
-                        final walletBalance = ref.watch(homeDetailsProvider.notifier).getWalletBalance;
-                        return Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            MealTripsImageLoaderWidget(
-                              imagePath: MealTripsImageStrings.WHITE_NAIRA_ICON,
-                              height: 10.h,
-                            ),
-                            Text(
-                              walletBalance?.data.toString() ?? 0.toString(),
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: MealTripsColors.white,
-                                fontSize: MealTripsFontSizes.size12
-                              ),
-                            ),
-                          ],
-                        );
+              Consumer(
+                builder: (_, ref, __) {
+                  final isLoading = ref.watch(
+                    globalBooleanProvider(MealTripsOtherStrings.WALLET_BALANCE)
+                  ) ?? false;
+        
+                  final walletBalance = ref.read(homeDetailsProvider.notifier).getWalletBalance;
+        
+                  if(isLoading){
+                    return MealTripsLoadingIndicatorWidget(
+                      color: MealTripsColors.brandGreen, 
+                      strokeWidth: 2, size: 20.h
+                    );
+                  }
+          
+                  if(walletBalance == null){
+                    return  MealTripsRefreshWidget(
+                      color: MealTripsColors.brandGreen,
+                      onRefresh: () async{
+                        final response = await ref.read(homeDetailsProvider.notifier).getVendorBalance();
+                        if(!response.isSuccessful!){
+                          showSuccessOrFailureNotification(response: response);
+                        }
                       }
+                    );
+                  }
+                  
+                  return MealTripsCustomContainer(
+                    radius: 50.h,
+                    padding: const EdgeInsets.fromLTRB(7, 5, 7, 5),
+                    color: MealTripsColors.brandPurple,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '${MealTripsOtherStrings.WALLET_BALANCE}:',
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: MealTripsColors.white,
+                            fontSize: MealTripsFontSizes.size12
+                          )
+                        ),
+                        MealTripsImageLoaderWidget(
+                          imagePath: MealTripsImageStrings.WHITE_NAIRA_ICON,
+                          height: 10.h,
+                        ),
+                        Text(
+                          walletBalance.data.toString().formatPrice(),
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: MealTripsColors.white,
+                            fontSize: MealTripsFontSizes.size12
+                          ),
+                        ),
+                        Gap(2.w),
+                        Icon(Icons.arrow_forward_ios_outlined, color: MealTripsColors.white, size: 10,)
+                      ],
                     ),
-                    Gap(2.w),
-                    Icon(Icons.arrow_forward_ios_outlined, color: MealTripsColors.white, size: 10,)
-                  ],
-                ),
+                  );
+                }
               ),
 
               

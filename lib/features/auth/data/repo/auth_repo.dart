@@ -1,11 +1,11 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 abstract class AuthRepo {
-  Future<ApiResponse<GenericResponseModel>> register({required RegistrationModel data});
+  Future<ApiResponse<AuthResponseModel>> register({required RegistrationModel data});
 
-  Future<ApiResponse<LoginResponseModel>> login({required LoginModel data});
+  Future<ApiResponse<AuthResponseModel>> login({required LoginModel data});
 
-  Future<ApiResponse<LoginResponseModel>> verifyUserEmail({required CodeVerificationModel data});
+  Future<ApiResponse<AuthResponseModel>> verifyUserEmail({required CodeVerificationModel data});
 
   Future<ApiResponse<GenericResponseModel>> resendEmailVerificationCode({required ResendCodeModel data});
 
@@ -15,7 +15,7 @@ abstract class AuthRepo {
 
   Future<ApiResponse<GenericResponseModel>> resetPassword({required ResetPasswordModel data});
 
-  Future<ApiResponse<LoginResponseModel>> continueWithGoogle();
+  Future<ApiResponse<AuthResponseModel>> continueWithGoogle();
 
   void addAuthorization(String? token);
 

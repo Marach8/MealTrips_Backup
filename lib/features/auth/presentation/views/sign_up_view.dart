@@ -88,7 +88,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget{
                       ),
 
                       Gap(20.h),
-                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.EMAIL),
+                      const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.VENDOR_EMAIL),
                       MealTripsTextFieldWidget(
                         controller: emailController,
                         validator: (value) => validator.validateField(
@@ -164,6 +164,7 @@ class MealTripsSignUpScreen extends HookConsumerWidget{
                                 lastName: lastNameController.text.trim(),
                                 password: passwrdController.text.trim(),
                                 confirmPassword: confirmPassController.text.trim(),
+                                refCode: referalCodeController.text.trim()
                               );
                               if(!response.isSuccessful!){
                                 showSuccessOrFailureNotification(response: response);

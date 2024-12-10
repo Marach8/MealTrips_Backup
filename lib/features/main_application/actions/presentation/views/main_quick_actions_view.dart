@@ -29,14 +29,14 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
                   final response2 = response.last as String?;
                   
                   if(context.mounted && response1.isSuccessful!){
-                    final categories = ref.read(businesDetailsProvider.notifier).getCategoriesData;
+                    final categories = ref.read(businesDetailsProvider.notifier).getActiveCategories;
                     if((categories ?? []).isEmpty){
                       ref.read(businesDetailsProvider.notifier).fetchProductCategories();
                     }
                     context.pushNamed(MealTripsRoutes.UPLOAD_PRODUCT, extra: response2 ?? '');
                   }
-                  else{
-                    showSuccessOrFailureNotification(response: response1);
+                  else if(context.mounted){
+                    await showAccountUnderReviewDialog(context);
                   }
                 },
                 leadingImagePath: MealTripsImageStrings.FORK_ICON,
@@ -56,13 +56,26 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
                 subtitle: MealTripsOtherStrings.MY_EARNINGS_DESC,
                 title: MealTripsOtherStrings.MY_EARNINGS,
               ),
-  
+
               MealTripsListTileWithWhiteTileColor(
-                onTap: (){},
+                onTap: (){
+                  final cats = ref.read(businesDetailsProvider.notifier).getActiveCategories;
+                  if((cats ?? []).isEmpty){
+                    ref.read(businesDetailsProvider.notifier).fetchProductCategories();
+                  }
+                  context.pushNamed(MealTripsRoutes.MANAGE_CATS);
+                },
                 leadingImagePath: MealTripsImageStrings.BLUE_RECEIPT,
-                subtitle: MealTripsOtherStrings.MANAGE_MY_PLAN_DESC,
-                title: MealTripsOtherStrings.MANAGE_MY_PLAN,
+                subtitle: MealTripsOtherStrings.MY_CATS_DESC,
+                title: MealTripsOtherStrings.MY_CATS,
               ),
+  
+              // MealTripsListTileWithWhiteTileColor(
+              //   onTap: (){},
+              //   leadingImagePath: MealTripsImageStrings.BLUE_RECEIPT,
+              //   subtitle: MealTripsOtherStrings.MANAGE_MY_PLAN_DESC,
+              //   title: MealTripsOtherStrings.MANAGE_MY_PLAN,
+              // ),
             ],
           ),
         ),

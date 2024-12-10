@@ -77,9 +77,10 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         successful: (result) async{
           final responseMessage = result.data?.message;
 
-          await ref.read(robinStorageProvider).saveObject(
-            MealTripsOtherStrings.USER_LOGGED_IN_STATUS,
-            false
+          //0 For redirecting to the Login screen
+          await ref.read(robinStorageProvider).set(
+            MealTripsOtherStrings.VENDOR_APP_STATUS,
+            0.toString()
           );
           await OneSignal.logout();
 
@@ -262,6 +263,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         successful: (result) {          
           ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
           ref.read(menuProvider.notifier).fetchOpeningHours();
+          ref.read(menuProvider.notifier).fetchTodayAvailability();
           MealTripsHelperFunctions.resetProvidersUsedInCompleteProfile(ref: ref);
 
           return GenericResponseModel(
@@ -295,7 +297,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
     );
     final response1 = await fetchVendorVouchers();
     if(response1.isSuccessful!){
-      final data = ref.read(businesDetailsProvider.notifier).getCategoriesData;
+      final data = ref.read(businesDetailsProvider.notifier).getActiveCategories;
       if((data ?? []).isEmpty){
         final response2 = await ref.read(businesDetailsProvider.notifier).fetchProductCategories();
         ref.invalidate(globalBooleanProvider(MealTripsRoutes.MANAGE_VOUCHER));
@@ -496,7 +498,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       final selectedCouponOption = ref.read(globalStringProvider(MealTripsOtherStrings.COUPON_OPTION));
 
       final selectedCategoryNames = ref.read(globalObjectProvider(MealTripsOtherStrings.DISPLAY_CATS)) as List?;
-      final categories = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
+      final categories = ref.read(businesDetailsProvider.notifier).getActiveCategories ?? [];
       List<int> listOfCatIds = [];
 
       if(selectedCategoryNames?.length == 10){
@@ -508,7 +510,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         );
         
         for(CategoryData cat in selectedCategories){
-          listOfCatIds.add(cat.id);
+          listOfCatIds.add(cat.id?.toInt() ?? 0);
         }
       }
 
@@ -585,7 +587,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
     state = const AsyncLoading();
     try{
       final selectedCategoryNames = ref.read(globalObjectProvider(MealTripsOtherStrings.DISPLAY_CATS)) as List?;
-      final categories = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
+      final categories = ref.read(businesDetailsProvider.notifier).getActiveCategories ?? [];
       List<int> listOfCatIds = [];
 
       if(selectedCategoryNames?.length == 10){
@@ -597,7 +599,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         );
         
         for(CategoryData cat in selectedCategories){
-          listOfCatIds.add(cat.id);
+          listOfCatIds.add(cat.id?.toInt() ?? 0);
         }
       }
 
@@ -790,7 +792,14 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       return response1;
     }
 
-    final programCode = _activePrograms?.data?.data?.first.id;
+    final programCode = _activePrograms?.data?.data?.firstOrNull?.id;
+    if(programCode == null){
+      ref.invalidate(globalBooleanProvider(text));
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.NO_PROGRAMS_YET
+      );
+    }
     final response2 = await getEarnings(programCode ?? '');
     if(!response2.isSuccessful!){
       ref.invalidate(globalBooleanProvider(text));
@@ -818,7 +827,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       final result = response.when(
         successful: (result) async{
           final callLink = result.data?.data as String?;
-          final tel = callLink?.replaceFirst('http://tel:+', '+');
+          final tel = callLink?.replaceFirst('tel:+', '+');
           return GenericResponseModel(
             isSuccessful: true,
             responseMessage: tel ?? MealTripsOtherStrings.SUCCESSFUL

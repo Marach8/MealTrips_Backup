@@ -99,9 +99,10 @@ class MealTripsEditProductScreen extends HookConsumerWidget {
                     Gap(40.h),
                       
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PRODUCT_TYPE),
-                    const MealtripsCustomStringsSelectionFieldWidget(
-                      populatingData: ['Single', 'Combo'],
+                    const MealTripsCustomStringsDropDownWidget(
                       providerIdentity: MealTripsOtherStrings.SELECT_PRODUCT_TYPE,
+                      populatingList: ['Single', 'Combo'],
+                      child: MealtripsCustomStringsSelectionFieldWidget()
                     ),
                       
                     Gap(40.h),

@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 final postAuthRepoProvider = Provider<PostAuthRepo>((ref) {
   final networkService = ref.read(networkServiceProvider);
@@ -107,7 +106,6 @@ class PostAuthRepoImpl implements PostAuthRepo {
         data: GenericResponseModel.fromJson(response.data),
       );
     } catch (e) {
-      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     } finally{
       removeAuthorization();
@@ -139,7 +137,7 @@ class PostAuthRepoImpl implements PostAuthRepo {
 
 
   @override
-  Future<ApiResponse<ProductCategoriesModel>> getProductCategories() async{
+  Future<ApiResponse<ProductCategoriesModel>> fetchProductCategories() async{
     await addAuthorization();
     try {
       final response = await networkService.get(

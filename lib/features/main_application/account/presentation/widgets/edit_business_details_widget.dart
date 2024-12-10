@@ -5,7 +5,7 @@ class MealTripsBusinessDetailsTabView extends HookWidget {
   const MealTripsBusinessDetailsTabView({super.key, required this.globalKey});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     final ref = MealTripsHelperFunctions.getRef(context);
     final vendorProfile = ref.read(homeDetailsProvider.notifier).getVendorProfile;
     final data = vendorProfile?.data;
@@ -94,6 +94,7 @@ class MealTripsBusinessDetailsTabView extends HookWidget {
               builder: (_, ref, __) {
                 final showStateField = ref.watch(globalBooleanProvider(MealTripsOtherStrings.STATE)) ?? false;
                 final statesData = ref.read(businesDetailsProvider.notifier).getStatesData ?? [];
+
                 return MealTripsAnimatedCrossFadeWidget(
                   condition: showStateField,
                   secondChild: const SizedBox.shrink(),
@@ -102,10 +103,11 @@ class MealTripsBusinessDetailsTabView extends HookWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.STATE),
-                      MealtripsBanksAndLocationSelectionFieldWidget(
-                        dropDownPopulatingData: statesData,
+                      MealTripsBanksAndLocationDropDown(
+                        populatingData: statesData,
                         providerIdentity: MealTripsOtherStrings.SELECT_STATE,
-                      ),
+                        child: const MealtripsBanksAndLocationSelectionFieldWidget(),
+                      )
                     ],
                   ),
                 );
@@ -126,10 +128,11 @@ class MealTripsBusinessDetailsTabView extends HookWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.LGA),
-                      MealtripsBanksAndLocationSelectionFieldWidget(
-                        dropDownPopulatingData: lGAsData,
+                      MealTripsBanksAndLocationDropDown(
+                        populatingData: lGAsData,
                         providerIdentity: MealTripsOtherStrings.SELECT_LGA,
-                      ),
+                        child: const MealtripsBanksAndLocationSelectionFieldWidget(),
+                      )
                     ],
                   ),
                 );

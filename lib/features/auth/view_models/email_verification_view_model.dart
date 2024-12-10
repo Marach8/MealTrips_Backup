@@ -1,11 +1,11 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final emailVerificationProvider = 
-  StateNotifierProvider<EmailVerificationNotifier, AsyncValue<LoginResponseModel?>>(
+  StateNotifierProvider<EmailVerificationNotifier, AsyncValue<AuthResponseModel?>>(
     (ref) => EmailVerificationNotifier(ref)
 );
 
-class EmailVerificationNotifier extends StateNotifier<AsyncValue<LoginResponseModel?>> {
+class EmailVerificationNotifier extends StateNotifier<AsyncValue<AuthResponseModel?>> {
   EmailVerificationNotifier(this.ref)
     : authRepository = ref.read(authRepoProvider),
       super(const AsyncData(null));

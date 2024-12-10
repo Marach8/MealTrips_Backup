@@ -96,9 +96,10 @@ class MealTripsEditToppingsScreen extends HookConsumerWidget {
                     Gap(40.h),
 
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.IS_TOPPING_FREE),
-                    const MealtripsCustomStringsSelectionFieldWidget(
-                      populatingData: ['True', 'False'],
+                    const MealTripsCustomStringsDropDownWidget(
                       providerIdentity: MealTripsOtherStrings.FREE_TOPPING,
+                      populatingList: ['True', 'False'],
+                      child: MealtripsCustomStringsSelectionFieldWidget()
                     ),
                       
                     Gap(40.h),

@@ -44,17 +44,18 @@ class MealTripsOtherStrings{
   static const LOGIN = 'Login';
   static const NEW_MEAL = 'New meal';
   static const SEE_THIS_ORDER = 'See this order';
+  static const NO_PROGRAMS_YET = 'No active programs yet...';
   static const FIRST_NAME = 'First name';
   static const BIZ_NAME = 'Business name';
   static const SAMPLE_BIZ_NAME = "E.g. Joy's Restaurant and Bar";
   static const PREP_DESC = 'Minimum time in minutes to get an order ready...';
   static const PREP_TIME = 'Prep time';
   static const LAST_NAME = 'Last name';
-  static const SAMPLE_LAST_NAME = 'Emmanuel';
-  static const SAMPLE_FIRST_NAME = 'Nnanna';
+  static const SAMPLE_LAST_NAME = 'John';
+  static const SAMPLE_FIRST_NAME = 'Doe';
   static const SAMPLE_LGA  = 'Markurdi';
   static const SAMPLE_STATE = 'Benue';
-  static const EMAIL = 'Email';
+  static const VENDOR_EMAIL = 'Email';
   static const SHOP_NOT_OPEN_TODAY = 'Your Shop is not Open Today';
   static const PAYMENT_PENDING = 'Payment is pending';
   static const SAMPLE_EMAIL = 'youremail@example.com';
@@ -66,6 +67,13 @@ class MealTripsOtherStrings{
   static const PASSWORD = 'Password';
   static const CATEGORIES = 'Categories';
   static const CONFIRM_PSWRD = 'Confirm password';
+  static const ADD_NEW_CAT = 'Add new category';
+  static const CAT_NAME = 'Category name';
+  static const CAT_DESC = 'Category description';
+  static const CAT_DESC_DESC = 'Enter a description for this category';
+  static const CAT_DISCOUNT = 'Discount';
+  static const IS_ACTIVE = 'Is active';
+  static const IS_ACTIVE_DESC = 'Choose whether this category is active';
   static const AT_LEAST_8_CHAR = 'At least 8 characters';
   static const MUST_MATCH_CONFIRM_PSWRD = 'Must match confirm password';
   static const CONTINUE_WITH_EMAIL = 'Continue with email';
@@ -119,7 +127,8 @@ class MealTripsOtherStrings{
   static const DATA_NOT_AVAILABLE = 'Data not available...';
   static const TXNS_WILL_APPEAR_HERE = 'Your transactions will appear here...';
 
-  static const USER_LOGGED_IN_STATUS = 'user login-status';
+  static const VENDOR_APP_STATUS = 'vendor login-status';
+  static const IS_NEW_VENDOR = 'is a new vendor';
   static const SHOULD_REDIRECT = 'Should redirect user';
   static const UPDATE_BIZ_DETAILS = 'Update business details';
   static const BIZ_DETAILS = 'Business details';
@@ -154,6 +163,7 @@ class MealTripsOtherStrings{
   static const FRIDAY = 'Friday';
   static const SATURDAY = 'Saturday';
   static const BENUE = 'Benue';
+  static const SELECT_IS_ACTIVE = 'Choose whether this category is active or not';
 
   static const ACCT_DETAILS = 'Account Details';
   static const PROVIDE_ACCT_DETAILS = 'Please provide your account information below';
@@ -195,7 +205,7 @@ class MealTripsOtherStrings{
   static const SAMPLE_MEAL_CAT = 'Main meal';
   static const SAMPLE_PRODUCT_NAME = 'E.g. Fried rice';
   static const SAMPLE_MEAL_DESC = 'Give a little description here';
-  static const SAMPLE_PRICE = '1500';
+  static const SAMPLE_PRICE = 'E.g. 250';
   static const PRICE_PER_SERVING = 'Price per serving';
   static const ADD_TOPPINGS = 'Add toppings';
   static const UPLOAD_MEAL_AS_TOPPING = 'Upload meal as a topping?';
@@ -247,6 +257,8 @@ class MealTripsOtherStrings{
   static const SELECT_BANK = 'Select your bank';
   static const SELECT_LGA = 'Select your Local Government';
   static const SELECT_COUNTRY = 'Select your country';
+  static const ADD_CAT = 'Add category';
+  static const EDIT_CAT = 'Edit category';
   static const AVERAGE_TIME_TAKEN = '"Average time" in minutes for preparing an order';
   static const ONLY_NUMBERS = 'Only numbers are allowed!';
   static const MAKE_SELECTION_2_PROCEED = 'Please, make at least one selection to proceed!';
@@ -317,6 +329,9 @@ class MealTripsOtherStrings{
   static const MY_EARNINGS = 'My earnings';
   static const MY_EARNINGS_DESC = 'Manage earnings and transfers via wallet';
   static const MANAGE_MY_PLAN = 'Manage my plan';
+  static const MY_CATS = 'My categories';
+  static const MY_CATS_DESC = 'Manage your categories here';
+  static const ENTER_A_CAT_NAME = 'Enter a category name';
   static const MANAGE_MY_PLAN_DESC = 'Top up expiring subscription and stay online';
   static const GET_DISPATCHER = 'Get a dispatcher';
   static const GET_DISPATCHER_DESC = 'Make a request for a rider to make a delivery';
@@ -334,7 +349,7 @@ class MealTripsOtherStrings{
   static const REFERRAL_DESC = 'Check your referrals';
   static const VOUCHER = 'Voucher';
   static const USERNAME = 'Username';
-  static const SAMPLE_USERNAME = '@boo_bae';
+  static const SAMPLE_USERNAME = 'johndoe';
   static const VOUCHER_CREATED = 'Voucher created!';
   static const UR_VOUCHER_CREATED = 'Your voucher has been created';
   static const MANAGE_VOUCHER = 'Manage vouchers';

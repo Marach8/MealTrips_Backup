@@ -1,11 +1,12 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 final signUpProvider = 
-  StateNotifierProvider<RegistrationNotifier, AsyncValue<RegistrationModel?>>(
+  StateNotifierProvider<RegistrationNotifier, AsyncValue<AuthResponseModel?>>(
     (ref) => RegistrationNotifier(ref)
 );
 
-class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>> {
+class RegistrationNotifier extends StateNotifier<AsyncValue<AuthResponseModel?>> {
   RegistrationNotifier(this.ref)
     : authRepository = ref.read(authRepoProvider),
       super(const AsyncData(null));
@@ -19,43 +20,66 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<RegistrationModel?>>
     required String confirmPassword,
     required String firstName,
     required String lastName,
+    String? refCode
   }) async {
     state = const AsyncLoading();
-    final registrationModel = RegistrationModel(
-      firstname: firstName, 
-      lastname: lastName,
-      email: email,
-      password: password,
-    );
+    try{
+      final registrationModel = RegistrationModel(
+        firstname: firstName, 
+        lastname: lastName,
+        email: email,
+        password: password,
+        referralCode: refCode
+      );
 
-    final response = await authRepository.register(data: registrationModel);
+      final response = await authRepository.register(data: registrationModel);
 
-    final result = await response.when(
-      successful: (result) async {
-        final responseMessage = result.data?.responseMessage;
-        await ref.read(robinStorageProvider).saveObject(
-          MealTripsOtherStrings.SIGNED_IN_WITH_GOOGLE,
-          false
-        );
-        state = const AsyncData(null);
-        
-        return GenericResponseModel(
-          isSuccessful: true,
-          responseMessage: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
-        );
-      },
+      final result = await response.when(
+        successful: (result) async {
+          final responseMessage = result.data?.message;
+          await ref.read(robinStorageProvider).saveObject(
+            MealTripsOtherStrings.SIGNED_IN_WITH_GOOGLE,
+            false
+          );
 
-      error: (error) async{
-        final responseMessage = error.error.message;
-        state = AsyncError(error, StackTrace.current);
+          marach.log(result.data?.data?.email ?? 'No email found');
 
-        return GenericResponseModel(
+          await ref.read(robinStorageProvider).set(
+            MealTripsOtherStrings.VENDOR_EMAIL,
+            result.data?.data?.email
+          );
+
+          //1 for Redirecting to OTP Screen
+          await ref.read(robinStorageProvider).set(
+            MealTripsOtherStrings.VENDOR_APP_STATUS,
+            1.toString()
+          );
+
+          await ref.read(robinStorageProvider).saveObject(
+            MealTripsOtherStrings.IS_NEW_VENDOR,
+            true
+          );
+
+          return GenericResponseModel(
+            isSuccessful: true,
+            responseMessage: responseMessage ?? MealTripsOtherStrings.REG_SUCCESSFUL
+          );
+        },
+
+        error: (error) async => GenericResponseModel(
           isSuccessful: false,
-          responseMessage: responseMessage
-        );
-      },
-    );
+          responseMessage: error.error.message
+        )
+      );
 
-    return result;
+      return result;
+    }
+    catch (_){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: MealTripsOtherStrings.ERR_OCCURED
+      );
+    }
+    finally{state = const AsyncData(null);}
   }
 }

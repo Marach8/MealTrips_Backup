@@ -17,7 +17,7 @@ abstract class PostAuthRepo {
 
   Future<ApiResponse<GenericResponseModel>> addATopping({required AddOrEditToppingRequestModel data});
 
-  Future<ApiResponse<ProductCategoriesModel>> getProductCategories();
+  Future<ApiResponse<ProductCategoriesModel>> fetchProductCategories();
 
   Future<ApiResponse<CloudinaryResponseModel>> uploadToCloudinary({required CloudinaryRequestModel data});
 

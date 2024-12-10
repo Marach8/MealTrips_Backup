@@ -37,7 +37,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
           return GenericResponseModel(
             isSuccessful: true,
-            responseMessage: responseMessage ?? MealTripsOtherStrings.PSWRD_RESET_SUCCESS
+            responseMessage: responseMessage ?? MealTripsOtherStrings.SUCCESSFUL
           );
         },
 
@@ -514,7 +514,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         name: productName,
         description: productDesc,
         type: productType.toLowerCase(),
-        categoryId: categoryId,
+        categoryId: categoryId?.toInt() ?? 0,
         price: price,
         uid: productId,
         images: [imageUrl],

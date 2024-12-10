@@ -174,7 +174,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                   
                   else{
                     final ref = MealTripsHelperFunctions.getRef(context);
-                    final categories = ref.read(businesDetailsProvider.notifier).getCategoriesData;
+                    final categories = ref.read(businesDetailsProvider.notifier).getActiveCategories;
                     if((categories ?? []).isEmpty){
                       ref.read(businesDetailsProvider.notifier).fetchProductCategories();
                     }
