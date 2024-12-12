@@ -164,9 +164,24 @@ class AuthRepoImpl implements AuthRepo {
       return Error(error: MealTripsException.getException(e));
     }
   }
+
+
+
+  @override
+  Future<void> sendVendorisActiveSignal({required bool isActive}) async{
+    await addAuthorization();
+    try {
+      networkService.post(
+        MealTripsRequestUrlStrings.GET_VENDOR_IS_ACTIVE,
+        data: {'is_online': isActive}
+      );
+
+    } catch (_) {}
+  }
+  
   
   @override
-  void addAuthorization(String? token) async {
+  Future<void> addAuthorization() async {
     final accessToken = await ref.read(robinStorageProvider).get(
       MealTripsOtherStrings.ACCESS_TOKEN
     );

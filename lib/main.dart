@@ -13,20 +13,40 @@ void main() async {
   runApp(const ProviderScope(child: MealTripsApp()));
 }
 
-class MealTripsApp extends StatefulWidget {
+class MealTripsApp extends ConsumerStatefulWidget {
   const MealTripsApp({super.key});
 
   @override
-  State<MealTripsApp> createState() => _MealTripsAppState();
+  ConsumerState<MealTripsApp> createState() => _MealTripsAppState();
 }
 
-class _MealTripsAppState extends State<MealTripsApp> {
-  @override 
-  void initState(){ 
+class _MealTripsAppState extends ConsumerState<MealTripsApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+
     OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
     OneSignal.initialize('112be8b0-5296-4d11-9ec5-47f9d99775f1');
     OneSignal.Notifications.requestPermission(true);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+
+    if(state == AppLifecycleState.resumed){
+      ref.read(authRepoProvider).sendVendorisActiveSignal(isActive: true);
+    }
+    else{
+      ref.read(authRepoProvider).sendVendorisActiveSignal(isActive: false);
+    }
   }
 
   @override
@@ -39,7 +59,9 @@ class _MealTripsAppState extends State<MealTripsApp> {
       enableScaleWH: () => true,
       ensureScreenSize: true,
       builder: (_, __) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(0.83)),
+        data: MediaQuery.of(context).copyWith(
+          textScaler: const TextScaler.linear(0.83),
+        ),
         child: MaterialApp.router(
           scrollBehavior: const MaterialScrollBehavior().copyWith(
             dragDevices: {

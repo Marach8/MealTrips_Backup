@@ -29,6 +29,8 @@ class _MealTripsHomeScreenState extends ConsumerState<MealTripsHomeScreen> {
       MealTripsOtherStrings.VENDOR_APP_STATUS,
       3.toString()
     );
+
+    ref.read(authRepoProvider).sendVendorisActiveSignal(isActive: true);
     
     ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
     ref.read(homeDetailsProvider.notifier).getVendorBalance();

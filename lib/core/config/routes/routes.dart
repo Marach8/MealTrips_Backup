@@ -208,7 +208,7 @@ final GoRouter goRouter = GoRouter(
           path: MealTripsRoutes.VENDOR_TOPPINGS,
           builder: (_, state){
             final toppings = state.extra as ToppingsResponseModel;
-            return MealTripsToppingsScreen(toppings: toppings);
+            return MealTripsAddToppingsScreen(toppings: toppings);
           }
         ),
       ]

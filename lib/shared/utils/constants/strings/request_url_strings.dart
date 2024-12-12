@@ -78,4 +78,5 @@ class MealTripsRequestUrlStrings{
   static const GET_EARNINGS = '/account/referrals/programs/my-earnings/';
   static const GET_CALL_NO = '/support/call';
   static const GET_CHAT_NO = '/support/whatsapp';
+  static const GET_VENDOR_IS_ACTIVE = '/account/profile/user-online';
 }

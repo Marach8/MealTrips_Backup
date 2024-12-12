@@ -1,12 +1,11 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
-class MealTripsToppingsScreen extends StatelessWidget {
+class MealTripsAddToppingsScreen extends StatelessWidget {
   final ToppingsResponseModel toppings;
-  const MealTripsToppingsScreen({super.key, required this.toppings});
+  const MealTripsAddToppingsScreen({super.key, required this.toppings});
 
   @override
-  Widget build(BuildContext context) {    
+  Widget build(context) {    
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
         appBar: const MealTripsAppBarWithBackArrow(
@@ -79,12 +78,21 @@ class MealTripsAddToppingsWidget extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodySmall
                 ),
                 const Gap(5),
-                Text(
-                  MealTripsOtherStrings.N + (topping.price ?? 0).toString(),
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    fontSize: MealTripsFontSizes.size14,
-                    color: MealTripsColors.darkGreenBgColor
-                  )
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const MealTripsImageLoaderWidget(
+                      imagePath: MealTripsImageStrings.NAIRA_ICON_BRAND_GREEN,
+                      height: 14, boxFit: BoxFit.scaleDown,
+                    ),
+                    Text(
+                      (topping.price ?? 0).toString().formatPrice(),
+                      style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                        fontSize: MealTripsFontSizes.size14,
+                        color: MealTripsColors.darkGreenBgColor
+                      )
+                    ),
+                  ],
                 ),
               ],
             ),
