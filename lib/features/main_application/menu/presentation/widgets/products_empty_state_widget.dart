@@ -60,8 +60,8 @@ class MealTripsProductsEmptyStateWidget extends StatelessWidget {
                   if(context.mounted && response1.isSuccessful!){
                     context.pushNamed(MealTripsRoutes.UPLOAD_PRODUCT, extra: response2 ?? '');
                   }
-                  else{
-                    showSuccessOrFailureNotification(response: response1);
+                  else if (context.mounted){
+                    await showAccountUnderReviewDialog(context);
                   }
                 },
                 padding: EdgeInsets.fromLTRB(10.w, 5.h, 10.w, 5.h),

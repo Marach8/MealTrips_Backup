@@ -16,6 +16,8 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
 
     final isValidPendingOrder = order.status == OrderStatusEnum.pending.name;
 
+    final isRestaurant = VendorStatusProvider.of(context)?.bizType?.toLowerCase() == MealTripsOtherStrings.RESTAURANT.toLowerCase();
+
     return MealTripsAnnotatedRegionWidget(
       child: MealTripsAbsorbPointerWidget(
         shouldAbsorb: isLoading,
@@ -48,7 +50,7 @@ class MealTripsFullOrderRequestScreen extends ConsumerWidget {
                           Row(
                             children: [
                               Text(
-                                MealTripsOtherStrings.PLATE + plateNumber.toString(),
+                                (isRestaurant ? MealTripsOtherStrings.PLATE : MealTripsOtherStrings.PACK) + plateNumber.toString(),
                                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                                   fontSize: MealTripsFontSizes.size16
                                 ),

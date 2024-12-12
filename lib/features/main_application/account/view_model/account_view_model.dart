@@ -1,5 +1,6 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'dart:developer' as marach show log;
 
 final accountProvider = StateNotifierProvider<AccountNotifier,
     AsyncValue<GenericResponseModel?>>((ref) {
@@ -260,10 +261,10 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       final response = await accountRepo.updateBusinessDetails(data: businessDataModel);
 
       final result = response.when(
-        successful: (result) {          
+        successful: (result) {
           ref.read(homeDetailsProvider.notifier).fetchVendorProfile();
-          ref.read(menuProvider.notifier).fetchOpeningHours();
           ref.read(menuProvider.notifier).fetchTodayAvailability();
+          ref.read(menuProvider.notifier).fetchOpeningHours();
           MealTripsHelperFunctions.resetProvidersUsedInCompleteProfile(ref: ref);
 
           return GenericResponseModel(
@@ -566,6 +567,7 @@ class AccountNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       return result;
     }
     catch (e){
+      marach.log(e.toString());
       return GenericResponseModel(
         isSuccessful: false,
         responseMessage: MealTripsOtherStrings.ERR_OCCURED

@@ -31,6 +31,10 @@ class OrderDetailsNotifier extends StateNotifier<AsyncValue<AuthResponseModel?>>
 
       final userData = ref.read(homeDetailsProvider.notifier).getVendorProfile;
 
+      if((userData?.data?.phone ?? '').isEmpty){
+        throw MealTripsOtherStrings.ADD_PHONE_NO_2_PROCEED;
+      }
+
       final model = RequestDispatcherModel(
         address: userData?.data?.address ?? '',
         longitude: _particularPlace?.result?.geometry?.location?.lng.toString() ?? '',

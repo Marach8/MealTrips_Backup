@@ -159,9 +159,7 @@ class _MealTripsSignInScreenState extends ConsumerState<MealTripsSignInScreen> {
                       ),
                       Gap(30.h),
                       GestureDetector(
-                        onTap: (){
-                          context.pushNamed(MealTripsRoutes.FORGOT_PSWRD);
-                        },
+                        onTap: () => context.pushNamed(MealTripsRoutes.FORGOT_PSWRD),
                         child: Align(
                           alignment: Alignment.center,
                           child: Text(

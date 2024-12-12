@@ -121,6 +121,7 @@ class MealTripsProcessingOrdersTabView extends StatelessWidget{
                             MealTripsRoutes.ORDER_DELIVERED,
                             extra: riderStatus?.data?.order?.subTotal.toString()
                           );
+                          ref.read(homeDetailsProvider.notifier).getVendorBalance();
                         }
                         else {
                           await showDispatcherComingDialog(

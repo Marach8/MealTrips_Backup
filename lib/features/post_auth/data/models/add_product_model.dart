@@ -19,7 +19,7 @@ class AddOrEditProductRequestModel {
     this.uid
   });
 
-  Map<String, dynamic> toJsonAdd() {
+  Map<String, dynamic> toJsonAddWithToppings() {
     return {
       'name': name,
       'description': description,
@@ -32,6 +32,20 @@ class AddOrEditProductRequestModel {
   }
 
 
+  Map<String, dynamic> toJsonAddWithoutToppings() {
+    return {
+      'name': name,
+      'description': description,
+      'type': type,
+      'category_id': categoryId,
+      'price': price,
+      'images': images,
+      //'toppings': toppings
+    };
+  }
+
+
+
   Map<String, dynamic> toJsonEdit() {
     return {
       'name': name,
@@ -42,5 +56,4 @@ class AddOrEditProductRequestModel {
       'images': images,
     };
   }
-
 }

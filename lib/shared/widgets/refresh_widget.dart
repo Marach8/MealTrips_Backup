@@ -1,6 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
-
 class MealTripsRefreshWidget extends StatelessWidget {
   final VoidCallback onRefresh;
   final Color? color;

@@ -16,7 +16,12 @@ class MealTripsRequestUrlStrings{
       "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=$text&key=AIzaSyDTbU6Le1L7omof-cWnwQHWBkaclufihaw&components=country:ng&location=7.7336%2C8.5396&radius=9000&strictbounds=false";
   static String getAPlaceDetails(String text) =>
       "https://maps.googleapis.com/maps/api/place/details/json?placeid=$text&key=AIzaSyDTbU6Le1L7omof-cWnwQHWBkaclufihaw";
-  
+
+  static const PRIVACY_POLICY = 'https://mealtrips-web.vercel.app/privacy-policy';
+
+  static const TERMS_CONDITIONS = 'https://mealtrips-web.vercel.app/terms';
+
+
   static const REGISTER = '/register';
   static const LOGIN = '/login';
   static const LOGOUT = '/account/logout';

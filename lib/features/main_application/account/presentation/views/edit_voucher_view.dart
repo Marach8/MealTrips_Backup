@@ -24,16 +24,14 @@ class MealTripsEditVoucherScreen extends HookConsumerWidget {
     final data = ref.read(businesDetailsProvider.notifier).getActiveCategories ?? [];
     final categoriesData = List<CategoryData>.from(data);
 
-    if(categoriesData.length != 12){
-      categoriesData.insert(
-        0,
-        CategoryData(
-          id: 0, uuid: '', isActive: true,
-          categoryName: MealTripsOtherStrings.ALL,
-          categoryDescription: '',
-        )
-      );
-    }
+    categoriesData.insert(
+      0,
+      CategoryData(
+        id: 0, uuid: '', isActive: true,
+        categoryName: MealTripsOtherStrings.ALL,
+        categoryDescription: '',
+      )
+    );
 
     usersEmailCntrl.addListener(
       (){
@@ -193,7 +191,10 @@ class MealTripsEditVoucherScreen extends HookConsumerWidget {
                     builder: (_, ref, __) {
                       final pickedDate = ref.watch(globalStringProvider(MealTripsOtherStrings.EXPIRY_DATE));
                       if(pickedDate.isNotEmpty){
-                        expiryDateCntrl.text = pickedDate;
+                        Future.delayed(
+                          const Duration(milliseconds: 200),
+                          () => expiryDateCntrl.text = pickedDate
+                        );
                       }
 
                       return MealTripsTextFieldWidget(

@@ -50,12 +50,9 @@ class LoginNotifier extends StateNotifier<AsyncValue<AuthResponseModel?>> {
         },
 
         error: (error) async{
-          final responseMessage = error.error.message;
-          state = AsyncError(error, StackTrace.current);
-
           return GenericResponseModel(
             isSuccessful: false,
-            responseMessage: responseMessage
+            responseMessage: error.error.message
           );
         },
       );

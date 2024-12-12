@@ -53,10 +53,6 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                           providerIdentity: MealTripsOtherStrings.SELECT_BANK,
                           child: const MealtripsBanksAndLocationSelectionFieldWidget(),
                         );
-                      //   return MealtripsBanksAndLocationSelectionFieldWidget(
-                      //     dropDownPopulatingData: banksData,
-                      //     providerIdentity: MealTripsOtherStrings.SELECT_BANK,
-                      //   );
                       }
                     ),
 
@@ -65,7 +61,7 @@ class MealTripsBusinessAcctDetailsScreen extends HookConsumerWidget {
                     const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.ACCT_NAME),
                     MealTripsTextFieldWidget(
                       controller: acctNameController,
-                      hintText: 'Ajah Emmanuel Nnanna',
+                      hintText: MealTripsOtherStrings.SAMPLE_FULL_NAME,
                       validator: (text) => validator.validateField(textString: text,),
                     ),
               

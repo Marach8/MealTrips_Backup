@@ -15,10 +15,8 @@ class MealTripsSignUpScreen extends HookConsumerWidget{
     final formKey = GlobalKey<FormState>();
     final validator = Validator();
 
-    final signUpState = ref.watch(signUpProvider);
-    final googleAuth = ref.watch(googleAuthProvider);
-    final isLoading = signUpState is AsyncLoading;
-    final isLoading2 = googleAuth is AsyncLoading;
+    final isLoading = ref.watch(signUpProvider) is AsyncLoading;
+    final isLoading2 = ref.watch(googleAuthProvider) is AsyncLoading;
 
     return MealTripsAnnotatedRegionWidget(
       child: Scaffold(
@@ -227,12 +225,19 @@ class MealTripsSignUpScreen extends HookConsumerWidget{
                       ),
             
                       Gap(20.h),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 30),
+                      Align(
+                        alignment: Alignment.center,
                         child: MealTripsTwoTextRichTextWidget(
                           text1: MealTripsOtherStrings.BY_SIGNING_UP,
                           text2: MealTripsOtherStrings.TERMS_AND_CONDITIONS,
-                          text2OnTap: (){},
+                          text2OnTap: ()async{
+                            final response = await ref.read(signUpProvider.notifier).launchXternalUrl(
+                              MealTripsRequestUrlStrings.TERMS_CONDITIONS
+                            );
+                            if(response != null && !response.isSuccessful!){
+                              showSuccessOrFailureNotification(response: response);
+                            }
+                          },
                           textStyle1: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: MealTripsColors.darkGrey
                           ),
@@ -242,6 +247,31 @@ class MealTripsSignUpScreen extends HookConsumerWidget{
                           ),
                         ),
                       ),
+                      const Gap(10),
+                      Align(
+                        alignment: Alignment.center,
+                        child: MealTripsTwoTextRichTextWidget(
+                          text1: ' and our ',
+                          text2: MealTripsOtherStrings.PRIVACY_POLICY,
+                          text2OnTap: ()async{
+                            final response = await ref.read(signUpProvider.notifier).launchXternalUrl(
+                              MealTripsRequestUrlStrings.PRIVACY_POLICY
+                            );
+                            if(response != null && !response.isSuccessful!){
+                              showSuccessOrFailureNotification(response: response);
+                            }
+                          },
+                          textStyle1: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: MealTripsColors.darkGrey
+                          ),
+                          textStyle2: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            decoration: TextDecoration.underline,
+                            color: MealTripsColors.darkGrey
+                          ),
+                        ),
+                      ),
+                      
+                      const Gap(50)
                     ],
                   ),
                 ),

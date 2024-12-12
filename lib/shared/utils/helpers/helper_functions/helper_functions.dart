@@ -1,5 +1,4 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
-import 'dart:developer' as marach show log;
 
 abstract class HasCreatedAt {DateTime? get createdAt;}
 
@@ -574,7 +573,7 @@ class MealTripsHelperFunctions{
 
     ref.invalidate(globalBooleanProvider(MealTripsOtherStrings.ALL));
     
-    final data = ref.read(businesDetailsProvider.notifier).getCategoriesData ?? [];
+    final data = ref.read(businesDetailsProvider.notifier).getActiveCategories ?? [];
     for(CategoryData i in data){
       ref.invalidate(globalBooleanProvider(i.categoryName ?? ''));
     }
@@ -677,12 +676,19 @@ class MealTripsHelperFunctions{
       context: context, 
       firstDate: DateTime(2024),
       lastDate: DateTime(2050),
+
     ).then(
       (dateObject) async{
         if(context.mounted){
           await showTimePicker(
             context: context, 
-            initialTime: TimeOfDay.now()
+            initialTime: TimeOfDay.now(),
+            builder: (context, child) {
+              return MediaQuery(
+                data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
+                child: child!,
+              );
+            },
           ).then(
             (timeObject){
               if(dateObject != null){

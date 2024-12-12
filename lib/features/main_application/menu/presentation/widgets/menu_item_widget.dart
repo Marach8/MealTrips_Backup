@@ -125,7 +125,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                       ),
                     ),
                     firstChild: MealTripsCustomSwitchWidget(
-                      value: isTopping ? !isActive : isActive,
+                      value: isTopping ? isActive : isActive,
                       onChanged: (value) async{
                         GenericResponseModel? response;                            
                         //We are dealing with toppings

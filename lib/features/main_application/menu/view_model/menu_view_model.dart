@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'dart:developer' as marach show log;
 
 final menuProvider = StateNotifierProvider<MenuNotifier,
     AsyncValue<GenericResponseModel?>>((ref) {
@@ -26,7 +27,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
 
 
   Future<GenericResponseModel> fetchOpeningHours() async {
-    state = const AsyncLoading();
+    //state = const AsyncLoading();
     try{
       final response = await menuRepo.fetchOpeningHours();
 
@@ -55,7 +56,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         responseMessage: MealTripsOtherStrings.ERR_OCCURED
       );
     }
-    finally{state = const AsyncData(null);} 
+    //finally{state = const AsyncData(null);} 
   }
 
 
@@ -123,6 +124,7 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         successful: (result) async{
           final responseMessage = result.data?.message;
           _vendorProducts = result.data;
+
           if((result.data?.data?.data ?? []).isEmpty){
             throw MealTripsOtherStrings.NO_PRODUCTS;
           }          

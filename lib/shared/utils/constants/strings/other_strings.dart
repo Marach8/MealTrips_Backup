@@ -80,6 +80,7 @@ class MealTripsOtherStrings{
   static const CONTINUE_WITH_GOOGLE = 'Continue with Google';
   static const BY_SIGNING_UP = 'By signing up, you agree to our ';
   static const TERMS_AND_CONDITIONS = 'Terms & Conditions';
+  static const PRIVACY_POLICY = 'Privacy Policy';
   static const SIGN_UP = 'Sign up';
   static const SAMPLE_PSWRD = '**********';
 
@@ -150,6 +151,7 @@ class MealTripsOtherStrings{
   static const STATE = 'State';
   static const LGA = 'LGA';
   static const COUNTRY = 'Country';
+  static const ADD_PHONE_NO_2_PROCEED = 'Please, Edit your profile and add your phone number to be able to complete this action.';
   static const UR_BIZ_DAYS_ND_HOURS = 'What are your business days and hours?';
   static const OPEN_ND_CLOSE_PERIODS = 'Also, your opening and closing periods';
   static const ALL_DAY = 'All day';
@@ -241,6 +243,7 @@ class MealTripsOtherStrings{
   static const ACCT = 'Account';
   static const CREDIT = 'credit';
   static const PLATE = 'Plate ';
+  static const PACK = 'Pack';
 
   static const ORDER_REQUEST = 'Order request';
   static const PURCHASE_COST = 'Purchase cost';

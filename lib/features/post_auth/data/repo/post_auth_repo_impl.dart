@@ -122,7 +122,8 @@ class PostAuthRepoImpl implements PostAuthRepo {
     try {
       final response = await networkService.post(
         MealTripsRequestUrlStrings.PRODUCTS,
-        data: data.toJsonAdd()
+        data: (data.toppings?.isEmpty ?? true) ? 
+          data.toJsonAddWithoutToppings(): data.toJsonAddWithToppings()
       );
       
       return Successful(

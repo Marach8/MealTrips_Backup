@@ -10,23 +10,21 @@ class MealTripsSelectCategoriesWidget extends ConsumerWidget {
 
     final data = ref.read(businesDetailsProvider.notifier).getActiveCategories ?? [];
     final categoriesData = List<CategoryData>.from(data);
-    if(categoriesData.length != 11){
-      categoriesData..insert(
-        0,
-        CategoryData(
-          id: 0, uuid: '', isActive: true,
-          categoryName: MealTripsOtherStrings.ALL,
-          categoryDescription: '',
-        )
-      )..insert(
-        categoriesData.length,
-        CategoryData(
-          id: 20, uuid: '', isActive: true,
-          categoryName: MealTripsOtherStrings.DONE,
-          categoryDescription: '',
-        )
-      );
-    }
+    categoriesData..insert(
+      0,
+      CategoryData(
+        id: 0, uuid: '', isActive: true,
+        categoryName: MealTripsOtherStrings.ALL,
+        categoryDescription: '',
+      )
+    )..insert(
+      categoriesData.length,
+      CategoryData(
+        id: 20, uuid: '', isActive: true,
+        categoryName: MealTripsOtherStrings.DONE,
+        categoryDescription: '',
+      )
+    );
 
     return MealTripsAnimatedCrossFadeWidget(
       condition: showCategories ?? false,
@@ -39,7 +37,7 @@ class MealTripsSelectCategoriesWidget extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: categoriesData.map(
             (data) {
-              
+                            
               ref.listen(
                 globalBooleanProvider(data.categoryName ?? ''),
                 (_, next){

@@ -10,6 +10,8 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoading = ref.watch(orderDetailProvider) is AsyncLoading;
+    
+    final isRestaurant = VendorStatusProvider.of(context)?.bizType?.toLowerCase() == MealTripsOtherStrings.RESTAURANT.toLowerCase();
 
     return MealTripsAnnotatedRegionWidget(
       child: MealTripsAbsorbPointerWidget(
@@ -57,7 +59,7 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                               Row(
                                 children: [
                                   Text(
-                                    MealTripsOtherStrings.PLATE + plateNumber.toString(),
+                                    (isRestaurant ? MealTripsOtherStrings.PACK : MealTripsOtherStrings.PLATE)  + plateNumber.toString(),
                                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                                       fontSize: MealTripsFontSizes.size16
                                     ),
@@ -82,7 +84,7 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                                     ),
                                     Gap(5.h),
                                     Text(
-                                      item.meal?.name.toString() ?? '',
+                                      item.product?.name.toString() ?? '',
                                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
                                         fontSize: MealTripsFontSizes.size14,
                                       ),
@@ -158,11 +160,10 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                         orderUid: order.id ?? '',
                         locationId: locationId
                       );
-                      
-                      ref.read(homeDetailsProvider.notifier).fetchAllOrders();
 
                       if(context.mounted && response.isSuccessful!){
                         context.goNamed(MealTripsRoutes.HOME);
+                        ref.read(homeDetailsProvider.notifier).fetchAllOrders();
                       }
                       else{
                         showSuccessOrFailureNotification(response: response);
@@ -173,7 +174,24 @@ class MealTripsOrderAcceptedScreen extends ConsumerWidget {
                 ),
                 const Gap(5),
                 MealTripsOutlinedButtonWidget(
-                  onPressed: () => context.pop(),
+                  onPressed: ()async{
+                    final rejectionReason = await showReasonForRejection(context);
+                    if(rejectionReason != null){
+                      final response = await ref.read(homeDetailsProvider.notifier).rejectAnOrder(
+                        orderUid: order.id.toString(),
+                        reason: rejectionReason
+                      );
+                      if(!response.isSuccessful!){
+                        showSuccessOrFailureNotification(response: response);
+                      }
+                      else{
+                        final orders = ref.read(homeDetailsProvider.notifier).getListOfOrders;
+                        orders?.removeWhere((order) => order.id == order.id);
+                        ref.read(homeDetailsProvider.notifier).setOrders = orders;
+                        if(context.mounted){context.goNamed(MealTripsRoutes.HOME);}
+                      }
+                    }
+                  },
                   buttonTitle: MealTripsOtherStrings.REJECT_ORDER,
                 ),
               ],

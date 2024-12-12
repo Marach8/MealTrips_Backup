@@ -65,6 +65,7 @@ class MealTripsException implements Exception {
   }
 }
 
+
 class OtherExceptions implements MealTripsException {
   OtherExceptions(this.newMessage, this.statusCode);
 

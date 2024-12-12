@@ -504,7 +504,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
           description: productDesc,
           isFree: bool.parse(isFree.toLowerCase()),
           productId: productId,
-          price: int.parse(price),
+          price: int.tryParse(price) ?? 0,
           images: [imageUrl]
         );
 

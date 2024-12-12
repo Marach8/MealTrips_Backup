@@ -160,24 +160,38 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                     ),
                   ),
                     
-                  Gap(20.h),
-                  const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PRICE),
-                  MealTripsTextFieldWidget(
-                    contentPadding: EdgeInsets.zero,
-                    prefixIcon: MealTripsCustomContainer(
-                      padding: const EdgeInsets.fromLTRB(20, 13, 20, 13),
-                      margin: const EdgeInsets.only(right: 10),
-                      color: MealTripsColors.uploadProductBgColor,
-                      child: const MealTripsImageLoaderWidget(
-                        imagePath: MealTripsImageStrings.NAIRA_ICON,
-                      ),
-                    ),
-                    keyBoardType: TextInputType.number,
-                    controller: priceController,
-                    hintText: MealTripsOtherStrings.SAMPLE_PRICE,
-                    validator: validator.validatePrice,
+                  Consumer(
+                    builder: (_, emma, __) {
+                      final isFree = emma.watch(globalStringProvider(MealTripsOtherStrings.FREE_TOPPING));
+                      final shouldHide = isFree.toLowerCase() == 'true';
+
+                      return MealTripsMultipleWidgetsAnimatedSwitcher(
+                        child: shouldHide ? const SizedBox.shrink() : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Gap(20.h),
+                            const MealTripsTextFieldHeaderText(text: MealTripsOtherStrings.PRICE),
+                            MealTripsTextFieldWidget(
+                              contentPadding: EdgeInsets.zero,
+                              prefixIcon: MealTripsCustomContainer(
+                                padding: const EdgeInsets.fromLTRB(20, 13, 20, 13),
+                                margin: const EdgeInsets.only(right: 10),
+                                color: MealTripsColors.uploadProductBgColor,
+                                child: const MealTripsImageLoaderWidget(
+                                  imagePath: MealTripsImageStrings.NAIRA_ICON,
+                                ),
+                              ),
+                              keyBoardType: TextInputType.number,
+                              controller: priceController,
+                              hintText: MealTripsOtherStrings.SAMPLE_PRICE,
+                              validator: validator.validatePrice,
+                            ),
+                          ],
+                        ),
+                      );
+                    }
                   ),
-          
+                            
                   Gap(25.h),
                     
                   includeToppings ? Text(
@@ -187,8 +201,9 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                     ),
                   ) : const SizedBox.shrink(),
                   Gap(10.h),
-                  includeToppings ? const MealTripsRowOfCheckBoxAndText(
+                  includeToppings ? MealTripsRowOfCheckBoxAndText(
                     identity: MealTripsOtherStrings.UPLOAD_AS_TOPPING,
+                    additionalTask: () => ref.invalidate(globalStringProvider(MealTripsOtherStrings.FREE_TOPPING)),
                   ) : const SizedBox.shrink(),
                   
                   Consumer(

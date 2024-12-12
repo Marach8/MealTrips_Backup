@@ -1,5 +1,7 @@
 import 'package:mealtrips_vendor_v2/global_export.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'dart:developer' as marach show log;
+
 
 final signUpProvider = 
   StateNotifierProvider<RegistrationNotifier, AsyncValue<AuthResponseModel?>>(
@@ -42,8 +44,6 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<AuthResponseModel?>>
             false
           );
 
-          marach.log(result.data?.data?.email ?? 'No email found');
-
           await ref.read(robinStorageProvider).set(
             MealTripsOtherStrings.VENDOR_EMAIL,
             result.data?.data?.email
@@ -81,5 +81,24 @@ class RegistrationNotifier extends StateNotifier<AsyncValue<AuthResponseModel?>>
       );
     }
     finally{state = const AsyncData(null);}
+  }
+
+
+
+  Future<GenericResponseModel?> launchXternalUrl(String url) async {
+    try{
+      final uri = Uri.parse(url);
+      await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+      return null;
+    }
+    catch (e){
+      return GenericResponseModel(
+        isSuccessful: false,
+        responseMessage: e.toString()
+      );
+    }
   }
 }

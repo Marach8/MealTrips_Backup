@@ -3,6 +3,7 @@
     
     <!-- Optional: Required if you need to initiate calls directly -->
     <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.INTERNET"/>
 
     <!-- Required for Android 11 and above to allow URL launch with certain apps -->
     <queries>

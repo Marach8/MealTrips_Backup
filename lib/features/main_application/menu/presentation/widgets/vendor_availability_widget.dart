@@ -29,6 +29,7 @@ class MealTripsVendorAvailabilityWidget extends ConsumerWidget {
       );
     }
 
+
     if(todayAvailability.message == MealTripsOtherStrings.SHOP_NOT_OPEN_TODAY){
       //Send a signal to hide the toggle button
       Future.delayed(
