@@ -65,6 +65,7 @@ flutter:
     - assets/images/png_images/
     - assets/images/svg_images/
     - assets/json_lotties/
+    - shorebird.yaml
 
   fonts:
     - family: Aileron
