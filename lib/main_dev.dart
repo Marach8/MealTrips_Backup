@@ -1,0 +1,92 @@
+import 'package:flutter_flavor/flutter_flavor.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
+
+void main() async {
+  FlavorConfig(
+    name: "development",
+    color: Colors.green,
+    location: BannerLocation.bottomStart,
+    variables: {
+      "baseUrl": "https://api-staging.mealtrips.com/api",
+    },
+  );
+  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+
+  const storage = FlutterSecureStorage();
+  await storage.write(
+    key: MealTripsOtherStrings.SHOULD_REDIRECT,
+    value: MealTripsOtherStrings.TRUE,
+  );
+  await ScreenUtil.ensureScreenSize();
+  runApp(const ProviderScope(child: MealTripsApp()));
+}
+
+class MealTripsApp extends ConsumerStatefulWidget {
+  const MealTripsApp({super.key});
+
+  @override
+  ConsumerState<MealTripsApp> createState() => _MealTripsAppState();
+}
+
+class _MealTripsAppState extends ConsumerState<MealTripsApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+
+    OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
+    OneSignal.initialize('112be8b0-5296-4d11-9ec5-47f9d99775f1');
+    OneSignal.Notifications.requestPermission(true);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+
+    if(state == AppLifecycleState.resumed){
+      ref.read(authRepoProvider).sendVendorisActiveSignal(isActive: true);
+    }
+    else{
+      ref.read(authRepoProvider).sendVendorisActiveSignal(isActive: false);
+    }
+  }
+
+  @override
+  Widget build(context) {
+    return FlavorBanner(
+      child: ScreenUtilInit(
+        designSize: const Size(393, 852),
+        minTextAdapt: true,
+        useInheritedMediaQuery: true,
+        splitScreenMode: true,
+        enableScaleWH: () => true,
+        ensureScreenSize: true,
+        builder: (_, __) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: const TextScaler.linear(0.83),
+          ),
+          child: MaterialApp.router(
+            scrollBehavior: const MaterialScrollBehavior().copyWith(
+              dragDevices: {
+                PointerDeviceKind.mouse,
+                PointerDeviceKind.touch,
+              },
+            ),
+            scaffoldMessengerKey: scaffoldMessengerKey,
+            debugShowCheckedModeBanner: false,
+            themeMode: ThemeMode.light,
+            theme: MealTripsThemeData.lightTheme,
+            routerConfig: goRouter,
+          ),
+        ),
+      ),
+    );
+  }
+}
