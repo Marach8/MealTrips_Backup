@@ -161,6 +161,7 @@ class AuthRepoImpl implements AuthRepo {
         data: AuthResponseModel.fromJson(response.data),
       );
     } catch (e) {
+      marach.log(e.toString());
       return Error(error: MealTripsException.getException(e));
     }
   }
@@ -185,7 +186,9 @@ class AuthRepoImpl implements AuthRepo {
     final accessToken = await ref.read(robinStorageProvider).get(
       MealTripsOtherStrings.ACCESS_TOKEN
     );
-    networkService.addAuthorization(accessToken);
+    if(accessToken != null){
+      networkService.addAuthorization(accessToken);
+    }
   }
   
   @override

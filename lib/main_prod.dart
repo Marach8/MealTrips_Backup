@@ -1,14 +1,20 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter_flavor/flutter_flavor.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 void main() async {
+  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
+
   FlavorConfig(
     name: "production",
     variables: {
       "baseUrl": "https://api.mealtrips.com/api",
     },
   );
-  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   const storage = FlutterSecureStorage();
