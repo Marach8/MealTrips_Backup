@@ -1,3 +1,4 @@
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsVerifyLocationScreen extends StatefulWidget {

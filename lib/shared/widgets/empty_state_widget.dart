@@ -17,7 +17,7 @@ class MealTripsEmptyStateWidget extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(context) {
     return Center(
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),

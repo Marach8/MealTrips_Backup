@@ -78,14 +78,23 @@ android {
     flavorDimensions 'default'
     productFlavors {
         prod {
+            applicationId = "com.mealtrips.vendor"
             resValue 'string', 'app_name', 'Mealtrips Vendor'
         }
         dev {
-            resValue 'string', 'app_name', 'Mealtrips-Vendor-Dev'
             applicationIdSuffix '.dev'
+            resValue 'string', 'app_name', 'Mealtrips-Vendor-Dev'
         }
     }
+
 }
+
+dependencies {
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-crashlytics'
+}
+
+apply plugin: 'com.google.gms.google-services'
 
 flutter {
     source = "../.."
