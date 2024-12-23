@@ -3,6 +3,8 @@ definitions:
     shared_env: &shared_env
       groups:
         - shore
+        - env
+        - github
         - google_credentials
   scripts:
     - &shorebird_install
@@ -17,10 +19,21 @@ definitions:
       name: Fetch Dependencies
       script: |
         flutter pub get
+    - &bump_version_dev
+      name: Bump version from pubspec.yaml
+      script: |
+        bash ./bump_version.sh dev
+    - &bump_version_prod
+      name: Bump version from pubspec.yaml
+      script: |
+        bash ./bump_version.sh prod
 
 workflows:
   release-dev-android-workflow:
     name: Release Dev Android
+    triggering:
+      events:
+        - push
     environment:
       <<: *shared_env
       android_signing:
@@ -28,21 +41,24 @@ workflows:
     scripts:
       - *shorebird_install
       - *fetch_dependencies
-      - name: Shorebird Release
+      - *bump_version_dev
+      - name: Shorebird Release Dev
         script: |
           shorebird release android \
+          --artifact=apk \
           --flavor dev \
           --target ./lib/main_dev.dart \
+          --dart-define=CLOUDINARY_BASE_URL=$CLOUDINARY_BASE_URL \
+          --dart-define=MAPS_API_KEY=$MAPS_API_KEY \
+          --dart-define=ONE_SIGNAL_ID=$ONE_SIGNAL_ID \
+          --dart-define=PROD_BASE_URL=$PROD_BASE_URL \
+          --dart-define=DEV_BASE_URL=$DEV_BASE_URL \
           -v
     artifacts:
       - build/**/outputs/**/*.aab
+      - build/**/outputs/**/*.apk
       - build/**/outputs/**/mapping.txt
       - flutter_drive.log
-    publishing:
-      google_play:
-        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
-        track: internal
-        submit_as_draft: true
 
 
   release-prod-android-workflow:
@@ -54,11 +70,18 @@ workflows:
     scripts:
       - *shorebird_install
       - *fetch_dependencies
+      - *bump_version_prod
       - name: Shorebird Release
         script: |
           shorebird release android \
-          --flavor dev \
+          --artifact=apk \
+          --flavor prod \
           --target ./lib/main_prod.dart \
+          --dart-define=CLOUDINARY_BASE_URL=$CLOUDINARY_BASE_URL \
+          --dart-define=MAPS_API_KEY=$MAPS_API_KEY \
+          --dart-define=ONE_SIGNAL_ID=$ONE_SIGNAL_ID \
+          --dart-define=PROD_BASE_URL=$PROD_BASE_URL \
+          --dart-define=DEV_BASE_URL=$DEV_BASE_URL \
           -v
     artifacts:
       - build/**/outputs/**/*.aab
@@ -89,11 +112,21 @@ workflows:
               --release-version=${{ inputs.release_version }} \
               --flavor dev \
               --target ./lib/main_dev.dart \
+              --dart-define=CLOUDINARY_BASE_URL=$CLOUDINARY_BASE_URL \
+              --dart-define=MAPS_API_KEY=$MAPS_API_KEY \
+              --dart-define=ONE_SIGNAL_ID=$ONE_SIGNAL_ID \
+              --dart-define=PROD_BASE_URL=$PROD_BASE_URL \
+              --dart-define=DEV_BASE_URL=$DEV_BASE_URL \
               -v
           else
             shorebird patch android \
               --flavor dev \
               --target ./lib/main_dev.dart \
+              --dart-define=CLOUDINARY_BASE_URL=$CLOUDINARY_BASE_URL \
+              --dart-define=MAPS_API_KEY=$MAPS_API_KEY \
+              --dart-define=ONE_SIGNAL_ID=$ONE_SIGNAL_ID \
+              --dart-define=PROD_BASE_URL=$PROD_BASE_URL \
+              --dart-define=DEV_BASE_URL=$DEV_BASE_URL \
               -v
           fi
   
@@ -116,11 +149,21 @@ workflows:
               --release-version=${{ inputs.release_version }} \
               --flavor prod \
               --target ./lib/main_prod.dart \
+              --dart-define=CLOUDINARY_BASE_URL=$CLOUDINARY_BASE_URL \
+              --dart-define=MAPS_API_KEY=$MAPS_API_KEY \
+              --dart-define=ONE_SIGNAL_ID=$ONE_SIGNAL_ID \
+              --dart-define=PROD_BASE_URL=$PROD_BASE_URL \
+              --dart-define=DEV_BASE_URL=$DEV_BASE_URL \
               -v
           else
             shorebird patch android \
               --flavor prod \
               --target ./lib/main_prod.dart \
+              --dart-define=CLOUDINARY_BASE_URL=$CLOUDINARY_BASE_URL \
+              --dart-define=MAPS_API_KEY=$MAPS_API_KEY \
+              --dart-define=ONE_SIGNAL_ID=$ONE_SIGNAL_ID \
+              --dart-define=PROD_BASE_URL=$PROD_BASE_URL \
+              --dart-define=DEV_BASE_URL=$DEV_BASE_URL \
               -v
           fi
 cache:

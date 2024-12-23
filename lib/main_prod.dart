@@ -11,12 +11,21 @@ void main() async {
   FlavorConfig(
     name: "production",
     variables: {
-      "baseUrl": "https://api.mealtrips.com/api",
+      "baseUrl": const String.fromEnvironment('PROD_BASE_URL'),
     },
   );
 
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-
+  if (Platform.isAndroid || Platform.isIOS) {
+    await Firebase.initializeApp();
+    FlutterError.onError = (errorDetails) {
+      FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+    };
+    PlatformDispatcher.instance.onError = (error, stack) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
+  }
   const storage = FlutterSecureStorage();
   await storage.write(
     key: MealTripsOtherStrings.SHOULD_REDIRECT,
@@ -40,7 +49,7 @@ class _MealTripsAppState extends ConsumerState<MealTripsApp> with WidgetsBinding
     WidgetsBinding.instance.addObserver(this);
 
     OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
-    OneSignal.initialize('112be8b0-5296-4d11-9ec5-47f9d99775f1');
+    OneSignal.initialize(MealTripsRequestUrlStrings.ONE_SIGNAL_ID);
     OneSignal.Notifications.requestPermission(true);
   }
 

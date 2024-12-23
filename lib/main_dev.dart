@@ -7,7 +7,7 @@ void main() async {
     color: Colors.green,
     location: BannerLocation.bottomStart,
     variables: {
-      "baseUrl": "https://api-staging.mealtrips.com/api",
+       "baseUrl": const String.fromEnvironment("DEV_BASE_URL", defaultValue: ''),
     },
   );
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -36,7 +36,7 @@ class _MealTripsAppState extends ConsumerState<MealTripsApp> with WidgetsBinding
     WidgetsBinding.instance.addObserver(this);
 
     OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
-    OneSignal.initialize('112be8b0-5296-4d11-9ec5-47f9d99775f1');
+    OneSignal.initialize(MealTripsRequestUrlStrings.ONE_SIGNAL_ID);
     OneSignal.Notifications.requestPermission(true);
   }
 

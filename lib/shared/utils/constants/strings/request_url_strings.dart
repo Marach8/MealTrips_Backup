@@ -1,21 +1,25 @@
-// ignore_for_file: constant_identifier_names
+// ignore_for_file: constant_identifier_names, non_constant_identifier_names
+
+import 'package:flutter_flavor/flutter_flavor.dart';
 
 class MealTripsRequestUrlStrings{
   const MealTripsRequestUrlStrings._();
 
-  static const String BASE_URL = 'https://api-staging.mealtrips.com/api';
+  static final String BASE_URL = FlavorConfig.instance.variables['baseUrl'];
 
 
   //////////////////////////////////
   ////////[ ENDPOINTS ]/////////////
   //////////////////////////////////
 
-  static const CLOUDINARY_URL = 'https://api.cloudinary.com/v1_1/mealtrips/upload';
+  static const CLOUDINARY_URL =  String.fromEnvironment('CLOUDINARY_BASE_URL');
+  static const ONE_SIGNAL_ID = String.fromEnvironment('ONE_SIGNAL_ID');
+  static const String MAPS_API_KEY = String.fromEnvironment('MAPS_API_KEY');
 
   static String getPlaces(String text) =>
-      "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=$text&key=AIzaSyDTbU6Le1L7omof-cWnwQHWBkaclufihaw&components=country:ng&location=7.7336%2C8.5396&radius=9000&strictbounds=false";
+      "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=$text&key=$MAPS_API_KEY&components=country:ng&location=7.7336%2C8.5396&radius=9000&strictbounds=false";
   static String getAPlaceDetails(String text) =>
-      "https://maps.googleapis.com/maps/api/place/details/json?placeid=$text&key=AIzaSyDTbU6Le1L7omof-cWnwQHWBkaclufihaw";
+      "https://maps.googleapis.com/maps/api/place/details/json?placeid=$text&key=$MAPS_API_KEY";
 
   static const PRIVACY_POLICY = 'https://mealtrips-web.vercel.app/privacy-policy';
 
