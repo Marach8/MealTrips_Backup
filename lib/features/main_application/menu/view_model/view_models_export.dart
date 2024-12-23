@@ -1,0 +1,1 @@
+export 'menu_view_model.dart';

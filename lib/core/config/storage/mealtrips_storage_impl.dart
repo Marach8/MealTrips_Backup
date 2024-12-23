@@ -1,8 +1,4 @@
-import 'dart:convert';
-
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mealtrips_vendor_v2/core/config/storage/mealtrips_storage.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 /// app storage instance provider
 final robinStorageProvider = Provider<MealTripsStorage>((ref) {
@@ -62,13 +58,13 @@ class MealTripsStorageImpl implements MealTripsStorage {
   }
 
   T _decode<T>(String valueString) {
-    if (T == String) {
+    if (T is String) {
       return valueString as T;
-    } else if (T == int) {
+    } else if (T is int) {
       return int.parse(valueString) as T;
-    } else if (T == double) {
+    } else if (T is double) {
       return double.parse(valueString) as T;
-    } else if (T == bool) {
+    } else if (T is bool) {
       return valueString.toLowerCase() as T;
     } else {
       return json.decode(valueString) as T;

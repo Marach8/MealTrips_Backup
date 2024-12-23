@@ -1,0 +1,1 @@
+{"flutter":{"platforms":{"android":{"default":{"projectId":"mealtrips","appId":"1:75401915471:android:4d88d8c7136ac2a266ce3a","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"mealtrips","configurations":{"android":"1:75401915471:android:4d88d8c7136ac2a266ce3a","ios":"1:75401915471:ios:282307ce298ed31666ce3a"}}}}}}

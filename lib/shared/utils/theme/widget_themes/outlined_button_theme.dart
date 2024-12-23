@@ -1,0 +1,29 @@
+import 'package:mealtrips_vendor_v2/global_export.dart';
+
+class MealTripsOutlinedButtonTheme{
+  const MealTripsOutlinedButtonTheme._();
+
+  static OutlinedButtonThemeData lightOutlinedButtonTheme = OutlinedButtonThemeData(
+    style: OutlinedButton.styleFrom(
+      elevation: 0,
+      backgroundColor: MealTripsColors.transparent,
+      foregroundColor: MealTripsColors.brandBlack,
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      side:  BorderSide(
+        width: 0.4,
+        color: MealTripsColors.lightBlack
+      ),
+      textStyle: TextStyle(
+        fontFamily: MealTripsOtherStrings.AILERON,
+        fontSize: MealTripsFontSizes.size16,
+        fontWeight: MealTripsFontWeights.bold
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(6),
+        side: BorderSide(color: MealTripsColors.white)
+      )
+    )
+  );
+
+  //Implement for dark Theme here
+}

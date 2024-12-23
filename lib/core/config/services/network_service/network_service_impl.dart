@@ -1,11 +1,6 @@
-import 'dart:io';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
-import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:mealtrips_vendor_v2/core/config/config.dart';
-
-final networkServiceProvider = Provider<NetworkServiceImpl>((ref) {
+final networkServiceProvider = Provider<NetworkServiceImpl>((_) {
   return NetworkServiceImpl();
 });
 
@@ -13,7 +8,7 @@ class NetworkServiceImpl implements NetworkService {
   final Dio _dio;
   NetworkServiceImpl() : _dio = Dio() {
     final baseOptions = BaseOptions(
-      baseUrl: '',
+      baseUrl: MealTripsRequestUrlStrings.BASE_URL,
       connectTimeout: const Duration(seconds: 60),
       receiveTimeout: const Duration(seconds: 60),
       contentType: 'application/json',
@@ -45,10 +40,12 @@ class NetworkServiceImpl implements NetworkService {
   @override
   Future<Response> get(
     String uri, {
+    dynamic data,
     Map<String, dynamic>? queryParameters,
   }) async {
       final response = await _dio.get(
         uri,
+        data: data,
         queryParameters: queryParameters,
       );
 
@@ -62,6 +59,21 @@ class NetworkServiceImpl implements NetworkService {
     Map<String, dynamic>? queryParameters,
   }) async {
     final response = await _dio.post(
+      uri,
+      data: data,
+      queryParameters: queryParameters,
+    );
+
+    return response;
+  }
+
+   @override
+  Future<Response> patch(
+    String uri, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    final response = await _dio.patch(
       uri,
       data: data,
       queryParameters: queryParameters,
@@ -101,6 +113,22 @@ class NetworkServiceImpl implements NetworkService {
   }
 
   @override
+  Future<Response> formDataRequest(
+    String uri, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    FormData formData = FormData.fromMap(data);
+
+    final response = await _dio.post(
+      uri,
+      data: formData,
+      options: Options(contentType: 'multipart/form-data'),
+    );
+    return response;
+  }
+
+  @override
   Future<Response> formData(String uri, {required File file}) async {
     String fileName = file.path.split('/').last;
     FormData formData = FormData.fromMap(
@@ -121,13 +149,14 @@ class NetworkServiceImpl implements NetworkService {
   }
 
   /// method to add a token or authorization on the created dio object
-
+  @override
   void addAuthorization(String token) {
     _dio.options.headers.addAll({
       HttpHeaders.authorizationHeader: 'Bearer $token',
     });
   }
 
+  @override
   void removeAuthorization() {
     _dio.options.headers.remove(HttpHeaders.authorizationHeader);
   }

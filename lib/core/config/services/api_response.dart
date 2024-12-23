@@ -1,5 +1,4 @@
-
-import 'package:mealtrips_vendor_v2/core/config/exception/mealtrips_exception.dart';
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 abstract class ApiResponse<T> {
   const ApiResponse();

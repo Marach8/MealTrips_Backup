@@ -1,6 +1,4 @@
-import 'dart:io';
-import 'package:dio/dio.dart';
-
+import 'package:mealtrips_vendor_v2/global_export.dart';
 
 /// custom exception class for handling exceptions in the api_client
 class MealTripsException implements Exception {
@@ -13,11 +11,12 @@ class MealTripsException implements Exception {
   static MealTripsException getException(err) {
     if (err is SocketException) {
       return InternetConnectException(kInternetConnectionError, 0);
-    } else if (err is DioException) {
+    } 
+    else if (err is DioException) {
       switch (err.type) {
         case DioExceptionType.cancel:
           return OtherExceptions(
-              kRequestCancelledError, err.response?.statusCode);
+            kRequestCancelledError, err.response?.statusCode);
         case DioExceptionType.connectionTimeout:
         case DioExceptionType.receiveTimeout:
         case DioExceptionType.sendTimeout:
@@ -36,10 +35,15 @@ class MealTripsException implements Exception {
             case 502:
               return InternalServerException(
                   statusCode: err.response?.statusCode);
+            case 503:
+              return OtherExceptions(
+                  kAppUnderMaintenance, err.response?.statusCode);
             case 400:
               return OtherExceptions(
-                  kBadRequestError, err.response?.statusCode);
+                  err.response?.data['message'], err.response?.statusCode);
             case 403:
+              return OtherExceptions(
+                  err.response?.data['message'], err.response?.statusCode);
             case 401:
               return UnAuthorizedException(
                   statusCode: err.response?.statusCode);
@@ -54,11 +58,13 @@ class MealTripsException implements Exception {
                   err.response?.data['message'], err.response?.statusCode);
           }
       }
-    } else {
+    } 
+    else {
       return OtherExceptions(kDefaultError, 0);
     }
   }
 }
+
 
 class OtherExceptions implements MealTripsException {
   OtherExceptions(this.newMessage, this.statusCode);
@@ -149,13 +155,13 @@ class CacheException implements Exception {
 
 // exceptions messages
 const kInternetConnectionError = 'No internet connection, try again.';
-const kTimeOutError =
-    'Connection timeout. Please check your internet connection.';
+const kTimeOutError = 'Connection timeout. Please check your internet connection.';
 const kServerError = 'Something went wrong, try again.';
 const kFormatError = 'Unable to process data at this time.';
-const kUnAuthorizedError = 'Session expired, please login to proceed.';
+const kUnAuthorizedError = 'Invalid Credentials or user needs to be verified!';
 const kDefaultError = 'Oops something went wrong!';
-const kBadRequestError = 'Bad request, please try again.';
+const kBadRequestError = 'Invalid Authentication Credential(s)!';
 const kFileTooLarge = 'File too large.';
+const kAppUnderMaintenance = 'This application is currently under maintenance. Please try again after some time.';
 const kNotFoundError = 'An error occured, please try again.';
 const kRequestCancelledError = 'Request to server was cancelled.';
