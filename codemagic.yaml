@@ -27,6 +27,14 @@ definitions:
       name: Bump version from pubspec.yaml
       script: |
         bash ./bump_version.sh prod
+    - &update_pub_prod
+      name: Update pubspec.yaml version from version_prod.txt
+      script: |
+        bash ./update_pub.sh prod
+    - &update_pub_dev
+      name: Update pubspec.yaml version from version_dev.txt
+      script: |
+        bash ./update_pub.sh dev
 
 workflows:
   release-dev-android-workflow:
@@ -106,6 +114,7 @@ workflows:
     scripts:
       - *shorebird_install
       - *fetch_dependencies
+      - *update_pub_dev
       - name: Shorebird Patch
         script: |
           if [ -n "${{ inputs.release_version }}" ]; then
@@ -143,6 +152,7 @@ workflows:
     scripts:
       - *shorebird_install
       - *fetch_dependencies
+      - *update_pub_prod
       - name: Shorebird Patch
         script: |
           if [ -n "${{ inputs.release_version }}" ]; then

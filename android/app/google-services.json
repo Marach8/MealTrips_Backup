@@ -43,12 +43,100 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:75401915471:android:83927bacf00a671f66ce3a",
+        "android_client_info": {
+          "package_name": "org.mealtrips.user.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "75401915471-07nk737jfmrr5srd1mivud18h6vaksuf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.mealtrips.user.dev",
+            "certificate_hash": "27bf298543b55d43372e0adbb42f88022bfdab3c"
+          }
+        },
+        {
+          "client_id": "75401915471-anno2apkhdb1pijasnopaismu66pupqp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTbU6Le1L7omof-cWnwQHWBkaclufihaw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "75401915471-4oimqs9vak29pokfvmpvdpfh3nuovel8.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "75401915471-4a32ngt0f2fu60f6n4eea1cjednf7ia3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mealtripsVendor"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:75401915471:android:4d88d8c7136ac2a266ce3a",
         "android_client_info": {
           "package_name": "org.mealtrips.vendor"
         }
       },
       "oauth_client": [
+        {
+          "client_id": "75401915471-anno2apkhdb1pijasnopaismu66pupqp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTbU6Le1L7omof-cWnwQHWBkaclufihaw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "75401915471-4oimqs9vak29pokfvmpvdpfh3nuovel8.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "75401915471-4a32ngt0f2fu60f6n4eea1cjednf7ia3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mealtripsVendor"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:75401915471:android:9a795a3d6ce84e2166ce3a",
+        "android_client_info": {
+          "package_name": "org.mealtrips.vendor.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "75401915471-aqvbsfdrqc7880079126kvrv7tdh45p0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.mealtrips.vendor.dev",
+            "certificate_hash": "93ef8f37e3b389a09f36b6dd56947d81f9aa268c"
+          }
+        },
         {
           "client_id": "75401915471-anno2apkhdb1pijasnopaismu66pupqp.apps.googleusercontent.com",
           "client_type": 3
