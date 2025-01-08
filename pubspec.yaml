@@ -19,7 +19,7 @@ dependencies:
   hooks_riverpod: ^2.6.1
 
   # flutter secure storage
-  flutter_secure_storage: ^9.0.0
+  flutter_secure_storage: ^9.2.3
 
   cupertino_icons: ^1.0.6
   smooth_page_indicator: ^1.2.0+3
@@ -64,7 +64,6 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/images/jpeg_images/
     - assets/images/png_images/
     - assets/images/svg_images/
     - assets/json_lotties/
