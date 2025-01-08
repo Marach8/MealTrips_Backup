@@ -40,6 +40,7 @@ dependencies:
   firebase_core: ^3.9.0
   firebase_analytics: ^11.3.6
   firebase_crashlytics: ^4.2.0
+  easy_debounce:
 
 dev_dependencies:
   flutter_test:
@@ -47,18 +48,16 @@ dev_dependencies:
 
   flutter_lints: ^3.0.0
   flutter_launcher_icons: ^0.14.1
-  
 
 icons_launcher:
-  image_path: 'assets/images/png_images/512 x 512.png'
+  image_path: "assets/images/png_images/512 x 512.png"
   platforms:
     android:
       enable: true
-      adaptive_background_color: '#6E10E5'
+      adaptive_background_color: "#6E10E5"
       adaptive_foreground_image: "assets/images/png_images/512 x 512.png"
     ios:
       enable: true
-
 
 flutter:
   uses-material-design: true

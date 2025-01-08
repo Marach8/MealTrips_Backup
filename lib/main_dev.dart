@@ -7,7 +7,7 @@ void main() async {
     color: Colors.green,
     location: BannerLocation.bottomStart,
     variables: {
-       "baseUrl": const String.fromEnvironment("DEV_BASE_URL", defaultValue: ''),
+      "baseUrl": const String.fromEnvironment("DEV_BASE_URL", defaultValue: ''),
     },
   );
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -29,7 +29,8 @@ class MealTripsApp extends ConsumerStatefulWidget {
   ConsumerState<MealTripsApp> createState() => _MealTripsAppState();
 }
 
-class _MealTripsAppState extends ConsumerState<MealTripsApp> with WidgetsBindingObserver {
+class _MealTripsAppState extends ConsumerState<MealTripsApp>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -46,17 +47,28 @@ class _MealTripsAppState extends ConsumerState<MealTripsApp> with WidgetsBinding
     super.dispose();
   }
 
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    super.didChangeAppLifecycleState(state);
+  // @override
+  // void didChangeAppLifecycleState(AppLifecycleState state) {
+  //   super.didChangeAppLifecycleState(state);
 
-    if(state == AppLifecycleState.resumed){
-      ref.read(authRepoProvider).sendVendorisActiveSignal(isActive: true);
-    }
-    else{
-      ref.read(authRepoProvider).sendVendorisActiveSignal(isActive: false);
-    }
-  }
+  //   if (state == AppLifecycleState.paused ||
+  //       state == AppLifecycleState.hidden ||
+  //       state == AppLifecycleState.detached) {
+  //     _updateHeartBeat(false);
+  //   } else if (state == AppLifecycleState.resumed) {
+  //     _updateHeartBeat(true);
+  //   }
+  // }
+
+  // void _updateHeartBeat(bool isOnline) async {
+  //   EasyDebounce.debounce(
+  //     'heartbeart',
+  //     const Duration(seconds: 5),
+  //     () {
+  //       ref.read(authRepoProvider).sendVendorisActiveSignal(isActive: isOnline);
+  //     },
+  //   );
+  // }
 
   @override
   Widget build(context) {

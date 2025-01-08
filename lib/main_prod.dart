@@ -1,3 +1,4 @@
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter_flavor/flutter_flavor.dart';
@@ -42,7 +43,8 @@ class MealTripsApp extends ConsumerStatefulWidget {
   ConsumerState<MealTripsApp> createState() => _MealTripsAppState();
 }
 
-class _MealTripsAppState extends ConsumerState<MealTripsApp> with WidgetsBindingObserver {
+class _MealTripsAppState extends ConsumerState<MealTripsApp>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -63,12 +65,23 @@ class _MealTripsAppState extends ConsumerState<MealTripsApp> with WidgetsBinding
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
 
-    if(state == AppLifecycleState.resumed){
-      ref.read(authRepoProvider).sendVendorisActiveSignal(isActive: true);
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      _updateHeartBeat(false);
+    } else if (state == AppLifecycleState.resumed) {
+      _updateHeartBeat(true);
     }
-    else{
-      ref.read(authRepoProvider).sendVendorisActiveSignal(isActive: false);
-    }
+  }
+
+  void _updateHeartBeat(bool isOnline) async {
+    EasyDebounce.debounce(
+      'heartbeart',
+      const Duration(seconds: 5),
+      () {
+        ref.read(authRepoProvider).sendVendorisActiveSignal(isActive: isOnline);
+      },
+    );
   }
 
   @override

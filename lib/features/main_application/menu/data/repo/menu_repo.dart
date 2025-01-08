@@ -5,7 +5,11 @@ abstract class MenuRepo {
 
   Future<ApiResponse<ToppingsResponseModel>> getToppings();
 
+  Future<ApiResponse<ToppingsResponseModel>> getMoreToppings(int page);
+
   Future<ApiResponse<ProductsResponseModel>> getProducts();
+
+  Future<ApiResponse<ProductsResponseModel>> getMoreProducts(int page);
 
   Future<ApiResponse<GenericResponseModel>> activateAProduct({required String uid});
 
