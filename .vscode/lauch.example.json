@@ -1,0 +1,37 @@
+
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "dev",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_dev.dart",
+            "args": [
+                "--flavor", "dev", 
+                "target", "lib/main_dev.dart",
+                "--dart-define=CLOUDINARY_BASE_URL= ",
+                "--dart-define=MAPS_API_KEY= ",
+                "--dart-define=ONE_SIGNAL_ID= ",
+                "--dart-define=PROD_BASE_URL= ",
+                "--dart-define=DEV_BASE_URL= "
+            ]
+        },
+        {
+            "name": "prod",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_prod.dart",
+            "args": [
+                "--flavor", "prod", 
+                "target", "lib/main_prod.dart",
+                "--dart-define=CLOUDINARY_BASE_URL= ",
+                "--dart-define=MAPS_API_KEY= ",
+                "--dart-define=ONE_SIGNAL_ID= ",
+                "--dart-define=PROD_BASE_URL= ",
+                "--dart-define=DEV_BASE_URL= "
+            ]
+        }
+    ]
+}
