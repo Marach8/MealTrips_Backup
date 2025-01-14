@@ -43,4 +43,5 @@ class MealTripsRoutes{
   static const VENDOR_TOPPINGS = 'vendor_toppings';
   static const NOTIFICATIONS = 'notifications';
   static const FULL_NOTIFICATION = 'full_notification';
+  static const TRACK_ORDER = 'track-order';
 }

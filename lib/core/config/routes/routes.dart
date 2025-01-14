@@ -1,3 +1,4 @@
+import 'package:mealtrips_vendor_v2/features/main_application/orders/presentation/views/track_order_view.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final GoRouter goRouter = GoRouter(
@@ -349,6 +350,13 @@ final GoRouter goRouter = GoRouter(
           name: MealTripsRoutes.VOUCHER_SUCCESS,
           path: MealTripsRoutes.VOUCHER_SUCCESS,
           builder: (_, __) => const MealTripsVoucherCreatedSuccessScreen()
+        ),
+        GoRoute(
+          name: MealTripsRoutes.TRACK_ORDER,
+          path: MealTripsRoutes.TRACK_ORDER,
+          builder: (_,  GoRouterState state) =>  TrackOrder(
+            state.extra as String
+          )
         ),
       ]
     ),

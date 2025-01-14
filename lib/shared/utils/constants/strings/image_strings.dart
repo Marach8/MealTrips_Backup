@@ -25,6 +25,11 @@ class MealTripsImageStrings{
   static const EMPTY_ORDERS_ICON = '$_generalPngImagePath/Group 26808.png';
 
   static const GOOGLE_ICON = '$_generalSvgImagePath/flat-color-icons_google.svg';
+  static const ARROW = '$_generalSvgImagePath/arrow.svg';
+  static const TAG = '$_generalSvgImagePath/tag.svg';
+  static const TRUCK = '$_generalSvgImagePath/truck.svg';
+
+
   static const ROUND_CHECK = '$_generalSvgImagePath/Starcheck.svg';
   static const NAIRA_ICON = '$_generalSvgImagePath/nigeria-naira-currency-symbol-svgrepo-com 1.svg';
   static const UPLOAD_ICON = '$_generalSvgImagePath/elements.svg';

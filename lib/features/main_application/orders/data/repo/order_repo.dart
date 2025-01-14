@@ -1,10 +1,11 @@
 
+import 'package:mealtrips_vendor_v2/features/main_application/orders/data/models/single_order_model.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 abstract class OrderRepo {
 
   Future<ApiResponse<GenericResponseModel>> requestDispatcher({
-    required RequestDispatcherModel data
+    required String orderUid
   });
 
   Future<ApiResponse<GooglePlacesResponseModel>> fetchGooglePlaces({
@@ -16,6 +17,10 @@ abstract class OrderRepo {
   });
 
   Future<ApiResponse<RiderStatusResponseModel>> getRiderStatusForAnOrder({
+    required String orderUid
+  });
+
+  Future<ApiResponse<SingleOrderModel>> getOrder({
     required String orderUid
   });
 
