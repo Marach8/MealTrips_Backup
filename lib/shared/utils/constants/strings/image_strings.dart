@@ -28,6 +28,7 @@ class MealTripsImageStrings{
   static const ARROW = '$_generalSvgImagePath/arrow.svg';
   static const TAG = '$_generalSvgImagePath/tag.svg';
   static const TRUCK = '$_generalSvgImagePath/truck.svg';
+  static const BIKE = '$_generalSvgImagePath/bike.svg';
 
 
   static const ROUND_CHECK = '$_generalSvgImagePath/Starcheck.svg';

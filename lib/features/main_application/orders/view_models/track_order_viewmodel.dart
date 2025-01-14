@@ -31,6 +31,10 @@ class OrderViewmodel extends AppViewModel {
 
   String get id => _order?.data?.orderNumber ?? '';
 
+  String get riderName => _order?.data?.riderName ?? 'Rider not yet assigned';
+
+  String? get riderNumber => _order?.data?.riderPhone;
+
   String get amount =>
       ((_order?.data?.total ?? 0) - (_order?.data?.deliveryFee ?? 0))
           .toString()

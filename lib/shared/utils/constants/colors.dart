@@ -30,9 +30,9 @@ class MealTripsColors {
   static Color get lightestWhite => const Color(0xFFE8EAED);
   static Color get mediumBlack => const Color(0xFF5C5C5C);
   static Color get FAFAFA => const Color(0xFFFAFAFA);
+  static Color get mealtripsF7F7F7 => const Color(0xFFF7F7F7);
   static Color get blackLow => const Color(0xFF808080);
 
-  
   static Color get black => Colors.black;
   static Color get transparent => Colors.transparent;
   static Color get lightBlack => const Color.fromRGBO(142, 152, 168, 1);
