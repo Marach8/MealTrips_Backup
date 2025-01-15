@@ -32,7 +32,7 @@ class OrderSummary extends ConsumerWidget {
           height: 1,
         ),
         const Gap(15),
-        for (final single in order!.items!)
+        for (final single in order?.items ?? [])
           Padding(
             padding: const EdgeInsets.only(
               bottom: 20,
@@ -79,7 +79,6 @@ class OrderSummary extends ConsumerWidget {
                 )
               ],
             ),
-            
           ),
       ],
     );

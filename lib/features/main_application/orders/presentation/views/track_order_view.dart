@@ -41,10 +41,8 @@ class _TrackOrderState extends ConsumerState<TrackOrder> {
         ),
       ),
       body: viewModel.isBusy
-          ? const Expanded(
-              child: Center(
-                child: AppLoader(),
-              ),
+          ? const Center(
+              child: AppLoader(),
             )
           : SingleChildScrollView(
               child: Column(
