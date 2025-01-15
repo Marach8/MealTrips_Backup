@@ -125,14 +125,15 @@ class _TrackOrderState extends ConsumerState<TrackOrder> {
                         InkWell(
                           onTap: () {
                             if (viewModel.riderNumber != null) {
-                              launchUrl(Uri.parse(viewModel.riderNumber ?? ''));
+                              launchUrl(
+                                  Uri.parse("tel: ${viewModel.riderNumber}"));
                             }
                           },
                           child: CircleAvatar(
                             radius: 20,
                             backgroundColor: viewModel.riderNumber == null
                                 ? MealTripsColors.blackLow
-                                : null,
+                                : MealTripsColors.brandPurple,
                             child: Icon(
                               Icons.call,
                               color: MealTripsColors.white,
