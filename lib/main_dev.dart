@@ -34,18 +34,17 @@ class _MealTripsAppState extends ConsumerState<MealTripsApp>
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
+    // WidgetsBinding.instance.addObserver(this);
 
     OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
     OneSignal.initialize(MealTripsRequestUrlStrings.ONE_SIGNAL_ID);
-    OneSignal.Notifications.requestPermission(true);
   }
 
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
+  // @override
+  // void dispose() {
+  //   WidgetsBinding.instance.removeObserver(this);
+  //   super.dispose();
+  // }
 
   // @override
   // void didChangeAppLifecycleState(AppLifecycleState state) {
