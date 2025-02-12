@@ -18,7 +18,7 @@ class _MealTripsHomeViewWidgetState extends State<MealTripsHomeViewWidget> {
   void initState() {
     super.initState();
     if (!OneSignal.Notifications.permission) {
-      _promptNotificationPermission();
+      // _promptNotificationPermission();
     }
   }
 

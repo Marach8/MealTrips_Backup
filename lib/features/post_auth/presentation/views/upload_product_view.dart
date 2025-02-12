@@ -1,3 +1,4 @@
+import 'package:mealtrips_vendor_v2/features/post_auth/presentation/widgets/combo_form.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsUploadProductScreen extends HookConsumerWidget {
@@ -17,6 +18,9 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
 
     final validator = Validator();
     final formKey = GlobalKey<FormState>();
+
+    final productType = ref
+        .watch(globalStringProvider(MealTripsOtherStrings.SELECT_PRODUCT_TYPE));
 
     return MealTripsAnnotatedRegionWidget(
       child: MealTripsAbsorbPointerWidget(
@@ -196,73 +200,80 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                     );
                   }),
                   Gap(25.h),
-                  includeToppings
-                      ? Text(
-                          MealTripsOtherStrings.UPLOAD_MEAL_AS_TOPPING,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyLarge
-                              ?.copyWith(color: MealTripsColors.black),
-                        )
-                      : const SizedBox.shrink(),
-                  Gap(10.h),
-                  includeToppings
-                      ? MealTripsRowOfCheckBoxAndText(
-                          identity: MealTripsOtherStrings.UPLOAD_AS_TOPPING,
-                          additionalTask: () => ref.invalidate(
-                              globalStringProvider(
-                                  MealTripsOtherStrings.FREE_TOPPING)),
-                        )
-                      : const SizedBox.shrink(),
-                  Consumer(builder: (_, ref, __) {
-                    final uploadAsTopping = ref.watch(globalBooleanProvider(
-                        MealTripsOtherStrings.UPLOAD_AS_TOPPING));
-                    final showAddToppings =
-                        includeToppings && !(uploadAsTopping ?? false);
+                  if (productType.toLowerCase() == 'combo') ...[
+                    const ComboForm(),
+                  ] else ...[
+                    includeToppings
+                        ? Text(
+                            MealTripsOtherStrings.UPLOAD_MEAL_AS_TOPPING,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(color: MealTripsColors.black),
+                          )
+                        : const SizedBox.shrink(),
+                    Gap(10.h),
+                    includeToppings
+                        ? MealTripsRowOfCheckBoxAndText(
+                            identity: MealTripsOtherStrings.UPLOAD_AS_TOPPING,
+                            additionalTask: () => ref.invalidate(
+                                globalStringProvider(
+                                    MealTripsOtherStrings.FREE_TOPPING)),
+                          )
+                        : const SizedBox.shrink(),
+                    Consumer(builder: (_, ref, __) {
+                      final uploadAsTopping = ref.watch(globalBooleanProvider(
+                          MealTripsOtherStrings.UPLOAD_AS_TOPPING));
+                      final showAddToppings =
+                          includeToppings && !(uploadAsTopping ?? false);
 
-                    return MealTripsAnimatedAlignWidget(
-                      condition: showAddToppings,
-                      startAlignment: Alignment.centerRight,
-                      endAlignment: const Alignment(4, 0),
-                      child: GestureDetector(
-                        onTap: () async {
-                          final toppings =
-                              ref.read(menuProvider.notifier).getVendorToppings;
-                          if (toppings == null || toppings.isEmpty) {
-                            await showSuccessOrFailureNotification(
-                                response: GenericResponseModel(
-                                    isSuccessful: false,
-                                    responseMessage: MealTripsOtherStrings
-                                        .NO_AVAILABLE_TOPPINGS));
-                          } else {
-                            if (context.mounted) {
-                              context.pushNamed(MealTripsRoutes.VENDOR_TOPPINGS,
-                                  extra: toppings);
+                      return MealTripsAnimatedAlignWidget(
+                        condition: showAddToppings,
+                        startAlignment: Alignment.centerRight,
+                        endAlignment: const Alignment(4, 0),
+                        child: GestureDetector(
+                          onTap: () async {
+                            final toppings = ref
+                                .read(menuProvider.notifier)
+                                .getVendorToppings;
+                            if (toppings == null || toppings.isEmpty) {
+                              await showSuccessOrFailureNotification(
+                                  response: GenericResponseModel(
+                                      isSuccessful: false,
+                                      responseMessage: MealTripsOtherStrings
+                                          .NO_AVAILABLE_TOPPINGS));
+                            } else {
+                              if (context.mounted) {
+                                context.pushNamed(
+                                    MealTripsRoutes.VENDOR_TOPPINGS,
+                                    extra: toppings);
+                              }
                             }
-                          }
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.add_circle_outline_rounded,
-                              size: 20,
-                              color: MealTripsColors.darkGreenBgColor,
-                            ),
-                            Text(
-                              MealTripsOtherStrings.ADD_TOPPINGS,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyLarge
-                                  ?.copyWith(
-                                      color: MealTripsColors.darkGreenBgColor),
-                            )
-                          ],
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.add_circle_outline_rounded,
+                                size: 20,
+                                color: MealTripsColors.darkGreenBgColor,
+                              ),
+                              Text(
+                                MealTripsOtherStrings.ADD_TOPPINGS,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.copyWith(
+                                        color:
+                                            MealTripsColors.darkGreenBgColor),
+                              )
+                            ],
+                          ),
                         ),
-                      ),
-                    );
-                  }),
+                      );
+                    }),
+                  ],
                   const Gap(150)
                 ],
               ),

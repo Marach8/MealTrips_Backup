@@ -1,3 +1,4 @@
+import 'package:mealtrips_vendor_v2/features/post_auth/view_models/combo_form_viewmodel.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsQuickActionsViewWidget extends StatelessWidget {
@@ -16,26 +17,34 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
             children: [
               Text(
                 MealTripsOtherStrings.QUICK_ACTIONS,
-                style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                  fontSize: MealTripsFontSizes.size20
-                ),
+                style: Theme.of(context)
+                    .textTheme
+                    .displayLarge
+                    ?.copyWith(fontSize: MealTripsFontSizes.size20),
               ),
               Gap(20.h),
-  
+
               MealTripsListTileWithWhiteTileColor(
-                onTap: () async{
-                  final response = await ref.read(actionsProvider.notifier).ensureVendorIsApproved();
+                onTap: () async {
+                  final response = await ref
+                      .read(actionsProvider.notifier)
+                      .ensureVendorIsApproved();
                   final response1 = response.first as GenericResponseModel;
                   final response2 = response.last as String?;
-                  
-                  if(context.mounted && response1.isSuccessful!){
-                    final categories = ref.read(businesDetailsProvider.notifier).getActiveCategories;
-                    if((categories ?? []).isEmpty){
-                      ref.read(businesDetailsProvider.notifier).fetchProductCategories();
+
+                  if (context.mounted && response1.isSuccessful!) {
+                    final categories = ref
+                        .read(businesDetailsProvider.notifier)
+                        .getActiveCategories;
+                    if ((categories ?? []).isEmpty) {
+                      ref
+                          .read(businesDetailsProvider.notifier)
+                          .fetchProductCategories();
                     }
-                    context.pushNamed(MealTripsRoutes.UPLOAD_PRODUCT, extra: response2 ?? '');
-                  }
-                  else if(context.mounted){
+                    ref.read(comboProvider).clear();
+                    context.pushNamed(MealTripsRoutes.UPLOAD_PRODUCT,
+                        extra: response2 ?? '');
+                  } else if (context.mounted) {
                     await showAccountUnderReviewDialog(context);
                   }
                 },
@@ -43,12 +52,12 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
                 subtitle: MealTripsOtherStrings.ADD_A_PRODUCT_DESC,
                 title: MealTripsOtherStrings.UPLOAD_PRODUCT,
               ),
-  
+
               MealTripsListTileWithWhiteTileColor(
-                onTap: ()async{
+                onTap: () async {
                   final txns = ref.read(accountProvider.notifier).getVendorTxns;
-                  if(txns == null){
-                    ref.read(accountProvider.notifier).fetchVendorTxns();                    
+                  if (txns == null) {
+                    ref.read(accountProvider.notifier).fetchVendorTxns();
                   }
                   context.pushNamed(MealTripsRoutes.WALLET);
                 },
@@ -58,10 +67,14 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
               ),
 
               MealTripsListTileWithWhiteTileColor(
-                onTap: (){
-                  final cats = ref.read(businesDetailsProvider.notifier).getActiveCategories;
-                  if((cats ?? []).isEmpty){
-                    ref.read(businesDetailsProvider.notifier).fetchProductCategories();
+                onTap: () {
+                  final cats = ref
+                      .read(businesDetailsProvider.notifier)
+                      .getActiveCategories;
+                  if ((cats ?? []).isEmpty) {
+                    ref
+                        .read(businesDetailsProvider.notifier)
+                        .fetchProductCategories();
                   }
                   context.pushNamed(MealTripsRoutes.MANAGE_CATS);
                 },
@@ -69,7 +82,7 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
                 subtitle: MealTripsOtherStrings.MY_CATS_DESC,
                 title: MealTripsOtherStrings.MY_CATS,
               ),
-  
+
               // MealTripsListTileWithWhiteTileColor(
               //   onTap: (){},
               //   leadingImagePath: MealTripsImageStrings.BLUE_RECEIPT,

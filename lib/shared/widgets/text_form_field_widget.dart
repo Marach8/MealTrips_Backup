@@ -2,7 +2,7 @@ import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsTextFieldWidget extends StatelessWidget {
   final String? hintText;
-  final TextEditingController controller;
+  final TextEditingController? controller;
   final Widget? prefixIcon, suffixIcon;
   final Color? fillColor, hintColor;
   final bool? filled, hideBorder, obscureText, isDense;
@@ -17,7 +17,7 @@ class MealTripsTextFieldWidget extends StatelessWidget {
   const MealTripsTextFieldWidget({
     super.key,
     this.hintText,
-    required this.controller,
+    this.controller,
     this.prefixIcon,
     this.suffixIcon,
     this.fillColor,
