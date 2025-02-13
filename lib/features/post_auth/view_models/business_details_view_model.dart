@@ -1,5 +1,6 @@
 import 'dart:developer' as marach show log;
 
+import 'package:mealtrips_vendor_v2/features/post_auth/view_models/combo_form_viewmodel.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final businesDetailsProvider =
@@ -386,6 +387,7 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
       {required File pickedImage,
       required String productName,
       required String productDesc,
+      List<ComboModel>? combo,
       required String price}) async {
     state = const AsyncLoading();
     try {
@@ -414,7 +416,8 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
             categoryId: categoryId?.toInt() ?? 0,
             price: price,
             images: [imageUrl],
-            toppings: toppings as List<String>?);
+            combo: combo,
+            toppings: combo != null ? null : toppings as List<String>?);
 
         final response = await postAuthRepo.addAProduct(data: requestModel);
 

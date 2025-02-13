@@ -11,16 +11,29 @@ class ComboForm extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Combo items'),
+        Text(
+          'Combo items',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
         const Gap(10),
         for (final combo in viewModel.items)
           ListTile(
             title: Text(combo.name),
-            trailing: NairaText(
-              combo.price.toString(),
-              style: const TextStyle(
-                fontSize: 13,
-              ),
+            contentPadding: EdgeInsets.zero,
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                NairaText(
+                  combo.price.toString(),
+                  style: Theme.of(context).textTheme.bodyMedium!,
+                ),
+                const Gap(20),
+                IconButton(
+                    onPressed: () {
+                      viewModel.removeItem(combo);
+                    },
+                    icon: const Icon(Icons.close))
+              ],
             ),
           ),
         MealTripsOutlinedButtonWidget(
@@ -49,11 +62,14 @@ class ComboForm extends ConsumerWidget {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    const Text(
+                                    Text(
                                       'Add item',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                      ),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyLarge
+                                          ?.copyWith(
+                                            color: MealTripsColors.black,
+                                          ),
                                     ),
                                     IconButton(
                                       onPressed: () {
@@ -71,7 +87,7 @@ class ComboForm extends ConsumerWidget {
                                     setState(() {});
                                   },
                                 ),
-                                if (!viewModel.isOptional) ...[
+                                if (!viewModel.isRequired) ...[
                                   const Gap(10),
                                   MealTripsTextFieldWidget(
                                     hintText: 'Enter item price',
@@ -95,30 +111,31 @@ class ComboForm extends ConsumerWidget {
                                 ],
                                 const Gap(10),
                                 CheckboxListTile(
-                                  value: viewModel.isOptional,
+                                  value: viewModel.isRequired,
                                   controlAffinity:
                                       ListTileControlAffinity.leading,
                                   contentPadding: EdgeInsets.zero,
                                   dense: true,
                                   onChanged: (value) {
-                                    viewModel.setIsOptional(value ?? false);
+                                    viewModel.setIsRequired(value ?? false);
                                     setState(() {});
                                   },
-                                  title: const Text(
-                                    'Optional',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                    ),
+                                  title: Text(
+                                    'Required',
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall,
                                   ),
                                 ),
                                 const Gap(10),
                                 if (viewModel.errorMsg != null) ...[
                                   Text(
                                     viewModel.errorMsg!,
-                                    style: const TextStyle(
-                                      color: Colors.red,
-                                      fontSize: 12,
-                                    ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(
+                                          color: Colors.red,
+                                        ),
                                   ),
                                   const Gap(10),
                                 ],

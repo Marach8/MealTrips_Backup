@@ -6,7 +6,7 @@ final GoRouter goRouter = GoRouter(
     redirect: (context, _) async {
       final ref = MealTripsHelperFunctions.getRef(context);
 
-      final dynamic? vendorAppStatus = await ref
+      final String? vendorAppStatus = await ref
           .read(robinStorageProvider)
           .get(MealTripsOtherStrings.VENDOR_APP_STATUS);
 

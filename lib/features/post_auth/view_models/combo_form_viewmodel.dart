@@ -9,8 +9,8 @@ class ComboFormViewmodel extends AppViewModel {
   ComboFormViewmodel(this.ref);
   final Ref ref;
 
-  bool _isOptional = false;
-  bool get isOptional => _isOptional;
+  bool _isRequired = false;
+  bool get isRequired => _isRequired;
 
   String? itemName;
   String? itemPrice;
@@ -21,7 +21,7 @@ class ComboFormViewmodel extends AppViewModel {
   String? get errorMsg {
     if (itemName == null || itemName!.isEmpty) {
       return 'Item name is required';
-    } else if (!_isOptional && (itemPrice == null || itemPrice!.isEmpty)) {
+    } else if (!_isRequired && (itemPrice == null || itemPrice!.isEmpty)) {
       return 'Item price is required';
     } else {
       return null;
@@ -30,11 +30,11 @@ class ComboFormViewmodel extends AppViewModel {
 
   bool get canAdd => error == null;
 
-  void setIsOptional(bool value) {
+  void setIsRequired(bool value) {
     if (value) {
       itemPrice = null;
     }
-    _isOptional = value;
+    _isRequired = value;
     notifyListeners();
   }
 
@@ -51,7 +51,7 @@ class ComboFormViewmodel extends AppViewModel {
   void clearItem() {
     itemName = null;
     itemPrice = null;
-    _isOptional = false;
+    _isRequired = false;
     notifyListeners();
   }
 
@@ -60,13 +60,18 @@ class ComboFormViewmodel extends AppViewModel {
       _items.add(ComboModel(
         name: itemName!,
         price: int.tryParse(itemPrice ?? '0'),
-        isOptional: _isOptional,
+        isRequired: _isRequired,
       ));
       notifyListeners();
       return true;
     } else {
       return false;
     }
+  }
+
+  void removeItem(ComboModel combo) {
+    _items.remove(combo);
+    notifyListeners();
   }
 
   void clear() {
@@ -78,11 +83,11 @@ class ComboFormViewmodel extends AppViewModel {
 class ComboModel {
   final String name;
   final int? price;
-  final bool isOptional;
+  final bool isRequired;
 
   ComboModel({
     required this.name,
     this.price,
-    required this.isOptional,
+    required this.isRequired,
   });
 }

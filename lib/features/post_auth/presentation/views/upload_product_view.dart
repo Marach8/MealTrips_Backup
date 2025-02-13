@@ -1,4 +1,5 @@
 import 'package:mealtrips_vendor_v2/features/post_auth/presentation/widgets/combo_form.dart';
+import 'package:mealtrips_vendor_v2/features/post_auth/view_models/combo_form_viewmodel.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsUploadProductScreen extends HookConsumerWidget {
@@ -323,8 +324,36 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                                       MealTripsOtherStrings.CHOOSE_IF_FREE));
                         }
                       }
+                    } else if (productType.toLowerCase() == "combo") {
+                      if (productType.isNotEmpty &&
+                          categoryData != null &&
+                          ref.read(comboProvider).items.isNotEmpty) {
+                        final response = await ref
+                            .read(businesDetailsProvider.notifier)
+                            .addAProduct(
+                              pickedImage: pickedImage,
+                              price: priceController.text.trim(),
+                              productDesc: productDescController.text.trim(),
+                              productName: productNameController.text.trim(),
+                              combo: ref.read(comboProvider).items.isEmpty
+                                  ? null
+                                  : ref.read(comboProvider).items,
+                            );
+                        showSuccessOrFailureNotification(response: response);
+                        if (response.isSuccessful!) {
+                          productDescController.clear();
+                          productNameController.clear();
+                          priceController.clear();
+                        }
+                      } else {
+                        if (context.mounted) {
+                          showSuccessOrFailureNotification(
+                              response: GenericResponseModel(
+                                  isSuccessful: false,
+                                  responseMessage: 'Add items to this combo'));
+                        }
+                      }
                     }
-
                     //Vendor wants to upload a product
                     else {
                       if (productType.isNotEmpty && categoryData != null) {

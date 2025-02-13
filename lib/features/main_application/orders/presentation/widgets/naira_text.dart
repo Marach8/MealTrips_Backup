@@ -18,8 +18,8 @@ class NairaText extends StatelessWidget {
       TextSpan(
         text: "$naira ",
         style: style.copyWith(
-          fontFamily: 'Roboto',
-        ),
+            // fontFamily: 'Roboto',
+            ),
         children: [
           TextSpan(
             text: text,
