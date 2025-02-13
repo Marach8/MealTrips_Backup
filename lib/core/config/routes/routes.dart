@@ -6,8 +6,7 @@ final GoRouter goRouter = GoRouter(
     redirect: (context, _) async {
       final ref = MealTripsHelperFunctions.getRef(context);
 
-      FlutterNativeSplash.remove();
-      final String? vendorAppStatus = await ref
+      final dynamic? vendorAppStatus = await ref
           .read(robinStorageProvider)
           .get(MealTripsOtherStrings.VENDOR_APP_STATUS);
 

@@ -19,7 +19,7 @@ dependencies:
   hooks_riverpod: ^2.6.1
 
   # flutter secure storage
-  flutter_secure_storage: ^9.2.3
+  flutter_secure_storage: ^9.2.4
 
   cupertino_icons: ^1.0.6
   smooth_page_indicator: ^1.2.0+3
