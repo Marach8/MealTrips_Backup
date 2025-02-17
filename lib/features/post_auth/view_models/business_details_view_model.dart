@@ -407,7 +407,6 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
           .toList();
 
       final imageUrl = await uploadToCloudinary(pickedImage: pickedImage);
-      print(imageUrl);
       if (imageUrl != null) {
         final requestModel = AddOrEditProductRequestModel(
             name: productName,
@@ -440,14 +439,13 @@ class BusinessDetailsNotifier extends StateNotifier<AsyncValue<dynamic>> {
               isSuccessful: false, responseMessage: error.error.message);
         });
 
+        ref.read(comboProvider).clear();
         return result;
       }
 
-      print("ERROR");
       return GenericResponseModel(
           isSuccessful: false, responseMessage: MealTripsOtherStrings.FAILED);
     } catch (e) {
-      print("ERROR");
       return GenericResponseModel(
           isSuccessful: false,
           responseMessage: MealTripsOtherStrings.ERR_OCCURED);

@@ -58,6 +58,11 @@ class AddOrEditProductRequestModel {
       'category_id': categoryId,
       'price': price,
       'images': images,
+      if (combo != null) 'combo_name': combo!.map((e) => e.name).toList(),
+      if (combo != null) 'combo_price': combo!.map((e) => e.price).toList(),
+      if (combo != null)
+        'combo_is_required': combo!.map((e) => e.isRequired).toList(),
+      if (toppings != null) 'toppings': toppings,
     };
   }
 }

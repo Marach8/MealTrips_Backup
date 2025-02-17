@@ -69,6 +69,19 @@ class ComboFormViewmodel extends AppViewModel {
     }
   }
 
+  void populateItems(List<ComboItem> combos) {
+    _items.clear();
+    _items.addAll(combos
+        .map(
+          (e) => ComboModel(
+              name: e.name ?? '',
+              isRequired: e.isRequired == 1,
+              price: e.price),
+        )
+        .toList());
+    notifyListeners();
+  }
+
   void removeItem(ComboModel combo) {
     _items.remove(combo);
     notifyListeners();

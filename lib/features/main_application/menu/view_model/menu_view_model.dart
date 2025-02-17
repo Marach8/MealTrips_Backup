@@ -1,3 +1,4 @@
+import 'package:mealtrips_vendor_v2/features/post_auth/view_models/combo_form_viewmodel.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 final menuProvider =
@@ -244,7 +245,6 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
           if (result.data?.data?.links?.next != null) {
             _canLoadMoreProducts = true;
             _productPage++;
-            
           } else {
             _canLoadMoreProducts = false;
             _productPage = 1;
@@ -543,6 +543,8 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
       required String productName,
       required String productDesc,
       required String price,
+      List<ComboModel>? combos,
+      List<String>? toppings,
       required String productId,
       required String imagePath}) async {
     state = const AsyncLoading();
@@ -575,6 +577,8 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
         price: price,
         uid: productId,
         images: [imageUrl],
+        combo: combos,
+        toppings: toppings,
       );
 
       final response = await menuRepo.editAProduct(data: requestModel);
@@ -590,7 +594,8 @@ class MenuNotifier extends StateNotifier<AsyncValue<GenericResponseModel?>> {
           },
           error: (error) => GenericResponseModel(
               isSuccessful: false, responseMessage: error.error.message));
-
+      ref.read(comboProvider).clear();
+      ref.invalidate(globalObjectProvider(MealTripsOtherStrings.TOPPINGS));
       return result;
     } catch (e) {
       if (e == MealTripsOtherStrings.PICTURE_UPLOAD_FAILED) {

@@ -343,6 +343,7 @@ class MealTripsUploadProductScreen extends HookConsumerWidget {
                         if (response.isSuccessful!) {
                           productDescController.clear();
                           productNameController.clear();
+                          context.pop();
                           priceController.clear();
                         }
                       } else {

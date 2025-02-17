@@ -1,3 +1,4 @@
+import 'package:mealtrips_vendor_v2/features/post_auth/view_models/combo_form_viewmodel.dart';
 import 'package:mealtrips_vendor_v2/global_export.dart';
 
 class MealTripsMenuItemWidget extends StatelessWidget {
@@ -6,6 +7,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
   final int? isFree;
   final String? productType;
   final CategoryData? category;
+  final List<ComboItem>? combos;
   const MealTripsMenuItemWidget(
       {super.key,
       required this.imagePath,
@@ -16,6 +18,7 @@ class MealTripsMenuItemWidget extends StatelessWidget {
       this.productType,
       this.isFree,
       this.category,
+      this.combos,
       this.isTopping = false});
 
   @override
@@ -197,7 +200,12 @@ class MealTripsMenuItemWidget extends StatelessWidget {
                             MealTripsOtherStrings.SELECT_PRODUCT_CAT),
                         value: category?.categoryName,
                         context: context);
+                    if (productType?.toLowerCase() == 'combo') {
+                      ref.read(comboProvider).populateItems(combos ?? []);
+                    }
 
+                    ref.invalidate(
+                        globalObjectProvider(MealTripsOtherStrings.TOPPINGS));
                     context.pushNamed(MealTripsRoutes.EDIT_PRODUCT,
                         extra: ProductModel(
                             name: name,

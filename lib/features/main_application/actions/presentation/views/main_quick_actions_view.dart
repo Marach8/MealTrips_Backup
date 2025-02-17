@@ -26,6 +26,8 @@ class MealTripsQuickActionsViewWidget extends StatelessWidget {
 
               MealTripsListTileWithWhiteTileColor(
                 onTap: () async {
+                  ref.invalidate(
+                      globalObjectProvider(MealTripsOtherStrings.TOPPINGS));
                   final response = await ref
                       .read(actionsProvider.notifier)
                       .ensureVendorIsApproved();

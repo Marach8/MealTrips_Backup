@@ -50,6 +50,7 @@ class ProductModel {
   final String? vendorType;
   final int? prepTime;
   final List<dynamic>? toppings;
+    final List<ComboItem>? comboItems;
 
   ProductModel({
     this.id,
@@ -65,6 +66,7 @@ class ProductModel {
     this.vendorType,
     this.prepTime,
     this.toppings,
+    this.comboItems,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -82,8 +84,37 @@ class ProductModel {
       vendorType: json['vendor_type'],
       prepTime: json['prep_time'],
       toppings: json['toppings'] != null ? List<dynamic>.from(json['toppings']) : null,
+        comboItems: json["combo_items"] == null ? [] : List<ComboItem>.from(json["combo_items"]!.map((x) => ComboItem.fromJson(x))),
     );
   }
+}
+
+class ComboItem {
+    final int? id;
+    final String? name;
+    final int? price;
+    final int? isRequired;
+
+    ComboItem({
+        this.id,
+        this.name,
+        this.price,
+        this.isRequired,
+    });
+
+    factory ComboItem.fromJson(Map<String, dynamic> json) => ComboItem(
+        id: json["id"],
+        name: json["name"],
+        price: json["price"],
+        isRequired: json["is_required"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "price": price,
+        "is_required": isRequired,
+    };
 }
 
 class VendorModel {

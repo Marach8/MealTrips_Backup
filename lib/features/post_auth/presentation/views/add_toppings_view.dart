@@ -97,7 +97,7 @@ class MealTripsAddToppingsWidget extends StatelessWidget {
           GestureDetector(
             onTap: () async {
               MealTripsHelperFunctions.toggleABooleanProvider(
-                  provider: globalBooleanProvider(topping.images?.first ?? ''),
+                  provider: globalBooleanProvider(topping.id ?? ''),
                   context: context);
 
               if (context.mounted) {
@@ -111,9 +111,8 @@ class MealTripsAddToppingsWidget extends StatelessWidget {
               radius: 20,
               color: MealTripsColors.darkGreenBgColor,
               child: Consumer(builder: (_, ref, __) {
-                final isSelected = ref.watch(
-                        globalBooleanProvider(topping.images?.first ?? '')) ??
-                    false;
+                final isSelected =
+                    ref.watch(globalBooleanProvider(topping.id ?? '')) ?? false;
                 return MealTripsTwoWidgetsScalingAnimatedSwitcher(
                   condition: isSelected,
                   duration: 500,

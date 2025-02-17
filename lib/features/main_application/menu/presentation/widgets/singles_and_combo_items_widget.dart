@@ -101,6 +101,7 @@ class MealTripsComboAndSingleItemsWidget extends ConsumerWidget {
                   desc: product.description ?? '',
                   imagePath: product.images?.first ?? '',
                   productType: product.type,
+                  combos: product.comboItems,
                   category: product.category),
             ),
           );
