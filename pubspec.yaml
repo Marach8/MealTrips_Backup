@@ -33,7 +33,9 @@ dependencies:
   url_launcher: ^6.3.1
   font_awesome_flutter: ^10.7.0
   share_plus: ^10.1.2
-  onesignal_flutter: ^5.2.7
+  onesignal_flutter:
+    git:
+      url: https://github.com/milansurelia/OneSignal-Flutter-SDK.git
   shimmer: ^3.0.0
   icons_launcher: ^3.0.0
   flutter_flavor: ^3.1.3
